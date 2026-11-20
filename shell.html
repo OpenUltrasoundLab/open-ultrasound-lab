@@ -97,6 +97,13 @@ strong { font-weight: 600; }
 .ctrl select { font: 0.88rem var(--f-display); padding: 5px 6px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); }
 .ctrl input[type=number] { font: 0.88rem var(--f-mono); padding: 5px 6px; width: 100%; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); }
 .ctrl input[aria-invalid=true] { border-color: var(--bad); outline: 1px solid var(--bad); }
+.zbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 2px 0 8px; font: 11px/1.3 var(--f-mono, monospace); color: var(--muted); }
+.zbar button { font: 600 12px/1 var(--f-display); min-width: 32px; min-height: 30px; padding: 4px 8px; border: 1px solid var(--rule); border-radius: 5px; background: var(--panel); color: var(--accent); cursor: pointer; }
+.zbar button:hover { border-color: var(--accent); } .zbar .zg { display: inline-flex; align-items: center; gap: 3px; } .zbar .zl { font-weight: 600; color: var(--ink); } .zbar .zh { flex-basis: 100%; }
+.zbar .zform { flex-basis: 100%; } .zbar .zrow2 { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: end; } .zbar .zrow2 label { display: flex; flex-direction: column; gap: 2px; } .zbar .zrow2 input { width: 92px; font: 12px var(--f-mono, monospace); padding: 4px; }
+.zbar .zmsg2 { color: var(--bad); min-height: 1.2em; } .zbox { position: absolute; border: 1px dashed var(--accent); background: var(--accent-wash); pointer-events: none; z-index: 2; }
+.zbar .zst { display: none; color: var(--accent); font-weight: 600; } .zbar.zoomed .zst { display: inline; } .zbar .zh { flex-basis: auto; } .zbar .zh-t { display: none; }
+@media (hover: none) { .zbar .zh-m { display: none; } .zbar .zh-t { display: inline; } }
 .zoom-ctl { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--rule); padding-top: 10px; }
 .zoom-ctl .zrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
 .zoom-ctl .zmsg { min-height: 1.3em; }
@@ -319,8 +326,85 @@ details.code pre code { font: inherit; }
   Lab.fmt = function (v, d) { if (d === undefined) { const a = Math.abs(v); d = a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3; } let s = (+v).toFixed(d); if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, ''); return s === '-0' ? '0' : s; };
   /* Axes: box = {x,y,w,h} plot rect in CSS px. xr=[x0,x1], yr=[y0,y1]. opts: {xlabel, ylabel, xticks, yticks, grid:true, title, xfmt, yfmt}
      Returns {X, Y, box, clip()} where X/Y map data->px. Leave ~44px left, ~30px bottom margin outside the box for labels. */
+  /* Interactive plot zoom (per canvas, per axes box). Enabled per module with Lab.enableZoom(viewId).
+     Ctrl/⌘+wheel or trackpad pinch: zoom at the cursor; drag: pan; Shift+drag: zoom into a box; two fingers: pinch-zoom and pan; double-click: reset; two-finger pinch on touch screens;
+     toolbar under the plot: x −/+, y −/+, Set axes, Reset. Draw code may call Lab.viewOf(cv, xr, yr) to resample over the visible range. */
+  const ZOOM_ON = new Set(); const ZV = new WeakMap();
+  const ZSKIP = new Set(); Lab.enableZoom = function (id, skip) { ZOOM_ON.add(id); (skip || []).forEach(k => ZSKIP.add(k)); };
+  const zrec = cv => { let r = ZV.get(cv); if (!r) { r = { axes: {}, view: {} }; ZV.set(cv, r); } return r; };
+  const zKey = box => Math.round(box.x) + ',' + Math.round(box.y);
+  const zOn = cv => { const v = cv.closest && cv.closest('.view'); return v && ZOOM_ON.has(v.id) && !cv.hasAttribute('data-nozoom') && !ZSKIP.has(cv.id) && !cv.closest('.rf-grid, .rf-card') && !(cv.closest('.demo') && cv.closest('.demo').querySelector('.zoom-ctl')); };
+  Lab._zboxes = cv => { const r = ZV.get(cv); return r ? Object.values(r.axes).map(a => a.box) : []; };
+  Lab.viewOf = function (cv, xr, yr, k) { const r = ZV.get(cv); const key = k || (r && Object.keys(r.view)[0]); const v = r && key && r.view[key]; return v ? { x: v.x.slice(), y: v.y.slice(), zoomed: true } : { x: xr.slice(), y: yr.slice(), zoomed: false }; };
+  Lab.zoomTo = function (cv, x, y) { const r = zrec(cv); Object.keys(r.axes).forEach(k => { const a = r.axes[k]; r.view[k] = { x: (x || a.def[0]).slice(), y: (y || a.def[1]).slice() }; }); zRedraw(cv); };
+  const zPend = new Set(), zPend0 = new Set(); let zRaf = 0;
+  /* redraw only the demo that owns the canvas (its legend's redraw function) when one is known; otherwise the whole module */
+  const zRedraw = cv => { zPend.add(cv); zPend0.add(cv); if (zRaf) return; zRaf = requestAnimationFrame(() => { zRaf = 0; const fns = new Set(); let all = false;
+    zPend.forEach(c => { const d = c && c.closest && c.closest('.demo'); const lg = d && [...d.querySelectorAll('[data-tog]')].find(e => typeof e._redraw === 'function'); if (lg) fns.add(lg._redraw); else all = true; }); zPend.clear();
+    const pend = [...zPend0]; zPend0.clear(); const n0 = pend.map(c => zrec(c).n || 0);
+    if (!all) fns.forEach(f => { try { f(); } catch (e) { console.error(e); } });
+    if (all || pend.some((c, i) => (zrec(c).n || 0) === n0[i])) { if (Lab.current) fire(Lab.current); } }); };  /* fall back to a full redraw if the demo's own redraw did not repaint that plot */
+  function zBar(cv) {
+    const r = zrec(cv); if (r.bar) return; const bar = document.createElement('div'); bar.className = 'zbar'; r.bar = bar;
+    bar.innerHTML = '<span class="zl">Plot view</span>' +
+      '<button type="button" data-a="set" title="Type the axis limits">Set axes</button><button type="button" data-a="reset" title="Back to the default view">Reset</button>' +
+      '<span class="zst">zoomed</span>' + (cv.closest('.demo, figure, .litfig, .figure') && cv.closest('.demo, figure, .litfig, .figure').querySelector('.zbar') ? '' : '<span class="zh"><span class="zh-m">or drag a plot to move it · Ctrl/⌘ + scroll to zoom · Shift + drag to zoom into a box · double-click resets</span><span class="zh-t">or use two fingers on a plot: pinch to zoom, slide to move</span></span>') + '<div class="zform" hidden></div>';
+    cv.insertAdjacentElement('afterend', bar);
+    const all = f => { Object.keys(r.axes).forEach(k => { const a = r.axes[k]; const v = r.view[k] || { x: a.def[0].slice(), y: a.def[1].slice() }; f(v, a); r.view[k] = v; }); zRedraw(cv); };
+    const sc = (rg, f) => { const m = (rg[0] + rg[1]) / 2, h = (rg[1] - rg[0]) / 2 * f; return [m - h, m + h]; };
+    bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+      if (a === 'reset') { r.view = {}; bar.querySelector('.zform').hidden = true; zRedraw(cv); return; }
+      if (a === 'set') { const f = bar.querySelector('.zform'); f.hidden = !f.hidden; if (!f.hidden) zForm(cv, f); return; }
+      all(v => { if (a === 'xi') v.x = sc(v.x, 0.5); if (a === 'xo') v.x = sc(v.x, 2); if (a === 'yi') v.y = sc(v.y, 0.5); if (a === 'yo') v.y = [v.y[0] - (v.y[1] - v.y[0]), v.y[1]]; });
+      const f = bar.querySelector('.zform'); if (!f.hidden) zForm(cv, f); });
+    /* pointer interactions */
+    const hit = (px, py) => { for (const k in r.axes) { const b = r.axes[k].box; if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) return k; } return null; };
+    const inv = (k, px, py) => { const a = r.axes[k], v = r.view[k] || { x: a.def[0], y: a.def[1] }, b = a.box; return [v.x[0] + (px - b.x) / b.w * (v.x[1] - v.x[0]), v.y[0] + (b.y + b.h - py) / b.h * (v.y[1] - v.y[0])]; };
+    const pos = e => { const q = cv.getBoundingClientRect(); return [e.clientX - q.left, e.clientY - q.top]; };
+    let drag = null; const ov = document.createElement('div'); ov.className = 'zbox'; ov.hidden = true; cv.parentElement.style.position = cv.parentElement.style.position || 'relative';
+    cv.insertAdjacentElement('afterend', ov);
+    const cur = k => r.view[k] || { x: r.axes[k].def[0].slice(), y: r.axes[k].def[1].slice() };
+    cv.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.button !== 0) return; const [px, py] = pos(e); const k = hit(px, py); if (!k) return;
+      const v = cur(k); drag = { k, px, py, box: e.shiftKey, v0: { x: v.x.slice(), y: v.y.slice() } }; cv.setPointerCapture(e.pointerId); cv.style.cursor = drag.box ? 'crosshair' : 'grabbing'; });
+    cv.addEventListener('pointermove', e => { if (!drag) return; const [px, py] = pos(e);
+      if (drag.box) { const x0 = Math.min(px, drag.px), y0 = Math.min(py, drag.py); ov.hidden = false;
+        Object.assign(ov.style, { left: cv.offsetLeft + x0 + 'px', top: cv.offsetTop + y0 + 'px', width: Math.abs(px - drag.px) + 'px', height: Math.abs(py - drag.py) + 'px' }); return; }
+      const b = r.axes[drag.k].box, v0 = drag.v0, dx = (px - drag.px) / b.w * (v0.x[1] - v0.x[0]), dy = (py - drag.py) / b.h * (v0.y[1] - v0.y[0]);
+      if (Math.abs(px - drag.px) + Math.abs(py - drag.py) < 3) return; r.view[drag.k] = { x: [v0.x[0] - dx, v0.x[1] - dx], y: [v0.y[0] + dy, v0.y[1] + dy] }; zRedraw(cv); });
+    cv.addEventListener('pointerup', e => { if (!drag) return; cv.style.cursor = ''; ov.hidden = true; const [px, py] = pos(e); const d = drag; drag = null; if (!d.box || (Math.abs(px - d.px) < 6 && Math.abs(py - d.py) < 6)) return;
+      const a = inv(d.k, d.px, d.py), b = inv(d.k, px, py); const v = { x: [Math.min(a[0], b[0]), Math.max(a[0], b[0])], y: [Math.min(a[1], b[1]), Math.max(a[1], b[1])] };
+      if (Math.abs(py - d.py) < 6) v.y = d.v0.y.slice(); if (Math.abs(px - d.px) < 6) v.x = d.v0.x.slice(); r.view[d.k] = v; zRedraw(cv); });
+    cv.addEventListener('pointerenter', () => { if (!drag) cv.style.cursor = 'grab'; }); cv.addEventListener('pointerleave', () => { if (!drag) cv.style.cursor = ''; });
+    cv.addEventListener('dblclick', () => { r.view = {}; zRedraw(cv); });
+    cv.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; const [px, py] = pos(e); const k = hit(px, py); if (!k) return; e.preventDefault();
+      const f = Math.exp(Math.max(-0.5, Math.min(0.5, e.deltaY * 0.01))), c0 = inv(k, px, py), a = r.axes[k], v = r.view[k] || { x: a.def[0].slice(), y: a.def[1].slice() };
+      v.x = [c0[0] - (c0[0] - v.x[0]) * f, c0[0] + (v.x[1] - c0[0]) * f]; v.y = [c0[1] - (c0[1] - v.y[0]) * f, c0[1] + (v.y[1] - c0[1]) * f]; r.view[k] = v; zRedraw(cv); }, { passive: false });
+    /* two-finger pinch on touch screens: x and y scale with the finger spread along each direction */
+    let pin = null; cv.style.touchAction = 'pan-y';
+    cv.addEventListener('touchstart', e => { if (e.touches.length !== 2) return; const q = cv.getBoundingClientRect(), t = [...e.touches].map(t => [t.clientX - q.left, t.clientY - q.top]); const k = hit((t[0][0] + t[1][0]) / 2, (t[0][1] + t[1][1]) / 2); if (!k) return;
+      const a = r.axes[k]; pin = { k, t, v0: r.view[k] ? { x: r.view[k].x.slice(), y: r.view[k].y.slice() } : { x: a.def[0].slice(), y: a.def[1].slice() } }; e.preventDefault(); }, { passive: false });
+    cv.addEventListener('touchmove', e => { if (!pin || e.touches.length !== 2) return; e.preventDefault(); const q = cv.getBoundingClientRect(), t = [...e.touches].map(t => [t.clientX - q.left, t.clientY - q.top]);
+      const sp = (u, i) => Math.max(20, Math.abs(u[0][i] - u[1][i])); const fx = sp(pin.t, 0) / sp(t, 0), fy = sp(pin.t, 1) / sp(t, 1); const b = r.axes[pin.k].box, v0 = pin.v0;
+      const fx0 = ((pin.t[0][0] + pin.t[1][0]) / 2 - b.x) / b.w, fy0 = (b.y + b.h - (pin.t[0][1] + pin.t[1][1]) / 2) / b.h, fx1 = ((t[0][0] + t[1][0]) / 2 - b.x) / b.w, fy1 = (b.y + b.h - (t[0][1] + t[1][1]) / 2) / b.h;
+      const cx = v0.x[0] + fx0 * (v0.x[1] - v0.x[0]), cy = v0.y[0] + fy0 * (v0.y[1] - v0.y[0]), sx = (v0.x[1] - v0.x[0]) * fx, sy = (v0.y[1] - v0.y[0]) * fy;
+      r.view[pin.k] = { x: [cx - fx1 * sx, cx + (1 - fx1) * sx], y: [cy - fy1 * sy, cy + (1 - fy1) * sy] }; zRedraw(cv); }, { passive: false });
+    cv.addEventListener('touchend', () => { pin = null; });
+  }
+  function zForm(cv, f) { const r = zrec(cv); const ks = Object.keys(r.axes); const n = v => String(+(+v).toPrecision(4));
+    f.innerHTML = ks.map((k, i) => { const a = r.axes[k], v = r.view[k] || { x: a.def[0], y: a.def[1] }; const L = (t, id, val) => '<label>' + t + '<input type="number" step="any" inputmode="decimal" data-k="' + k + '" data-f="' + id + '" value="' + n(val) + '"></label>';
+      return '<div class="zrow2">' + (ks.length > 1 ? '<b>Plot ' + (i + 1) + '</b>' : '') + L((a.xl || 'x') + ' from', 'x0', v.x[0]) + L('to', 'x1', v.x[1]) + L((a.yl || 'y') + ' from', 'y0', v.y[0]) + L('to', 'y1', v.y[1]) + '</div>'; }).join('') + '<div class="zmsg2"></div>';
+    f.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => { const k = inp.dataset.k, a = r.axes[k]; const g = id => parseFloat(f.querySelector('[data-k="' + k + '"][data-f="' + id + '"]').value);
+      const x = [g('x0'), g('x1')], y = [g('y0'), g('y1')]; const ok = [...x, ...y].every(isFinite) && x[1] > x[0] && y[1] > y[0];
+      f.querySelector('.zmsg2').textContent = ok ? '' : 'Each "to" must be a number above its "from"; the plot kept its last view.'; if (ok) { r.view[k] = { x, y }; zRedraw(cv); } })); }
   Lab.axes = function (ctx, box, xr, yr, opts) {
     opts = opts || {}; const c = Lab.colors();
+    const zcv = ctx.canvas; if (zcv && zOn(zcv)) { const r = zrec(zcv), k = zKey(box); r.n = (r.n || 0) + 1; r.axes[k] = { box: Object.assign({}, box), def: [xr.slice(), yr.slice()], xl: opts.xlabel, yl: opts.ylabel };
+      const v = r.view[k]; if (v) { xr = v.x; yr = v.y; opts = Object.assign({}, opts);
+        /* keep custom tick formatters (e.g. log axes printing 10^n) valid: only ticks the formatter can print */
+        const bad = (f, t) => f && /undefined|NaN/.test(String(f(t)));
+        const tk = (rg, n, f, orig) => { let t = Lab.ticks(rg[0], rg[1], n); if (t.some(u => bad(f, u))) {
+            t = []; for (let u = Math.ceil(rg[0]); u <= Math.floor(rg[1]); u++) if (!bad(f, u)) t.push(u); if (t.length > 8) { const st = Math.ceil(t.length / 6); t = t.filter((u, i) => i % st === 0); } } return t; };
+        opts.xticks = tk(xr, Math.max(2, Math.min(opts.nx || 6, Math.floor(box.w / 60))), opts.xfmt, opts.xticks); opts.yticks = tk(yr, opts.ny || 4, opts.yfmt, opts.yticks); } if (!opts.xticks) opts = Object.assign({}, opts, { nx: Math.max(2, Math.min(opts.nx || 6, Math.floor(box.w / 60))) }); zBar(zcv); r.bar.classList.toggle('zoomed', Object.keys(r.view).length > 0); }
     const X = x => box.x + (x - xr[0]) / (xr[1] - xr[0]) * box.w;
     const Y = y => box.y + box.h - (y - yr[0]) / (yr[1] - yr[0]) * box.h;
     ctx.save(); ctx.font = '11px ' + c.mono; ctx.lineWidth = 1;
@@ -342,7 +426,7 @@ details.code pre code { font: inherit; }
       ctx.fillStyle = c.muted; }
     if (opts.title) { ctx.fillStyle = c.fg; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.font = '600 12px ' + c.display; ctx.fillText(opts.title, box.x, box.y - 6); }
     ctx.restore();
-    return { X, Y, box, clip() { ctx.save(); ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip(); }, unclip() { ctx.restore(); } };
+    return { X, Y, box, xr: xr.slice(), yr: yr.slice(), clip() { ctx.save(); ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip(); }, unclip() { ctx.restore(); } };
   };
   /* Polyline of arrays xs, ys through axes map ax */
   Lab.line = function (ctx, ax, xs, ys, color, width, dash) {
@@ -595,7 +679,7 @@ const sinc = x => Math.abs(x) < 1e-9 ? 1 : Math.sin(PI * x) / (PI * x);
   /* Clickable legends: Lab.legendToggle(el, redraw) makes each legend entry a toggle; draw code asks Lab.on(el, label) (label = entry text, or a data-s key). */
   const OFF = new WeakMap();
   Lab.on = function (el, key) { if (typeof el === 'string') el = document.getElementById(el); const s = el && OFF.get(el); return !s || !s.has(key); };
-  Lab.legendToggle = function (el, redraw, defaultsOff) { if (typeof el === 'string') el = document.getElementById(el); if (!el || el.dataset.tog) return; el.dataset.tog = '1';
+  Lab.legendToggle = function (el, redraw, defaultsOff) { if (typeof el === 'string') el = document.getElementById(el); if (!el || el.dataset.tog) return; el.dataset.tog = '1'; el._redraw = redraw;
     const off = new Set(defaultsOff || []); OFF.set(el, off); el.classList.add('leg-click');
     el.querySelectorAll(':scope > span').forEach(sp => { if (!sp.querySelector('i')) return; const k = sp.dataset.s || sp.textContent.trim();
       sp.setAttribute('role', 'button'); sp.tabIndex = 0; sp.title = 'Show or hide this trace'; sp.classList.toggle('off', off.has(k)); sp.setAttribute('aria-pressed', off.has(k) ? 'false' : 'true');

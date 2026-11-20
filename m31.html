@@ -896,7 +896,7 @@ $('m31-d1-view').addEventListener('change', () => { if (!busy) draw(); });
 $('m31-d1-acq').addEventListener('click', () => runBlocks(1));
 $('m31-d1-reset').addEventListener('click', () => { if (!busy) reset(); });
 Lab.legendToggle('m31-d1-leg', () => { if (!busy) draw(); });
-Lab.onShow('m31', () => { labels(); if (!started) { started = true; reset(); } else if (!busy) draw(); });
+Lab.enableZoom('m31', []); Lab.onShow('m31', () => { labels(); if (!started) { started = true; reset(); } else if (!busy) draw(); });
 })();
 </script>
 <script>

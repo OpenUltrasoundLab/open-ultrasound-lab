@@ -1158,7 +1158,7 @@ Vert_F\)</dd></dl>
     const up = () => { which = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); })();
 
   function drawAll() { drawEig(); drawPow(); drawSvd(); drawLR(); drawTS(); drawCF(); if (!CF.data && !CF.busy) cfSim(); }
-  Lab.onShow('m6', drawAll);
+  Lab.enableZoom('m6', []); Lab.onShow('m6', drawAll);
 })();
 </script>
 

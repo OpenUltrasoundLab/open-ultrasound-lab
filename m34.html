@@ -1263,6 +1263,6 @@
   Lab.cardGrid('m34', 'm34-vis', VIS);
 
   function drawAll() { [d1, d2, d3, d4, d5, d6, d7, d8, d9].forEach(f => { try { f(); } catch (e) { console.error(e); } }); }
-  Lab.onShow('m34', drawAll);
+  Lab.enableZoom('m34', ["m34-d1-cv", "m34-d4-cv", "m34-d8-cv"]); Lab.onShow('m34', drawAll);
 })();
 </script>

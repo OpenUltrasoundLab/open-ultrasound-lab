@@ -1194,6 +1194,6 @@
   Lab.cardGrid('m9', 'm9-g4', G4);
   Lab.cardGrid('m9', 'm9-g6', G6);
   Lab.cardGrid('m9', 'm9-vis', VIS);
-  Lab.onShow('m9', () => { drawPZ(); drawFIR(); drawIIR(); drawCMP(); drawZP(); drawWF(); drawRules(); drawLit(); });
+  Lab.enableZoom('m9', ["m9-pz-cv", "m9-iir-cv"]); Lab.onShow('m9', () => { drawPZ(); drawFIR(); drawIIR(); drawCMP(); drawZP(); drawWF(); drawRules(); drawLit(); });
 })();
 </script>

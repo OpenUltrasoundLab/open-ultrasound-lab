@@ -1137,6 +1137,6 @@
   function drawRF() { Object.keys(RF).forEach(k => { try { RF[k](); const cv = rcv(k), nx = cv && cv.nextElementSibling; if (cv && RLEG[k] && !(nx && nx.classList.contains('legend'))) cv.insertAdjacentHTML('afterend', Lab.legendHTML(RLEG[k])); } catch (e) { console.error(e); } }); }
 
   function drawAll() { visRead(); drawF1(); drawD1(); drawD2(); drawD3(); drawD4(); drawD5(); drawF8(); drawD6(); drawRF(); }
-  Lab.onShow('m2', drawAll);
+  Lab.enableZoom('m2', ["m2-d2-cv", "m2-d4-cv"]); Lab.onShow('m2', drawAll);
 })();
 </script>

@@ -1354,7 +1354,7 @@
   ['m3-d7-s', 'm3-d7-e'].forEach(id => $(id).addEventListener('input', d7));
 
   function drawAll() { [d1, () => d2(), d3, d4, d5, d6, d7].forEach(f => { try { f(); } catch (e) { console.error(e); } }); }
-  Lab.onShow('m3', drawAll);
+  Lab.enableZoom('m3', ["m3-d6r", "m3-d4z"]); Lab.onShow('m3', drawAll);
 })();
 </script>
 

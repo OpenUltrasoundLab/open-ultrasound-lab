@@ -1,6 +1,18 @@
 {
  "entries": [
   {
+   "version": "1.4.2",
+   "date": "2026-11-20",
+   "title": "Module 15: deep audit and expanded explanations",
+   "body": "Deep technical audit of Module 15 (wave physics, nonlinear propagation and harmonic imaging) with all findings corrected, plus expanded step-by-step explanations; independently re-checked.",
+   "items": [
+    "Demo 15.4: the harmonic solver now uses 48, 96 or 192 harmonics depending on the Gol'dberg number and flags results beyond its validity; past the shock in water (4 MPa, 1 MHz, 110 mm) it now gives −6.1 / −12.3 / −15.8 dB for the first three harmonics (previously −19.1 dB for the second harmonic).",
+    "Demo 15.6 and rule card 17: tissue motion of 10 mm/s leaves a fundamental residual about 13 dB below the pulse-inversion harmonic (equal at about 50 mm/s), not one that swamps it.",
+    "Module 15 corrections: Demo 15.3 attenuation figure, validity limit of the Gaussian downshift (15.8), time-causal (not \"nearly local\") label of the dispersion formula, interpolated two-way beam widths in m15_harmonic_beam.m (1.56° and 0.90°), transmit-only side-lobe advantage, aberration benefit narrowed (Pinton et al. 2011), source contribution near the aperture, pulse-inversion SNR gain (+3 dB), units of α₀′, consistent water sound speed and PZT impedance, readouts at limits, and the Ward, Baker and Humphrey (1997) reference.",
+    "Module 15 explanations expanded: how harmonics form (derivation of c₀ + βu, shock distance, second-harmonic growth p₂ ∝ βωp₀²x/(2ρ₀c₀³)), where along the beam the harmonic is generated (computed Figure 15.B), why harmonic imaging improves images and what it costs (tables), pulse inversion and amplitude modulation with the motion residual 4πf₀v/(c·PRF), and generation versus absorption with the optimum depth z* ≈ 1/α(2f₀); 13 new glossary terms."
+   ]
+  },
+  {
    "version": "1.4.1",
    "date": "2026-11-13",
    "title": "Deep technical audit of Module 19",

@@ -922,7 +922,7 @@
   }
   ['m23-fr-f0', 'm23-fr-D', 'm23-fr-F'].forEach(id => $(id).addEventListener('input', sched));
   ['m23-fr-foc', 'm23-fr-ap'].forEach(id => $(id).addEventListener('change', sched)); Lab.legendToggle('m23-fr-leg', sched);
-  Lab.onShow('m23', draw);
+  Lab.enableZoom('m23', ["m23-fr-map", "m23-co-co", "m23-pw-img", "m23-pg-img"]); Lab.onShow('m23', draw);
 })();
 </script>
 <script>

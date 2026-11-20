@@ -970,7 +970,7 @@
   }
   ['m20-pu-type', 'm20-pu-f0', 'm20-pu-n', 'm20-pu-b', 'm20-pu-v', 'm20-pu-c', 'm20-pu-i', 'm20-pu-d', 'm20-pu-xd'].forEach(id => $(id).addEventListener('input', drawPulser));
   $('m20-pu-type').addEventListener('change', drawPulser); Lab.legendToggle('m20-pu-leg', drawPulser);
-  Lab.onShow('m20', drawPulser);
+  Lab.enableZoom('m20', []); Lab.onShow('m20', drawPulser);
 
   /* inline grid 20.2: harmonic stems */
   const stemCard = (q, a, fn, col) => ({ q, a, prov: 'exact', draw: cv => { const { m, c, x, B } = S(cv, 140); const P = m.panel(x, B, [0, 14], [0, 1.12], { yl: '|c_n| / (4V/π)', xl: 'harmonic n', ticks: [[1, '1'], [3, '3'], [5, '5'], [7, '7'], [9, '9'], [11, '11'], [13, '13']] });

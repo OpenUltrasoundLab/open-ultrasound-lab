@@ -1735,6 +1735,6 @@
 
   let d1init = false;
   function drawAll() { if (!d1init) { d1setup(); d1init = true; } [d1compute, d2, d3, () => d4(true), d5, d6, d7, d8, () => d9(false), d10, d11].forEach(f => { try { f(); } catch (e) { console.error(e); } }); }
-  Lab.onShow('m35', drawAll);
+  Lab.enableZoom('m35', ["m35-d1-cv", "m35-d2-cv", "m35-d3-cv", "m35-d5-cv", "m35-d6-cv", "m35-d7-cv", "m35-d8-cv", "m35-d9-cv"]); Lab.onShow('m35', drawAll);
 })();
 </script>

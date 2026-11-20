@@ -8,6 +8,7 @@
 % Expect  : water (B/A 5.0) 3 MHz 1 MPa: xbar = 49.2 mm; liver (B/A 7.0) 49.1 mm; fat (B/A 10) 25.6 mm
 %           Fubini at sigma = 0.5: B2 = 0.230 (B2/B1 = -12.5 dB); ODE lossless matches to 1e-4
 %           liver with absorption (Gamma = 1.06): B2 peaks near 24 mm (23.6) at -20.9 dB re p0
+%           quasi-linear closed form (15.17): z* = 25.1 mm, B2 max -20.6 dB; first-order p2 (15.14): 102 kPa at 10 mm, 1 MPa
 % Runtime : about 3 s.
 clear; close all; rng(1);
 
@@ -71,6 +72,15 @@ for xm = [10 25 50 75 100]
   fprintf(' %5.0f      %6.1f          %6.1f         %6.1f\n', xm, 20*log10(abs(H(1,j))), 20*log10(abs(H(2,j))), 20*log10(abs(H(2,j)/H(1,j))));
 end
 fprintf(' B2 maximum %.1f dB re p0 at x = %.1f mm\n', 20*log10(b2max), X(im)*1e3);
+
+%% Quasi-linear estimate (15.17) and first-order growth (15.14), same liver case
+a1 = a0*(f0/1e6)^y/dBperNp*100; a2 = a0*(2*f0/1e6)^y/dBperNp*100;   % alpha(f0), alpha(2 f0) in Np/m
+q2 = @(z) (exp(-2*a1*z) - exp(-a2*z))./(2*xbar*(a2 - 2*a1));        % B2(z) = K p0 (...)/(a2 - 2 a1), K p0 = 1/(2 xbar)
+zst = log(a2/(2*a1))/(a2 - 2*a1);
+fprintf('\nQuasi-linear estimate (15.17): alpha1 %.2f, alpha2 %.2f Np/m; z* = %.1f mm (rule 1/alpha2 = %.1f mm); B2 max %.1f dB\n', a1, a2, zst*1e3, 1e3/a2, 20*log10(q2(zst)));
+fprintf(' B2 at 10 / 50 / 100 mm: %.1f / %.1f / %.1f dB\n', 20*log10(q2(0.01)), 20*log10(q2(0.05)), 20*log10(q2(0.1)));
+rhoc3 = rho*c^3; p2x = @(P0, x) pi*beta*f0*P0.^2*x/rhoc3;             % (15.14), lossless
+fprintf('First-order growth (15.14), liver lossless, x = 10 mm: %.1f / %.1f / %.1f kPa for 0.5 / 1 / 2 MPa\n', p2x(0.5e6,0.01)/1e3, p2x(1e6,0.01)/1e3, p2x(2e6,0.01)/1e3);
 
 %% Figures
 figure('Position', [60 60 900 600]);

@@ -2491,7 +2491,7 @@ const ADM = (function (E) {
     admLoad().then(() => { drawGrid(); drawAM(); }, () => drawGrid());
     if (!ST.started) { ST.started = true; setTimeout(() => runAll(), 50); }
   }
-  Lab.onShow('m25', drawAll);
+  Lab.enableZoom('m25', ["m25-ap-cv3", "m25-hw-cv2", "m25-g-admire"]); Lab.onShow('m25', drawAll);
   Lab.onTheme(() => { if (Lab.current === 'm25') { drawAP(); drawMV(); drawFX(); drawGrid(); drawDR(); drawSens(); drawAb(); drawTune(); drawRules(); drawAM(); drawHW(); } });
 
 })();

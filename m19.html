@@ -2335,7 +2335,7 @@
     { q: 'What sets a micromachined cell\'s frequency?', a: 'Clamped plate: <b>f ∝ h/a<sup>2</sup></b>; 1 µm Si, a = 20 µm: 10 MHz in vacuum, lower in water and with bias.', prov: 'model', leg: [['h = 0.5 µm', 'd', 'dot'], ['h = 1 µm', 'a', 'solid'], ['h = 2 µm', 'b', 'dash'], ['10 MHz', 'var(--rule)', 'dash']], draw: cv => FIG.plate(cv) }]);
 
   function drawAll() { drawDir(); drawArr(); drawElv(); drawSp(); drawUv(); drawMb(); drawRca(); drawEdge(); drawCmut(); }
-  Lab.onShow('m19', drawAll);
+  Lab.enableZoom('m19', ["m19-elv-img", "m19-sp", "m19-uv", "m19-rca", "m19-dir"]); Lab.onShow('m19', drawAll);
 })();
 </script>
 

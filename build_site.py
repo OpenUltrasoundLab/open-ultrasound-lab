@@ -439,6 +439,16 @@ SEARCH_CSS = r"""
 @media (max-width: 860px) { .site-rail .os-rail { display: none; } .os-meta { display: block; } }
 """
 SITE_CSS = SITE_CSS.replace('</style>', SEARCH_CSS + '</style>')
+SITE_CSS = SITE_CSS.replace('</style>', '''.thm { width: 40px; height: 40px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 50%; cursor: pointer; padding: 0; }
+.thm:hover { background: var(--grid); color: var(--accent); } .thm:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.thm .i-sun { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .thm .i-sun { display: inline; } :root:not([data-theme="light"]) .thm .i-moon { display: none; } }
+:root[data-theme="dark"] .thm .i-sun { display: inline; } :root[data-theme="dark"] .thm .i-moon { display: none; }
+.top .thm { margin-left: 8px; }
+.site-rail .quick { position: relative; } .site-rail .thm-dt { position: absolute; top: 0; right: 0; } .site-rail > .thm-ph { display: none; }
+@media (max-width: 860px) { .top .thm { margin-left: auto; border: 0; width: 40px; height: 44px; } .top .ico { width: 40px; } .site-rail > .thm-ph { display: inline-flex; border: 0; width: 40px; height: 40px; margin-left: 2px; } }
+@media (max-width: 400px) { .top .brand span { font-size: 0.95rem; } }
+</style>''')
 SITE_CSS = SITE_CSS.replace('</style>', '''.rv-steps { padding-left: 1.2em; } .rv-steps li { margin: 6px 0; } .rv-d { display: inline-block; min-width: 6.5em; color: var(--muted); font-size: 0.9em; }
 .rv-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; } .rv-table th, .rv-table td { border-bottom: 1px solid var(--rule); padding: 6px 8px; text-align: left; vertical-align: top; }
 .rv-table td.num { text-align: right; } .rv-table tr:target { background: var(--accent-wash); } .tablewrap { overflow-x: auto; }
@@ -898,11 +908,17 @@ def head(title, desc, depth, extra='', path=None, kind='website', image=None):
             f'<meta property="og:title" content="{attr(title)}">\n<meta property="og:description" content="{attr(desc)}">\n'
             + seo_tags(title, desc, path, kind, image)
             + f'<link rel="icon" href="{"../" * depth}favicon.svg" type="image/svg+xml">\n<link rel="icon" href="{"../" * depth}favicon-32.png" sizes="32x32" type="image/png">\n<link rel="apple-touch-icon" href="{"../" * depth}apple-touch-icon.png">\n'
-            + HEAD_CSS + '\n' + SITE_CSS + '\n' + search_script(depth) + extra + '</head>\n')
+            + THEME_JS + '\n' + HEAD_CSS + '\n' + SITE_CSS + '\n' + search_script(depth) + extra + '</head>\n')
 
 
 MARK = '<svg class="mark" viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><path class="mk-w" d="M3 11 Q13 1 23 11"/><path class="mk-w mk-w2" d="M6 13 Q13 6 20 13"/><rect class="mk-e" x="2" y="17" width="3" height="4" rx=".5"/><rect class="mk-e" x="7" y="17" width="3" height="4" rx=".5"/><rect class="mk-e" x="12" y="17" width="3" height="4" rx=".5"/><rect class="mk-e" x="17" y="17" width="3" height="4" rx=".5"/><rect class="mk-e" x="22" y="17" width="3" height="4" rx=".5"/></svg>'
 ICON_SEARCH = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13 L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+ICON_THEME = ('<button class="thm" type="button" onclick="oulToggleTheme()" aria-label="Switch between light and dark mode" title="Light / dark mode">'
+              '<svg class="i-moon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
+              '<svg class="i-sun" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10h2.2M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>')
+THEME_JS = ("<script>(function(){try{var t=localStorage.getItem('oul-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}"
+            "window.oulToggleTheme=function(){var d=document.documentElement,c=d.getAttribute('data-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';"
+            "d.setAttribute('data-theme',n);try{localStorage.setItem('oul-theme',n);}catch(e){}};})();</script>")
 ICON_MENU = '<svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 
 
@@ -924,7 +940,7 @@ def topbar(depth, cur=''):
           "t.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)t.querySelectorAll('details').forEach(function(o){if(o!==d)o.open=false;});});});"
           "t.querySelectorAll('details a').forEach(function(l){l.addEventListener('click',function(){t.querySelectorAll('details[open]').forEach(function(d){d.open=false;});});});document.addEventListener('keydown',function(e){if(e.key==='Escape')t.querySelectorAll('details[open]').forEach(function(d){d.open=false;});});document.addEventListener('click',function(e){if(!t.contains(e.target))t.querySelectorAll('details[open]').forEach(function(d){d.open=false;});});})();</script>")
     return (f'<a class="skip" href="#main">Skip to content</a><header class="top"><a class="brand" href="{up}index.html">{MARK}<span>Open Ultrasound Lab</span></a>'
-            f'<nav class="main" aria-label="Site">{nav}</nav>{search_box("top", depth)}'
+            f'<nav class="main" aria-label="Site">{nav}</nav>{search_box("top", depth)}{ICON_THEME}'
             f'<button class="ico ico-srch" type="button" aria-label="Search the course" aria-expanded="false">{ICON_SEARCH}</button>'
             f'<details class="menu"><summary class="ico" aria-label="Menu">{ICON_MENU}</summary><nav class="menu-pop" aria-label="Site menu">{menu}</nav></details>'
             f'{js}</header>\n')
@@ -958,8 +974,8 @@ def rail_html(cur):
     up = rel('.', from_dir) if from_dir else '.'
     up = up + '/'
     h = [f'<aside class="rail site-rail" aria-label="Course modules">',
-         f'<a class="brand" href="{up}index.html">{MARK}<span class="bt"> Open Ultrasound Lab</span><small>Math · physics · hardware · signal processing</small></a>',
-         f'<div class="quick"><a href="{up}index.html#paths">Learning paths</a><a href="{up}formula-sheet/index.html">Formula sheet</a>'
+         f'<a class="brand" href="{up}index.html">{MARK}<span class="bt"> Open Ultrasound Lab</span><small>Math · physics · hardware · signal processing</small></a>' + ICON_THEME.replace('class="thm"', 'class="thm thm-ph"'),
+         f'<div class="quick">' + ICON_THEME.replace('class="thm"', 'class="thm thm-dt"') + f'<a href="{up}index.html#paths">Learning paths</a><a href="{up}formula-sheet/index.html">Formula sheet</a>'
          f'<a href="{up}explorers/index.html">Explorers</a><a href="{up}interview/index.html">Interview prep</a></div>', search_box('rail', 2)]
     for i, (ro, name, a, z) in enumerate(PARTS, 1):
         links = []

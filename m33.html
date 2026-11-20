@@ -684,7 +684,7 @@ function meanStrehl(N, p, sp, ell) { let s = N; for (let m = 1; m < N; m++) s +=
   }
   ['sig', 'ell', 'f', 'way'].forEach(k => $('m33-d1-' + k).addEventListener('input', draw));
   $('m33-d1-new').addEventListener('click', () => { seed++; draw(); }); Lab.legendToggle('m33-d1-leg', draw);
-  Lab.onShow('m33', draw);
+  Lab.enableZoom('m33', ["m33-d6-sv"]); Lab.onShow('m33', draw);
 })();
 
 /* ---------- small dense SPD solver (Cholesky) ---------- */

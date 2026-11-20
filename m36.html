@@ -1908,7 +1908,7 @@
       $('m36-ao-del').addEventListener('click', () => { if (aoRows.length <= 2) return; aoRows.pop(); aoTable(); ao(); });
       ['m36-tl-des', 'm36-tl-vv', 'm36-tl-es', 'm36-tl-tsd', 'm36-tl-rsp', 'm36-tl-eus'].forEach(id => $(id).addEventListener('input', tl)); ['m36-tl-ps', 'm36-tl-tsh', 'm36-tl-lr', 'm36-tl-fda', 'm36-tl-nb'].forEach(id => $(id).addEventListener('change', tl)); }
     FN.forEach(f => { try { f(); } catch (e) { console.error(e); } }); }
-  Lab.onShow('m36', drawAll);
+  Lab.enableZoom('m36', []); Lab.onShow('m36', drawAll);
   let rt = null; window.addEventListener('resize', () => { if (Lab.current !== 'm36') return; clearTimeout(rt); rt = setTimeout(() => [ao, tl, fstd, fdef].forEach(f => { try { f(); } catch (e) { console.error(e); } }), 150); });
 })();
 </script>

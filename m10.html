@@ -761,7 +761,7 @@
   $('m10-mf-new').addEventListener('click', () => { mfSeed++; drawMF(); });
   $('m10-mf-mc').addEventListener('click', runMC);
   Lab.legendToggle('m10-mf-leg', drawMF);
-  Lab.onShow('m10', drawMF);
+  Lab.enableZoom('m10', ["m10-af-cv"]); Lab.onShow('m10', drawMF);
 
   /* =====================================================================
      Demo 10.2  LFM chirp compression and tapers

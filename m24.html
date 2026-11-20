@@ -896,7 +896,7 @@
     $('m24-ks-read').innerHTML = 'lateral Nyquist wavenumber k<sub>x</sub> = 1/(2p) = <b>' + kN.toFixed(2) + '</b> /mm<br>cone meets Nyquist at f = <b>' + fN.toFixed(2) + '</b> MHz<br>arrival angle that aliases at 5 MHz: <b>' + (sa < 1 ? aAl.toFixed(1) + '°' : 'none') + '</b><br>elements receiving beyond it (target 1): <b>' + nb + ' / ' + nel + '</b>' + (comp ? '<br>spectrum shear (k<sub>x</sub> shift) at 9 MHz: <b>' + (9 * st / C).toFixed(2) + '</b> /mm' : '');
   }
   ['m24-ks-mode', 'm24-ks-p', 'm24-ks-z', 'm24-ks-th', 'm24-ks-comp'].forEach(id => $(id).addEventListener('input', ksDraw)); Lab.legendToggle('m24-ks-leg', ksDraw);
-  Lab.onShow('m24', ksDraw);
+  Lab.enableZoom('m24', ["m24-ks-cv", "m24-st-cv", "m24-kc-cv", "m24-fd-cv"]); Lab.onShow('m24', ksDraw);
 
   /* ================= Demo 24.2: Stolt step-through (zero-offset) ================= */
   const ST = { nel: 256, p: 0.075, nt: 1024, NZ: 512, tg: [[0, 8], [-4, 14], [4, 14], [0, 20]] };

@@ -1669,7 +1669,7 @@ function drawRules() { Object.keys(RF).forEach(k => { const cv = $('m29-rf-' + k
 
 
 function drawAll() { draw1(); draw7(); draw2(); draw8(); draw9(); draw3(); draw4(); draw5(); draw6(); drawRules(); }
-Lab.onShow('m29', drawAll);
+Lab.enableZoom('m29', ["m29-d1-cv", "m29-d8-cv", "m29-d9-cv", "m29-d3-cv", "m29-d4-cv", "m29-d5-cv"]); Lab.onShow('m29', drawAll);
 })();
 </script>
 <script>

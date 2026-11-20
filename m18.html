@@ -1423,6 +1423,6 @@
   ['m18-pm-a', 'm18-pm-hp', 'm18-pm-hs', 'm18-pm-be'].forEach(id => $(id).addEventListener('input', drawPm)); $('m18-pm-film').addEventListener('change', drawPm);
   ['m18-cp-nu', 'm18-cp-f', 'm18-cp-ar'].forEach(id => $(id).addEventListener('input', drawCp)); Lab.legendToggle('m18-cp-leg', drawCp);
   $('m18-mc-p').addEventListener('change', drawMc);
-  Lab.onShow('m18', () => { [drawPl, drawHy, drawBw, drawXt, drawPm, drawCp, drawMc, drawRules].forEach(f => { try { f(); } catch (e) { console.error(e); } }); });
+  Lab.enableZoom('m18', []); Lab.onShow('m18', () => { [drawPl, drawHy, drawBw, drawXt, drawPm, drawCp, drawMc, drawRules].forEach(f => { try { f(); } catch (e) { console.error(e); } }); });
 })();
 </script>

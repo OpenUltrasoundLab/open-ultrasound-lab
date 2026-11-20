@@ -1009,7 +1009,7 @@
   }
   ['m27-esd-e', 'm27-esd-k', 'm27-esd-er'].forEach(id => $(id).addEventListener('input', drawESD)); $('m27-esd-b').addEventListener('change', drawESD); Lab.legendToggle('m27-esd-leg', drawESD);
 
-  Lab.onShow('m27', () => { drawPG(); drawWE(); drawMT(); drawAR(); drawSLD(); drawCEN(); drawESD(); });
+  Lab.enableZoom('m27', ["m27-sld-cv", "m27-esd-cv"]); Lab.onShow('m27', () => { drawPG(); drawWE(); drawMT(); drawAR(); drawSLD(); drawCEN(); drawESD(); });
 
   /* =================== card grids =================== */
   const Mi = Lab.mini, sinc = Mi.sinc;

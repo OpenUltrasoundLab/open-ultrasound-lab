@@ -924,7 +924,7 @@ let shown = false;
   $('m14-q-k').addEventListener('input', () => { if (exact) optimal(); else draw(); });
   $('m14-q-m').addEventListener('change', () => { exact ? optimal() : draw(); }); Lab.legendToggle('m14-q-leg', draw);
   $('m14-q-opt').addEventListener('click', optimal);
-  Lab.onShow('m14', () => { shown = true; if (!exact && $('m14-q-a').value === '1.98') optimal(); else draw(); });
+  Lab.enableZoom('m14', ["m14-r-cv", "m14-a-im"]); Lab.onShow('m14', () => { shown = true; if (!exact && $('m14-q-a').value === '1.98') optimal(); else draw(); });
 })();
 
 /* ======================= Card grid 14.2: line search / Newton ======================= */

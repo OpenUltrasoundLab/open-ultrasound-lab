@@ -688,7 +688,7 @@
   Lab.cardGrid('m26', 'm26-g5', G5);
   Lab.cardGrid('m26', 'm26-vis', VIS, 'm26-vis-T');
   const sl = document.getElementById('m26-vis-T'), so = document.getElementById('m26-vis-T-o');
-  const upd = () => { so.textContent = (+sl.value).toFixed(2); }; sl.addEventListener('input', upd); Lab.onShow('m26', upd);
+  const upd = () => { so.textContent = (+sl.value).toFixed(2); }; sl.addEventListener('input', upd); Lab.enableZoom('m26', ["m26-d3-cv", "m26-d4-cv", "m26-d5-cv"]); Lab.onShow('m26', upd);
   void snrNak; void GE;
 })();
 </script>

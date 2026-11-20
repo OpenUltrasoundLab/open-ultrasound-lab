@@ -48,7 +48,10 @@ for i = 1:4
   d = dBn(P{i}); [~, k0] = min(abs(th - th0)); a = k0; b = k0;   % contiguous -6 dB region around th0
   while a > 1 && d(a-1) >= -6, a = a - 1; end
   while b < numel(th) && d(b+1) >= -6, b = b + 1; end
-  fprintf(' %-22s      %6.2f             %7.1f\n', names{i}, th(b) - th(a), max(d(win)));
+  % interpolate the two -6 dB crossings (a grid-point count is short by up to one grid step)
+  thL = th(a); if a > 1,           thL = th(a) + (-6 - d(a)) * (th(a-1) - th(a)) / (d(a-1) - d(a)); end
+  thR = th(b); if b < numel(th),   thR = th(b) + (-6 - d(b)) * (th(b+1) - th(b)) / (d(b+1) - d(b)); end
+  fprintf(' %-22s      %6.2f             %7.1f\n', names{i}, thR - thL, max(d(win)));
 end
 
 figure('Position', [60 60 900 420]);

@@ -1132,7 +1132,7 @@
   $('m11-6seed').addEventListener('click', () => { D6.seed++; draw6(); });
 
   let first = true;
-  Lab.onShow('m11', () => {
+  Lab.enableZoom('m11', []); Lab.onShow('m11', () => {
     draw1(); if (!bc) compute2(); draw2(); draw3(); draw4(); draw5(); draw6();
     if (first) { first = false; setTimeout(run3, 50); }
   });

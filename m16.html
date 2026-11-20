@@ -1436,7 +1436,7 @@ const K = (function () {
   const RFL = new Map(Object.entries(F).map(([n, f]) => [f, n]));
   function drawRules() { Object.keys(RF).forEach(id => { const cv = $(id); if (cv) { try { RF[id](cv); const lg = LG[RFL.get(RF[id])]; if (lg && !(cv.nextElementSibling && cv.nextElementSibling.classList.contains('legend'))) cv.insertAdjacentHTML('afterend', Lab.legendHTML(lg)); } catch (e) { console.error(e); } } }); }
   function drawAll() { drawK(); drawCP(); drawZ(); drawCalc(); drawBack(); drawTune(); drawRules(); }
-  Lab.onShow('m16', drawAll);
+  Lab.enableZoom('m16', []); Lab.onShow('m16', drawAll);
 
 })();
 </script>

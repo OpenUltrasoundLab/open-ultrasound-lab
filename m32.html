@@ -704,7 +704,7 @@ Lab.cardGrid('m32', 'm32-g1', G1);
       '<br>CF peak half-width at half maximum ' + ((lo === 0 || hi === cs.length - 1) ? '&gt; ±' + fmt(Math.min(cs[bi] - cs[0], cs[cs.length - 1] - cs[bi])) + ' m/s (beyond the 1200–1900 m/s sweep)' : '±' + fmt((cs[hi] - cs[lo]) / 2) + ' m/s') + '; max residual at ĉ*: ' + fmt(rq * 1e3) + ' mrad';
   }
   ids.forEach(k => $('m32-d1-' + k).addEventListener('input', draw)); Lab.legendToggle('m32-d1-leg1', draw); Lab.legendToggle('m32-d1-leg2', draw);
-  Lab.onShow('m32', draw);
+  Lab.enableZoom('m32', ["m32-d3-map", "m32-d4-img", "m32-d4-R", "m32-d5-land"]); Lab.onShow('m32', draw);
 })();
 
 /* ================= card grid 32.2 ================= */

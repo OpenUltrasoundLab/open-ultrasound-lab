@@ -1352,7 +1352,7 @@
   wire(['m4-c-l', 'm4-c-m', 'm4-c-n'], drawC);
   wire(['m4-a-f0', 'm4-a-d', 'm4-a-th', 'm4-a-ne', 'm4-a-ap', 'm4-a-way'], drawA);
   $('m4-a-ef').addEventListener('change', drawA);
-  Lab.onShow('m4', drawAll);
+  Lab.enableZoom('m4', []); Lab.onShow('m4', drawAll);
 })();
 </script>
 

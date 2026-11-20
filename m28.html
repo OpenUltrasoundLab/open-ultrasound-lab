@@ -1165,6 +1165,6 @@ function draw6() {
 ['m28-6b', 'm28-6fr', 'm28-6p'].forEach(id => $(id).addEventListener('input', draw6)); Lab.legendToggle('m28-6leg', draw6);
 
 function drawAll() { draw1(); draw2(); draw3(); draw4(); draw6(); draw5(); drawRules(); }
-Lab.onShow('m28', drawAll);
+Lab.enableZoom('m28', []); Lab.onShow('m28', drawAll);
 })();
 </script>

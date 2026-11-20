@@ -1396,7 +1396,7 @@
   ['m8-qs-tau', 'm8-qs-bw', 'm8-qs-mode'].forEach(id => $(id).addEventListener('input', drawQS)); Lab.legendToggle('m8-qs-leg', drawQS, ['env', 'err']);
 
   function drawAll() { drawPh(); drawHB(); drawIQ(); drawDL(); drawBF(); drawBM(); drawQS(); }
-  Lab.onShow('m8', drawAll);
+  Lab.enableZoom('m8', ["m8-bf-cv", "m8-bm-cv", "m8-ph-cv"]); Lab.onShow('m8', drawAll);
 })();
 </script>
 

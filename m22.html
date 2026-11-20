@@ -1117,6 +1117,6 @@
   function drawRules() { Object.keys(RF).forEach(k => { const cv = $('m22-rf-' + k); if (cv) { try { RF[k](cv); } catch (e) { console.error(e); } } }); }
   let inited = false;
   function drawAll() { if (!inited) { inited = true; thSet('dop'); isSet(); tiSet(); } else { thDraw(); isDraw(); tiDraw(); } deDraw(); hyDraw(); drawRules(); }
-  Lab.onShow('m22', drawAll);
+  Lab.enableZoom('m22', []); Lab.onShow('m22', drawAll);
 })();
 </script>

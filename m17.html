@@ -2061,6 +2061,6 @@
   $('m17-th-pre').addEventListener('change', () => { thSet($('m17-th-pre').value); drawHeat(); });
 
   function drawAll() { [drawSpec, drawQW, drawDesigner, drawBacking, drawLens, drawFD, drawMC, drawYield, drawHeat, drawRules].forEach(f => { try { f(); } catch (e) { console.error(e); } }); }
-  Lab.onShow('m17', drawAll);
+  Lab.enableZoom('m17', ["m17-mc-cv", "m17-qw-cv"]); Lab.onShow('m17', drawAll);
 })();
 </script>

@@ -1458,7 +1458,7 @@ Vert = 1/\sigma_{\min}\)</dd><dt>\(\lVert A\rVert\)</dt><dd>spectral (2-)norm of
   /* ---------- lifecycle ---------- */
   setTF(PRE.rot);
   function drawAll() { drawPJ(); drawTF(); drawFS(); drawLS(); drawCN(); drawFT(); drawIM(); }
-  Lab.onShow('m5', drawAll);
+  Lab.enableZoom('m5', ["m5-im-cv"]); Lab.onShow('m5', drawAll);
 })();
 </script>
 

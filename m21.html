@@ -1303,7 +1303,7 @@ function linear2D(srcPts, x, z, f0, B, c, nf) { const g = gaussPulse(f0, B); let
   const RF = { 1: F.sirShapes, 2: F.discOnAxis, 3: F.sirDur, 4: F.subdivErr, 5: F.nearSquareDisc, 6: F.fubini, 7: F.cost, 8: F.disp, 9: F.pulses100, 10: F.fcSkew, 11: F.oneTwoWay, 12: F.tbp, 13: F.loop, 14: F.hydAvg, 15: F.hydBW, 16: F.mi, 17: F.floor, 18: F.xtalk };
   function drawRules() { Object.keys(RF).forEach(k => { const cv = $('m21-rf-' + k); if (cv) { try { RF[k](cv); } catch (e) { console.error(e); } } }); }
   function drawAll() { sirDraw(); fieldDraw(); dispDraw(); peDraw(); hyDraw(); qaDraw(); drawRules(); drawFW(); if (!W4.started) { W4.started = true; setTimeout(fwGo, 60); } }
-  Lab.onShow('m21', drawAll);
+  Lab.enableZoom('m21', ["m21-f-map", "m21-qa-el"]); Lab.onShow('m21', drawAll);
 
 })();
 </script>

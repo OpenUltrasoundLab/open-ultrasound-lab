@@ -1336,6 +1336,6 @@ function draw8() {
 $('m30-d8-new').addEventListener('click', () => { D8.seed++; draw8(); });
 let d1Init = false;
 function drawAll() { if (!d1Init) { d1Init = true; d1Filter(); } else draw1(); draw2(); draw3(); draw4(); draw5(); draw6(); draw7(); draw8(); drawRules(); }
-Lab.onShow('m30', drawAll);
+Lab.enableZoom('m30', ["m30-d3-cv", "m30-d4-xt", "m30-d4-kf", "m30-d5-w", "m30-d5-m", "m30-d8-h"]); Lab.onShow('m30', drawAll);
 })();
 </script>

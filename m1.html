@@ -1487,6 +1487,6 @@
   ['m1-bt-a2', 'm1-bt-df', 'm1-bt-phi', 'm1-bt-t'].forEach(id => $(id).addEventListener('input', drawBt));
 
   function drawAll() { drawStatic(); [drawMul, drawEu, drawRot, drawCr, drawIq, drawWr, drawBt].forEach(f => { try { f(); } catch (e) { console.error(e); } }); }
-  Lab.onShow('m1', drawAll);
+  Lab.enableZoom('m1', ["m1-eu-cv", "m1-cr-cv", "m1-iq-cv", "m1-bt-cv"]); Lab.onShow('m1', drawAll);
 })();
 </script>
