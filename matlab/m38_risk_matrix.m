@@ -90,7 +90,7 @@ for k = 1:n
 end
 cnt = @(b) [sum(b == 1) sum(b == 2) sum(b == 3)];
 % Threats per element type and per STRIDE letter (quoted in Section 38.5)
-typ = cellfun(@(x) x(end-1), T(:, 2));
+typ = char(cellfun(@(x) double(x(end-1)), T(:, 2)));  % double() keeps cellfun uniform in every Octave/MATLAB version
 fprintf('\nThreats by element type: process %d, data store %d, external entity %d, data flow %d\n', ...
         sum(typ == 'P'), sum(typ == 'S'), sum(typ == 'E'), sum(typ == 'F'));
 L = char(T(:, 3)); L = L(:, 1)';
