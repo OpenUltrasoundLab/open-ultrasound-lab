@@ -1,4 +1,7 @@
 %% m20_pulser_spectra.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Pulser waveforms and their harmonic content (Module 20.2).
 %   Builds unipolar, bipolar, 3-level (120 deg conduction), 5-level
 %   (switching at 12 and 48 deg) and linear (Hann-windowed sine) bursts,
@@ -13,7 +16,7 @@
 clear; close all; rng(1);
 
 %% Parameters
-f0    = 5e6;              % centre frequency (Hz)
+f0    = 5e6;              % center frequency (Hz)
 V     = 50;               % rail voltage (V), drive is +-V
 dt    = 1/(720*f0);       % 0.5 deg of phase per sample (0.278 ns)
 N     = 2^15;             % samples (9.1 us window)
@@ -103,7 +106,7 @@ fprintf('1 ns at 5 MHz (theory): %.2f dBc; a -45 dBc spec needs Delta < %.2f ns\
   20*log10(sin(pi*1e-9*f0)), asin(10^(-45/20))/(pi*f0)*1e9);
 
 %% Figures
-figure('Name','m23 pulser waveforms and spectra', 'Position', [50 50 900 950]);
+figure('Name','m20 pulser waveforms and spectra', 'Position', [50 50 900 950]);
 set(gcf, 'PaperPositionMode', 'manual', 'PaperUnits', 'inches', 'PaperPosition', [0 0 10 11]);
 nf = 2^16; fax = (0:nf/2-1)/(nf*dt)/1e6;
 for k = 1:5
@@ -117,7 +120,7 @@ for k = 1:5
   subplot(5,2,2*k); plot(fax, S); xlim([0 6*f0/1e6]); ylim([-70 3]); grid on;
   ylabel('dB'); title('spectrum (slew-limited)'); if k == 5, xlabel('frequency (MHz)'); end
 end
-figure('Name','m23 duty error');
+figure('Name','m20 duty error');
 dd = linspace(0.05e-9, 4e-9, 200);
 plot(dd*1e9, 20*log10(sin(pi*dd*f0)), '-', dl*1e9, sim2, 'o'); grid on;
 xlabel('duty error \Delta (ns)'); ylabel('2f_0 level (dBc)'); legend('sin(\pi\Delta f_0)', 'simulated', 'Location', 'southeast');

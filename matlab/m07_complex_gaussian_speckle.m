@@ -1,4 +1,7 @@
 %% m07_complex_gaussian_speckle.m  --  speckle IQ is circular complex Gaussian
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : build IQ samples as sums of many random phasors (sub-resolution scatterers),
 %           then check every property of a circular complex Gaussian: I and Q
 %           uncorrelated with equal variance, zero pseudo-covariance E[z^2],
@@ -6,7 +9,7 @@
 %           uniform phase. Then break circularity with I/Q imbalance, and show that
 %           I and |z| are uncorrelated but dependent.
 % Change  : Nscat (scatterers per cell), gain_err, skew_deg, A_coh (coherent component).
-% Expect  : |P|/R ~ 0.01 (1/sqrt(Ns) floor), envelope SNR 1.91, intensity SNR 1.00,
+% Expect  : |P|/R ~ 0.009 (sampling floor 1.25/sqrt(Ns), the mean of a Rayleigh variable), envelope SNR 1.91, intensity SNR 1.00,
 %           corr(I,|z|) ~ 0, corr(I^2,|z|^2) ~ 0.707; with imbalance |P|/R ~ 0.42
 %           while the envelope SNR barely moves.
 % Base MATLAB only; runs in MATLAB R2019b+ and GNU Octave 8.
@@ -18,7 +21,7 @@ Nscat = 30;                     % scatterers per resolution cell
 amp   = rand(Nscat, Ns);                          % arbitrary positive amplitudes
 phs   = 2*pi*rand(Nscat, Ns);                     % independent uniform phases
 z     = sum(amp .* exp(1i*phs), 1) / sqrt(Nscat); % 1 x Ns complex samples
-z     = z / sqrt(mean(abs(z).^2));                % normalise E|z|^2 = 1
+z     = z / sqrt(mean(abs(z).^2));                % normalize E|z|^2 = 1
 I = real(z);  Q = imag(z);
 
 %% 2. Second-order statistics
@@ -26,8 +29,8 @@ C_IQ = [mean(I.^2) mean(I.*Q); mean(I.*Q) mean(Q.^2)];   % real 2x2 covariance (
 R    = mean(abs(z).^2);                                  % E[z z*]
 P    = mean(z.^2);                                       % pseudo-covariance E[z z]
 fprintf('real covariance of (I,Q) = [%.3f %.3f; %.3f %.3f]\n', C_IQ');
-fprintf('R = E|z|^2 = %.3f   P = E[z^2] = %.4f %+.4fj   |P|/R = %.4f (floor 1/sqrt(Ns) = %.4f)\n', ...
-    R, real(P), imag(P), abs(P)/R, 1/sqrt(Ns));
+fprintf('R = E|z|^2 = %.3f   P = E[z^2] = %.4f %+.4fj   |P|/R = %.4f (floor 1.25/sqrt(Ns) = %.4f)\n', ...
+    R, real(P), imag(P), abs(P)/R, sqrt(pi/(2*Ns)));
 
 %% 3. Envelope, intensity, phase
 a  = abs(z);  Iint = a.^2;  ph = angle(z);
@@ -41,7 +44,7 @@ fprintf('corr(I, Q) = %.4f   corr(I, |z|) = %.4f   corr(I^2, |z|^2) = %.3f (theo
     cc(I, Q), cc(I, a), cc(I.^2, Iint));
 
 %% 5. Break circularity: I/Q gain and phase imbalance in the demodulator
-gain_err = 0.2;  skew_deg = 10;  A_coh = 0;       % fractional gain error, phase skew (deg), coherent mean
+gain_err = 0.2;  skew_deg = 10;  A_coh = 0;       % I gain 1+gain_err, Q gain 1-gain_err (0.2 = 3.5 dB between I and Q), phase skew (deg), coherent mean
 Ib = (1 + gain_err) * I + A_coh;
 Qb = (1 - gain_err) * (cos(skew_deg*pi/180) * Q + sin(skew_deg*pi/180) * I);
 zb = Ib + 1i*Qb;  zb0 = zb - mean(zb);

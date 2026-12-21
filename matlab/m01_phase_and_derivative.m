@@ -1,4 +1,7 @@
 %% m01_phase_and_derivative.m  --  adding phasors, beats, phase unwrapping, d/dt = j omega
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : sections 01.7-01.9 by computer.
 %   (1) equal-frequency sinusoids add as arrows (phasor sum vs brute-force time sum)
 %   (2) two scatterers dz apart in depth: |1 + e^{-j 4 pi dz / lambda}| = 2|cos(2 pi dz/lambda)|
@@ -54,7 +57,7 @@ ph_wrap = angle(exp(1j*ph_true));             % what angle() returns, in (-pi, p
 ph_unw  = unwrap(ph_wrap);
 bad = find(abs(ph_unw - ph_true) > 1e-9, 1);
 fprintf('\nunwrap: a = %.2f rad/sample^2, first wrong sample n = %d (true step there %.3f rad > pi)\n', a, n(bad), ph_true(bad) - ph_true(bad-1));
-fprintf('        at 5 MHz a step of pi is a round-trip displacement of lambda/4 = %.1f um per sample\n', lambda/4*1e6);
+fprintf('        at 5 MHz a step of pi is an axial displacement of lambda/4 = %.1f um per sample (round-trip path lambda/2)\n', lambda/4*1e6);
 fprintf('        wrapped values of 0, 2, 4, 6 rad: %s\n', sprintf('%.4f  ', angle(exp(1j*[0 2 4 6]))));
 
 %% 5. d/dt is multiplication by j omega

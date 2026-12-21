@@ -1,4 +1,7 @@
 %% m19_sparse_2d_array.m  --  2D matrix array: full, periodic and random sparse layouts
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : narrowband far-field pattern of a 32 x 32 lambda/2 matrix by 2D FFT, in sine space
 %           (u, v) = (sin th cos phi, sin th sin phi). Compares the fully populated aperture, a
 %           periodic layout (every 2nd element in x and y) and random layouts with K elements.
@@ -13,6 +16,12 @@
 %           Off-grid layouts, 256 elements on a 10 mm aperture at 5 MHz (direct sum): random on a 64 x 64
 %           lambda/2 grid, Fermat spiral, density-tapered spiral: mean sidelobe about -24.4 / -24.8 / -24.4 dB
 %           (1/K = -24.1 dB), PSL -15.3 / -13.8 / -15.1 dB, -6 dB main-lobe width 0.037 / 0.043 / 0.051 in u.
+%           Demo 19.4 cell (4): energy price 30 log10(K/N^2) dB and (N^2/K)^3 emissions (-18.1 dB, 64 at K = 256);
+%           spirals of 256 elements in a disc of D = 32.5 / 16 wavelengths: mean sidelobe -24.8 / -31.8 dB, PSL -13.8 / -17.5 dB,
+%           -6 dB width 0.043 / 0.088; spectral ring of the spiral at |u| 0.4-0.6 (D = 32.5) and 1.0-1.2 (D = 16);
+%           steered to u0 = 0 / 0.3 / 0.5 the D = 16 spiral floor is -31.8 / -26.8 / -25.6 dB (the ring enters the visible circle); D = 32.5 stays near -24.8 to -24.3 dB;
+%           random 32 x 32 grid, mean of 20 draws, one-way / two-way same set / two-way independent set, against prediction.
+%           Integrated sidelobe energy over main-lobe energy (visible region, K = 256 of 1024): one-way +4.9 dB (closed form (N^2 - K)/K = 3, +4.8 dB), two-way same set -13.7 dB, independent -16.3 dB; full aperture two-way -22.2 dB.
 % Base MATLAB only; runs in MATLAB R2019b+ and GNU Octave 8.
 clear; close all; rng(1);
 
@@ -76,6 +85,61 @@ for k = 1:3
     fprintf('   %-34s %6.1f    %6.1f      %.4f\n', names{k}, 20*log10(max(A2(sideg))), 10*log10(mean(A2(sideg).^2)), w6);
     Aoff{k} = A2;
 end
+
+%% (4) Demo 19.4: the energy price of thinning, spirals in a disc of D wavelengths, two-way floors
+% Energy price: transmit pressure ~ K, receive power SNR ~ K (uncorrelated noise): dSNR2 = 30 log10(K/N^2) dB, recovered by (N^2/K)^3 emissions.
+fprintf('\nEnergy price against 1024 elements (Tx pressure / Rx SNR / echo SNR, emissions to recover, 1/K floor):\n');
+for K = [512 256 128 64]
+    fprintf('  K = %3d: %6.1f / %6.1f / %6.1f dB, %4d emissions, mean floor %6.1f dB\n', K, 20*log10(K/1024), 10*log10(K/1024), 30*log10(K/1024), round((1024/K)^3), 10*log10((1024 - K)/(K*1023)));
+end
+% Spirals in a disc of diameter D (wavelengths): Fermat r = R sqrt((n + 1/2)/K), angle n*golden; main lobe excluded out to 1.22 lambda/D.
+P4 = 128; u4 = 2*((0:P4-1) - P4/2)/P4; [U4, V4] = meshgrid(u4, u4); vis4 = (U4.^2 + V4.^2) <= 1;
+fprintf('\nSpiral layouts, K = 256, one-way, u0 = 0 (direct sum, 128 x 128 grid in (u, v)):\n');
+fprintf('   layout             D (lambda)   PSL     mean SL   -6 dB width (u)\n');
+for D = [32.5 16]
+    for tp = 0:1
+        f = (n + 0.5)/Ke; if tp == 0, rr4 = sqrt(f); else, rr4 = interp1(cw/cw(end), rr/R, f); end   % taper: same cumulative-count inversion as above, radius as a fraction of R
+        xs4 = D/2*rr4.*cos(n*ga); ys4 = D/2*rr4.*sin(n*ga);
+        A4 = reshape(abs(exp(1i*2*pi*(U4(:)*xs4' + V4(:)*ys4')) * ones(Ke, 1))/Ke, size(U4));
+        ex = hypot(U4, V4) < 1.22/D; m4 = vis4 & ~ex;
+        uq = linspace(0, 0.2, 4001); cq = abs(exp(1i*2*pi*(uq(:)*xs4')) * ones(Ke, 1))/Ke; iq = find(cq < 0.5, 1);
+        w4 = 2*(uq(iq-1) + (uq(iq) - uq(iq-1))*(cq(iq-1) - 0.5)/(cq(iq-1) - cq(iq)));   % full -6 dB width, interpolated crossing
+        fprintf('   %-18s %6.1f    %6.1f   %6.1f      %.4f\n', {'Fermat spiral', 'density-tapered'}{tp+1}, D, 20*log10(max(A4(m4))), 10*log10(mean(A4(m4).^2)), w4);
+        if tp == 0
+            R4 = hypot(U4, V4); ed = 0:0.2:1.0; pw = zeros(1, numel(ed));
+            ug2 = linspace(-1.6, 1.6, 161); [Ub, Vb] = meshgrid(ug2, ug2); Pb = reshape(abs(exp(1i*2*pi*(Ub(:)*xs4' + Vb(:)*ys4')) * ones(Ke, 1)).^2/Ke^2, size(Ub)); Rb = hypot(Ub, Vb);
+            bands = 0.2:0.2:1.6; pb = arrayfun(@(a) 10*log10(Ke*mean(Pb(Rb >= a & Rb < a + 0.2 & Rb > 1.22/D))), bands); [~, ib] = max(pb);
+            fprintf('      spectral ring: highest band |u| = %.1f-%.1f (%+.1f dB re 1/K)\n', bands(ib), bands(ib) + 0.2, pb(ib));
+        end
+    end
+end
+% Steering: the spectral ring moves with u0 and enters the visible circle (Fermat spiral, K = 256, mean floor outside the main lobe at (u0, 0))
+fprintf('\nFermat spiral, K = 256, steered to u0 (mean floor, dB):\n   D (lambda)   u0 = 0     0.3     0.5\n');
+for D = [16 32.5]
+    xs4 = D/2*sqrt((n + 0.5)/Ke).*cos(n*ga); ys4 = D/2*sqrt((n + 0.5)/Ke).*sin(n*ga); fl = zeros(1, 3);
+    for iu = 1:3
+        u00 = [0 0.3 0.5](iu);
+        A4 = reshape(abs(exp(1i*2*pi*((U4(:) - u00)*xs4' + V4(:)*ys4')) * ones(Ke, 1))/Ke, size(U4));
+        m4 = vis4 & (hypot(U4 - u00, V4) >= 1.22/D); fl(iu) = 10*log10(mean(A4(m4).^2));
+    end
+    fprintf('   %6.1f      %6.1f  %6.1f  %6.1f\n', D, fl);
+end
+% Random layouts on the 32 x 32 grid: one-way, two-way same set (squared), two-way independent set; mean of 20 draws, K = 256
+nd4 = 20; K4 = 256; res4 = zeros(nd4, 3); isl = zeros(nd4, 3);
+for t = 1:nd4
+    m1 = zeros(N); i1 = randperm(N^2); m1(i1(1:K4)) = 1; m2 = zeros(N); i2 = randperm(N^2); m2(i2(1:K4)) = 1;
+    a1 = pat(m1); a1 = a1/max(a1(:)); a2 = pat(m2); a2 = a2/max(a2(:));
+    res4(t, :) = [10*log10(mean(a1(side).^2)), 10*log10(mean((a1(side).^2).^2)), 10*log10(mean((a1(side).*a2(side)).^2))];
+    mv = main & vis;                                  % main lobe (box to the first null) and the visible-region sidelobes: energy ratio, what a cyst collects
+    isl(t, :) = 10*log10([sum(a1(side).^2)/sum(a1(mv).^2), sum(a1(side).^4)/sum(a1(mv).^4), sum((a1(side).*a2(side)).^2)/sum((a1(mv).*a2(mv)).^2)]);
+end
+pr = 10*log10((N^2 - K4)/(K4*(N^2 - 1)));
+fprintf('\nRandom K = 256 on the 32 x 32 grid, mean of %d draws: one-way %.1f (predicted %.1f), two-way same set %.1f (predicted %.1f), independent set %.1f (predicted %.1f) dB\n', ...
+    nd4, mean(res4(:, 1)), pr, mean(res4(:, 2)), 2*pr + 10*log10(2), mean(res4(:, 3)), 2*pr);
+% Integrated sidelobe energy over main-lobe energy (visible region): the floor is low, its total is not
+fprintf('Integrated sidelobe energy / main-lobe energy, same draws: one-way %+.1f, two-way same set %+.1f, two-way independent set %+.1f dB; full aperture two-way %+.1f dB\n', ...
+    mean(isl(:, 1)), mean(isl(:, 2)), mean(isl(:, 3)), 10*log10(sum(A(side).^4)/sum(A(main & vis).^4)));
+fprintf('   visible region holds about pi (D/lambda)^2 = %.0f main-lobe areas for D = 16 lambda; one-way (N^2 - K)/K = %.1f -> %+.1f dB\n', pi*16^2, (N^2 - K4)/K4, 10*log10((N^2 - K4)/K4));
 
 %% Figures
 dBimg = @(X) max(20*log10(X + 1e-12), -40) .* vis - 45*(~vis);

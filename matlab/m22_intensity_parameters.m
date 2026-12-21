@@ -1,4 +1,7 @@
 %% m22_intensity_parameters.m  -  From a hydrophone waveform to PII, t_d, I_pa, I_ta and duty factor
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : compute the exposure quantities exactly as defined for an output report:
 %           p_c, p_r, PII = int p^2/(rho c) dt, pulse duration t_d = 1.25 (t90 - t10) of the
 %           cumulative p^2 integral, I_pa = PII/t_d, acoustic working frequency (zero crossings
@@ -55,7 +58,7 @@ frame = 30; W6 = 1.5e-3; dx = 0.3e-3;                 % Hz, m, m
 w = W6/1.6651;                                         % 1/e^2 intensity half-width
 lines = (-60:60)*dx; neff = sum(exp(-2*lines.^2/w^2)); % exact sum over lines
 fprintf('\nScanned B-mode: overlap sum %.3f pulses/frame (approx 0.7527 W6/dx = %.3f)\n', neff, 0.7527*W6/dx);
-modes = {'B-mode 30 Hz', 'colour 10 Hz x ens 10', 'PW 5 kHz', 'plane wave 5 kHz'};
+modes = {'B-mode 30 Hz', 'color 10 Hz x ens 10', 'PW 5 kHz', 'plane wave 5 kHz'};
 rate = [frame*neff, 10*neff*10, 5000, 5000];
 fprintf('  mode                   | pulses/s at point | I_ta (mW/cm^2) | DF\n');
 for k = 1:numel(modes)

@@ -1,5 +1,8 @@
 %% m33_nn_crosscorr_correction.m
-% Aberration law from speckle: nearest-neighbour cross-correlation (Flax and
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
+% Aberration law from speckle: nearest-neighbor cross-correlation (Flax and
 % O'Donnell), its random-walk drift, multi-lag least squares, and one
 % transmit iteration.
 % Purpose : 128 elements, pitch 0.3 mm, 5 MHz, 60 % bandwidth, focus 40 mm.

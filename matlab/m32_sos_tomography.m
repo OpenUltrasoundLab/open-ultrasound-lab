@@ -1,9 +1,12 @@
 %% m32_sos_tomography.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Limited-angle echo-mode SoS tomography: two acquisition designs, the
 % resolution matrix versus depth, and the singular spectrum.
 % Purpose : Unknown: slowness deviation ds = 1/c - 1/c0 on 16 x 14 cells of
 %           2.4 mm (x = +-19.2 mm, z = 2 to 35.6 mm) under a 38.4 mm array.
-%           Data at every cell centre, built from straight-ray delay errors
+%           Data at every cell center, built from straight-ray delay errors
 %           L_phi(r) (line integral of ds from r to the array at angle phi):
 %             'tx-only'  transmit steered, receive fixed at 0 deg; adjacent
 %                        transmit angles differenced: d = L_phi(k) - L_phi(k-1)

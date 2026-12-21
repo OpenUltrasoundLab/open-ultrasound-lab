@@ -1,4 +1,7 @@
 %% m35_speckle_filters.m  --  one speckle phantom, ten classical filters, five numbers
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Simulate a 256 x 256 B-mode phantom (k-space filtered complex Gaussian
 %           scatterers: 5 MHz, 60% bandwidth, F#2, 0.1 mm pixels) with an anechoic cyst,
 %           a -6 dB lesion, a +10 dB block with a vertical edge and point targets. Apply
@@ -21,7 +24,7 @@ R = ones(N);  R(hypot(X + 6e-3, Z - 17e-3) < 2.5e-3) = 0;  R(hypot(X - 5e-3, Z -
 R(X >= 0 & Z >= 25e-3 & Z <= 33.5e-3) = 10;
 s = sqrt(R + 1e-4) .* (randn(N) + 1i*randn(N))/sqrt(2);
 apt = sqrt(1e3*N*N*sum(H(:).^2))/sum(H(:));                        % +30 dB point targets
-pts = [-8e-3 30e-3; 2.5e-3 13e-3; 3.5e-3 13e-3];
+pts = [-8e-3 30e-3; -1.5e-3 12e-3; -0.5e-3 12e-3];
 for k = 1:3, [~, iq] = min(abs(x - pts(k,1))); [~, ir] = min(abs(z - pts(k,2))); s(ir, iq) = s(ir, iq) + apt; end
 zf = ifft2(fft2(s).*H) * sqrt(N*N/sum(H(:).^2));
 A = abs(zf);  Dlog = 20*log10(A + 1e-9);

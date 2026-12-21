@@ -1,4 +1,7 @@
 %% m10_chirp_compression.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Linear FM (chirp) pulse compression: mainlobe width, range sidelobes,
 % compression gain and the price of amplitude tapering.
 %   - Rect-envelope LFM in complex baseband: the autocorrelation magnitude is
@@ -18,11 +21,11 @@ clear; close all; rng(1);
 %% Helpers (anonymous only, so the script runs unchanged in MATLAB and Octave)
 fs    = 200e6;                                    % complex-baseband sampling rate (Hz)
 B     = 5e6;                                      % swept bandwidth (Hz)
-tvec  = @(T) ((0:round(T*fs)-1)' - (round(T*fs)-1)/2)/fs;    % centred time axis (s)
+tvec  = @(T) ((0:round(T*fs)-1)' - (round(T*fs)-1)/2)/fs;    % centered time axis (s)
 lfm   = @(T) exp(1j*pi*(B/T)*tvec(T).^2);         % baseband up-chirp, instantaneous f = (B/T) t
 sincf = @(x) (sin(pi*x) + (x==0))./(pi*x + (x==0));
 nf    = @(n) 2^nextpow2(n);
-% cross-correlation of received s with filter template h (output = s correlated with h), lag 0 centred
+% cross-correlation of received s with filter template h (output = s correlated with h), lag 0 centered
 xcor  = @(s,h) fftshift(ifft(fft(s, nf(2*max(numel(s),numel(h)))).*conj(fft(h, nf(2*max(numel(s),numel(h)))))));
 % -6 dB width (samples) with linear interpolation, around the peak index k0 of a normalized envelope a
 xR    = @(a,i) i-1 + (a(i-1)-0.5)./(a(i-1)-a(i));

@@ -1,4 +1,7 @@
 %% m25_coherence_factors.m  -  CF, Wiener postfilter, GCF, PCF and SCF on one dataset
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : compute the five coherence weights from the same plane-wave aperture data
 %           (cyst in speckle, bright off-axis scatterer, channel noise), verify the
 %           identity H = N CF/((N-1) CF + 1), compare the speckle CF with the VCZ

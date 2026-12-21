@@ -1,6 +1,9 @@
 %% m20_link_budget.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Link budget from transmit voltage to beamformed SNR (Module 20.8, Demo 20.7).
-%   Voc   = Vtx * 10^((Gloop + R - 2*alpha*f0*z)/20)     open-circuit echo (peak)
+%   Voc   = Vtx * 10^((Gloop + R - 2*alpha0*f0*z)/20)     open-circuit echo (peak)
 %   H, Zs from the BVD element + cable + LNA model at f0 (as m20_noise_budget.m)
 %   noise at the LNA input: (4kT Re Zs + en^2 + in^2 |Zs|^2) * B, B = fbw*f0
 %   TGC: VGA gain puts the echo at the target dBFS, clamped to [vmin, vmax]
@@ -15,7 +18,7 @@ clear; close all; rng(1);
 
 %% Parameters (the Demo 20.7 defaults)
 P.Vtx  = 50;      % drive voltage, peak (V)
-P.f0   = 5e6;     % centre frequency (Hz)
+P.f0   = 5e6;     % center frequency (Hz)
 P.fbw  = 0.7;     % noise bandwidth as a fraction of f0
 P.al   = 0.5;     % attenuation (dB/cm/MHz)
 P.z    = 6;       % depth (cm)
@@ -93,7 +96,7 @@ q = P; q.R = -20; q.speck = 0; fprintf('strong interface (point) at 6 cm: SNRout
 q = P; q.vmax = 0;     fprintf('VGA max 0 dB: SNRout %.2f dB (ADC-limited)\n', snro(q));
 
 %% Figures
-figure('Name','m23 link budget');
+figure('Name','m20 link budget');
 st = [dBv(P.Vtx/sqrt(2)), P.Gl, P.R, -2*P.al*P.f0/1e6*P.z, dBv(Hf(P)), P.Glna, gf(P)];
 lev = cumsum(st);
 subplot(2,1,1);

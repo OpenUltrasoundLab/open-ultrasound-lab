@@ -1,4 +1,7 @@
 %% m04_fft_2d_kspace.m  -- Module 04: 2D FFT and the k-space of a pulse-echo image
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : simulate a small RF image (speckle + point targets) with a broadband,
 %           focal-plane (Fraunhofer) pulse-echo PSF, then look at log|FFT2|: the axial band
 %           sits at kz = +-2 f0/c, the lateral extent is set by the transmit-receive

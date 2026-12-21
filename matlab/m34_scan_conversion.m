@@ -1,4 +1,7 @@
 %% m34_scan_conversion.m  --  sector scan conversion: line density, interpolation domain, scalloping
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : A phased-array sector (2.5 MHz, 60 % bandwidth, aperture D = 20 mm, +-40 deg,
 %           10-90 mm) is simulated on a fine polar grid as complex IQ speckle (k-space filtering:
 %           Gaussian axial band, triangular angular transfer of half-width D/lambda cycles/rad)
@@ -12,12 +15,12 @@
 %           a point target lying midway between two lines.
 % Change  : Nlist (line counts), D, f0, sector angle.
 % Expect  : lambda/(2D) = 0.88 deg (91 lines over 80 deg), lambda/(4D) = 0.44 deg (182 lines).
-%           Midway between 48 lines (1.7 deg, twice the IQ Nyquist spacing) IQ interpolation darkens
+%           Midway between 48 lines (mean 1.7 deg, twice the IQ Nyquist spacing) IQ interpolation darkens
 %           the speckle by about 1.9 dB (radial dark bands), envelope interpolation brightens it by
 %           about 0.5 dB and log interpolation keeps the mean dB; the log-speckle spread midway is
 %           5.5 dB (IQ), 3.3 dB (envelope), 3.6 dB (log). At 192 lines the on-line/midway
 %           differences fall to 0.2 dB. A point target midway between lines loses 7.4 dB (48 lines),
-%           1.7 dB (96) and 0.4 dB (192) in every domain.
+%           1.7 dB (96) and 0.5 dB (192) at the widest line gap, in every domain.
 % Base MATLAB only; runs in MATLAB R2019b+ and GNU Octave 8.
 rng(3);
 c = 1540;  f0 = 2.5e6;  lam = c/f0;  B = 0.6*f0;  D = 20e-3;
@@ -52,7 +55,7 @@ fr = (RG - rr(1))/dr + 1;                                    % fractional sample
 regS = inside & RG > 60e-3 & RG < 85e-3 & abs(TG) < 30*pi/180;
 
 Nlist = [48 96 192];  doms = {'IQ', 'env', 'log'};
-fprintf('\n lines  spacing  domain | mean dB on-line  midway | log std on-line  midway | worst point loss (dB)\n');
+fprintf('\n lines  mean spacing  domain | mean dB on-line  midway | log std on-line  midway | worst point loss (dB)\n');
 for N = Nlist
     tl = linspace(-th_span/2 + dt/2, th_span/2 - dt/2, N);   % beam line angles
     il = round((tl + th_span/2)/dt + 0.5);  il = min(Nt, max(1, il));
@@ -74,8 +77,8 @@ for N = Nlist
         if q == 1, Dimg = 10*log10(abs(Vi).^2/I0); elseif q == 2, Dimg = 20*log10(Vi/sqrt(I0)); else, Dimg = Vi - 10*log10(I0); end
         Dimg(~ok) = -60;
         % point target midway between two lines: amplitude of a point at angle tm sampled by lines at tm -/+ half spacing
-        pl = 20*log10(sinc_two_way(0.5*(tl(2) - tl(1)), lam, D));
-        fprintf(' %4d   %5.2f deg  %-4s  |     %6.2f       %6.2f  |      %5.2f      %5.2f  |   %5.1f\n', N, (tl(2) - tl(1))*180/pi, doms{q}, ...
+        pl = 20*log10(sinc_two_way(0.5*max(diff(tl)), lam, D));   % widest gap (line angles sit on a fixed grid, so gaps differ by one column)
+        fprintf(' %4d   %5.2f deg  %-4s  |     %6.2f       %6.2f  |      %5.2f      %5.2f  |   %5.1f\n', N, mean(diff(tl))*180/pi, doms{q}, ...
                 mean(Dimg(onl)), mean(Dimg(mid)), std(Dimg(onl)), std(Dimg(mid)), pl);
         if N == 48 && q == 1, img48 = Dimg; end
         if N == 192 && q == 1, img192 = Dimg; end

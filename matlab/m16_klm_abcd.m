@@ -1,4 +1,7 @@
 %% m16_klm_abcd.m  KLM transducer model with ABCD matrices: impedance, pulse-echo, impulse response
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : build the KLM model of a thickness-mode plate (Krimholtz, Leedom & Matthaei 1970) as a chain
 %           of 2x2 ABCD matrices, add backing, two quarter-wave matching layers, a series tuning inductor
 %           and a 50-ohm source/receiver, and compute the electrical input impedance, the pulse-echo
@@ -6,7 +9,7 @@
 %           Four validation checks run first: free plate vs closed form, KLM vs Mason (independent nodal
 %           solution), energy balance of a lossless chain, IEEE Std 176 kt recovery and the Q formula.
 % Change  : material constants, fa, area A, backing ZB, layer set, tuning, R.
-% Expected: validation errors ~1e-12 or smaller; reference design fc ~ 4.30 MHz, FBW ~ 67.5 %,
+% Expected: loss model passive (margin 3.0, Qm limit 192); validation errors ~1e-12 or smaller; reference design fc ~ 4.30 MHz, FBW ~ 67.5 %,
 %           IL ~ -10.1 dB, envelope widths ~ 0.38 / 0.87 / 2.2 us at -6 / -20 / -40 dB.
 % Conventions: acoustic "voltage" = force F (N), "current" = particle velocity u (m/s);
 %           matrices are stored as Nf x 4 arrays [A B C D], one row per frequency.
@@ -27,7 +30,7 @@ zin  = @(M,ZL) (M(:,1).*ZL+M(:,2))./(M(:,3).*ZL+M(:,4));
 kof   = @(f,P) 2*pi*f ./ (P.v*sqrt(1+1i/P.Qm));                  % complex wavenumber (1/m)
 Z0of  = @(P) P.rho*P.v*sqrt(1+1i/P.Qm)*P.A;                       % plate mechanical impedance (kg/s)
 C0of  = @(P) P.er*e0*(1-1i*P.tand)*P.A/P.d;                       % clamped capacitance (F)
-hof   = @(P) P.kt*sqrt(P.rho*P.v^2*P.er*e0)/(P.er*e0*(1-1i*P.tand));   % h33 = e33/epsS (V/m)
+hof   = @(P) P.kt*sqrt(P.rho*P.v^2*P.er*e0)/(P.er*e0*(1-1i*P.tand));   % h33 = e33/epsS (V/m), e33 real: passive only while 1/Qm >= kt^2 tan(delta)
 X1of  = @(f,P) hof(P)^2*sin(kof(f,P)*P.d)./((2*pi*f).^2*Z0of(P));     % KLM series reactance (ohm)
 phiof = @(f,P) 2*hof(P)*sin(kof(f,P)*P.d/2)./(2*pi*f*Z0of(P));      % KLM transformer (V/N)
 klm   = @(f,P,ZB) mm(mm(mm(mm(ser(1./(1i*2*pi*f*C0of(P))), ser(1i*X1of(f,P))), xfm(phiof(f,P))), ...
@@ -38,6 +41,8 @@ P  = struct('rho',7500,'v',4600,'kt',0.51,'er',1470,'Qm',65,'tand',0.02,'d',4600
 PL = P; PL.Qm = Inf; PL.tand = 0;                          % lossless copy for the analytic checks
 Zp = P.rho*P.v/1e6;                                        % plate impedance (MRayl)
 fprintf('PZT-5H plate: t = %.3f mm, Zp = %.1f MRayl, C0 = %.1f pF\n', P.d*1e3, Zp, real(C0of(P))*1e12);
+fprintf('Loss model passive (1/Qm >= kt^2 tan(delta)): 1/Qm = %.4f, kt^2 tan(delta) = %.4f, margin %.1f; Qm limit %.0f\n', 1/P.Qm, P.kt^2*P.tand, (1/P.Qm)/(P.kt^2*P.tand), 1/(P.kt^2*P.tand));
+assert(1/P.Qm >= P.kt^2*P.tand, 'loss constants are not passive: Re Zin can go negative');
 
 %% Validation 1: free lossless plate vs closed form Z = (1/(j w C0)) (1 - kt^2 tan(x)/x)
 f  = (0.2e6:13.7e3:20e6)';

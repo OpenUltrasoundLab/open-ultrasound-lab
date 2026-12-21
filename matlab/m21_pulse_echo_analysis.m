@@ -1,7 +1,10 @@
 %% m21_pulse_echo_analysis.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Pulse-echo test analysis on a synthetic "measured" echo from a flat steel reflector.
 % What it shows
-%   centre frequency (arithmetic and geometric), -6 dB bandwidth, -6 / -20 dB pulse length,
+%   center frequency (arithmetic and geometric), -6 dB bandwidth, -6 / -20 dB pulse length,
 %   loop sensitivity and its correction for the reflector and water path, and how the gate
 %   length changes the answer when a lens reverberation is present.
 % What to change: fc, bw (two-way -6 dB FBW), reverberation level/delay, SNR, gate length.
@@ -12,7 +15,7 @@
 
 clear; close all; rng(1);
 fs = 250;  N = 2000;  t = (0:N-1)/fs;   % 250 MS/s scope, 8 us record
-fc = 5;  bw = 0.65;                     % transducer: centre frequency (MHz), two-way -6 dB FBW
+fc = 5;  bw = 0.65;                     % transducer: center frequency (MHz), two-way -6 dB FBW
 rv_dB = -14;  dl = 1.6;                 % lens reverberation level (dB) and delay (us)
 snr_dB = 40;  IL = -20;                 % echo peak / rms noise; true two-way insertion loss (dB)
 Vtx = 100;  z = 30;                     % excitation (Vpp), reflector distance (mm)
@@ -65,7 +68,7 @@ end
 fprintf('\nGaussian time-bandwidth check: 0.883/(FBW*fc) = %.3f us; the causal gamma-tone echo measures %.3f us\n', 0.8825/(fbw1*fc1), d6P);
 fprintf('Loop sensitivity (gate 1.2 us) = %.2f dB re %d Vpp\n', LS, Vtx);
 fprintf('Corrected for steel (%.2f dB) and water (%.2f dB): %.2f dB (true %.1f dB)\n', 20*log10(Rst), -2*z*aw*fc1^2, ILc, IL);
-fprintf('Arithmetic - geometric centre = %.3f MHz; fc*FBW^2/8 = %.3f MHz\n', fc1 - sqrt(fl1*fu1), fc1*fbw1^2/8);
+fprintf('Arithmetic - geometric center = %.3f MHz; fc*FBW^2/8 = %.3f MHz\n', fc1 - sqrt(fl1*fu1), fc1*fbw1^2/8);
 
 figure(1); clf;
 subplot(2,1,1); plot(t, x, 'b'); hold on; plot(tP, envP, 'Color', [0 0.5 0.4], 'LineWidth', 1.5);

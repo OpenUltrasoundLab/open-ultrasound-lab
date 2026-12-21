@@ -1,4 +1,7 @@
 %% m03_rf_filter_deconv.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : 1D pulse-echo line r = p * rho + noise at fs = 40 MHz. (1) Band-
 %           pass filter it and show that the output is a sum of shifted,
 %           scaled copies of the filtered pulse; compute the SNR gain for
@@ -12,7 +15,7 @@
 clear; close all; rng(1);
 
 fs = 40;                                    % sampling rate (MHz), time in us
-f0 = 5; B = 3;                              % centre frequency, -6 dB bandwidth (MHz)
+f0 = 5; B = 3;                              % center frequency, -6 dB bandwidth (MHz)
 st = sqrt(2*log(2)) / (pi*B) * fs;          % Gaussian envelope std (samples)
 k  = -20:20;                                % pulse support (samples)
 p  = exp(-k.^2 / (2*st^2)) .* cos(2*pi*f0/fs*k);
@@ -22,7 +25,7 @@ rho = zeros(1, N); rho(pos+1) = amp;
 fprintf('pulse: sigma_t = %.3f samples, -6 dB envelope width %.3f us (%.3f mm)\n', st, ...
         2*sqrt(2*log(2))*st/fs, 2*sqrt(2*log(2))*st/fs*1.54/2);
 
-sfull = conv(rho, p); s = sfull(21:20+N);   % centred: no delay
+sfull = conv(rho, p); s = sfull(21:20+N);   % centered: no delay
 sigma = 0.1; w = sigma * randn(1, N); r = s + w;
 
 %% Band-pass FIR (41-tap Hamming-windowed difference of sincs)
@@ -32,7 +35,7 @@ bpf = @(f1, f2) hw .* (sincd(f2, k) - sincd(f1, k));
 bands = [2 8; 3 7; 4 6];
 for b = 1:3
     hb = bpf(bands(b,1), bands(b,2));
-    yf = conv(r, hb);  y  = yf(21:20+N);    % centred output (20-sample delay removed)
+    yf = conv(r, hb);  y  = yf(21:20+N);    % centered output (20-sample delay removed)
     sf = conv(s, hb);  sf = sf(21:20+N);
     nf = conv(w, hb);  nf = nf(21:20+N);
     gS = sum(sf.^2) / sum(s.^2); gN = sum(hb.^2);
@@ -41,7 +44,7 @@ for b = 1:3
             10*log10(sum(sf.^2)/sum(nf.^2)) - 10*log10(sum(s.^2)/sum(w.^2)));
     if b == 2, y37 = y; s37 = sf; hb37 = hb; end
 end
-q = conv(p, hb37);                           % filtered pulse, 81 taps, centre at index 41
+q = conv(p, hb37);                           % filtered pulse, 81 taps, center at index 41
 copies = zeros(1, N);
 for i = 1:numel(pos)
     idx = (pos(i)+1) + (-40:40);
@@ -53,7 +56,7 @@ fprintf('linear-phase delay of the 41-tap FIR: 20 samples = %.2f us = %.3f mm\n'
 
 %% Wiener deconvolution: G = conj(P) / (|P|^2 + eps |P|max^2)
 NF = 512;
-pc = zeros(1, NF); pc(mod(k, NF) + 1) = p;    % pulse centred at sample 0 (circular)
+pc = zeros(1, NF); pc(mod(k, NF) + 1) = p;    % pulse centered at sample 0 (circular)
 P = fft(pc); Pm = max(abs(P));
 fq = (0:NF-1) * fs / NF;
 Pat = @(f) abs(sum(p .* exp(-1j*2*pi*f/fs*k)));   % DTFT at exactly f (MHz), not the nearest bin

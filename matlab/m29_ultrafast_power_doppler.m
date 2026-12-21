@@ -1,4 +1,7 @@
 %% m29_ultrafast_power_doppler.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Ultrafast power Doppler on a simulated slow-time ensemble.
 %           Clutter: speckle tissue that moves axially (3.3 Hz, 50 um, with a
 %           depth gradient so the motion is not rigid) at 40 dB above blood.
@@ -30,7 +33,7 @@ CBRdB = 40;  BNRdB = -6;                        % clutter/blood and blood/noise 
 Am = 50e-6;  fm = 3.3;  grad = 0.5;             % motion amplitude (m), rate (Hz, not periodic in the window), depth gradient
 fcut = 75;                                      % FFT high-pass cutoff for comparison (Hz)
 vax = [1 3 10 20 30]*1e-3;                      % axial blood speeds (m/s)
-zc  = [8 20 32 44 56];                          % vessel centre rows (pixels)
+zc  = [8 20 32 44 56];                          % vessel center rows (pixels)
 fD  = 2*vax*f0/c;
 fprintf('lambda = %.1f um; Doppler of the five vessels: %s Hz (Nyquist %d Hz)\n', c/f0*1e6, mat2str(round(fD*10)/10), PRF/2);
 fprintf('Peak tissue velocity %.2f mm/s -> peak tissue Doppler %.1f Hz (x%.1f at the bottom)\n', 2*pi*fm*Am*1e3, 2*2*pi*fm*Am*f0/c, 1 + grad);
@@ -44,7 +47,7 @@ depthw = 1 + grad*(ZZ(:) - 1)/(nz - 1);          % P x 1 displacement weight
 d = Am*sin(2*pi*fm*t + 0.7);                          % 1 x N displacement (m)
 spk = (randn(P,1) + 1j*randn(P,1))/sqrt(2);
 tiss = spk .* exp(1j*4*pi*f0/c * depthw * d);    % P x N, unit power
-% Blood: white noise shaped by a Gaussian spectrum centred at fD (per vessel)
+% Blood: white noise shaped by a Gaussian spectrum centered at fD (per vessel)
 Lf = 1024;  ff = ((0:Lf-1) - Lf/2)/Lf*PRF;  blood = zeros(P, Nmax);
 for k = 1:5
     idx = find(lab(:) == k);  sb = 20 + 0.3*fD(k);                % spectral std (Hz)

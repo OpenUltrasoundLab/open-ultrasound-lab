@@ -1,4 +1,7 @@
 %% m21_hydrophone_averaging.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Hydrophone spatial averaging at a focus and band-limited measurement of a steepened wave.
 % What it shows
 %   1) a hydrophone of radius b reads the disc average of p(r) = jinc(r/(lambda F#));

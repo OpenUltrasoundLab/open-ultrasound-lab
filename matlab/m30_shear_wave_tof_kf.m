@@ -1,4 +1,7 @@
 %% m30_shear_wave_tof_kf.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Shear-wave speed estimators on one simulated push. Cylindrical
 %           wave from a 200 us line push (sigma = 0.35 mm) in a Kelvin-Voigt
 %           medium, far-field 2D Green's function

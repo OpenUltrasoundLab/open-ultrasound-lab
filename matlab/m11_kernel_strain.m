@@ -1,9 +1,12 @@
 %% m11_kernel_strain.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Monte Carlo check of the kernel-length tradeoff under axial
 %           strain (Demo 11.5). Point scatterers are imaged with a Gaussian
 %           RF pulse, then compressed by a uniform strain eps about the
-%           kernel centre and shifted by a random subsample delay d. NCC with
-%           a cosine subsample fit estimates the delay at the kernel centre
+%           kernel center and shifted by a random subsample delay d. NCC with
+%           a cosine subsample fit estimates the delay at the kernel center
 %           for a range of kernel lengths T. The rms error is compared with
 %           the Walker-Trahey bound evaluated with rho(eps, T), the
 %           window-averaged RF correlation under strain.
@@ -25,13 +28,13 @@ snrdB = 20;                                       % SNR inside the band (signal/
 Tlist = [0.25 0.5 0.75 1 1.5 2 3 4 5] * 1e-6;     % kernel lengths (s)
 nTrial = 200;                                     % speckle realizations
 K = 12;                                           % search +-K lags
-N = 640;  tc = 320;                               % record length and kernel centre (samples, 1-based)
+N = 640;  tc = 320;                               % record length and kernel center (samples, 1-based)
 dens = 40;                                        % scatterers per microsecond of record
 
 %% Pulse and helpers
 sigT = sqrt(2*log(2)) / (pi*B6*f0);               % Gaussian envelope std (s) for -6 dB BW = B6*f0
 pulse = @(t) exp(-t.^2 / (2*sigT^2)) .* cos(2*pi*f0*t);
-t = ((1:N)' - tc) / fs;                           % time axis, 0 at the kernel centre (s)
+t = ((1:N)' - tc) / fs;                           % time axis, 0 at the kernel center (s)
 Ns = round(dens * N / fs * 1e6);                  % scatterers per record
 fitCos = @(Rm, R0, Rp) atan((Rp - Rm) ./ (2*R0 .* sin(acos((Rm + Rp) ./ (2*R0))))) ./ acos((Rm + Rp) ./ (2*R0));
 fitPar = @(Rm, R0, Rp) 0.5 * (Rm - Rp) ./ (Rm - 2*R0 + Rp);
@@ -41,9 +44,9 @@ hn = pulse((-60:60)' / fs);
 err = zeros(nTrial, numel(Tlist));
 
 for it = 1:nTrial
-    tj = (rand(1, Ns) - 0.5) * N / fs;            % scatterer times (s), centred on the kernel
+    tj = (rand(1, Ns) - 0.5) * N / fs;            % scatterer times (s), centered on the kernel
     aj = randn(1, Ns);                            % scattering amplitudes
-    d  = rand / fs;                               % true delay at the kernel centre (s)
+    d  = rand / fs;                               % true delay at the kernel center (s)
     x  = pulse(bsxfun(@minus, t, tj)) * aj';
     y  = pulse(bsxfun(@minus, t, tj*(1 - epsStrain) + d)) * aj';   % compressed about tc, then delayed
     sc = sqrt(mean(x.^2));
@@ -59,7 +62,7 @@ for it = 1:nTrial
         [~, im] = max(R(2:end-1));  im = im + 1;
         dl = fitCos(R(im-1), R(im), R(im+1));
         if ~isfinite(dl) || abs(dl) > 1, dl = fitPar(R(im-1), R(im), R(im+1)); end
-        err(it, iT) = (lags(im) + dl) / fs - d;   % kernel centre delay is d (strain is about tc)
+        err(it, iT) = (lags(im) + dl) / fs - d;   % kernel center delay is d (strain is about tc)
     end
 end
 

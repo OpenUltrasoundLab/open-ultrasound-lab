@@ -1,4 +1,7 @@
 %% m04_fft_1d_basics.m  -- Module 04: frequency axes, aliasing, zero padding, Parseval, windows
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : build the FFT frequency axis correctly, see aliasing, show that zero padding
 %           interpolates but does not resolve (a longer record does), check Parseval, and
 %           measure the figures of merit of the classic windows.

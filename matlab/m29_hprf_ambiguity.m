@@ -1,4 +1,7 @@
 %% m29_hprf_ambiguity.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : High-PRF pulsed Doppler. When the PRF exceeds c/(2 z_gate), the
 %           echo sampled at delay tau after the latest pulse also contains
 %           echoes of earlier pulses from the depths z_m = (c/2)(tau + m T),

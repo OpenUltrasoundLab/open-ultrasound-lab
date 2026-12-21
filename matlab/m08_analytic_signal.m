@@ -1,4 +1,7 @@
 %% m08_analytic_signal.m  -  FFT-based analytic signal of an RF echo
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : build the analytic signal x_a = x + j*H{x} with an FFT mask
 %           (no hilbert()), then take envelope |x_a|, instantaneous phase
 %           and instantaneous frequency of a Gaussian-modulated RF echo.

@@ -1,11 +1,14 @@
 %% m19_matrix_gratinglobe_uv.m  --  2D grating lobes in (u, v) and the micro-beamformer steering limit
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (1) 2D array factor of an Nx x Ny rectangular grid (pitches dx, dy) steered to (th, phi),
 %           in direction-cosine space u = sin(th)cos(phi), v = sin(th)sin(phi). Replicas of the main
 %           lobe sit at (u0 + m lambda/dx, v0 + n lambda/dy); only those inside the unit circle are
 %           real grating lobes. Prints the visible replicas, their level with and without a soft-baffle
 %           element factor, and the peak level outside the main lobe for five cases.
 %           (2) Largest pitch with no grating lobe for steering anywhere in a cone sin(th) <= s:
-%           square grid d < lambda/(1+s); hexagonal (triangular) grid, nearest-neighbour spacing
+%           square grid d < lambda/(1+s); hexagonal (triangular) grid, nearest-neighbor spacing
 %           d < 2 lambda/(sqrt(3)(1+s)) (equality puts a replica on the edge of the visible circle), 13.4 % fewer elements for the same aperture.
 %           (3) Micro-beamformer (K x K subarrays at pitch D = K d): closed-form ratio of the worst
 %           coarse grating lobe to the main lobe, rho = sin(a)/sin(pi/K - a), a = pi d delta/lambda,
@@ -71,14 +74,14 @@ fprintf('  closed form vs direct %d-element sum: max error %.1e\n', Nx*Ny, max(a
 
 %% (2) Largest pitch with no grating lobe over a steering cone
 fprintf('\n(2) Max pitch for no grating lobe, steering anywhere with th <= th_max\n');
-fprintf('   th_max   square d/lambda   hex d/lambda (nearest neighbour)\n');
+fprintf('   th_max   square d/lambda   hex d/lambda (nearest neighbor)\n');
 for tm = [30 45 60 90]
   s = sin(tm*pi/180);
   fprintf('   %4d     %.3f             %.3f\n', tm, 1/(1+s), 2/(sqrt(3)*(1+s)));
 end
 % widest cone for a given pitch: sin(th_max) = |g_min| - 1 (|g_min| = lambda/d square, 2 lambda/(sqrt(3) d) hex)
 cone = @(gmin) asin(min(1, max(0, gmin - 1)))*180/pi;
-fprintf('   d = 0.70 lambda: no-GL cone %.1f deg (square), %.1f deg (hex, same nearest-neighbour spacing)\n', cone(1/0.7), cone(2/(sqrt(3)*0.7)));
+fprintf('   d = 0.70 lambda: no-GL cone %.1f deg (square), %.1f deg (hex, same nearest-neighbor spacing)\n', cone(1/0.7), cone(2/(sqrt(3)*0.7)));
 dh = 0.6*sqrt(2/sqrt(3));                                 % hex spacing with the element density of a 0.6 lambda square grid
 fprintf('   d = 0.60 lambda square: cone %.1f deg; hex at equal density (d = %.3f lambda): cone %.1f deg\n', cone(1/0.6), dh, cone(2/(sqrt(3)*dh)));
 % reciprocal lattice of the triangular grid, a1 = d(1,0), a2 = d(1/2, sqrt(3)/2), d = 1 lambda

@@ -1,5 +1,8 @@
 %% m26_compounding_speckle.m  --  incoherent vs coherent compounding of speckle looks
-% Purpose : N looks of the same scatterers from sub-apertures of width w whose centres are
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
+% Purpose : N looks of the same scatterers from sub-apertures of width w whose centers are
 %           translated by d (all focused at the same point). In k-space each look keeps the
 %           same axial band and a lateral coarray triangle shifted by 2d (in aperture units).
 %           Field correlation between looks = overlap of the two triangles:

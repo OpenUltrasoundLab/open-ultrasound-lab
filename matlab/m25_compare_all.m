@@ -1,4 +1,7 @@
 %% m25_compare_all.m  -  ten beamformers on one simulated plane-wave dataset
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : simulate 64-channel IQ data for 9 compounded plane waves (point targets,
 %           a 0.5 mm pair, an anechoic cyst in speckle, a bright scatterer, channel
 %           noise, optional receive phase screen), beamform with DAS, MV, ESBMV, CF,

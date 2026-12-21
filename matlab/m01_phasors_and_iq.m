@@ -1,4 +1,7 @@
 %% m01_phasors_and_iq.m  --  rotating phasors, the imaginary part, and I/Q of an RF echo
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : sections 01.4-01.6 by computer.
 %   (1) e^{j 2 pi f t}: angle at a given time, the sign of f flips sin but not cos
 %   (2) cos = (e^{+j} + e^{-j})/2: the imaginary parts cancel to machine precision

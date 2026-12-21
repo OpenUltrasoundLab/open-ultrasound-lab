@@ -1,6 +1,6 @@
 # Open Ultrasound Lab
 
-A free, open, interactive course on the mathematics, physics, hardware and signal processing of ultrasound imaging: 36 modules in six parts, live in-browser figures, a formula sheet, interview questions with model answers, and runnable MATLAB/Octave scripts. By M. Nguyen, with Claude (Anthropic). Partly reviewed; it will contain errors (see the disclaimer and errata pages on the site).
+A free, open, interactive course on the mathematics, physics, hardware and signal processing of ultrasound imaging: 45 modules in seven parts, live in-browser figures, a formula sheet, interview questions with model answers, and runnable MATLAB/Octave scripts. By M. Nguyen, with Claude (Anthropic). Partly reviewed; it will contain errors (see the disclaimer and errata pages on the site).
 
 Site URL: `COURSE_URL` in `site.config.json` (placeholders there are substituted at build time).
 
@@ -30,7 +30,7 @@ CI: `.github/workflows/deploy.yml` builds and deploys `public/` to GitHub Pages 
 Report errors through the "Report an error" link on any module page or open an issue (module, equation number, what is wrong, a source). For content changes read `CONTRIBUTING.md` (authoring rules and quality gates).
 
 ## Reuse and forks
-Reuse, adaptation, translation and hosting are welcome under the licences below. Please credit "Open Ultrasound Lab, M. Nguyen" with a link to https://openultrasoundlab.org and state your changes. Modified copies should use a different name and must not imply that they are the original or endorsed by it. The canonical site is https://openultrasoundlab.org (archived at Zenodo, DOI 10.5281/zenodo.23676982).
+Reuse, adaptation, translation and hosting are welcome under the licenses below. Please credit "Open Ultrasound Lab, M. Nguyen" with a link to https://openultrasoundlab.org and state your changes. Modified copies should use a different name and must not imply that they are the original or endorsed by it. The canonical site is https://openultrasoundlab.org (archived at Zenodo, DOI 10.5281/zenodo.23676982).
 
 ## License
 | What | License |

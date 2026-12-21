@@ -1,4 +1,7 @@
 %% m26_speckle_size.m  --  speckle size from the PSF: autocovariance widths vs f0, bandwidth, F#
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : build fully developed speckle IQ images in k-space (white circular Gaussian
 %           scatterer field times the pulse-echo transfer function H), then measure the
 %           FWHM of the intensity autocovariance axially and laterally and compare with

@@ -1,4 +1,7 @@
 %% m34_display_chain.m  --  from envelope to luminance: compression, gray map, bits, monitor, ambient
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : One synthetic B-mode frame (3 MHz, 60 % bandwidth, F#2, 40 x 40 mm) with an anechoic
 %           cyst, a -6 dB lesion, three point targets, 0.5 dB/cm/MHz attenuation and a thermal
 %           noise floor is pushed through the display chain:
@@ -34,7 +37,7 @@ r1 = hypot(X - (-8e-3), Z - 25e-3);   r2 = hypot(X - 8e-3, Z - 32e-3);
 refl = ones(Nz, Nx);  refl(r1 < Rc) = 0;  refl(r2 < Rc) = 10^(-6/10);
 W = (randn(Nz, Nx) + 1i*randn(Nz, Nx))/sqrt(2) .* sqrt(refl);
 h = ifft2(H);  apt = sqrt(1000*sum(abs(h(:)).^2)/max(abs(h(:)).^2));   % point peak 30 dB over speckle
-pts = [15e-3 0; 25e-3 6e-3; 42e-3 -4e-3];
+pts = [15e-3 0; 14e-3 14e-3; 42e-3 -4e-3];
 for q = 1:size(pts, 1)
     [~, iz] = min(abs(zc - pts(q, 1)));  [~, ix] = min(abs(xc - pts(q, 2)));
     W(iz, ix) = W(iz, ix) + apt;

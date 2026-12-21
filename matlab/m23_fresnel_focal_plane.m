@@ -1,4 +1,7 @@
 %% m23_fresnel_focal_plane.m  --  Fresnel vs Fraunhofer: why the focus is a Fourier plane
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : CW field of a 1D aperture (a line of point sources, 1/r spreading, 3D Green's
 %           function), computed by direct summation without the paraxial approximation.
 %           (1) Unfocused: on-axis intensity and its last maximum vs D^2/(4 lambda).

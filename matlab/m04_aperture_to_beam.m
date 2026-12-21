@@ -1,4 +1,7 @@
 %% m04_aperture_to_beam.m  -- Module 04: the beam pattern is the Fourier transform of the aperture
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : compute the far-field (or focal-plane) magnitude pattern of a linear array as the
 %           DTFT of its apodization (at omega = -psi for the e^{+j} array sum; |.| is the same
 %           for real symmetric weights), compare rect vs Hann, one-way vs two-way (Tx = Rx), show that a
@@ -11,7 +14,7 @@
 %           FFT vs direct sum agree to ~1e-14; grating lobes at sin(th_g) = sin(th0) + m lambda/d
 %           (d = lambda, 20 deg steering: -41.1 deg); element factor (w = 0.9 d) lowers that
 %           grating lobe by ~4.4 dB one-way (but steered to 60 deg the replica near -7.7 deg is
-%           favoured: the ratio E(th_g)/E(th0) can exceed 1); a 60 % band fills the rect two-way first null
+%           favored: the ratio E(th_g)/E(th0) can exceed 1); a 60 % band fills the rect two-way first null
 %           (-24 dB) and lowers the level at the narrowband sidelobe position to -28.8 dB.
 % Model   : sections 1-3 monochromatic, point-like elements (no element directivity), far field
 %           or focal plane; section 4 adds a rigid-baffle element factor sinc(w sin(theta)/lambda);
@@ -110,7 +113,7 @@ fprintf('\n--- element directivity (d = lambda, w = 0.9 d, steer %d deg) ---\n',
 fprintf('grating lobe at %.1f deg; element factor there %.2f dB, at the main lobe %.2f dB\n', thg, 20*log10(EF(sind(thg))), 20*log10(EF(s0)));
 fprintf('grating lobe re main lobe: %.2f dB one-way, %.2f dB two-way (0 dB without the element factor)\n', 20*log10(aG/aM), 40*log10(aG/aM));
 s60 = sind(60); thg60 = asind(s60 - lam/dp);       % counterexample: replica nearer broadside than the beam
-fprintf('steered 60 deg: replica at %.1f deg, E(th_g)/E(th0) = %+.2f dB one-way (> 0: lobe favoured)\n', ...
+fprintf('steered 60 deg: replica at %.1f deg, E(th_g)/E(th0) = %+.2f dB one-way (> 0: lobe favored)\n', ...
         thg60, 20*log10(EF(sind(thg60))/EF(s60)));
 
 %% 5. Broadband: a 60 % two-way band smears sidelobes and fills nulls (energy pattern)

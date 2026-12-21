@@ -1,4 +1,7 @@
 %% m12_crlb_amplitude_mle.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : the Cramer-Rao bound in its simplest settings.
 %   Part 1: DC level A in N noise samples. Sample mean, median and midrange
 %           under Gaussian, Laplace and uniform noise of equal variance.

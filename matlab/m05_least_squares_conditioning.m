@@ -1,4 +1,7 @@
 %% m05_least_squares_conditioning.m  Module 05: least squares, conditioning, noise amplification
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : fit an attenuation slope (dB vs MHz) with A\b, pinv and QR; show why
 %           centering and scaling the columns matters; show that the normal equations
 %           square kappa; tabulate kappa vs column angle; Monte Carlo the noise
@@ -6,7 +9,7 @@
 % Change  : sig_dB (spectral noise), the outlier, phi_deg (column angle), lambda grid.
 % Expect  : slope ~ -1 dB/MHz, SE = 0.0666 dB/MHz, outlier shift +0.203 dB/MHz;
 %           kappa = cot(phi/2): 57.3 at 2 deg, 11.43 at 10 deg; Monte Carlo std along
-%           v2 within ~3 percent of sigma/sigma_2; order-7 raw-f fit: relative error ~1e-7
+%           v2 within ~3 percent of sigma/sigma_2; order-7 raw-f fit: relative error ~1e-8
 %           with QR, ~1e-2 with the normal equations; Tikhonov at lambda = sigma_2^2
 %           halves the v2 noise (0.08 -> 0.04).
 % Runtime : ~2 s.  Base MATLAB only; runs in MATLAB R2019b+ and GNU Octave 8.

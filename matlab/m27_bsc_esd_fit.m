@@ -1,4 +1,7 @@
 %% m27_bsc_esd_fit.m  -  backscatter coefficient shape, Gaussian form factor, effective scatterer diameter
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : speckle gates are simulated from a scatterer field whose power
 %           spectrum is f^4 x F(f) with the Gaussian form factor
 %           F = exp(-0.827 k^2 a^2) (a = effective radius, k = 2 pi f / c;
@@ -10,12 +13,13 @@
 %               attenuation compensation exp(+4 (alpha_s - alpha_r) f z);
 %           (2) ln(BSC_s / f^4) is linear in k^2 with slope -0.827 a^2, so a
 %               linear fit returns the ESD = 2a;
-%           (3) the ESD is identifiable only when ka over the band reaches ~0.5-1:
+%           (3) the ESD is identifiable only when ka over the band reaches ~0.5-1.2:
 %               small scatterers give a nearly flat F and the fit fails;
 %           (4) an attenuation-compensation error of 0.1 dB/cm/MHz at 3 cm
-%               shifts the ESD by tens of micrometres (they share the k^2 / f slope).
+%               shifts the ESD by tens of micrometers (they share the k^2 / f slope).
 % Change  : band, gate length Lg, lines per estimate K, depth z, alpha error.
-% Expect  : ESD unbiased within 1 um and std 2-7 um once ka_max >= 1.4
+% Expect  : ESD within 1.2 % of the true size (window smoothing pulls large sizes
+%           low: 296 um for 300 um) and std 2-7 um once ka_max >= 1.4
 %           (ESD >= 100 um at 7 MHz); ESD = 20 um: 36 % of fits give a slope of
 %           the wrong sign and the rest average 33 um (biased, std 13 um); a
 %           +0.1 dB/cm/MHz compensation error at z = 3 cm turns 100 um into 78 um.

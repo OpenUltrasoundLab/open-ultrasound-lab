@@ -1,4 +1,7 @@
 %% m22_derating_mi.m  -  Derating at 0.3 dB/cm/MHz, the depth z_MI, and the mechanical index
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (1) print the derating factors for pressure (20 log) and intensity (10 log);
 %           (2) compute the on-axis CW field of a focused circular piston in water by a
 %               numerical Rayleigh ring sum, derate it, find the depth of the derated maximum

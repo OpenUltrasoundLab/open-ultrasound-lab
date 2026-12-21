@@ -1,4 +1,7 @@
 %% m28_rayleigh_plesset.m  --  Rayleigh-Plesset (Marmottant form) with a hand-written RK4
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : integrate the radial dynamics of a free gas bubble and of a lipid-coated
 %           bubble (Marmottant buckling/rupture shell), compute the emitted pressure
 %           p_s = rho (R^2 R'' + 2 R R'^2) / r and its spectrum, and read off the

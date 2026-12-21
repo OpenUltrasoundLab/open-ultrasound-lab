@@ -1,8 +1,11 @@
 %% m25_admire.m  --  ADMIRE (aperture domain model image reconstruction) on one image line
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : a compact version of the ADMIRE pipeline of Module 25 (Byram et al., IEEE TUFFC 2015;
 %           model space and regularization from the authors' released code, VU-BEAM-Lab/ADMIRE):
 %           delayed aperture data -> short-time FFT along depth -> per window and frequency, fit the
-%           aperture vector with modelled wavefronts of scatterers inside (ROI) and outside (off-axis)
+%           aperture vector with modeled wavefronts of scatterers inside (ROI) and outside (off-axis)
 %           the resolution cell (elastic net) -> keep the ROI part -> inverse FFT -> DAS.
 % Scene   : one line at x = 0 through a point target at (0, 30) mm, 120 off-axis scatterers at
 %           1.5 <= |x| <= 9 mm (z = 28-32 mm) and white channel noise; 64 elements, 0.3 mm pitch,
@@ -59,7 +62,7 @@ for w = 1:nw
     pmin = max(zd - h, z2a); pmax = min(zd + h, z2b);
     g = erf((zd - pmin)/st) - erf((zd - pmax)/st); g(zd - h > z2b | zd + h < z2a) = 0;
     ok = max(g, [], 2) > 0; g = g(ok, :); zd = zd(ok, :); isRoi = (1:numel(ok))' <= nRoi; isRoi = isRoi(ok);
-    A = sqrt(g ./ max(g, [], 2)) .* exp(-1i*kw*zd);        % modelled aperture signals (rows)
+    A = sqrt(g ./ max(g, [], 2)) .* exp(-1i*kw*zd);        % modeled aperture signals (rows)
     A = (A ./ sqrt(sum(abs(A).^2, 2))).';                   % N x P, unit-norm columns
     Xr = [real(A) -imag(A); imag(A) real(A)]; P = size(A, 2); No = 2*N;
     Lip = norm(Xr)^2/No;                                    % Lipschitz constant of the smooth part

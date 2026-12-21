@@ -1,4 +1,7 @@
 %% m20_noise_budget.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Element, cable and LNA: signal transfer, noise figure and noise match (Module 20.3-20.4).
 %   Element: Butterworth-Van Dyke model (C0 in parallel with Rm, Lm, Cm),
 %   resonant at f0 with effective coupling keff^2 and loaded Q.
@@ -69,14 +72,14 @@ end
 
 %% Figures
 f = linspace(0.5e6, 10e6, 400);
-figure('Name','m23 receive transfer and NF');
+figure('Name','m20 receive transfer and NF');
 subplot(2,1,1);
 plot(f/1e6, 20*log10(abs(Hf(f,0,0,0))), f/1e6, 20*log10(abs(Hf(f,150e-12,0,0))), f/1e6, 20*log10(abs(Hf(f,300e-12,0,0))), f/1e6, 20*log10(abs(Hf(f,150e-12,0,1))), '--');
 grid on; ylabel('|H| (dB)'); title('V_{LNA}/V_{oc}: element + cable + LNA input'); legend('0 pF','150 pF','300 pF','150 pF tuned','Location','southwest'); ylim([-40 10]);
 subplot(2,1,2);
 plot(f/1e6, NF(f,0,0,0), f/1e6, NF(f,150e-12,0,0), f/1e6, NF(f,300e-12,0,0), f/1e6, NF(f,150e-12,0,1), '--');
 grid on; ylim([0 20]); xlabel('frequency (MHz)'); ylabel('NF (dB)'); title('noise figure');
-figure('Name','m23 noise match');
+figure('Name','m20 noise match');
 R = logspace(1, 4, 300);
 semilogx(R, 10*log10(1 + (en^2 + in^2*R.^2)./(4*kB*T0*R)), Ropt, NFmin, 'o'); grid on;
 xlabel('source resistance R_s (\Omega)'); ylabel('NF (dB)'); title(sprintf('NF vs R_s, R_{opt} = %.0f \\Omega', Ropt)); ylim([0 10]);

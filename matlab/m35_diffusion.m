@@ -1,4 +1,7 @@
 %% m35_diffusion.m  --  Perona-Malik and SRAD: flux, stability and when to stop
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (1) Flux phi(s) = s g(s) of the two Perona-Malik conductances: maximum at
 %           s = kappa (rational g2) and kappa/sqrt(2) (exponential g1), eq. (35.8).
 %           (2) Explicit scheme (35.9): with dt <= 1/4 no new extrema appear; dt = 0.3

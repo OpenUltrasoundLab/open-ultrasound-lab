@@ -1,4 +1,7 @@
 %% m12_shrinkage_mse.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : biased estimators can have lower MSE than the CRLB, and the
 %           Bayesian view explains when that is legitimate.
 %   Part 1: scalar shrinkage theta_hat = c * ybar, ybar ~ N(theta, s^2),

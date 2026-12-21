@@ -1,4 +1,7 @@
 %% m15_attenuation_dispersion.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : power-law attenuation alpha(f) = alpha0 f^y, the dispersion that causality
 %           (Kramers-Kronig, nearly local form) attaches to it, the downshift of a
 %           Gaussian pulse, and the pulse after propagation (FFT model).

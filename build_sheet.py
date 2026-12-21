@@ -7,7 +7,7 @@ Pieces: sheet_body.html (tables, part structure), sheet_vis.html (convolution de
 the shell's <head> material and first <style> block, and the key equations of every module, read from
 the .eqn.key boxes of m1.html ... m33.html at build time (marker <!--KEYEQ:a-b--> in sheet_body.html).
 """
-import re, sys, json, pathlib
+import os, re, sys, json, pathlib
 root = pathlib.Path(__file__).parent
 LOCAL = '--local' in sys.argv
 
@@ -30,6 +30,9 @@ def balanced_div(s, start):
     raise ValueError('unbalanced div at %d' % start)
 
 
+SKIP_MODS = {int(x) for x in os.environ.get('OUL_SKIP_MODS', '').split(',') if x.strip()}
+
+
 def module_keyeqs(n):
     s = (root / f'm{n}.html').read_text(encoding="utf-8")
     title = re.search(r'data-title="([^"]*)"', s).group(1)
@@ -47,7 +50,7 @@ def module_keyeqs(n):
 def keyeq_html(a, z):
     h = []
     for n in range(a, z + 1):
-        if not (root / f'm{n}.html').exists():
+        if not (root / f'm{n}.html').exists() or n in SKIP_MODS:
             continue
         title, eqs = module_keyeqs(n)
         h.append(f'  <h3 class="kmod" id="k-m{n}"><a href="{{{{PART{PART(n)}_URL}}}}" target="_blank" rel="noopener"><span class="n">{n:02d}</span>{title}</a></h3>')
@@ -67,7 +70,7 @@ def keyeq_html(a, z):
 counts = {}
 def fill(m):
     a, z = int(m.group(1)), int(m.group(2))
-    counts[(a, z)] = sum(len(module_keyeqs(n)[1]) for n in range(a, z + 1) if (root / f'm{n}.html').exists())
+    counts[(a, z)] = sum(len(module_keyeqs(n)[1]) for n in range(a, z + 1) if (root / f'm{n}.html').exists() and n not in SKIP_MODS)
     return keyeq_html(a, z)
 b = re.sub(r'<!--KEYEQ:(\d+)-(\d+)-->', fill, b)
 

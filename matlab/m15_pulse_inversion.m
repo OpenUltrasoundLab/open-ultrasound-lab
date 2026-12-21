@@ -1,4 +1,7 @@
 %% m15_pulse_inversion.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : pulse inversion (PI) and amplitude modulation (AM) as Volterra-order filters.
 %           Tissue: the transmitted pulse distorts by lossless plane-wave propagation (simple-wave
 %           solution, each sample of the waveform travels at c0 + beta u), then scatters linearly.

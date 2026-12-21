@@ -1,4 +1,7 @@
 %% m15_harmonic_beam.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : why tissue-harmonic beams are narrower and cleaner. Quasi-linear focal-plane model:
 %           the second-harmonic source is proportional to the square of the fundamental
 %           transmit pattern, and it is received at 2 f0 by the same array.

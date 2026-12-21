@@ -1,4 +1,7 @@
 %% m08_iq_beamforming.m  -  DAS on RF vs DAS on IQ, with and without phase rotation
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : simulate plane-wave (0 deg) channel data for one point target on
 %           a linear array, demodulate each channel to IQ (mix, FIR low-pass,
 %           decimate by 4), and beamform three ways:

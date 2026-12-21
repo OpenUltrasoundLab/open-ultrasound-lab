@@ -1,5 +1,8 @@
 %% m29_color_flow_wallfilter.m
-% Purpose : Colour-flow processing chain on a simulated 2D ensemble:
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
+% Purpose : Color-flow processing chain on a simulated 2D ensemble:
 %           clutter (40 dB above blood, slowly moving tissue) + blood in an
 %           inclined vessel (parabolic profile) + white noise ->
 %           polynomial-regression wall filter of degree p -> Kasai velocity,
@@ -20,13 +23,13 @@ rng(1);
 %% Parameters
 c = 1540; f0 = 5e6; PRF = 2e3; T = 1/PRF; N = 12;
 theta = 60*pi/180;          % beam (vertical) to vessel angle
-a = 3e-3;  vmax = 0.25;     % vessel radius (m), centreline speed (m/s)
+a = 3e-3;  vmax = 0.25;     % vessel radius (m), centerline speed (m/s)
 CBRdB = 40;  SNRdB = 15;    % clutter-to-blood and blood-to-noise power ratios (dB)
 vt = 3e-3;                  % axial tissue velocity (m/s), toward the probe
 sigb = 40;  sigt = 3;       % blood and tissue spectral std (Hz)
 nz = 60; nx = 100; dx = 0.4e-3;      % pixels (depth x lateral), pixel size (m)
 vNyq = c*PRF/(4*f0);
-fprintf('v_Nyq = %.3f m/s; axial centreline v = %.3f m/s; tissue Doppler = %.1f Hz\n', vNyq, vmax*cos(theta), 2*vt*f0/c);
+fprintf('v_Nyq = %.3f m/s; axial centerline v = %.3f m/s; tissue Doppler = %.1f Hz\n', vNyq, vmax*cos(theta), 2*vt*f0/c);
 
 [X, Z] = meshgrid(((1:nx) - nx/2)*dx, ((1:nz) - nz/2)*dx);
 ang = pi/2 - theta;                          % vessel inclination from horizontal
@@ -67,7 +70,7 @@ for p = 0:3
     inl = lumen(:) & dmask;
     fprintf(' %d     %6.0f             %6.0f               %.4f      %6.1f      %5.1f   %5.1f    %.4f\n', p, fc3, (0.44 + 0.41*p)*PRF/N, ...
         c*fc3/(2*f0*cos(theta)), 10*log10(clutRes/bl), 100*mean(dmask(lumen(:))), 100*mean(dmask(~lumen(:))), mean(abs(vk(inl) - vax(inl))));
-    vm = vk;  vm(~dmask) = -1.1*vNyq;  maps{p+1} = reshape(vm, nz, nx);   % below colour range: black
+    vm = vk;  vm(~dmask) = -1.1*vNyq;  maps{p+1} = reshape(vm, nz, nx);   % below color range: black
     if p == 2, Hp2 = H2; end
 end
 fprintf('Detection threshold: R0 > 2 x expected noise power. Velocities in m/s are axial (toward probe > 0).\n');
@@ -77,7 +80,7 @@ fprintf('Half-power (-3 dB) velocity (p = 2, rule): about %.3f m/s along the ves
 V = bsxfun(@power, ((0:N-1)' - (N-1)/2)/N, 0:2);  [Q, ~] = qr(V, 0);  A = eye(N) - Q*Q';  Y = Xsig*A.';
 R0 = (sum(abs(Y(:,2:end)).^2, 2) + sum(abs(Y(:,1:end-1)).^2, 2))/2;  R1 = sum(Y(:,2:end).*conj(Y(:,1:end-1)), 2);
 nv = 1 - abs(R1)./R0;
-fprintf('Normalized variance 1-|R1|/R0 (p = 2): lumen centre %.2f, lumen edge %.2f, outside (noise) %.2f\n', ...
+fprintf('Normalized variance 1-|R1|/R0 (p = 2): lumen center %.2f, lumen edge %.2f, outside (noise) %.2f\n', ...
     median(nv(abs(dist(:)) < a/3)), median(nv(abs(dist(:)) > 0.75*a & lumen(:))), median(nv(~lumen(:))));
 
 %% Figures

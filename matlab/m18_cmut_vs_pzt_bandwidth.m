@@ -1,4 +1,7 @@
 %% m18_cmut_vs_pzt_bandwidth.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Pulse-echo bandwidth of a PZT-5H stack (Mason model, backing, 0-2 quarter-wave
 % matching layers) versus a CMUT element (lumped piston membrane, water load).
 % APPROXIMATE MODEL: 1D, plane-wave radiation resistance rho*c*A for both,
@@ -7,12 +10,13 @@
 % added mass (8/3) rho a^3 per cell.
 %
 % What it shows: the PZT stack is a resonator that matching layers broaden;
-%   the CMUT is an over-damped mass-spring whose band runs from k_eff/(rho c)
-%   to rho c / m, so its upper edge is set by the moving mass (membrane + water).
-% What to change: ZB (backing), nL (layers), bias fraction Vf, a, h.
+%   the CMUT is an over-damped mass-spring whose band runs from k_eff/(eta rho c)
+%   to eta rho c / m (eta = fill factor: the water loads only the moving fraction of
+%   the element area), so its upper edge is set by the moving mass (membrane + water).
+% What to change: ZB (backing), nL (layers), bias fraction Vf, a, h, eta.
 % Expected output (defaults): PZT 2 layers, ZB = 5 MRayl: FBW 63 %;
-%   CMUT a = 20 um, h = 1 um, 0.9 Vpi with added mass: FBW 178 % (model upper
-%   bound; measured immersion CMUT arrays report about 90-105 %).
+%   CMUT a = 20 um, h = 1 um, 0.9 Vpi with added mass: FBW 159 % (band 1.16-10.08 MHz;
+%   model upper bound; measured immersion CMUT arrays report about 90-105 %).
 % Runtime: about 2 s.
 clear; close all; rng(1);
 e0 = 8.854e-12; rw = 1000; cw = 1500;
@@ -29,7 +33,8 @@ for nL = 0:2
   elseif nL == 1, Zm = (Zp*1.5^2)^(1/3); else, Zm = []; end
   ZB = 5e6*A;
   for k = 1:numel(f)
-    th = w(k)*d/v; aa = Z0/(1i*tan(th)); bb = Z0/(1i*sin(th)); cc = hh/(1i*w(k));
+    th = w(k)*d/v; if abs(sin(th)) < 1e-9, th = th*(1 + 1e-7); end   % sin(th) = 0 exactly at 5, 10, 15, 20 MHz: step off the pole
+    aa = Z0/(1i*tan(th)); bb = Z0/(1i*sin(th)); cc = hh/(1i*w(k));
     Zin = ZL; T = eye(2);
     for m = numel(Zm):-1:1                      % from the water side towards the plate
       Zc = Zm(m)*1e6*A; t = w(k)/(4*f0);         % quarter wave at f0 (t = omega d / c, d = c/(4 f0))
@@ -51,13 +56,14 @@ k = 192*Dm/a^4*A*eta; mm = 1.8*rs*hm*A*eta; madd = (8/3)*rw*a^3/(pi*a^2)*A*eta;
 Vpi = sqrt(8*k*ge^3/(27*e0*eta*A));
 xi = linspace(0, 1/3, 20001); Vr = sqrt(27/4*xi.*(1-xi).^2);
 SC = zeros(numel(f), 3); Vfs = [0.7 0.9 0.9]; adds = [1 1 0];
+ZLc = ZL*eta^2;   % the water loads only the moving fraction eta of the area (velocity eta*v): load eta^2 Z_w A on the membrane
 for j = 1:3
   Vf = Vfs(j); x = interp1(Vr, xi, Vf)*ge; Vdc = Vf*Vpi;
   C0c = e0*eta*A/(ge - x); n = C0c*Vdc/(ge - x); keff = k*(1 - 2*(x/ge)/(1 - x/ge));
   mt = mm + adds(j)*madd;
   Zmech = 1i*w*mt + keff./(1i*w);
   Aa = 1/n; B = Zmech/n; Cc = 1i*w*C0c/n; Dd = 1i*w.*C0c.*Zmech/n + n;
-  SC(:, j) = 2*sqrt(Rs*ZL)./(Aa*ZL + B + Rs*(Cc*ZL + Dd));
+  SC(:, j) = 2*sqrt(Rs*ZLc)./(Aa*ZLc + B + Rs*(Cc*ZLc + Dd));
 end
 fprintf('CMUT: f0(vac) = %.2f MHz, Vpi = %.1f V, membrane mass %.2g, cell added mass %.2g kg/m^2\n', ...
   10.2158/(2*pi*a^2)*sqrt(Dm/(rs*hm))/1e6, Vpi, 1.8*rs*hm, (8/3)*rw*a/pi);

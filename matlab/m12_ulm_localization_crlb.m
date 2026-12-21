@@ -1,4 +1,7 @@
 %% m12_ulm_localization_crlb.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : ULM localization precision for one isolated bubble in a 2D
 %           beamformed IQ image, compared with the Cramer-Rao bound.
 %   Model : s(x,z) = a * gx(x - x0) * gz(z - z0), Gaussian PSF with
@@ -21,13 +24,13 @@
 %           pixel size; IC (intensity centroid) 1.0-1.3x; GAU 1.2-1.4x at
 %           lambda/2 but ~2.2x at lambda/4 and lambda/8 (a 3-point fit uses
 %           less of the PSF as pixels shrink); PAR has a bias floor at
-%           lambda/2 (5.7x at 40 dB); WA 1.2-3x; NS (pixel centre) floors at
+%           lambda/2 (5.7x at 40 dB); WA 1.2-3x; NS (pixel center) floors at
 %           pix/sqrt(12). Peak-pixel SNR = ENR - 4.8 dB (lambda/4, lambda/8).
 %           At 16 dB 1% outliers (a noise peak beats the bubble) already give
 %           2-2.5x; at 10 dB about half the trials are outliers (out%).
 rng(1);
 % 3-point vertex offset in pixels, clamped to +-0.5 (exact bound when the
-% centre sample is the maximum; guards against edge peaks at low SNR)
+% center sample is the maximum; guards against edge peaks at low SNR)
 off3 = @(v) max(-0.5, min(0.5, 0.5*(v(1) - v(3))/min(v(1) - 2*v(2) + v(3), -eps)));
 
 %% Parameters (lengths in wavelengths)

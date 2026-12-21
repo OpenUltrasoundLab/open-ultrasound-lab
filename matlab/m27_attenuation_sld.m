@@ -1,4 +1,7 @@
 %% m27_attenuation_sld.m  -  attenuation by the spectral log difference, with a reference phantom
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : simulate speckle RF A-lines in which EVERY scatterer's echo carries
 %           its own two-way attenuation exp(-2 alpha f z) and a toy focusing
 %           (diffraction) factor D(f,z), for a sample (alpha_s) and a reference
@@ -11,17 +14,24 @@
 %               the reference;
 %           (3) measure the estimator spread over independent groups of A-lines
 %               and compare with sigma_alpha ~ sqrt(1.5 g_w psi1(K)/(B^3 T))/dz
-%               (Np/cm/MHz; g_w = 1.75 for a Hann gate, 0.93 rectangular,
-%               Monte Carlo on white noise; psi1 = trigamma, about 1/K);
+%               (Np/cm/MHz; g_w = N sum(w^4)/(sum(w^2))^2 for B*T >> 1: 1.94 for
+%               a Hann gate, 1 for a rectangular gate; band edges lower it to
+%               1.75 for the 4 mm gate here (exact 1.80); rectangular gates bias
+%               the slope low by about 20 % of alpha_s - alpha_r at 4 mm, do not
+%               use; psi1 = trigamma, about 1/K);
 %           (4) run the centroid-downshift estimator on the same data, raw
-%               and with the reference phantom's centroid slope subtracted.
+%               and with the reference phantom's centroid slope subtracted;
+%           (5) compare the free-intercept frequency fit with a through-origin
+%               fit when the backscatter level differs by 2 dB between gates.
 % Change  : alpha_s, gate length Lg, lines per estimate K, band, focus zF, snr_dB.
 % Expect  : ratio of measured to -4 x dalpha slope = 1.00; reference method
 %           0.70 dB/cm/MHz; without the reference the focusing factor biases
 %           the estimate to about 0.96; two-gate SLD std 0.067 dB/cm/MHz for
 %           K = 32, Lg = 4 mm, dz = 2 cm, B = 4 MHz (formula 0.069); regression
-%           over 31 gates (1.5-4.5 cm) std 0.030; raw centroid 1.13 (focusing
-%           bias), reference-subtracted centroid 0.75 (std 0.030, 6 % model bias).
+%           over 31 overlapping gates (centers 1.5-4.5 cm, data 1.3-4.7 cm) std 0.030;
+%           raw centroid 1.13 (focusing bias), reference-subtracted centroid 0.75
+%           (std 0.030, 6 % model bias); free intercept 0.70 +- 0.070 for both
+%           backscatter steps, through origin 0.700 +- 0.016 and 0.605 +- 0.016.
 clear; close all; rng(1);
 
 %% Parameters
@@ -69,7 +79,7 @@ fprintf('Simulated %d + %d A-lines of %d scatterers in %.1f s\n', Nlines, Nlines
 ng = round(2*Lg/c*fs);  T = ng/fs;  Np = 512;
 w  = 0.5 - 0.5*cos(2*pi*((0:ng-1)' + 0.5)/ng);
 fP = (0:Np/2)'*fs/Np;  kb = fP >= band(1) & fP <= band(2);  fb = fP(kb);  B = band(2) - band(1);
-zc = (1.5:0.1:4.5)';                                           % gate centres (cm)
+zc = (1.5:0.1:4.5)';                                           % gate centers (cm)
 gateS = @(RF, z, cols) mean(abs(fft(RF(round(2*z/c*fs) - ng/2 + (1:ng), cols).*repmat(w, 1, numel(cols)), Np)).^2, 2);
 Ss = zeros(Np, numel(zc));  Sr = Ss;
 for i = 1:numel(zc)
@@ -88,7 +98,7 @@ fprintf('\n1) d/dz ln(Ss/Sr) vs f: slope %.4f /cm/MHz; -4*dalpha = %.4f  -> rati
         fit1(2), -4*dA, fit1(2)/(-4*dA));
 fprintf('   (power spectra, two-way: factor 4 = 2 (round trip) x 2 (power); amplitude spectra give 2)\n');
 
-%% 2. Estimators on all 1024 lines
+%% 2. Estimators on all 4096 lines
 aRef = alpha_r - NP*fit1(2)/4;                                  % reference phantom method
 RSn  = log(Ss(kb, sel));  cfn = Zm \ RSn';
 fitn = [ones(numel(fb), 1) fb] \ cfn(2, :)';  aNoRef = -NP*fitn(2)/4;
@@ -118,11 +128,11 @@ for g = 1:ng_
   pcg = Zm \ Cg';  aC(g) = alpha_r - NP*(pcg(2) - pcr(2))/(4*sigp2);
 end
 psi1 = sum(1./(K:1e6).^2);                                      % trigamma psi1(K) without a toolbox
-gw   = 1.75;                                                    % Hann-gate correlation factor (white-noise Monte Carlo)
+gw   = 1.75;                                                    % Hann-gate correlation factor: 35/18 = 1.94 for B*T >> 1, 1.75-1.80 at B*T = 21
 sTh  = NP*sqrt(1.5*gw*psi1/(B^3*T))/dz;
 fprintf('\n3) %d groups of K = %d lines:\n', ng_, K);
 fprintf('   two-gate SLD : mean %.3f, std %.3f dB/cm/MHz;  formula sqrt(1.5 g_w psi1(K)/(B^3 T))/dz = %.3f\n', mean(aG), std(aG), sTh);
-fprintf('   regression over %d overlapping gates, 1.5-4.5 cm: mean %.3f, std %.3f dB/cm/MHz\n', sum(sel), mean(aR), std(aR));
+fprintf('   regression over %d overlapping gates, centers 1.5-4.5 cm: mean %.3f, std %.3f dB/cm/MHz\n', sum(sel), mean(aR), std(aR));
 fprintf('   centroid, reference slope subtracted: mean %.3f, std %.3f dB/cm/MHz\n', mean(aC), std(aC));
 
 %% 4. Centroid downshift on the same sample data (no reference)
@@ -132,6 +142,30 @@ aCenRef = alpha_r - NP*(pc(2) - pcr(2))/(4*sigp2);
 fprintf('\n4) centroid slope %.4f MHz/cm; alpha = -slope/(4 sigma_p^2) = %.3f dB/cm/MHz (true %.2f)\n', pc(2), aCen, alpha_s);
 fprintf('   expected slope without diffraction: -4 alpha sigma_p^2 = %.4f MHz/cm\n', -4*alpha_s/NP*sigp2);
 fprintf('   with the reference centroid slope subtracted: alpha = %.3f dB/cm/MHz\n', aCenRef);
+
+%% 5. Free intercept versus through origin (multiplicative speckle model)
+% Expected spectra with the attenuation difference, times the Hann periodogram of white noise
+% averaged over K lines (as in Demo 27.5); the distal gate has 2 dB more backscatter at every frequency.
+nR = 4000;  dz5 = 2;  stp = [0 2];  dA5 = (alpha_s - alpha_r)/NP;
+e5 = zeros(nR, 2, 2);                                          % ROI x (free, origin) x step
+Pg = @() mean(abs(fft(randn(ng, K).*repmat(w, 1, K), Np)).^2, 2)/sum(w.^2);
+Xf = [ones(numel(fb), 1) fb];
+for r = 1:nR
+  P1 = Pg();  P2 = Pg();
+  d0 = 4*dA5*fb*dz5 + log(P1(kb)) - log(P2(kb));
+  for q = 1:2
+    d = d0 - stp(q)*log(10)/10;
+    pf = Xf \ d;  e5(r, 1, q) = alpha_r + NP*pf(2)/(4*dz5);
+    e5(r, 2, q) = alpha_r + NP*(fb'*d/(fb'*fb))/(4*dz5);
+  end
+end
+fprintf('\n5) free intercept vs through origin, K = %d, two %.0f mm Hann gates %.0f cm apart, %g-%g MHz, %d ROIs\n', K, Lg*10, dz5, band, nR);
+for q = 1:2
+  fprintf('   backscatter step %d dB: free intercept %.3f +- %.3f; through origin %.3f +- %.3f dB/cm/MHz (true %.2f)\n', ...
+          stp(q), mean(e5(:, 1, q)), std(e5(:, 1, q)), mean(e5(:, 2, q)), std(e5(:, 2, q)), alpha_s);
+end
+fprintf('   variance ratio free/origin %.1f (white-noise formula 1 + 12 fbar^2/B^2 = %.1f)\n', ...
+        var(e5(:, 1, 1))/var(e5(:, 2, 1)), 1 + 12*mean(band)^2/B^2);
 
 %% Figures
 figure('Position', [100 100 1000 380]);

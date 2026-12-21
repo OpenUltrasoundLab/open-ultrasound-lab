@@ -1,4 +1,7 @@
 %% m19_element_directivity.m  --  element factor, acceptance angle, F#min, and array pattern = element x array factor
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (1) directivity of a strip element of width w: rigid baffle sinc(w sin(th)/lambda),
 %           soft baffle sinc(...)*cos(th). Find the -6 dB half-angle by bisection and the
 %           minimum useful F-number F#min = 1/(2 tan th6) for several widths and frequencies.

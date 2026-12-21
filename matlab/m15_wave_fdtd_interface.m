@@ -1,4 +1,7 @@
 %% m15_wave_fdtd_interface.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : 1D linear acoustic FDTD (staggered pressure / particle velocity, leapfrog)
 %           launched at an impedance step and through a quarter-wave layer.
 %           Measured reflected / transmitted ENERGY fractions are compared with
@@ -15,7 +18,7 @@
 clear; close all; rng(1);
 
 %% Parameters
-f0  = 3e6;          % centre frequency (Hz)
+f0  = 3e6;          % center frequency (Hz)
 FBW = 0.6;          % -6 dB fractional bandwidth of the Gaussian pulse
 PPW = 24;           % points per wavelength at f0 in the slowest medium
 sf  = FBW*f0/(2*sqrt(2*log(2)));   % spectral std (Hz)
@@ -39,7 +42,7 @@ for ic = 1:size(cases, 1)
   dx = cmin/f0/PPW; if dL > 0, dx = dL/ceil(dL/dx); end   % layer = whole number of cells
   dt = 0.95*dx/cmax;
   xI = (round(15e-3/dx) - 0.5)*dx;     % interface position (m), midway between p nodes
-  x0 = xI - 9e-3;                      % initial pulse centre
+  x0 = xI - 9e-3;                      % initial pulse center
   xA = xI - 4e-3; xB = xI + dL + 2e-3; % receivers in medium 1 and medium 2
   tEnd = (xA - x0 + 8e-3)/c1 + 3e-6;   % reflected pulse (and layer ring-down) past receiver A
   xEnd = xB + c2*tEnd + 2e-3;

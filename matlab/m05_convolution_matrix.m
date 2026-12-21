@@ -1,4 +1,7 @@
 %% m05_convolution_matrix.m  Module 05: convolution is a Toeplitz matrix, the DFT diagonalizes circulants
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : build the Toeplitz convolution matrix T of a Gaussian-modulated pulse h,
 %           verify T*x == conv(h,x); embed it in a circulant C, show that the DFT
 %           matrix diagonalizes C with fft(first column) on the diagonal, and show

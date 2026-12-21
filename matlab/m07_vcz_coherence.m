@@ -1,4 +1,7 @@
 %% m07_vcz_coherence.m  --  van Cittert-Zernike: channel covariance and coherence vs lag
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : narrowband channel data from diffuse scatterers in the focal plane of a
 %           64-element array (exact spherical geometry, focused transmit and receive).
 %           Estimate the sample spatial covariance, show it as an image, and compare the
@@ -24,7 +27,7 @@ rng(1);
 c0 = 1540;  f0 = 5e6;  lam = c0/f0;  k = 2*pi/lam;   % m/s, Hz, m, rad/m
 N  = 64;  pitch = 0.3e-3;  z = 30e-3;                 % elements, m, focal depth (m)
 xe = ((0:N-1) - (N-1)/2) * pitch;                     % element x positions (m), 1 x N
-Ntx = 64;                                             % active transmit elements (centred); try 32
+Ntx = 64;                                             % active transmit elements (centered); try 32
 tx  = abs(((0:N-1) - (N-1)/2)) < Ntx/2;               % transmit apodization (uniform), 1 x N
 xi = (-6e-3 : 20e-6 : 6e-3);                          % scatterer grid across the focal plane (m)
 Nxi = numel(xi);

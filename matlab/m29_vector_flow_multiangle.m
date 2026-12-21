@@ -1,4 +1,7 @@
 %% m29_vector_flow_multiangle.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : 2D velocity vectors from multi-angle plane-wave Doppler.
 %           Each transmit/receive angle pair (alpha_k, beta_k) measures the
 %           projection f_k = -(f0/c) [ (sin a + sin b) vx + (cos a + cos b) vz ]

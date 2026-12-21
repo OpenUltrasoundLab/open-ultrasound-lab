@@ -1,4 +1,7 @@
 %% m23_broadband_beams.m  --  pulsed beams: grating-lobe level ~ M/N, far sidelobes = edge waves
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : broadband (pulsed) beam patterns of a uniform linear array, synthesized in the
 %           frequency domain: for each direction u = sin(theta) the received pulse is
 %           s(t) = IFFT{ P(f) AF(f,u)^m }, m = 1 (one-way) or 2 (two-way, Tx = Rx), with a

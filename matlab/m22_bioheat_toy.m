@@ -1,4 +1,7 @@
 %% m22_bioheat_toy.m  -  Is TIS = 1 about 1 degC?  Pennes steady state, duty cycle and thermal dose
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (1) integrate the steady-state Pennes Green's function G(r) = exp(-r/L)/(4 pi k r) over
 %           the heat source q = mu_a I of a collimated Gaussian beam carrying W = W_deg = 210/f mW
 %           in tissue attenuating 0.3 dB/cm/MHz (all absorbed), and report the peak rise versus

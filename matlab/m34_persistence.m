@@ -1,4 +1,7 @@
 %% m34_persistence.m  --  frame persistence: time constant, noise reduction, motion lag, frame rate
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : First-order recursive (IIR) persistence  y_n = (1 - alpha) y_{n-1} + alpha x_n
 %           at frame period T_F. Time constant tau = -T_F / ln(1 - alpha); mean lag
 %           (1 - alpha)/alpha frames; for independent frames the noise variance falls by
@@ -40,7 +43,7 @@ end
 
 %% 3. moving point target: displayed profile with persistence
 wb = 1.0e-3;                                    % lateral beam -6 dB width (m)
-s = wb/(2*sqrt(2*log(2)));  xg = (-45:0.02:10)*1e-3;  v = 20e-3;   % 20 mm/s lateral motion
+s = wb/(2*sqrt(2*log(2)));  xg = (-45:0.002:10)*1e-3;  v = 20e-3;   % 20 mm/s lateral motion
 fprintf('\n target 20 mm/s, beam 1.0 mm: frame rate, alpha -> displayed peak, lag (mm), width (mm)\n');
 for cfg = [20 0.5; 20 0.2; 100 0.5; 100 1 - exp(-1/(100*0.1))]'
     fr = cfg(1);  a = cfg(2);  T = 1/fr;  n = round(2/T);  y = zeros(size(xg));

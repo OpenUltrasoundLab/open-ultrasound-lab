@@ -1,4 +1,7 @@
 %% m07_covariance_basics.m  --  covariance ellipse, principal axes, regression lines, Fisher z
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : draw a 2D Gaussian with a chosen covariance Sigma, estimate the sample
 %           covariance, read it as an ellipse (eigenvectors = principal axes), compare
 %           the three lines through the cloud, then Monte-Carlo the sampling
@@ -35,7 +38,7 @@ theta = atan2(U(2,1), U(1,1)) * 180 / pi;   % major-axis angle from x axis (deg)
 fprintf('eigenvalues  = %.3f, %.3f   major axis angle = %.1f deg\n', lam(1), lam(2), theta);
 
 %% 4. The three lines through the cloud
-slope_yx  = Sigma(1,2) / Sigma(1,1);        % E[y|x]: minimises vertical errors
+slope_yx  = Sigma(1,2) / Sigma(1,1);        % E[y|x]: minimizes vertical errors
 slope_pca = U(2,1) / U(1,1);                % principal axis: perpendicular errors (TLS)
 slope_xy  = Sigma(2,2) / Sigma(1,2);        % E[x|y] drawn in the x-y plane
 fprintf('slopes: y-on-x %.3f   principal %.3f   x-on-y %.3f\n', slope_yx, slope_pca, slope_xy);

@@ -1,8 +1,11 @@
 %% m17_stack_dimensions.m  --  typical array acoustic stack at 3.5 and 7 MHz
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : compute the dimensions drawn in Figures 17.C-17.E: active-layer
 %           thickness (lambda/2 plate), Desilets two-layer impedances and
 %           lambda/4 thicknesses, pitch, kerf, element w/t (sub-dicing check),
-%           cylindrical lens radius / sag / centre thickness and loss, and the
+%           cylindrical lens radius / sag / center thickness and loss, and the
 %           elevation slice thickness and near-field length.
 % Model   : rules of thumb only (no wave solver). PZT-5H-like plate
 %           (7500 kg/m^3, 4560 m/s), layers c = 2500 m/s, tissue 1540 m/s,
@@ -40,7 +43,7 @@ for q = 1:numel(f0s)
   fprintf('plate t = %.3f mm (Zp %.1f MRayl); ML1 %.2f MRayl, ML2 %.2f MRayl, each %.0f um\n', t, Zp, Z1, Z2, 1e3*d);
   fprintf('pitch %.3f mm, kerf %.0f um, width %.3f mm, w/t = %.2f', pitch, 1e3*kerf(q), w, w/t);
   if w/t > 0.6, fprintf(' -> sub-dice: halves at w/t = %.2f\n', (w - kerf(q))/2/t); else, fprintf(' (ok)\n'); end
-  fprintf('lens R = %.1f mm, sag %.3f mm, centre %.3f mm, two-way centre loss %.1f dB\n', R, sag, Tc, 2*alpha*Tc);
+  fprintf('lens R = %.1f mm, sag %.3f mm, center %.3f mm, two-way center loss %.1f dB\n', R, sag, Tc, 2*alpha*Tc);
   fprintf('elevation F %.0f mm (F# %.2f): slice %.2f mm, near field H^2/(4 lambda) = %.1f mm\n', Fs(q), Fs(q)/Hs(q), slice, nf);
   % stack to scale (azimuth section, 3 elements)
   subplot(1, 2, q); hold on;

@@ -1,4 +1,7 @@
 %% m33_sos_map_correction.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Correction from a sound-speed map (the Module 32 route): delays computed
 % through the map versus one measured law, and the price of straight rays,
 % a blurred map and a biased layer speed.

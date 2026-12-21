@@ -1,9 +1,12 @@
 %% m21_spatial_impulse_response.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Spatial impulse response (SIR) of a baffled rectangular element, exact and Field II-style.
 % Everything here is computed by this script; Field II itself is not called (the subdivision
 %   only reimplements its far-field sub-element idea).
 %   h(r,t) = (c/2pi) * Theta(t), Theta = angle of the circle of radius sqrt((ct)^2 - z^2)
-%   (centred on the projection of r) that lies inside the aperture.  p = rho * dv/dt * h.
+%   (centered on the projection of r) that lies inside the aperture.  p = rho * dv/dt * h.
 % What it shows
 %   1) exact SIR on axis, inside the edge and beyond the edge; check against the closed form
 %   2) integral of h equals the surface integral of 1/(2 pi R)

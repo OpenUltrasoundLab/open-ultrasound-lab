@@ -1,4 +1,7 @@
 %% m31_saturation_frc.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : two ways to ask "is my ULM image finished, and how sharp is it?"
 %   Part 1 - saturation. Time to fill a vessel of diameter d with pixels of
 %           size l (Hingot et al., Sci. Rep. 2019, Eq. 4 and 6):
@@ -33,7 +36,7 @@
 rng(1);
 
 %% Part 1: saturation times
-C = 200;            % bubbles per microlitre (2e5 per mL)
+C = 200;            % bubbles per microliter (2e5 per mL)
 kv = 0.2;           % mm/s per um of diameter
 eta = 1;            % fraction of passing bubbles that end up in kept tracks
 dList = [5 10 20 50 100];  lList = [5 10 20];

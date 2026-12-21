@@ -1,4 +1,7 @@
 %% m17_quarter_wave_tolerance.m  --  one quarter-wave layer: bandwidth, tolerance, loss, bondline
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : semi-infinite piezo (Zp) radiating into tissue (ZL) through one
 %           layer. Checks Z1 = sqrt(Zp ZL), the -3 dB transmission band against
 %           the closed-form quarter-wave-transformer formula, and what thickness
@@ -6,7 +9,7 @@
 % Change  : Zp (a 1-3 composite is 10-25 MRayl), ZL, bond thickness, alpha.
 % Expect  : T(no layer) = 0.161 (-7.9 dB); -3 dB band 0.711-1.289 f0 = 57.7 %
 %           (formula 57.7 %); +-10 % thickness error: T(f0) = 0.887, band
-%           centre moves by -+10 %; alpha = 0.5 dB/mm/MHz absorbs 0.73 dB one
+%           center moves by -+10 %; alpha = 0.5 dB/mm/MHz absorbs 0.73 dB one
 %           way at ANY f0 (alpha ~ f, d ~ 1/f); 5 um bond (3 MRayl): -0.5 dB at
 %           5 MHz, -4.7 dB at 20 MHz. Runtime ~ 1 s.
 clear; close all; rng(1);

@@ -1,4 +1,7 @@
 %% m18_material_comparison.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Transducer materials side by side: bulk (d33, kt, eps, Z, temperature limit)
 % and thin films (e31,f and the PMUT figure of merit e31,f^2 / (eps0 eps33)).
 %
@@ -6,12 +9,13 @@
 %   PVDF on receive voltage (g33) and water match, and ScAlN/PZT films on FOM.
 % What to change: add your own supplier values to the tables.
 % Sources (see the Module 18 table): PZT-5H: Ma et al. IEEE TUFFC 2015 Table I
-%   (d33 593, kt 0.51, epsS 1470, Z 36.0) and APC/Piezo Systems PSI-5H4E (k33 0.75,
-%   epsT 3800, Tc 230 C); PMN-PT and PIN-PMN-PT: TRS Technologies X2B/X4B datasheet
-%   ranges; composites: Smith-Auld model (m18_composite_effective_properties.m);
-%   KNN: Saito et al. Nature 2004; PVDF: Measurement Specialties data (d33 -33,
-%   g33 -330e-3, kt 0.14) and Precision Acoustics (rho 1780, c 2250, eps 8-10);
-%   films: Roy, Lee & Lee, Microsyst. Nanoeng. 2023, Table I.
+%   (d33 593, kt 0.51, epsS 1470, Z 36.0) and one supplier's datasheet for a 5H-type
+%   ceramic (d33 650, k33 0.75, epsT 3800, Tc 230 C); PMN-PT and PIN-PMN-PT: one
+%   manufacturer's datasheet ranges (peer-reviewed single-sample values are in
+%   Module 16 section 16.3 and differ); composites: Smith-Auld model
+%   (m18_composite_effective_properties.m); KNN: Saito et al. Nature 2004; PVDF: two
+%   manufacturers' data sheets (d33 -33, g33 -330e-3, kt 0.14; rho 1780, c 2250,
+%   eps 8-10); films: Roy, Lee & Lee, Microsyst. Nanoeng. 2023, Table I.
 % Expected output: g33 (1e-3 V m/N) PZT-5H 18.5, PMN-PT 36.7, PIN-PMN-PT 37.3,
 %   PVDF 356 (datasheet 330); film FOM (GPa) AlN 11.9, Sc0.15AlN 24.1,
 %   sol-gel PZT 5.6-54.2, epitaxial PZT 74-111, KNN film 18-53.
@@ -25,7 +29,7 @@ d33  = [593 650; 1500 2400; 1200 2100; NaN NaN; NaN NaN; 300 416; 30 33];       
 kt   = [0.51 0.51; 0.55 0.59; 0.52 0.58; 0.67 0.69; 0.81 0.83; NaN NaN; 0.14 0.14];
 epsT = [3800 3800; 5000 7000; 4000 6000; NaN NaN; NaN NaN; NaN NaN; 8 12];
 Z    = [36.0 36.0; 36.4 39.2; 35.2 37.8; 11.0 21.9; 11.3 22.8; NaN NaN; 4.0 4.0];  % MRayl
-Tmax = [230 230; 86 100; 105 130; NaN NaN; NaN NaN; NaN NaN; 70 80];             % C: Tc (PZT), Trt (crystals), max use (PVDF)
+Tmax = [230 230; 86 100; 115 135; NaN NaN; NaN NaN; NaN NaN; 70 80];             % C: Tc (PZT), Trt (crystals), max use (PVDF)
 mid = @(x) mean(x, 2);
 fprintf('%-18s %10s %6s %8s %8s %8s %12s\n', 'material', 'd33 pC/N', 'kt', 'epsT', 'Z MRayl', 'Tmax C', 'g33 mVm/N');
 g33 = mid(d33)*1e-12./(mid(epsT)*e0)*1e3;

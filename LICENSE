@@ -3,8 +3,8 @@ MIT License
 Copyright (c) 2026 M. Nguyen
 
 This license covers the educational code in this repository: the MATLAB/Octave
-scripts (matlab/), the interactive demo code inside the module pages (m1.html ...
-m33.html) and the research code under tools/m25-admire-tuning/. Text and figures
+scripts (matlab/), the Python scripts (python/), the interactive demo code inside the
+module pages (m1.html ... m45.html) and the research code under tools/m25-admire-tuning/. Text and figures
 are licensed under CC BY 4.0 (see LICENSE-CONTENT). The site design and build
 tools are not covered by this license (see LICENSE-SITE). Files under vendor/
 keep their own licenses.

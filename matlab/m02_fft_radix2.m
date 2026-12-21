@@ -1,4 +1,7 @@
 %% m02_fft_radix2.m  -- Module 02: radix-2 FFT, recursive and iterative, checked against fft
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : implement X[k] = E[k] + W^k O[k], X[k+N/2] = E[k] - W^k O[k] two ways:
 %           (a) recursive, written with anonymous functions only (no local functions), and
 %           (b) iterative in place: bit-reversal permutation, then log2(N) butterfly stages.
@@ -25,7 +28,8 @@ E = fft([1; 3]); O = fft([2; 4]);
 fprintf('--- N = 4 by hand ---\n');
 fprintf('E = DFT[1 3] = [%g %g], O = DFT[2 4] = [%g %g], W4^1 = -j\n', E, O);
 X4 = fft_rec(x4);
-fprintf('recursive FFT: X = [%s]\n', num2str(X4.', '%6.2f'));
+re4 = real(X4); im4 = imag(X4); re4(abs(re4) < 1e-12) = 0; im4(abs(im4) < 1e-12) = 0;   % clean rounding noise and negative zeros
+fprintf('recursive FFT: X = [%s]\n', strtrim(sprintf('%g%+gj  ', [re4 im4].')));   % complex numbers printed with j, as in the course
 
 %% 2. Iterative in-place radix-2 FFT
 bitrev = @(N) bin2dec(fliplr(dec2bin(0:N-1, round(log2(N))))) + 1;   % 1-based bit-reversed index
@@ -63,8 +67,9 @@ for i = 1:nN
     tic; for r = 1:20, Xf = fft(x); end; t_fft(i) = toc/20; %#ok<NASGU>
     err_rec(i) = max(abs(Xr - Xref))/max(abs(Xref));
     err_it(i)  = max(abs(X  - Xref))/max(abs(Xref));
-    fprintf('%6d   %12.1e   %12.1e   %9.2f  %9.2f  %10.2f  %9.3f\n', N, err_rec(i), err_it(i), ...
-            1e3*t_dft(i), 1e3*t_rec(i), 1e3*t_it(i), 1e3*t_fft(i));
+    if isnan(t_dft(i)), sd = sprintf('%9s', 'skipped'); else, sd = sprintf('%9.2f', 1e3*t_dft(i)); end   % direct DFT skipped above N = 2048
+    fprintf('%6d   %12.1e   %12.1e   %s  %9.2f  %10.2f  %9.3f\n', N, err_rec(i), err_it(i), ...
+            sd, 1e3*t_rec(i), 1e3*t_it(i), 1e3*t_fft(i));
 end
 
 %% 4. Operation counts

@@ -1,4 +1,7 @@
 %% m36_tolerance_limit.m  Statistical maximum of acoustic output: one-sided normal tolerance limit
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : FDA's ultrasound guidance (Feb 2023, section 5.2.4.1) recommends reporting a
 %           statistical maximum from the one-sided tolerance limit for normal distributions,
 %           with confidence g and population proportion P of 0.9 unless justified:

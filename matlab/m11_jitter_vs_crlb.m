@@ -1,4 +1,7 @@
 %% m11_jitter_vs_crlb.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Monte Carlo jitter of two delay estimators versus SNR, compared
 %           with the Cramer-Rao bound (Carter coherence integral for this
 %           spectrum) and the Walker-Trahey closed form; outlier fraction
@@ -17,7 +20,7 @@
 rng(1);
 
 %% Parameters
-f0 = 5e6;  fs = 40e6;  B6 = 0.6;      % centre frequency, sampling rate (Hz), -6 dB fractional BW
+f0 = 5e6;  fs = 40e6;  B6 = 0.6;      % center frequency, sampling rate (Hz), -6 dB fractional BW
 N  = 512;  n0 = 200;   W = 80;        % record, kernel start (1-based), kernel length (samples)
 K  = 24;                               % search range +-K lags
 rho = 1;                               % speckle correlation between the records

@@ -1,4 +1,7 @@
 %% m27_periodogram_welch.m  -  periodogram bias/variance, chi-square statistics, Welch averaging
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : speckle-like RF (white Gaussian scatterers convolved with a 5 MHz,
 %           60 % bandwidth Gaussian pulse, fs = 40 MHz) has a known power
 %           spectral density S(f). Show that

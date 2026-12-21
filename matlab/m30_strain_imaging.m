@@ -1,4 +1,7 @@
 %% m30_strain_imaging.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : 1D quasi-static strain imaging. Pre- and post-compression RF
 %           lines are synthesized from 2000 point scatterers (5 MHz Gaussian
 %           pulse, 60 % bandwidth, fs = 40 MHz). A stiff layer (18-24 mm,

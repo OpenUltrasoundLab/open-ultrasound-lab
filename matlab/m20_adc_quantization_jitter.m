@@ -1,4 +1,7 @@
 %% m20_adc_quantization_jitter.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % ADC quantization SNR, aperture-jitter SNR, ENOB and processing gain (Module 20.5).
 %   A coherently sampled sine (integer, odd number of cycles in the record)
 %   is quantized to N bits and/or sampled with Gaussian clock jitter sigma_t.
@@ -60,7 +63,7 @@ fprintf('\n12 bit, 40 MS/s: SNR over 0-20 MHz %.2f dB; in 3-7 MHz %.2f dB; gain 
 fprintf('LSB (2 Vpp): 12 bit %.1f uV, 14 bit %.1f uV\n', 2/2^12*1e6, 2/2^14*1e6);
 
 %% Figures
-figure('Name','m23 ADC spectra', 'Position', [50 50 760 720]);
+figure('Name','m20 ADC spectra', 'Position', [50 50 760 720]);
 set(gcf, 'PaperPositionMode', 'manual', 'PaperUnits', 'inches', 'PaperPosition', [0 0 8 7.5]);
 x = quant(A*sin(2*pi*fin*(n/fs + 1e-12*randn(1,Ns)) + ph0), 12);
 P = abs(fft(x)).^2*4/Ns^2; fa = (0:Ns/2-1)*fs/Ns/1e6;
@@ -71,6 +74,6 @@ ff = linspace(0.5e6, 30e6, 200);
 plot(ff/1e6, -20*log10(2*pi*ff*1e-12), ff/1e6, -20*log10(2*pi*ff*5e-12), ff/1e6, 74 + 0*ff, '--', ff/1e6, 86.04 + 0*ff, '--', fin/1e6, mj(2), 'o', fin/1e6, mj(4), 's');
 grid on; ylim([50 110]); xlabel('input frequency (MHz)'); ylabel('SNR (dB)');
 legend('1 ps', '5 ps', '12 bit', '14 bit', 'measured 1 ps', 'measured 5 ps', 'Location', 'southwest'); title('jitter-limited SNR');
-figure('Name','m23 quantization SNR');
+figure('Name','m20 quantization SNR');
 plot(bits, mq, 'o', 6:16, 6.02*(6:16) + 1.76, '-'); grid on;
 xlabel('bits N'); ylabel('SNR (dB)'); legend('measured', '6.02N + 1.76', 'Location', 'northwest'); title('quantization SNR vs bits');

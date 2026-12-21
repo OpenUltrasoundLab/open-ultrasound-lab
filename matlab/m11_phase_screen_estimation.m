@@ -1,4 +1,7 @@
 %% m11_phase_screen_estimation.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : near-field phase-screen (time-delay) estimation from diffuse
 %           speckle on a 64-element aperture. Each element sees partially
 %           correlated speckle (adjacent correlation rho) delayed by a smooth
@@ -23,7 +26,7 @@
 rng(1);
 
 %% Parameters
-f0 = 5e6;  fs = 40e6;  B6 = 0.6;   % centre frequency, sampling (Hz), -6 dB fractional BW
+f0 = 5e6;  fs = 40e6;  B6 = 0.6;   % center frequency, sampling (Hz), -6 dB fractional BW
 Nel = 64;                          % elements (pitch 0.3 mm)
 N  = 1024;  n0 = 400;  W = 80;     % record, kernel start (1-based), kernel 2 us
 K  = 24;                           % search +-K lags (+-600 ns)

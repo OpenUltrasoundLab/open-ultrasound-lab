@@ -1,4 +1,7 @@
 %% m18_composite_effective_properties.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % 1-3 piezocomposites: Smith-Auld effective thickness-mode properties for
 % PZT-5H pillars and PMN-28PT single-crystal pillars in the same soft epoxy.
 %

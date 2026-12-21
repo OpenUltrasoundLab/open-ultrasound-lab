@@ -1,4 +1,7 @@
 %% m30_arfi_displacement.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : ARFI displacement from a radiation-force push. Axisymmetric (r,z)
 %           finite-difference solution of the scalar Kelvin-Voigt shear-wave
 %           equation rho*u_tt = mu*lap(u) + eta*lap(u_t) + F, Gaussian force
@@ -60,6 +63,6 @@ for ic = 1:numel(csList)
   fprintf('  TTP (200 us push) at r = 2 and 4 mm: %.2f and %.2f ms -> speed %.2f m/s\n', tp(2)*1e3, tp(3)*1e3, 2e-3/(tp(3) - tp(2)));
   if ic == 1, figure(1); plot(tt*1e3, F*Y'*1e6); xlabel('time (ms)'); ylabel('u (\mum)'); legend('r = 0', 'r = 2 mm', 'r = 4 mm'); title('200 \mus push, c_s = 1.5 m/s'); end
 end
-fprintf('\nHeating per 200 us push (no conduction): %.1f mK\n', 2*alpha*I*1e4*200e-6/3.7e6*1e3);
+fprintf('\nHeating per 200 us push (no conduction): %.1f mK\n', 2*alpha*I*1e4*200e-6/3.78e6*1e3);
 ap = a/8.686; zf = 4;                        % Np/cm/MHz, cm
 fprintf('Optimum push frequency at %d cm: %.2f MHz (fixed source), %.2f MHz (focal gain f^2)\n', zf, 1/(2*ap*zf), 3/(2*ap*zf));

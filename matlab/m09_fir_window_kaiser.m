@@ -1,4 +1,7 @@
 %% m09_fir_window_kaiser.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Module 09 - FIR design without a toolbox: Kaiser window formulas vs equiripple.
 %  1) Kaiser: beta(A) and M = (A - 8)/(2.285 dw) for an RF anti-alias low-pass
 %     (fs = 40 MHz, pass <= 8 MHz, stop >= 9 MHz, A = 60 dB); measure what it achieves

@@ -1,4 +1,7 @@
 %% m30_lamb_a0.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : A0 (flexural) Lamb mode of an incompressible elastic plate in
 %           vacuum, from the Rayleigh-Lamb antisymmetric equation with
 %           c_L -> infinity:

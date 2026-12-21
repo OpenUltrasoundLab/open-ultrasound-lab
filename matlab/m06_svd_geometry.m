@@ -1,4 +1,7 @@
 %% m06_svd_geometry.m  --  Module 06: SVD geometry, eig vs svd, power iteration, DORT
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (1) the unit circle maps to an ellipse with semi-axes sigma_i*u_i;
 %           (2) eigenvalues and singular values agree only for normal matrices;
 %           (3) power iteration converges as |lambda2/lambda1|^k;
@@ -27,7 +30,7 @@ for i = 1:2
     plot([0 S(i,i)*U(1,i)], [0 S(i,i)*U(2,i)], 'r', 'LineWidth', 2);
 end
 axis equal; axis([-1.8 1.8 -1.8 1.8]); grid on; xlabel('x_1'); ylabel('x_2');
-title('unit circle (grey) -> A x (blue); v_i (dashed) -> \sigma_i u_i (red)');
+title('unit circle (gray) -> A x (blue); v_i (dashed) -> \sigma_i u_i (red)');
 
 %% 2. Eigenvalues versus singular values
 names = {'symmetric', 'non-symmetric', 'shear', 'rotation 35 deg x 1.1'};

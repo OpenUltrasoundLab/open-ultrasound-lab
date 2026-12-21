@@ -1,4 +1,7 @@
 %% m08_iq_demodulation.m  -  IQ demodulation: mix, low-pass, decimate
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : build the IQ chain by hand: complex mixing with exp(-j2*pi*fd*t),
 %           a windowed-sinc FIR low-pass you design yourself (Hamming window
 %           written out, no toolbox), and decimation by M. Shows the spectrum

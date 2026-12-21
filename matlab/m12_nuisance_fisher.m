@@ -1,23 +1,26 @@
 %% m12_nuisance_fisher.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : what unknown (nuisance) parameters cost, from the Fisher matrix.
 %   The bound on parameter 1 with nuisances is [inv(I)](1,1) >= 1/I(1,1).
 %   We print the std inflation  sqrt([inv(I)](1,1) * I(1,1))  (1 = free).
 %   Noise: circular complex Gaussian, E|w|^2 = 1 per sample, so
 %   I = 2 Re(J' * J) with J the Jacobian of the noise-free signal.
 %   Part 1: one bubble, Gaussian PSF (FWHM = 1): unknown complex amplitude,
-%           width, complex background; centred vs near the window edge.
+%           width, complex background; centered vs near the window edge.
 %   Part 2: a second bubble at separation d (FWHM units), relative phase psi,
 %           its position and amplitude unknown. Inflation vs d.
-%   Part 3: axial localisation of a carrier-modulated echo: known vs unknown
+%   Part 3: axial localization of a carrier-modulated echo: known vs unknown
 %           phase. With unknown phase the carrier term cancels exactly.
 %   Part 4: sound speed from receive delays of one point target
 %           (0 deg plane-wave transmit, 128 elements, pitch 0.3 mm,
 %           1 ns independent delay jitter per element).
 % Change  : window half-width, offsets, phases, the array, sigma_tau.
-% Expect  : Part 1: 1.000 for a centred bubble with every nuisance unknown;
+% Expect  : Part 1: 1.000 for a centered bubble with every nuisance unknown;
 %           ~4.2 when the bubble sits at the edge of a +-1.5 FWHM window.
 %           Part 2: in phase 3.96 / 1.39 / 1.00 at d = 0.5 / 1 / 2 FWHM,
-%           quadrature 1.81 / 1.11 / 1.00; same values for a weaker neighbour.
+%           quadrature 1.81 / 1.11 / 1.00; same values for a weaker neighbor.
 %           Part 3: unknown-phase Fisher = envelope-only Fisher (ratio 1.000).
 %           Part 4 at z = 30 mm: sigma_c = 0.0034 (z known), 0.065 (z
 %           unknown), 2.83 m/s (z and t0 unknown).
@@ -30,7 +33,7 @@ infl = @(J) sqrt(inv11(2*real(J'*J)) * 2*real(J(:,1)'*J(:,1)));
 
 %% Part 1: single bubble
 fprintf('Part 1: one bubble, std inflation of x1 (1.000 = nuisance is free)\n');
-cases = {'centred, window +-3 FWHM', 3, 0; 'offset 1.0, window +-1.5', 1.5, 1.0; 'offset 1.5, window +-1.5 (edge)', 1.5, 1.5};
+cases = {'centered, window +-3 FWHM', 3, 0; 'offset 1.0, window +-1.5', 1.5, 1.0; 'offset 1.5, window +-1.5 (edge)', 1.5, 1.5};
 for k = 1:size(cases, 1)
     win = cases{k, 2}; off = cases{k, 3};
     x = (-round(win/pix):round(win/pix))'*pix; g = gfun(x, off);
@@ -41,7 +44,7 @@ for k = 1:size(cases, 1)
     fprintf('  %-34s amp: %.3f   amp+width: %.3f   amp+width+bg: %.3f\n', cases{k, 1}, infl(J1), infl(J2), infl(J3));
 end
 
-%% Part 2: a neighbour bubble
+%% Part 2: a neighbor bubble
 dList = [0.25 0.5 0.75 1 1.5 2 3];
 psiList = [0 90 180]; relList = [1 0.3];
 x = (-4/pix:4/pix)'*pix; ratio2 = zeros(numel(psiList), numel(dList));
@@ -109,7 +112,7 @@ figure('Position', [80 80 950 360]);
 subplot(1, 2, 1);
 semilogy(dList, ratio2(1, :), 'b-o', dList, ratio2(2, :), 'r-s'); hold on; semilogy(dList, ones(size(dList)), 'k:');
 xlabel('separation d (FWHM)'); ylabel('std inflation of x_1'); grid on;
-title('Neighbour bubble, position and amplitude unknown'); legend('in phase', 'quadrature');
+title('Neighbor bubble, position and amplitude unknown'); legend('in phase', 'quadrature');
 subplot(1, 2, 2);
 semilogy(zList*1e3, sigc(:, 1), 'k-o', zList*1e3, sigc(:, 2), 'b-s', zList*1e3, sigc(:, 3), 'm-^', zList*1e3, sigc(:, 4), 'r-d');
 xlabel('depth z (mm)'); ylabel('\sigma_c (m/s)'); grid on;

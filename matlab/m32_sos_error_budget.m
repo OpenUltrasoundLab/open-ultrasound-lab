@@ -1,4 +1,7 @@
 %% m32_sos_error_budget.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Error budget of a global sound-speed estimate from wavefront curvature:
 % how per-element delay jitter becomes m/s (Fisher information / CRLB).
 % Purpose : A point (or a coherent speckle patch) at depth z returns echoes

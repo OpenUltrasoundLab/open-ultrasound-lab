@@ -1,4 +1,7 @@
 %% m17_fdtd_plate_modes.m  --  2D elastic FDTD of a free piezo-like bar: lateral modes vs w/t
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : show why 1D (KLM) models fail for array elements. A bar of width w
 %           and thickness t (plane strain: the element is long in elevation) is
 %           driven by a uniform thickness-direction eigenstress, like the field
@@ -6,7 +9,7 @@
 %           shows the thickness mode, the width modes, and their coupling.
 % Method  : velocity-stress staggered grid (Virieux 1986), isotropic solid,
 %           nu = 0.32 (ceramic-like), free surfaces by the vacuum formulation,
-%           16 cells per thickness, Courant number 0.5. Normalised units:
+%           16 cells per thickness, Courant number 0.5. Normalized units:
 %           t = 1, cL = 1, rho = 1, so f t / cL = 0.5 is the plate thickness
 %           mode (5 MHz for a 0.456 mm plate with cL = 4560 m/s).
 % Change  : wt list, nu, ppt (cells per thickness), Tend.
@@ -64,7 +67,7 @@ fprintf('total FDTD time %.1f s for %d bars\n', toc, numel(wts));
 figure('Position', [60 60 1000 400]);
 subplot(1,2,1); sel = find(ismember(round(wts*10), [2 6 10 15 30]));
 for k = 1:numel(sel), plot(fr, specs(sel(k),:) - 1.1*(k-1), 'LineWidth', 1.3); hold on; end
-grid on; xlabel('f t / c_L  (0.5 = 5 MHz for t = 0.456 mm)'); ylabel('normalised |v_z| (offset)');
+grid on; xlabel('f t / c_L  (0.5 = 5 MHz for t = 0.456 mm)'); ylabel('normalized |v_z| (offset)');
 legend(arrayfun(@(v) sprintf('w/t = %.1f', v), wts(sel), 'UniformOutput', false), 'Location', 'east');
 title('Mean face velocity spectrum');
 subplot(1,2,2); scatter(chart(:,1), chart(:,2), 8 + 40*chart(:,3), chart(:,3), 'filled'); hold on;

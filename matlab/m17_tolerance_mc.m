@@ -1,7 +1,10 @@
 %% m17_tolerance_mc.m  --  Monte Carlo tolerance study of a two-layer matched stack
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : build N virtual transducers with random layer thickness, layer
 %           impedance, bond-line thickness, plate thickness and kerf (element
-%           area) and read the spread of centre frequency, -6 dB fractional
+%           area) and read the spread of center frequency, -6 dB fractional
 %           bandwidth and two-way insertion loss from the KLM + ABCD chain
 %           of m17_matching_layers.m (Section 17.10, Demo 17.8).
 % Model   : PZT-5H-like plate (lambda/2 at 5 MHz), reference port 20 mm^2
@@ -73,6 +76,6 @@ for k = 1:5, fprintf('+1 sigma %-16s: dfc %+6.1f kHz, dIL %+5.2f dB\n', names{k}
 
 %% Figure
 figure('Position', [100 100 900 320]);
-subplot(1,3,1); hist(B(:,1), 20); hold on; plot([D(1) D(1)], ylim, 'k--'); xlabel('centre frequency (MHz)'); ylabel('builds'); title('f_c');
+subplot(1,3,1); hist(B(:,1), 20); hold on; plot([D(1) D(1)], ylim, 'k--'); xlabel('center frequency (MHz)'); ylabel('builds'); title('f_c');
 subplot(1,3,2); hist(B(:,2), 20); hold on; plot([D(2) D(2)], ylim, 'k--'); xlabel('-6 dB FBW (%)'); title('bandwidth');
 subplot(1,3,3); barh(1000*(TT(:,1) - M(1))); set(gca, 'YTickLabel', names); xlabel('f_c shift per +1\sigma (kHz)'); title('tornado');

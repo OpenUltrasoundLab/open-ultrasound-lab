@@ -1,4 +1,7 @@
 %% m09_wall_filters_ensemble.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Module 09 - Doppler wall (clutter) filters on a short slow-time ensemble, judged as
 % matrices y = A x. Power response |H(f)|^2 = ||A e_f||^2 / N_out (Bjaerum et al. 2002).
 %  FIR  : order K windowed-sinc high-pass (Hamming), N - K valid outputs

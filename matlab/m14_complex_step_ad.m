@@ -1,4 +1,7 @@
 %% m14_complex_step_ad.m  --  finite differences, complex step, dual numbers, reverse mode, Wirtinger
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : 1) relative error of forward/central differences and of the complex-step
 %              derivative Im f(x + i h)/h versus h, for f(x) = e^x / sqrt(sin^3 x + cos^3 x)
 %              at x0 = 1.5 (a standard test function in the complex-step literature);

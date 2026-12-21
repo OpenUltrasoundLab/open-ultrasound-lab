@@ -1,4 +1,7 @@
 %% m22_ti_estimates.m  -  MI, derated intensities and TIS / TIB / TIC for a defined mode
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : the Gaussian-beam output model of Demo 22.4. A separable Gaussian source (1/e amplitude
 %           half-width 0.4 x aperture in each axis) focused in azimuth (Fx) and elevation (Fy)
 %           radiates a Gaussian-envelope pulse in water. From it: p_r.3(z), PII.3(z), I_ta.3(z),

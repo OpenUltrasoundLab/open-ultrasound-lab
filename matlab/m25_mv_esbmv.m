@@ -1,4 +1,7 @@
 %% m25_mv_esbmv.m  -  minimum variance (Capon) and eigenspace-based MV for ultrasound
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (A) narrowband focal-plane analysis: MV vs DAS beam pattern with an
 %           interferer, signal cancellation of a coherent echo versus subarray length L,
 %           and the lone-point width law 0.914/sqrt(N*SNR); (B) broadband plane-wave
@@ -6,7 +9,7 @@
 %           temporal averaging K = 0, 2) and ESBMV, with FWHM, pair dip, CR, gCNR,
 %           speckle SNR and run time.
 % Change  : dx_int, INR_dB (part A); L, Kt, Delta, delta, noise_dB (part B).
-% Expect  : coherent echo cancelled (about -66 dB) at L = N, recovered (-0.3 dB) at
+% Expect  : coherent echo canceled (about -66 dB) at L = N, recovered (-0.3 dB) at
 %           L = 48; MV point FWHM ~0.03 mm vs 0.48 mm DAS; K = 0 ruins speckle SNR.
 % Base MATLAB only; runs in MATLAB R2019b+ and GNU Octave 8. Runtime ~10 s.
 clear; close all; rng(2);

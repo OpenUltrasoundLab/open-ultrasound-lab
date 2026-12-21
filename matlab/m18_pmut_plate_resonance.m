@@ -1,4 +1,7 @@
 %% m18_pmut_plate_resonance.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % PMUT: clamped circular plate resonance, bilayer (piezo film on passive layer),
 % water loading (Lamb added mass) and the optimum inner-electrode radius.
 %
@@ -42,7 +45,7 @@ end
 % Film data: e31,f and eps_r from Wang et al. (Hilton Head 2016) / Roy et al. (2023);
 % E as listed by Wang et al.; densities are typical bulk values.
 films = {'AlN', 390e9, 0.24, 3260, -1.05, 10.5;  'ScAlN', 200e9, 0.24, 3300, -1.6, 12; ...
-         'PZT film', 65e9, 0.30, 7600, -14.0, 1200};
+         'PZT film', 65e9, 0.30, 7600, -12.0, 1200};
 Es = 169e9; nus = 0.22; rhos = 2330;    % silicon passive layer
 rhow = 1000;
 hs = 2e-6; hp = 1e-6; a = 50e-6;
@@ -59,7 +62,7 @@ for k = 1:size(films,1)
   fv = L1^2/(2*pi*a^2)*sqrt(Db/mh);
   bL = 0.67*rhow*a/mh; fw = fv/sqrt(1 + bL);
   zp = z2 - zn;                                   % moment arm of the film
-  wcV = 0.375*abs(e31)*zp*a^2*0.25/Db;            % centre deflection per volt at beta^2 = 1/2 (one-term Ritz)
+  wcV = 0.375*abs(e31)*zp*a^2*0.25/Db;            % center deflection per volt at beta^2 = 1/2 (one-term Ritz)
   fprintf('%-9s %8.2f %8.2f %9.2f %9.2f %10.2f %12.2f\n', films{k,1}, zn*1e6, zp*1e6, fv/1e6, fw/1e6, bL, wcV*1e9);
   res(k,:) = [fv fw wcV];
 end

@@ -1,14 +1,14 @@
 [
  {
   "t": "SNR",
-  "f": "signal-to-noise ratio",
-  "d": "Ratio of signal power to noise power, usually in dB. Sets detectability and the precision of every estimate in the course.",
+  "f": "signal-to-noise ratio; speckle SNR (SNR₀)",
+  "d": "Signal-to-noise ratio: ratio of signal power to noise power, usually in dB; sets detectability and the precision of every estimate in the course. In speckle (Module 26): SNR₀ is the mean of the envelope divided by its standard deviation in a region of speckle, 1.91 for fully developed speckle; a ratio of amplitudes, not a power ratio in dB.",
   "m": 10
  },
  {
   "t": "RF",
   "f": "radio frequency (RF data)",
-  "d": "The raw, real-valued echo signal around the transducer centre frequency, sampled above its Nyquist rate (typically 4× the centre frequency or more), before demodulation to IQ.",
+  "d": "The raw, real-valued echo signal around the transducer center frequency, sampled above its Nyquist rate (typically 4× the center frequency or more), before demodulation to IQ.",
   "m": 8
  },
  {
@@ -50,7 +50,7 @@
  {
   "t": "LTI",
   "f": "linear time-invariant",
-  "d": "A system whose response to a weighted sum of inputs is the same weighted sum of the responses, and whose behaviour does not change over time; fully described by its impulse response.",
+  "d": "A system whose response to a weighted sum of inputs is the same weighted sum of the responses, and whose behavior does not change over time; fully described by its impulse response.",
   "m": 3
  },
  {
@@ -140,7 +140,7 @@
  {
   "t": "FBW",
   "f": "fractional bandwidth",
-  "d": "Bandwidth divided by centre frequency, often at −6 dB.",
+  "d": "Bandwidth divided by center frequency, often at −6 dB.",
   "m": 4
  },
  {
@@ -188,13 +188,14 @@
  },
  {
   "t": "PI",
-  "f": "pulse inversion",
-  "d": "Two transmits of opposite polarity are summed so linear echoes cancel and even harmonics remain.",
+  "f": "pulse inversion (contrast/harmonics); pulsatility index (Doppler)",
+  "d": "In harmonic and contrast imaging: two transmits of opposite polarity are summed so linear echoes cancel and even harmonics remain. In spectral Doppler (Module 29): (peak systolic − end-diastolic velocity) / time-averaged maximum velocity.",
   "m": 15,
   "only": [
    15,
    20,
-   28
+   28,
+   29
   ]
  },
  {
@@ -218,7 +219,7 @@
  {
   "t": "PCA",
   "f": "principal component analysis",
-  "d": "Finding the directions of largest variance; the SVD of centred data.",
+  "d": "Finding the directions of largest variance; the SVD of centered data.",
   "m": 6
  },
  {
@@ -284,7 +285,7 @@
  {
   "t": "TV",
   "f": "total variation",
-  "d": "Regularizer equal to the sum of gradient magnitudes; it favours piecewise-constant images with sharp edges.",
+  "d": "Regularizer equal to the sum of gradient magnitudes; it favors piecewise-constant images with sharp edges.",
   "m": 13
  },
  {
@@ -344,8 +345,8 @@
  {
   "t": "FWI",
   "f": "full-waveform inversion",
-  "d": "Estimates a sound-speed map by fitting full simulated waveforms to measured data.",
-  "m": 14
+  "d": "Estimates a map of sound speed (and possibly attenuation or density) by iteratively minimizing the misfit between measured and simulated waveforms, with gradients from the adjoint-state method; prone to cycle skipping without a good starting model and low frequencies.",
+  "m": 43
  },
  {
   "t": "DORT",
@@ -399,7 +400,8 @@
    6,
    7,
    25,
-   26
+   26,
+   44
   ]
  },
  {
@@ -425,7 +427,8 @@
    25,
    26,
    32,
-   33
+   33,
+   44
   ]
  },
  {
@@ -467,13 +470,13 @@
  {
   "t": "FXPF",
   "f": "f-x prediction filtering",
-  "d": "Suppresses incoherent clutter by predicting each channel from its neighbours in the frequency–space domain.",
+  "d": "Suppresses incoherent clutter by predicting each channel from its neighbors in the frequency–space domain.",
   "m": 25
  },
  {
   "t": "ADMIRE",
   "f": "aperture domain model image reconstruction",
-  "d": "Model-based beamformer that fits channel data with a set of modelled wavefronts and keeps only the components from the region of interest.",
+  "d": "Model-based beamformer that fits channel data with a set of modeled wavefronts and keeps only the components from the region of interest.",
   "m": 25
  },
  {
@@ -485,7 +488,7 @@
  {
   "t": "CNR",
   "f": "contrast-to-noise ratio",
-  "d": "Difference of mean intensities inside and outside a target, divided by a noise or speckle measure.",
+  "d": "Difference of the mean values inside and outside a target, divided by a measure of their spread; the value depends on the representation (envelope, intensity or dB), which must be stated.",
   "m": 26
  },
  {
@@ -584,11 +587,12 @@
  },
  {
   "t": "NN",
-  "f": "neural network",
-  "d": "Learned model built from layers of weighted sums and nonlinearities.",
+  "f": "nearest neighbor",
+  "d": "Assigning each detection to the closest detection (or predicted position) in the next frame; in ULM tracking it is right with probability about e^(−πρ) at normalized density ρ.",
   "m": 31,
   "only": [
-   31
+   31,
+   33
   ]
  },
  {
@@ -603,9 +607,11 @@
   "d": "Doppler mode with pulsed transmission and a range gate.",
   "m": 29,
   "only": [
+   17,
    22,
    29,
-   36
+   36,
+   37
   ]
  },
  {
@@ -697,6 +703,105 @@
   "m": 27
  },
  {
+  "t": "Np",
+  "f": "neper",
+  "d": "Natural-log unit of an amplitude ratio; 1 Np = 8.686 dB. A power ratio of e² is 1 Np.",
+  "m": 27,
+  "only": [
+   4,
+   8,
+   10,
+   15,
+   17,
+   22,
+   25,
+   27,
+   30,
+   39,
+   40,
+   41,
+   42,
+   43
+  ]
+ },
+ {
+  "t": "EAC",
+  "f": "effective acoustic concentration",
+  "d": "Number density of scatterers times their mean-square relative impedance difference, n̄γ²; follows from the level of the BSC once the size is fitted.",
+  "m": 27,
+  "only": [
+   27
+  ]
+ },
+ {
+  "t": "RPM",
+  "f": "reference phantom method",
+  "d": "Dividing sample spectra by those of a calibrated phantom scanned with identical settings, to remove system and beam terms.",
+  "m": 27,
+  "only": [
+   27
+  ]
+ },
+ {
+  "t": "form factor",
+  "f": "form factor F(2k)",
+  "d": "Fourier transform of the scatterer's normalized spatial correlation at twice the wavenumber; the factor by which backscatter falls below the f⁴ law.",
+  "m": 27,
+  "only": [
+   15,
+   27
+  ]
+ },
+ {
+  "t": "gate",
+  "f": "range gate",
+  "d": "A time (depth) window cut from the received echo: in spectral analysis (Module 27) the short axial window whose spectrum is computed; in pulsed Doppler (Module 29) the sample volume whose slow-time signal is analyzed. Duration T corresponds to an axial length cT/2.",
+  "m": 27,
+  "only": [
+   4,
+   21,
+   27,
+   29,
+   31
+  ]
+ },
+ {
+  "t": "midband fit",
+  "f": "midband fit",
+  "d": "Value at band center of the straight line fitted to a calibrated spectrum in dB; the most precise of the three line parameters.",
+  "m": 27,
+  "only": [
+   27
+  ]
+ },
+ {
+  "t": "spectral difference",
+  "f": "spectral difference method",
+  "d": "Attenuation at each frequency from the depth trend of the log ratio, combined over frequency without an intercept (averaged or fitted through the origin); precise, but assumes backscatter constant with depth.",
+  "m": 27,
+  "only": [
+   27
+  ]
+ },
+ {
+  "t": "attenuation slope",
+  "f": "attenuation coefficient slope",
+  "d": "Attenuation per unit depth and frequency, dB/cm/MHz; either dα/df or α(f)/f, which differ when α is not linear in f.",
+  "m": 27,
+  "only": [
+   5,
+   8,
+   10,
+   12,
+   14,
+   15,
+   27,
+   29,
+   41,
+   43
+  ]
+ },
+ {
   "t": "PZT",
   "f": "lead zirconate titanate",
   "d": "The standard piezoelectric ceramic for medical transducers.",
@@ -752,13 +857,13 @@
  },
  {
   "t": "AlN",
-  "f": "aluminium nitride",
+  "f": "aluminum nitride",
   "d": "Thin-film piezoelectric used in PMUTs; CMOS-compatible.",
   "m": 18
  },
  {
   "t": "ScAlN",
-  "f": "scandium aluminium nitride",
+  "f": "scandium aluminum nitride",
   "d": "AlN alloyed with scandium for a larger piezoelectric coefficient.",
   "m": 18
  },
@@ -794,11 +899,12 @@
  },
  {
   "t": "SIR",
-  "f": "spatial impulse response",
-  "d": "Velocity potential at a field point produced by an impulsive normal velocity of the transducer face; the pressure is ρ₀ times the time derivative of the excitation convolved with it.",
+  "f": "spatial impulse response (acoustics); Submission Issue Request (FDA)",
+  "d": "In field simulation (Module 21): the velocity potential at a field point produced by an impulsive normal velocity of the transducer face. In FDA interactions (Module 36): a Q-Submission asking how to resolve deficiencies after a hold or additional-information request.",
   "m": 21,
   "only": [
-   21
+   21,
+   36
   ]
  },
  {
@@ -904,7 +1010,7 @@
  {
   "t": "TEE",
   "f": "transesophageal echocardiography",
-  "d": "Cardiac imaging with a probe placed in the oesophagus.",
+  "d": "Cardiac imaging with a probe placed in the esophagus.",
   "m": 19
  },
  {
@@ -920,6 +1026,7 @@
   "m": 22,
   "only": [
    10,
+   15,
    20,
    21,
    22,
@@ -927,7 +1034,10 @@
    28,
    30,
    34,
-   36
+   36,
+   40,
+   41,
+   42
   ]
  },
  {
@@ -1068,8 +1178,8 @@
  {
   "t": "HIFU",
   "f": "high-intensity focused ultrasound",
-  "d": "Therapeutic focused ultrasound that heats and ablates tissue at the focus.",
-  "m": 15
+  "d": "Therapeutic focused ultrasound that heats and ablates tissue at the focus; see thermal dose and FUS.",
+  "m": 39
  },
  {
   "t": "MRE",
@@ -1166,15 +1276,6 @@
   "f": "picture archiving and communication system",
   "d": "The hospital system that stores and displays DICOM images on reading workstations.",
   "m": 34
- },
- {
-  "t": "LR",
-  "f": "luminance ratio",
-  "d": "Maximum over minimum luminance of a display, usually including reflected ambient light (written LR′ in that case).",
-  "m": 34,
-  "only": [
-   34
-  ]
  },
  {
   "t": "HPRF",
@@ -1320,7 +1421,7 @@
  {
   "t": "PC",
   "f": "principal component",
-  "d": "A direction of largest variance in the data, given by a right singular vector of the centred data matrix.",
+  "d": "A direction of largest variance in the data, given by a right singular vector of the centered data matrix.",
   "m": 6,
   "only": [
    6
@@ -1328,8 +1429,8 @@
  },
  {
   "t": "MAC",
-  "f": "multiply–accumulate",
-  "d": "One multiplication plus one addition; the unit of arithmetic cost for filters, beamformers and matrix products.",
+  "f": "multiply–accumulate (arithmetic); message authentication code (security)",
+  "d": "In computation: one multiplication plus one addition, the unit of arithmetic cost. In security (Module 38): a short tag computed from a message and a shared secret key, so that the receiver can detect any change to the message.",
   "m": 6
  },
  {
@@ -1363,7 +1464,11 @@
   "t": "MC",
   "f": "Monte Carlo",
   "d": "Estimating statistics by repeating a simulation with random noise many times; used throughout the demos to check theory.",
-  "m": 12
+  "m": 12,
+  "only": [
+   12,
+   29
+  ]
  },
  {
   "t": "CV",
@@ -1380,7 +1485,7 @@
  {
   "t": "NLFM",
   "f": "nonlinear frequency modulation",
-  "d": "A chirp whose sweep rate varies (slower near the band centre), shaping the spectrum to lower range sidelobes without a mismatched window.",
+  "d": "A chirp whose sweep rate varies (slower near the band center), shaping the spectrum to lower range sidelobes without a mismatched window.",
   "m": 10
  },
  {
@@ -1623,25 +1728,7 @@
  {
   "t": "FE",
   "f": "finite element",
-  "d": "Mesh-based numerical modelling (FEM/FEA); it captures lateral modes, kerf crosstalk and lens effects that 1D models miss.",
-  "m": 17
- },
- {
-  "t": "PZFlex",
-  "f": "PZFlex",
-  "d": "Commercial explicit time-domain finite-element code for piezoelectric transducers and wave propagation, now part of the OnScale/Ansys family.",
-  "m": 21
- },
- {
-  "t": "OnScale",
-  "f": "OnScale",
-  "d": "Cloud-based successor of PZFlex for explicit finite-element transducer simulation, now part of Ansys.",
-  "m": 21
- },
- {
-  "t": "COMSOL",
-  "f": "COMSOL Multiphysics",
-  "d": "Commercial multiphysics finite-element package used for coupled piezoelectric, structural and acoustic simulations.",
+  "d": "Mesh-based numerical modeling (FEM/FEA); it captures lateral modes, kerf crosstalk and lens effects that 1D models miss.",
   "m": 17
  },
  {
@@ -1767,7 +1854,7 @@
  {
   "t": "SEM",
   "f": "scanning electron microscope",
-  "d": "Microscope that images surfaces with a focused electron beam at nanometre resolution.",
+  "d": "Microscope that images surfaces with a focused electron beam at nanometer resolution.",
   "m": 18
  },
  {
@@ -1839,7 +1926,7 @@
  },
  {
   "t": "LVDS",
-  "f": "low-voltage differential signalling",
+  "f": "low-voltage differential signaling",
   "d": "Serial digital interface standard used to stream ADC samples to the FPGA.",
   "m": 20
  },
@@ -2049,7 +2136,7 @@
   "t": "fUS",
   "f": "functional ultrasound",
   "d": "Imaging of brain activity through blood-volume changes measured by ultrafast power Doppler.",
-  "m": 29
+  "m": 42
  },
  {
   "t": "SV",
@@ -2064,7 +2151,7 @@
  {
   "t": "SH",
   "f": "horizontally polarized shear wave",
-  "d": "In transversely isotropic tissue such as muscle, the shear wave polarized in the fibre plane; its speed depends on angle to the fibres.",
+  "d": "In transversely isotropic tissue such as muscle, the shear wave polarized in the fiber plane; its speed depends on angle to the fibers.",
   "m": 30
  },
  {
@@ -2133,10 +2220,16 @@
  {
   "t": "MR",
   "f": "magnetic resonance",
-  "d": "As in MR elastography, which images shear waves with MRI.",
+  "d": "Magnetic resonance imaging and its variants: MR elastography (Module 30), MR thermometry and MR guidance of focused ultrasound (Modules 39–42), and the MR modality in DICOM (Module 37).",
   "m": 30,
   "only": [
-   30
+   30,
+   37,
+   39,
+   40,
+   41,
+   42,
+   45
   ]
  },
  {
@@ -2220,37 +2313,37 @@
  {
   "t": "RGB",
   "f": "red, green, blue",
-  "d": "Colour encoding with one value per primary; colour ultrasound stored as RGB takes three times the data of MONOCHROME2.",
+  "d": "Color encoding with one value per primary; color ultrasound stored as RGB takes three times the data of MONOCHROME2.",
   "m": 34
  },
  {
   "t": "sRGB",
   "f": "standard RGB",
-  "d": "Standard colour space (IEC 61966-2-1) with defined primaries, white point and transfer curve; the default for consumer displays.",
+  "d": "Standard color space (IEC 61966-2-1) with defined primaries, white point and transfer curve; the default for consumer displays.",
   "m": 34
  },
  {
   "t": "YBR",
   "f": "luminance–chrominance (Y, Cb, Cr)",
-  "d": "DICOM colour encoding with one luminance and two colour-difference channels; used with JPEG, where chroma can be subsampled.",
+  "d": "DICOM color encoding with one luminance and two color-difference channels; used with JPEG, where chroma can be subsampled.",
   "m": 34
  },
  {
   "t": "CIE",
   "f": "International Commission on Illumination",
-  "d": "Body that defines colorimetry, including the XYZ colour space and the CIELAB lightness L*.",
+  "d": "Body that defines colorimetry, including the XYZ color space and the CIELAB lightness L*.",
   "m": 34
  },
  {
   "t": "CIELAB",
-  "f": "CIE 1976 L*a*b* colour space",
-  "d": "Approximately perceptually uniform colour space; L* is lightness, used to judge whether a colour map changes evenly.",
+  "f": "CIE 1976 L*a*b* color space",
+  "d": "Approximately perceptually uniform color space; L* is lightness, used to judge whether a color map changes evenly.",
   "m": 34
  },
  {
   "t": "CVD",
-  "f": "colour vision deficiency",
-  "d": "Reduced ability to distinguish some colours (roughly 8 % of men, mostly red–green); colour maps should stay readable for it.",
+  "f": "color vision deficiency",
+  "d": "Reduced ability to distinguish some colors (roughly 8 % of men, mostly red–green); color maps should stay readable for it.",
   "m": 34
  },
  {
@@ -2316,10 +2409,11 @@
  {
   "t": "US",
   "f": "ultrasound (DICOM modality)",
-  "d": "DICOM modality code for ultrasound, as in the US Image and US Region Calibration modules.",
+  "d": "DICOM modality code for ultrasound, as in the US Image and US Region Calibration modules; in Module 37 US is also a value representation (unsigned 16-bit integer).",
   "m": 34,
   "only": [
-   34
+   34,
+   37
   ]
  },
  {
@@ -2418,7 +2512,7 @@
  {
   "t": "TF",
   "f": "transfer function (volume rendering)",
-  "d": "The mapping from voxel value to colour and opacity in volume rendering.",
+  "d": "The mapping from voxel value to color and opacity in volume rendering.",
   "m": 35,
   "only": [
    35
@@ -2469,7 +2563,7 @@
  {
   "t": "OCT",
   "f": "optical coherence tomography",
-  "d": "Interferometric optical imaging with micrometre resolution; it shares fully developed speckle with ultrasound.",
+  "d": "Interferometric optical imaging with micrometer resolution; it shares fully developed speckle with ultrasound.",
   "m": 35
  },
  {
@@ -2481,7 +2575,7 @@
  {
   "t": "SE",
   "f": "substantial equivalence (FDA); standard error (statistics)",
-  "d": "In 510(k) review: the finding that a device has the same intended use as a legally marketed predicate and is as safe and effective. In statistics (Module 5): the standard deviation of an estimate.",
+  "d": "In 510(k) review: the finding that a device has the same intended use as a legally marketed predicate and is as safe and effective. In statistics (Modules 5, 12, 45): the standard deviation of an estimate.",
   "m": 36
  },
  {
@@ -2493,7 +2587,7 @@
  {
   "t": "SI",
   "f": "SI units; Substantive Interaction (FDA)",
-  "d": "In physics: the International System of Units (metre, kilogram, second). In 510(k) review (Module 36): FDA's day-60 Substantive Interaction, which either requests additional information or continues interactive review.",
+  "d": "In physics: the International System of Units (meter, kilogram, second). In 510(k) review (Module 36): FDA's day-60 Substantive Interaction, which either requests additional information or continues interactive review.",
   "m": 36
  },
  {
@@ -2505,7 +2599,7 @@
  {
   "t": "CDRH",
   "f": "Center for Devices and Radiological Health",
-  "d": "The FDA centre that regulates medical devices and radiation-emitting products, including ultrasound.",
+  "d": "The FDA center that regulates medical devices and radiation-emitting products, including ultrasound.",
   "m": 36
  },
  {
@@ -2784,6 +2878,7 @@
   "d": "Short for the transmit side or transmit event of an imaging sequence (as in Tx apodization or Tx focus).",
   "m": 23,
   "only": [
+   4,
    19,
    20,
    23,
@@ -2797,6 +2892,7 @@
   "d": "Short for the receive side of an imaging sequence (as in Rx aperture or Rx beamforming).",
   "m": 23,
   "only": [
+   4,
    19,
    20,
    23,
@@ -2857,12 +2953,14 @@
  },
  {
   "t": "FR",
-  "f": "frame rate",
-  "d": "Images formed per second; limited by depth, lines or transmits per frame and processing.",
+  "f": "frame rate; Federal Register",
+  "d": "Images formed per second, limited by depth, transmits per frame and processing (Modules 28, 31). In regulatory citations (Modules 39, 40): the Federal Register, the U.S. government journal in which classification rules are published (for example 82 FR 45725).",
   "m": 31,
   "only": [
    28,
-   31
+   31,
+   39,
+   40
   ]
  },
  {
@@ -2881,9 +2979,203 @@
   ]
  },
  {
+  "t": "MLA",
+  "f": "multiline acquisition",
+  "d": "Forming several receive lines from one broadened transmit to raise the frame or volume rate; the outer lines are pulled toward the transmit axis and weaker, which shows as a block pattern.",
+  "m": 19,
+  "only": [
+   19,
+   23
+  ]
+ },
+ {
+  "t": "STB",
+  "f": "synthetic transmit beam",
+  "d": "Coherent interpolation of receive lines of the same direction from neighboring transmits, which restores shift-invariance lost in multiline acquisition when the transmits are no farther apart than λ/D_t and the target does not move between them.",
+  "m": 19,
+  "only": [
+   19,
+   23
+  ]
+ },
+ {
+  "t": "RTB",
+  "f": "retrospective transmit beamforming",
+  "d": "Delay-corrected coherent combination of several stored focused transmits, so every pixel looks as if it were in the transmit focus.",
+  "m": 23,
+  "only": [
+   19,
+   23
+  ]
+ },
+ {
+  "t": "OPW",
+  "f": "orthogonal plane waves",
+  "d": "Plane-wave compounding on a row-column array with rows transmitting and columns receiving, then the roles swapped.",
+  "m": 19,
+  "only": [
+   19,
+   23
+  ]
+ },
+ {
+  "t": "MPR",
+  "f": "multiplanar reconstruction",
+  "d": "Display of three orthogonal slices cut from a stored volume, each updated at the volume rate; compare biplane and triplane acquisition, which scan only the planes.",
+  "m": 35,
+  "only": [
+   35
+  ]
+ },
+ {
+  "t": "biplane",
+  "f": "biplane (and triplane) acquisition",
+  "d": "Acquisition mode in which a matrix probe scans two (three) orthogonal planes instead of a volume; each plane costs its own number of lines, so a biplane runs each plane at half the single-plane frame rate.",
+  "m": 35
+ },
+ {
+  "t": "sparse array",
+  "f": "sparse array",
+  "d": "2D array that fills only K of the N² positions of its aperture (random, vernier or spiral layout): the resolution stays that of the full aperture, the mean sidelobe floor is about 1/K and the two-way SNR falls by 30 log10(K/N²) dB; integrated over the visible region the floor, not its level, sets cyst contrast.",
+  "m": 19,
+  "only": [
+   19
+  ]
+ },
+ {
+  "t": "Fermat spiral",
+  "f": "Fermat spiral (golden-angle spiral)",
+  "d": "Sparse layout with element n at radius R√((n + ½)/K) and angle n × 137.5°; the density is uniform and there is no lattice, so there are no grating lobes.",
+  "m": 19
+ },
+ {
+  "t": "pre-steer",
+  "f": "pre-steer direction",
+  "d": "The direction in which the fine delays of a micro-beamformer point every subarray; the subarray grating lobes cancel only for beams formed on it.",
+  "m": 19
+ },
+ {
+  "t": "micro-beamformer",
+  "f": "micro-beamformer (subarray beamformer)",
+  "d": "In-probe electronics that delay and sum groups of elements (subarrays) so that fewer cables are needed; the system then beamforms the subarray sums.",
+  "m": 19
+ },
+ {
+  "t": "virtual source",
+  "f": "virtual source",
+  "d": "A point behind (or in front of) the array from which a diverging wave appears to emanate; its position sets the opening angle.",
+  "m": 23
+ },
+ {
+  "t": "volume rate",
+  "f": "volume rate",
+  "d": "Number of complete 3D volumes acquired per second, in Hz; the 3D counterpart of the frame rate. For a focused scan it is the PRF divided by the transmits per volume.",
+  "m": 23
+ },
+ {
+  "t": "shift invariance",
+  "f": "shift invariance (shift-variant PSF)",
+  "d": "Property of an imaging system whose point spread function has the same shape at every position, so the image is a convolution of the object with it. Multiline acquisition breaks it: the PSF changes with the position of the line in its group.",
+  "m": 23
+ },
+ {
+  "t": "diverging wave",
+  "f": "diverging wave",
+  "d": "Transmit in which every element fires as if the wave came from a virtual source behind the array, so a circular (spherical in 3D) wavefront covers a sector; the opening angle follows from the source distance by tan(Θ/2) = D/(2z_v).",
+  "m": 23,
+  "only": [
+   7,
+   19,
+   23
+  ]
+ },
+ {
+  "t": "plane wave",
+  "f": "plane wave (transmit)",
+  "d": "Transmit in which all elements fire with a linear delay law, giving one wavefront that insonifies the footprint of the aperture, tilted by the steering angle; its pressure stays near the face pressure within the near field of the aperture.",
+  "m": 23,
+  "only": [
+   4,
+   5,
+   7,
+   8,
+   14,
+   15,
+   16,
+   17,
+   19,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   28,
+   30,
+   39,
+   41,
+   43,
+   44
+  ]
+ },
+ {
+  "t": "coherent compounding",
+  "f": "coherent compounding",
+  "d": "Summing the beamformed signals (before envelope detection) of several unfocused transmits, with their delays applied, so that the transmit focus is synthesized and the signal adds in amplitude while electronic noise adds in power.",
+  "m": 23,
+  "only": [
+   1,
+   7,
+   8,
+   14,
+   23,
+   25,
+   26,
+   29,
+   31
+  ]
+ },
+ {
+  "t": "transmit replica",
+  "f": "transmit replica",
+  "d": "Copy of the synthesized transmit main lobe at lateral distance λ/Δu, where Δu is the step of the angle (or virtual-source direction) lattice; in 3D the replicas form a square lattice.",
+  "m": 23,
+  "only": [
+   19,
+   23
+  ]
+ },
+ {
+  "t": "parity count",
+  "f": "parity count",
+  "d": "Number of plane waves, (D²/(λz))² for a square aperture, whose synthetic transmit focus matches a focused beam of the same aperture; for plane waves it also restores the SNR of a focused line, on the axis of the aperture, in the model of (23.29).",
+  "m": 23,
+  "only": [
+   23
+  ]
+ },
+ {
+  "t": "ECG gating",
+  "f": "ECG gating",
+  "d": "Acquiring a sub-volume at the same phase of the cardiac cycle in each of several heartbeats, started by the electrocardiogram, so that the sub-volumes can be joined into one volume at a higher volume rate.",
+  "m": 23,
+  "only": [
+   23
+  ]
+ },
+ {
+  "t": "stitching",
+  "f": "stitching (volume stitching)",
+  "d": "Joining the sub-volumes recorded in different heartbeats into one volume; if the heart is not in the same place in every beat the pieces do not line up and the volume shows steps (stitching artifact).",
+  "m": 23,
+  "only": [
+   23
+  ]
+ },
+ {
   "t": "CAF",
   "f": "coarse array factor",
-  "d": "Array factor of the subarray centres in a micro-beamformed array; its grating lobes are set by the subarray pitch.",
+  "d": "Array factor of the subarray centers in a micro-beamformed array; its grating lobes are set by the subarray pitch.",
   "m": 19,
   "only": [
    19
@@ -2897,6 +3189,18 @@
   "only": [
    19
   ]
+ },
+ {
+  "t": "direction sine",
+  "f": "direction sine (direction cosine)",
+  "d": "The sine u = sin θ of the angle θ between a look direction and the array normal, one value per axis (u, v). Array patterns depend on the look direction through u, so offsets and lobe spacings are quoted in it; only directions with u² + v² ≤ 1 exist.",
+  "m": 19
+ },
+ {
+  "t": "delay quantization",
+  "f": "delay quantization (delay rounding)",
+  "d": "Rounding of each ideal delay to the nearest multiple of the hardware delay step. The error is at most half a step; when every subarray rounds alike it is periodic and appears as lobes on the coarse grating-lobe directions.",
+  "m": 19
  },
  {
   "t": "GB",
@@ -3123,10 +3427,11 @@
  {
   "t": "EN",
   "f": "European Norm",
-  "d": "European version of a standard (e.g. EN 60601-1); harmonised ENs give a presumption of conformity with the MDR.",
+  "d": "European version of a standard (e.g. EN 60601-1); harmonized ENs give a presumption of conformity with the MDR.",
   "m": 36,
   "only": [
-   36
+   36,
+   38
   ]
  },
  {
@@ -3153,7 +3458,7 @@
  {
   "t": "PMS",
   "f": "post-market surveillance",
-  "d": "The manufacturer's system for collecting and analysing data on devices in use and feeding it back into risk management and design.",
+  "d": "The manufacturer's system for collecting and analyzing data on devices in use and feeding it back into risk management and design.",
   "m": 36
  },
  {
@@ -3219,7 +3524,7 @@
  {
   "t": "ASTM",
   "f": "ASTM International",
-  "d": "Standards body; ASTM E1065 specifies how ultrasonic transducers are characterized (centre frequency, bandwidth).",
+  "d": "Standards body; ASTM E1065 specifies how ultrasonic transducers are characterized (center frequency, bandwidth).",
   "m": 21
  },
  {
@@ -3311,5 +3616,2580 @@
   "f": "sawtooth wave",
   "d": "Waveform after shock formation: a linear ramp with a vertical front, amplitude π/(1+σ) p0 in a lossless plane wave.",
   "m": 15
+ },
+ {
+  "t": "k_t",
+  "f": "thickness coupling factor",
+  "d": "Square root of the fraction of stored energy that a laterally clamped plate can convert between electrical and mechanical form; 0.51 for PZT-5H.",
+  "m": 16,
+  "only": [
+   16,
+   17,
+   18
+  ]
+ },
+ {
+  "t": "k₃₃′",
+  "f": "sliver coupling factor",
+  "d": "Coupling of a tall, narrow array element that is free in azimuth and clamped in elevation; 0.70 for PZT-5H, between k_t and k₃₃.",
+  "m": 16,
+  "only": [
+   16,
+   17
+  ]
+ },
+ {
+  "t": "k_eff",
+  "f": "effective coupling",
+  "d": "√(1 − (f_r/f_a)²) of one resonance; a lumped figure, lower than the material constant k_t (0.47 against 0.51 for PZT-5H).",
+  "m": 16,
+  "only": [
+   16,
+   17
+  ]
+ },
+ {
+  "t": "C₀",
+  "f": "clamped capacitance",
+  "d": "ε^S·A/t, the capacitance of an element with its motion blocked; it sets the electrical impedance of a small element above its resonance.",
+  "m": 16,
+  "only": [
+   16,
+   17,
+   20
+  ]
+ },
+ {
+  "t": "R_a",
+  "f": "radiation resistance",
+  "d": "Real part of the element impedance that stands for acoustic power leaving the faces; 4k_t²/(πω₀C₀) times Z_p/(Z_B + Z_F) at the antiresonance.",
+  "m": 16,
+  "only": [
+   16
+  ]
+ },
+ {
+  "t": "Q_m",
+  "f": "mechanical quality factor",
+  "d": "Material loss figure, stiffness c(1 + j/Q_m); not the loaded Q of the plate, which radiation into the backing and front load sets.",
+  "m": 16,
+  "only": [
+   16,
+   17
+  ]
+ },
+ {
+  "t": "tan δ",
+  "f": "dielectric loss tangent",
+  "d": "Fraction of the capacitive current that heats the dielectric; permittivity ε(1 − j tan δ).",
+  "m": 16,
+  "only": [
+   16,
+   17,
+   18
+  ]
+ },
+ {
+  "t": "T_rt",
+  "f": "rhombohedral–tetragonal transition temperature",
+  "d": "Temperature of the rhombohedral–tetragonal phase change of a relaxor crystal; crossing it lowers coupling and d₃₃ permanently unless the crystal is re-poled. The practical temperature limit, below the Curie point.",
+  "m": 16,
+  "only": [
+   16,
+   18
+  ]
+ },
+ {
+  "t": "E_c",
+  "f": "coercive field",
+  "d": "Field that reverses the polarization of a ferroelectric; the screening limit for drive voltage over thickness.",
+  "m": 16,
+  "only": [
+   16,
+   18
+  ]
+ },
+ {
+  "t": "N_t",
+  "f": "thickness frequency constant",
+  "d": "Resonance frequency times plate thickness, f_r·t in Hz·m; about 2000 for PZT-5H (2028).",
+  "m": 16,
+  "only": [
+   16
+  ]
+ },
+ {
+  "t": "g₃₃",
+  "f": "piezoelectric voltage constant",
+  "d": "Open-circuit field per unit stress, d₃₃/ε₃₃^T, in V·m/N; high for low-permittivity materials such as PVDF.",
+  "m": 16,
+  "only": [
+   16
+  ]
+ },
+ {
+  "t": "V_PI",
+  "f": "pull-in voltage",
+  "d": "Bias at which the CMUT membrane snaps onto the insulator; 0.699 of the lumped-piston estimate for a clamped circular plate.",
+  "m": 18,
+  "only": [
+   18,
+   19
+  ]
+ },
+ {
+  "t": "V_SB",
+  "f": "snap-back voltage",
+  "d": "Bias below which a collapsed CMUT membrane releases; set mainly by the electrical gap in contact, so it is lower than the pull-in voltage.",
+  "m": 18,
+  "only": [
+   18,
+   19
+  ]
+ },
+ {
+  "t": "collapse mode",
+  "f": "collapse-mode operation",
+  "d": "Operation with the membrane center held on the insulator and only the free annulus vibrating; higher resonance and coupling, with hysteresis between pull-in and snap-back.",
+  "m": 18
+ },
+ {
+  "t": "g_eff",
+  "f": "effective gap",
+  "d": "Vacuum gap plus insulator thickness divided by its relative permittivity: the gap the electric field sees.",
+  "m": 18,
+  "only": [
+   18,
+   19
+  ]
+ },
+ {
+  "t": "flexural rigidity",
+  "f": "flexural rigidity (D)",
+  "d": "Bending stiffness of a plate, D = Eh³/[12(1 − ν²)] in N·m; it sets the resonance and the pull-in voltage of a membrane.",
+  "m": 18
+ },
+ {
+  "t": "fill factor",
+  "f": "fill factor (η)",
+  "d": "Fraction of the element area covered by moving membrane; the water loads only that fraction, so it sets both sensitivity and bandwidth.",
+  "m": 18,
+  "only": [
+   18,
+   19
+  ]
+ },
+ {
+  "t": "added mass",
+  "f": "added mass",
+  "d": "Mass of fluid that moves with a vibrating plate and lowers its resonance; it sets the upper edge of a CMUT band in water.",
+  "m": 18
+ },
+ {
+  "t": "interface wave",
+  "f": "interface wave",
+  "d": "Guided wave slower than sound in the fluid, running along a compliant membrane surface; the main CMUT crosstalk path.",
+  "m": 18
+ },
+ {
+  "t": "dielectric charging",
+  "f": "dielectric charging",
+  "d": "Charge trapped in the CMUT insulator; it offsets the bias the membrane responds to and drifts the operating point.",
+  "m": 18
+ },
+ {
+  "t": "C–V",
+  "f": "capacitance–voltage curve",
+  "d": "Cell capacitance against bias; its sideways shift measures trapped charge, and its jump marks pull-in.",
+  "m": 18
+ },
+ {
+  "t": "neutral axis",
+  "f": "neutral axis",
+  "d": "Height in a bending stack where the lateral strain is zero; a PMUT film must sit off it to bend the plate.",
+  "m": 18
+ },
+ {
+  "t": "e₃₁,f",
+  "f": "effective transverse film coefficient",
+  "d": "Lateral stress per unit field of a clamped piezoelectric film, in C/m²; sets the PMUT bending moment per volt.",
+  "m": 18,
+  "only": [
+   18
+  ]
+ },
+ {
+  "t": "1-3 composite",
+  "f": "1-3 piezoelectric composite",
+  "d": "Piezoelectric pillars in a polymer matrix: connected along one direction, polymer connected along three.",
+  "m": 18,
+  "only": [
+   16,
+   17,
+   18,
+   20,
+   21
+  ]
+ },
+ {
+  "t": "TSV",
+  "f": "through-silicon via",
+  "d": "Vertical conductor through the die that brings an element contact to the back, for bump bonding to electronics.",
+  "m": 18,
+  "only": [
+   18,
+   19
+  ]
+ },
+ {
+  "t": "pre-charged CMUT",
+  "f": "pre-charged CMUT",
+  "d": "CMUT whose bias is stored as charge trapped on purpose in the insulator, so no external bias is needed.",
+  "m": 18
+ },
+ {
+  "t": "sacrificial release",
+  "f": "sacrificial-release process",
+  "d": "Forming a gap by etching away a layer under a deposited membrane.",
+  "m": 18
+ },
+ {
+  "t": "ADT",
+  "f": "admit, discharge, transfer",
+  "d": "HL7 version 2 message family that carries patient demographics and visit events.",
+  "m": 37
+ },
+ {
+  "t": "AE",
+  "f": "application entity",
+  "d": "A DICOM program endpoint on the network, named by an AE title of up to 16 characters; the title is a label, not a credential.",
+  "m": 37
+ },
+ {
+  "t": "AIR",
+  "f": "AI Results",
+  "d": "IHE radiology profile (trial implementation) for storing and displaying results of AI algorithms as standard DICOM objects.",
+  "m": 37
+ },
+ {
+  "t": "ARTIM",
+  "f": "Association Request/Reject/Release Timer",
+  "d": "The DICOM upper-layer timer that limits how long a node waits for an association or release to complete.",
+  "m": 37
+ },
+ {
+  "t": "ASCII",
+  "f": "American Standard Code for Information Interchange",
+  "d": "The 7-bit character code; DICOM's default character repertoire.",
+  "m": 37
+ },
+ {
+  "t": "ATNA",
+  "f": "Audit Trail and Node Authentication",
+  "d": "IHE profile that requires authenticated, encrypted node-to-node connections and a central audit log of security-relevant events.",
+  "m": 37
+ },
+ {
+  "t": "AVC",
+  "f": "Advanced Video Coding",
+  "d": "Video compression standard (H.264, MPEG-4 Part 10) available as DICOM transfer syntaxes.",
+  "m": 37
+ },
+ {
+  "t": "CID",
+  "f": "context group identifier",
+  "d": "The number of a defined set of codes in PS3.16 from which a content item's value is chosen.",
+  "m": 37
+ },
+ {
+  "t": "DICOMDIR",
+  "f": "DICOM directory file",
+  "d": "The index file of a DICOM file-set on removable media, listing patients, studies, series and instances.",
+  "m": 37
+ },
+ {
+  "t": "DICOMweb",
+  "f": "DICOM web services",
+  "d": "The HTTP interfaces of DICOM defined in PS3.18: search (QIDO-RS), retrieve (WADO-RS), store (STOW-RS) and worklist (UPS-RS).",
+  "m": 37
+ },
+ {
+  "t": "DIMSE",
+  "f": "DICOM message service element",
+  "d": "The command layer of DICOM networking: the composite services C-ECHO, C-STORE, C-FIND, C-MOVE, C-GET and the normalized N-services.",
+  "m": 37
+ },
+ {
+  "t": "EBIW",
+  "f": "Encounter-Based Imaging Workflow",
+  "d": "IHE radiology profile for imaging done without a prior order, such as point-of-care ultrasound, where the patient is identified at the bedside.",
+  "m": 37
+ },
+ {
+  "t": "EHR",
+  "f": "electronic health record",
+  "d": "The hospital's longitudinal record of a patient's care.",
+  "m": 37
+ },
+ {
+  "t": "FHIR",
+  "f": "Fast Healthcare Interoperability Resources",
+  "d": "HL7's web-based standard built from resources exchanged over HTTP; its ImagingStudy resource points at a DICOM study.",
+  "m": 37
+ },
+ {
+  "t": "GDPR",
+  "f": "General Data Protection Regulation",
+  "d": "EU Regulation 2016/679 on the processing of personal data; health data are a special category under it.",
+  "m": 37
+ },
+ {
+  "t": "HDF5",
+  "f": "Hierarchical Data Format version 5",
+  "d": "A container file format for large numerical arrays and their metadata, often used for raw channel data.",
+  "m": 37
+ },
+ {
+  "t": "HEVC",
+  "f": "High Efficiency Video Coding",
+  "d": "Video compression standard (H.265) available as DICOM transfer syntaxes for video and cine.",
+  "m": 37
+ },
+ {
+  "t": "HIPAA",
+  "f": "Health Insurance Portability and Accountability Act",
+  "d": "U.S. law of 1996; its Privacy Rule (45 CFR 164.514) defines two ways to de-identify health information: the safe-harbor list and expert determination.",
+  "m": 37
+ },
+ {
+  "t": "HL7",
+  "f": "Health Level Seven",
+  "d": "The standards organization and its family of standards; HL7 version 2 messages carry orders, results and demographics in most hospitals.",
+  "m": 37
+ },
+ {
+  "t": "HTJ2K",
+  "f": "High-Throughput JPEG 2000",
+  "d": "A faster block coder for JPEG 2000 (JPEG 2000 Part 15), available as DICOM transfer syntaxes.",
+  "m": 37
+ },
+ {
+  "t": "HTTP",
+  "f": "hypertext transfer protocol",
+  "d": "The request–response protocol of the web; HTTPS is HTTP inside TLS.",
+  "m": 37
+ },
+ {
+  "t": "IE",
+  "f": "information entity",
+  "d": "A level of the DICOM real-world model (patient, study, series, equipment, frame of reference, image) to which the modules of an object belong.",
+  "m": 37
+ },
+ {
+  "t": "IEEE",
+  "f": "Institute of Electrical and Electronics Engineers",
+  "d": "Professional society and standards body; publishes journals and the 11073 device-communication standards.",
+  "m": 37
+ },
+ {
+  "t": "IHE",
+  "f": "Integrating the Healthcare Enterprise",
+  "d": "An initiative of users and vendors that publishes integration profiles stating exactly how existing standards are used for a workflow.",
+  "m": 37
+ },
+ {
+  "t": "IP",
+  "f": "Internet Protocol",
+  "d": "The network-layer protocol that addresses and routes packets; DICOM and HTTP run over TCP/IP.",
+  "m": 37
+ },
+ {
+  "t": "JSON",
+  "f": "JavaScript object notation",
+  "d": "A text format for structured data, used by DICOMweb metadata and by FHIR.",
+  "m": 37
+ },
+ {
+  "t": "LOINC",
+  "f": "Logical Observation Identifiers Names and Codes",
+  "d": "A code system for observations and measurements, used in reports and structured reports.",
+  "m": 37
+ },
+ {
+  "t": "MLLP",
+  "f": "minimal lower layer protocol",
+  "d": "The framing used to send HL7 version 2 messages over TCP: a start byte before and an end sequence after each message.",
+  "m": 37
+ },
+ {
+  "t": "MPPS",
+  "f": "modality performed procedure step",
+  "d": "DICOM service with which a scanner reports that an exam is in progress, completed or discontinued.",
+  "m": 37
+ },
+ {
+  "t": "MWL",
+  "f": "modality worklist",
+  "d": "DICOM query service with which a scanner obtains its scheduled procedures and the patient demographics, so nobody retypes them.",
+  "m": 37
+ },
+ {
+  "t": "OCR",
+  "f": "optical character recognition",
+  "d": "Reading text from pixels; used to find identifiers burned into images before release.",
+  "m": 37
+ },
+ {
+  "t": "OMG",
+  "f": "general clinical order message",
+  "d": "HL7 version 2 order message (OMG^O19, from version 2.4) for general clinical orders; imaging-specific orders use OMI.",
+  "m": 37
+ },
+ {
+  "t": "OMI",
+  "f": "imaging order message",
+  "d": "HL7 version 2.5+ message for imaging orders (OMI^O23), successor of the ORM general order for imaging.",
+  "m": 37
+ },
+ {
+  "t": "ORM",
+  "f": "order message",
+  "d": "HL7 version 2 general order message, used for imaging orders in older interfaces.",
+  "m": 37
+ },
+ {
+  "t": "ORU",
+  "f": "observation result (unsolicited)",
+  "d": "HL7 version 2 message that carries results and reports.",
+  "m": 37
+ },
+ {
+  "t": "PDU",
+  "f": "protocol data unit",
+  "d": "A message of the DICOM upper-layer protocol: association request, accept or reject, data, release request or reply, abort.",
+  "m": 37
+ },
+ {
+  "t": "PDV",
+  "f": "presentation data value",
+  "d": "A fragment of a DICOM command or dataset carried in a data PDU, tagged with its presentation context ID and a header that marks command or data and last fragment.",
+  "m": 37
+ },
+ {
+  "t": "PET",
+  "f": "positron emission tomography",
+  "d": "Nuclear imaging modality that maps the uptake of a positron-emitting tracer.",
+  "m": 37
+ },
+ {
+  "t": "PHI",
+  "f": "protected health information",
+  "d": "Individually identifiable health information as defined by the U.S. HIPAA Privacy Rule.",
+  "m": 37
+ },
+ {
+  "t": "PIR",
+  "f": "Patient Information Reconciliation",
+  "d": "IHE radiology profile for correcting patient identity on images acquired before the patient was registered or under a temporary identity.",
+  "m": 37
+ },
+ {
+  "t": "QIDO-RS",
+  "f": "query based on ID for DICOM objects by RESTful services",
+  "d": "The DICOMweb search service: an HTTP GET that returns matching studies, series or instances as JSON or XML.",
+  "m": 37
+ },
+ {
+  "t": "RFC",
+  "f": "Request for Comments",
+  "d": "The document series of the Internet Engineering Task Force that holds Internet standards, for example RFC 8446 for TLS 1.3.",
+  "m": 37
+ },
+ {
+  "t": "RIS",
+  "f": "radiology information system",
+  "d": "Software that schedules imaging exams and tracks orders, status and reports.",
+  "m": 37
+ },
+ {
+  "t": "RLE",
+  "f": "run-length encoding",
+  "d": "Lossless compression that stores runs of equal values; a DICOM transfer syntax.",
+  "m": 37
+ },
+ {
+  "t": "SCP",
+  "f": "service class provider",
+  "d": "The side of a DICOM service that performs it, for example the archive that stores images.",
+  "m": 37
+ },
+ {
+  "t": "SCU",
+  "f": "service class user",
+  "d": "The side of a DICOM service that invokes it, for example the scanner that sends images.",
+  "m": 37
+ },
+ {
+  "t": "SEG",
+  "f": "segmentation (DICOM object)",
+  "d": "DICOM object that stores labeled regions as binary or fractional frames aligned with a source image.",
+  "m": 37,
+  "only": [
+   37
+  ]
+ },
+ {
+  "t": "SOP",
+  "f": "service-object pair",
+  "d": "A DICOM object definition joined to the services that act on it; a SOP class is what two devices agree to exchange, a SOP instance is one stored object.",
+  "m": 37
+ },
+ {
+  "t": "SQ",
+  "f": "sequence (value representation)",
+  "d": "DICOM value representation whose value is a list of items, each a nested dataset.",
+  "m": 37
+ },
+ {
+  "t": "SR",
+  "f": "structured report",
+  "d": "A DICOM object holding a tree of coded content items, such as measurements with units and the images they came from.",
+  "m": 37
+ },
+ {
+  "t": "STOW-RS",
+  "f": "store over the web by RESTful services",
+  "d": "The DICOMweb store service: an HTTP POST of DICOM objects in a multipart body.",
+  "m": 37
+ },
+ {
+  "t": "SWF",
+  "f": "Scheduled Workflow",
+  "d": "IHE radiology profile covering order, worklist, acquisition, performed-step status and storage (current version SWF.b).",
+  "m": 37
+ },
+ {
+  "t": "TCP",
+  "f": "transmission control protocol",
+  "d": "The reliable byte-stream transport under DICOM networking, HL7 MLLP and HTTP.",
+  "m": 37
+ },
+ {
+  "t": "TID",
+  "f": "template identifier",
+  "d": "The number of a DICOM structured-report template in PS3.16, which fixes the shape of the content tree.",
+  "m": 37
+ },
+ {
+  "t": "UCUM",
+  "f": "Unified Code for Units of Measure",
+  "d": "The code system for units used in DICOM structured reports, for example mm, cm/s or %.",
+  "m": 37
+ },
+ {
+  "t": "HMAC",
+  "f": "hash-based message authentication code",
+  "d": "A hash computed together with a secret key, so that only a holder of the key can reproduce it; used here to derive replacement UIDs consistently across export batches.",
+  "m": 37
+ },
+ {
+  "t": "WIA",
+  "f": "Web-based Image Access",
+  "d": "IHE radiology profile for image sharing and interactive viewing with the DICOMweb query and retrieval services.",
+  "m": 37
+ },
+ {
+  "t": "CP",
+  "f": "correction proposal (DICOM)",
+  "d": "A numbered change to the DICOM standard that is balloted and then folded into an edition; CP-2467 added the ultrasound attenuation section (TID 12002) and its codes.",
+  "m": 37,
+  "only": [
+   37
+  ]
+ },
+ {
+  "t": "CIA",
+  "f": "confidentiality, integrity, availability",
+  "d": "The three security properties used to describe what an attack on an asset harms; CVSS scores impact on each.",
+  "m": 38
+ },
+ {
+  "t": "purl",
+  "f": "package URL",
+  "d": "A standard string that names a software package and version, used to identify components in an SBOM.",
+  "m": 38
+ },
+ {
+  "t": "OAuth",
+  "f": "open authorization",
+  "d": "A framework in which a service issues limited-scope tokens so that a client acts without holding the user's password.",
+  "m": 38
+ },
+ {
+  "t": "HSM",
+  "f": "hardware security module",
+  "d": "A tamper-resistant device that stores keys and performs signing or encryption without exposing the key.",
+  "m": 38
+ },
+ {
+  "t": "SSVC",
+  "f": "Stakeholder-Specific Vulnerability Categorization",
+  "d": "A decision-tree method that turns facts about a vulnerability (exploitation, impact, automatability) into an action such as Track or Act.",
+  "m": 38
+ },
+ {
+  "t": "business associate",
+  "f": "business associate (HIPAA)",
+  "d": "A person or company that handles protected health information for a covered entity and is directly bound by the HIPAA security rule.",
+  "m": 38
+ },
+ {
+  "t": "UID",
+  "f": "unique identifier",
+  "d": "A dotted-decimal name of at most 64 characters that identifies a class, transfer syntax, study, series or instance worldwide; a new UID is generated, never edited.",
+  "m": 37
+ },
+ {
+  "t": "UPS",
+  "f": "unified procedure step",
+  "d": "DICOM worklist service for general tasks, available over DIMSE and as a web service.",
+  "m": 37
+ },
+ {
+  "t": "URI",
+  "f": "uniform resource identifier",
+  "d": "A string that identifies a resource; a URL is a URI that also gives its location.",
+  "m": 37
+ },
+ {
+  "t": "URL",
+  "f": "uniform resource locator",
+  "d": "A web address that locates a resource, such as a DICOMweb endpoint.",
+  "m": 37
+ },
+ {
+  "t": "UTC",
+  "f": "Coordinated Universal Time",
+  "d": "The time standard used to keep device clocks and logs consistent across time zones.",
+  "m": 37
+ },
+ {
+  "t": "UUID",
+  "f": "universally unique identifier",
+  "d": "A 128-bit identifier (RFC 4122/9562) generated so that collisions are practically impossible; DICOM can turn one into a UID under the root 2.25.",
+  "m": 37
+ },
+ {
+  "t": "VM",
+  "f": "value multiplicity",
+  "d": "The number of values a DICOM element may hold, such as 1, 2 or 1-n.",
+  "m": 37
+ },
+ {
+  "t": "VNA",
+  "f": "vendor-neutral archive",
+  "d": "An enterprise archive that stores images from many departments and systems in standard form so they outlive any one viewer or picture archive.",
+  "m": 37
+ },
+ {
+  "t": "VOI",
+  "f": "value of interest",
+  "d": "DICOM transformation (window center and width, or a lookup table) that selects the range of stored values to display.",
+  "m": 37
+ },
+ {
+  "t": "VR",
+  "f": "value representation",
+  "d": "The two-letter data type of a DICOM element, such as PN (person name), DA (date), UI (UID) or US (unsigned 16-bit integer).",
+  "m": 37,
+  "only": [
+   37,
+   38
+  ]
+ },
+ {
+  "t": "WADO-RS",
+  "f": "web access to DICOM objects by RESTful services",
+  "d": "The DICOMweb retrieve service for studies, series, instances, metadata, frames and rendered images.",
+  "m": 37
+ },
+ {
+  "t": "XDS-I",
+  "f": "Cross-Enterprise Document Sharing for Imaging",
+  "d": "IHE profile for sharing imaging studies and reports between organizations through registries and repositories.",
+  "m": 37
+ },
+ {
+  "t": "AES",
+  "f": "Advanced Encryption Standard",
+  "d": "The NIST symmetric block cipher (FIPS 197) used for encryption at rest and inside TLS.",
+  "m": 38
+ },
+ {
+  "t": "BCP",
+  "f": "Best Current Practice",
+  "d": "IETF document series for operational guidance; BCP 195 collects the recommendations for secure use of TLS.",
+  "m": 38
+ },
+ {
+  "t": "CISA",
+  "f": "Cybersecurity and Infrastructure Security Agency",
+  "d": "U.S. agency that publishes security advisories, including those for medical devices, and the KEV catalog.",
+  "m": 38
+ },
+ {
+  "t": "CPE",
+  "f": "Common Platform Enumeration",
+  "d": "A structured naming scheme for products and versions used in vulnerability records.",
+  "m": 38
+ },
+ {
+  "t": "CRA",
+  "f": "Cyber Resilience Act",
+  "d": "EU Regulation 2024/2847 on cybersecurity of products with digital elements; devices under the MDR and IVDR are excluded from its scope.",
+  "m": 38
+ },
+ {
+  "t": "CRC",
+  "f": "cyclic redundancy check",
+  "d": "An error-detecting code; it detects accidental corruption but gives no protection against deliberate tampering.",
+  "m": 38
+ },
+ {
+  "t": "CSAF",
+  "f": "Common Security Advisory Framework",
+  "d": "OASIS standard for machine-readable security advisories, including VEX statements.",
+  "m": 38
+ },
+ {
+  "t": "CSF",
+  "f": "Cybersecurity Framework",
+  "d": "NIST's framework of outcomes grouped into six functions in version 2.0: Govern, Identify, Protect, Detect, Respond and Recover.",
+  "m": 38
+ },
+ {
+  "t": "CSIRT",
+  "f": "computer security incident response team",
+  "d": "A team that receives and coordinates responses to security incidents; national CSIRTs receive CRA and NIS2 reports.",
+  "m": 38
+ },
+ {
+  "t": "CVE",
+  "f": "Common Vulnerabilities and Exposures",
+  "d": "The public identifier system for disclosed vulnerabilities, for example CVE-2019-11687.",
+  "m": 38
+ },
+ {
+  "t": "CVSS",
+  "f": "Common Vulnerability Scoring System",
+  "d": "FIRST's standard for scoring the technical severity of a vulnerability from 0 to 10; a severity input, not a patient-risk estimate.",
+  "m": 38
+ },
+ {
+  "t": "CWE",
+  "f": "Common Weakness Enumeration",
+  "d": "A catalog of software and hardware weakness types, such as improper input validation.",
+  "m": 38
+ },
+ {
+  "t": "CycloneDX",
+  "f": "CycloneDX",
+  "d": "An SBOM and bill-of-materials format maintained by OWASP and standardized by Ecma.",
+  "m": 38
+ },
+ {
+  "t": "DFD",
+  "f": "data-flow diagram",
+  "d": "Diagram of processes, data stores, external entities, data flows and trust boundaries used as the basis of a threat model.",
+  "m": 38
+ },
+ {
+  "t": "DoS",
+  "f": "denial of service",
+  "d": "An attack on availability that makes a service or device unusable.",
+  "m": 38
+ },
+ {
+  "t": "ENISA",
+  "f": "European Union Agency for Cybersecurity",
+  "d": "The EU agency that supports cybersecurity policy and runs the CRA single reporting platform.",
+  "m": 38
+ },
+ {
+  "t": "EPSS",
+  "f": "Exploit Prediction Scoring System",
+  "d": "FIRST's model that estimates the probability that a vulnerability will be exploited in the next 30 days.",
+  "m": 38
+ },
+ {
+  "t": "FAQ",
+  "f": "frequently asked questions",
+  "d": "A question-and-answer document, such as FDA's cybersecurity FAQ page.",
+  "m": 38
+ },
+ {
+  "t": "FIPS",
+  "f": "Federal Information Processing Standards",
+  "d": "NIST publications such as FIPS 140-3 (cryptographic modules) and FIPS 197 (AES).",
+  "m": 38
+ },
+ {
+  "t": "FIRST",
+  "f": "Forum of Incident Response and Security Teams",
+  "d": "International association of security teams that maintains CVSS and EPSS.",
+  "m": 38
+ },
+ {
+  "t": "HDE",
+  "f": "humanitarian device exemption",
+  "d": "FDA marketing route for devices for rare conditions; one of the submission types to which section 524B applies.",
+  "m": 38
+ },
+ {
+  "t": "HDO",
+  "f": "healthcare delivery organization",
+  "d": "A hospital, clinic or other organization that operates medical devices.",
+  "m": 38
+ },
+ {
+  "t": "ICS",
+  "f": "industrial control systems",
+  "d": "Control systems for industrial and critical infrastructure; CISA publishes ICS and ICS-medical (ICSMA) advisories.",
+  "m": 38
+ },
+ {
+  "t": "IETF",
+  "f": "Internet Engineering Task Force",
+  "d": "The body that develops Internet standards such as TCP, HTTP and TLS.",
+  "m": 38
+ },
+ {
+  "t": "IMDRF",
+  "f": "International Medical Device Regulators Forum",
+  "d": "Group of medical device regulators that issues harmonized guidance, including on cybersecurity.",
+  "m": 38
+ },
+ {
+  "t": "ISA",
+  "f": "International Society of Automation",
+  "d": "Standards body that publishes the ISA/IEC 62443 industrial cybersecurity series with IEC.",
+  "m": 38
+ },
+ {
+  "t": "ISAO",
+  "f": "information sharing and analysis organization",
+  "d": "A group through which manufacturers, hospitals and others share vulnerability and threat information.",
+  "m": 38
+ },
+ {
+  "t": "ISS",
+  "f": "impact sub-score",
+  "d": "The CVSS v3.1 intermediate value computed from the confidentiality, integrity and availability impacts.",
+  "m": 38
+ },
+ {
+  "t": "JSP2",
+  "f": "Joint Security Plan, version 2",
+  "d": "The Health Sector Coordinating Council's voluntary framework for medical device and health IT security across the product life cycle.",
+  "m": 38
+ },
+ {
+  "t": "KEV",
+  "f": "Known Exploited Vulnerabilities catalog",
+  "d": "CISA's list of vulnerabilities with evidence of exploitation in the wild.",
+  "m": 38
+ },
+ {
+  "t": "MDIC",
+  "f": "Medical Device Innovation Consortium",
+  "d": "U.S. public–private partnership that co-published the threat-modeling playbook for medical devices.",
+  "m": 38
+ },
+ {
+  "t": "MDS2",
+  "f": "Manufacturer Disclosure Statement for Medical Device Security",
+  "d": "A standard form (ANSI/NEMA HN 1) in which a manufacturer lists a device's security capabilities for hospital risk assessment.",
+  "m": 38
+ },
+ {
+  "t": "MFA",
+  "f": "multi-factor authentication",
+  "d": "Login that requires two or more independent kinds of evidence, such as a password and a hardware token.",
+  "m": 38
+ },
+ {
+  "t": "MITRE",
+  "f": "MITRE Corporation",
+  "d": "U.S. not-for-profit that operates the CVE and CWE programs and published the medical-device threat-modeling playbook and CVSS rubric.",
+  "m": 38
+ },
+ {
+  "t": "NAO",
+  "f": "National Audit Office",
+  "d": "The UK body that audits government spending; it reported on the 2017 WannaCry attack on the NHS.",
+  "m": 38
+ },
+ {
+  "t": "NHS",
+  "f": "National Health Service",
+  "d": "The publicly funded health system of the United Kingdom.",
+  "m": 38
+ },
+ {
+  "t": "NIS2",
+  "f": "Network and Information Security Directive 2",
+  "d": "EU Directive 2022/2555 on cybersecurity risk management and incident reporting by essential and important entities, including in health.",
+  "m": 38
+ },
+ {
+  "t": "NIST",
+  "f": "National Institute of Standards and Technology",
+  "d": "U.S. standards agency; publishes the Cybersecurity Framework, cryptographic standards and the NVD.",
+  "m": 38
+ },
+ {
+  "t": "NTIA",
+  "f": "National Telecommunications and Information Administration",
+  "d": "U.S. agency that published the minimum elements of an SBOM in 2021.",
+  "m": 38
+ },
+ {
+  "t": "NVD",
+  "f": "National Vulnerability Database",
+  "d": "NIST's database of CVE records enriched with scores and affected-product data.",
+  "m": 38
+ },
+ {
+  "t": "OTS",
+  "f": "off-the-shelf (software)",
+  "d": "Software the manufacturer did not develop, such as an operating system or library, incorporated into a device.",
+  "m": 38
+ },
+ {
+  "t": "PDP",
+  "f": "product development protocol",
+  "d": "FDA premarket route, rarely used, that is an alternative to a PMA; one of the submission types under section 524B.",
+  "m": 38
+ },
+ {
+  "t": "PKI",
+  "f": "public key infrastructure",
+  "d": "The certificates, certificate authorities and processes that bind public keys to identities.",
+  "m": 38
+ },
+ {
+  "t": "PSIRT",
+  "f": "product security incident response team",
+  "d": "The manufacturer's team that receives, triages and resolves reports of product vulnerabilities.",
+  "m": 38
+ },
+ {
+  "t": "RBAC",
+  "f": "role-based access control",
+  "d": "Granting permissions to roles, and roles to users, so each user gets only what the role needs.",
+  "m": 38
+ },
+ {
+  "t": "SAST",
+  "f": "static application security testing",
+  "d": "Automated analysis of source or binary code for weaknesses without running it.",
+  "m": 38
+ },
+ {
+  "t": "SCA",
+  "f": "software composition analysis",
+  "d": "Identifying the third-party components in a build and the known vulnerabilities that affect them.",
+  "m": 38
+ },
+ {
+  "t": "SHA",
+  "f": "Secure Hash Algorithm",
+  "d": "NIST family of cryptographic hash functions; SHA-256 is common for signatures and integrity checks.",
+  "m": 38
+ },
+ {
+  "t": "SPDF",
+  "f": "secure product development framework",
+  "d": "A set of processes across the product life cycle that reduce the number and severity of vulnerabilities; FDA's term for a secure development life cycle.",
+  "m": 38
+ },
+ {
+  "t": "SPDX",
+  "f": "Software Package Data Exchange",
+  "d": "An SBOM format published as ISO/IEC 5962.",
+  "m": 38
+ },
+ {
+  "t": "STRIDE",
+  "f": "spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege",
+  "d": "Six threat categories asked of each element of a data-flow diagram during threat modeling.",
+  "m": 38
+ },
+ {
+  "t": "TIR",
+  "f": "technical information report",
+  "d": "An AAMI document type, for example TIR57 on security risk management.",
+  "m": 38
+ },
+ {
+  "t": "TLS",
+  "f": "Transport Layer Security",
+  "d": "Protocol that authenticates the endpoints of a network connection and encrypts and integrity-protects its traffic; current versions are 1.2 and 1.3.",
+  "m": 38
+ },
+ {
+  "t": "TPM",
+  "f": "trusted platform module",
+  "d": "A hardware component that stores keys and records boot measurements so that software can be attested.",
+  "m": 38
+ },
+ {
+  "t": "USB",
+  "f": "universal serial bus",
+  "d": "Peripheral and removable-media interface; an attack and data-loss path on scanners.",
+  "m": 38
+ },
+ {
+  "t": "VEX",
+  "f": "Vulnerability Exploitability eXchange",
+  "d": "A statement of whether a product is affected by a known vulnerability in one of its components, and why.",
+  "m": 38
+ },
+ {
+  "t": "VLAN",
+  "f": "virtual local area network",
+  "d": "A logical segment of a switched network used to isolate devices from each other.",
+  "m": 38
+ },
+ {
+  "t": "VPN",
+  "f": "virtual private network",
+  "d": "An encrypted tunnel between networks, often used for remote service.",
+  "m": 38
+ },
+ {
+  "t": "HITU",
+  "f": "high-intensity therapeutic ultrasound",
+  "d": "The name used by IEC standards (IEC 60601-2-62, IEC 62555, IEC TS 62556) for therapeutic ultrasound that destroys tissue at a focus; the same technology as HIFU.",
+  "m": 39
+ },
+ {
+  "t": "FUS",
+  "f": "focused ultrasound (therapy)",
+  "d": "Therapeutic use of a focused ultrasound beam, thermal or mechanical; the term covers ablation, histotripsy and bubble-mediated treatments.",
+  "m": 39
+ },
+ {
+  "t": "MRgFUS",
+  "f": "magnetic-resonance-guided focused ultrasound",
+  "d": "Focused ultrasound therapy performed inside an MR scanner, which locates the target and measures temperature during each exposure.",
+  "m": 39
+ },
+ {
+  "t": "PRFS",
+  "f": "proton resonance frequency shift (thermometry)",
+  "d": "MR thermometry method: the resonance frequency of water protons falls by about 0.01 ppm per degree Celsius, so the phase difference between two gradient-echo images gives the temperature change.",
+  "m": 39
+ },
+ {
+  "t": "RFB",
+  "f": "radiation force balance",
+  "d": "Instrument that weighs the radiation force of a beam on an absorbing or reflecting target to measure acoustic power (F = P/c for an absorber and a collimated beam).",
+  "m": 39
+ },
+ {
+  "t": "FOPH",
+  "f": "fiber-optic probe hydrophone",
+  "d": "Hydrophone that measures pressure through the change of light reflection at the tip of an optical fiber; robust and broadband enough for shocked therapy fields.",
+  "m": 39
+ },
+ {
+  "t": "BHTE",
+  "f": "bioheat transfer equation",
+  "d": "The Pennes equation: heat storage equals conduction minus heat carried away by blood perfusion plus the absorbed power density.",
+  "m": 39
+ },
+ {
+  "t": "SSED",
+  "f": "Summary of Safety and Effectiveness Data",
+  "d": "Public FDA document that accompanies a premarket approval (PMA) and summarizes the device description, non-clinical tests and clinical evidence.",
+  "m": 39
+ },
+ {
+  "t": "BBB",
+  "f": "blood–brain barrier",
+  "d": "The sealed wall of brain capillaries, which keeps most drugs out of the brain. Focused ultrasound with injected microbubbles can open it locally and transiently at a few tenths of a megapascal.",
+  "m": 40
+ },
+ {
+  "t": "PCD",
+  "f": "passive cavitation detection",
+  "d": "Listening to the sound that bubbles emit during a therapy exposure with a receiver that does not transmit; harmonics, ultraharmonics and broadband noise indicate what the bubbles are doing.",
+  "m": 40
+ },
+ {
+  "t": "PAM",
+  "f": "passive acoustic mapping",
+  "d": "Image of bubble emissions made by beamforming the signals of a passive receiving array. It has no time origin, so its resolution along depth is poor: about 7 λ(z/D)² for delay-and-sum (7.3–7.4 for z/D from 2 to 3.6; paraxial limit 6.95).",
+  "m": 40
+ },
+ {
+  "t": "SWL",
+  "f": "shock-wave lithotripsy",
+  "d": "Breaking of urinary stones from outside the body with focused single pressure pulses of 30–100 MPa, one or two per second.",
+  "m": 40
+ },
+ {
+  "t": "BWL",
+  "f": "burst-wave lithotripsy",
+  "d": "Breaking of urinary stones with short bursts of ordinary focused ultrasound at a few megapascals and a few hundred kilohertz, in place of shock waves; the frequency sets the fragment size.",
+  "m": 40
+ },
+ {
+  "t": "HU",
+  "f": "Hounsfield unit",
+  "d": "CT value of a voxel: its X-ray attenuation relative to water (0 HU) and air (−1000 HU). Mappings from HU to sound speed and density depend on the scanner, the tube voltage, the kernel and the reconstruction.",
+  "m": 41
+ },
+ {
+  "t": "SDR",
+  "f": "skull density ratio",
+  "d": "CT index of how well a skull passes ultrasound: for each ray, the minimum CT value along it (the marrow) divided by the mean of the two cortical maxima, averaged over the rays of the array (Chang et al. 2019). Low values mean more diploe, more energy needed and more skull heating.",
+  "m": 41
+ },
+ {
+  "t": "TCD",
+  "f": "transcranial Doppler",
+  "d": "Pulsed-wave Doppler at about 2 MHz through an acoustic window of the skull, usually the temporal bone, that measures blood velocity in the large arteries at the base of the brain without forming an image. Taught in Module 41 (acoustic windows) and used in Module 42 (functional TCD).",
+  "m": 41,
+  "only": [
+   41,
+   42
+  ]
+ },
+ {
+  "t": "CBV",
+  "f": "cerebral blood volume",
+  "d": "Volume of blood in a region of brain tissue. In functional ultrasound the name is used for the relative change of power Doppler, which follows the volume of blood moving faster than the clutter-filter cutoff.",
+  "m": 42
+ },
+ {
+  "t": "HRF",
+  "f": "hemodynamic response function",
+  "d": "Time course of the vascular response to a brief burst of neural activity; convolved with the task timing it gives the regressor of a functional analysis. In lightly sedated mice the fitted calcium-to-functional-ultrasound kernel peaks about 0.9 s after the input (Aydin et al. 2020).",
+  "m": 42
+ },
+ {
+  "t": "TUS",
+  "f": "transcranial ultrasound stimulation",
+  "d": "Low-intensity pulsed ultrasound, typically 0.2–0.8 MHz, applied through the skull to change neural activity (ultrasound neuromodulation).",
+  "m": 42
+ },
+ {
+  "t": "Kupffer phase",
+  "f": "Kupffer (post-vascular) phase",
+  "d": "Phase that follows the vascular phases with a perfluorobutane agent, whose bubbles are taken up by the Kupffer cells of the liver; it starts about 10 min after injection and lasts for hours (Lee et al. 2020). Not part of CEUS LI-RADS v2017.",
+  "m": 28
+ },
+ {
+  "t": "LR-M",
+  "f": "LI-RADS category M (malignant, not specific for HCC)",
+  "d": "CEUS LI-RADS v2017 category for a nodule with rim APHE, early washout (< 60 s) or marked washout: probably or definitely malignant but not specific for hepatocellular carcinoma.",
+  "m": 28
+ },
+ {
+  "t": "endoleak",
+  "f": "endoleak",
+  "d": "Persistent blood flow into an aneurysm sac outside an endovascular stent graft; contrast ultrasound shows where and when the bubbles enter and in which direction they flow.",
+  "m": 28
+ },
+ {
+  "t": "ceVUS",
+  "f": "contrast-enhanced voiding urosonography",
+  "d": "Detection of vesicoureteral reflux by instilling a diluted contrast agent into the bladder through a catheter and imaging bubbles in the ureters and renal pelvis during filling and voiding; no intravenous injection, no phases.",
+  "m": 28
+ },
+ {
+  "t": "Bosniak classification",
+  "f": "Bosniak classification of cystic renal masses (v2019)",
+  "d": "Classes I to IV for cystic kidney masses by wall, septa and enhancing nodules, defined on CT and MRI in version 2019; the role of ultrasound, with or without contrast, in assigning a class was called uncertain.",
+  "m": 28
+ },
+ {
+  "t": "craniotomy",
+  "f": "craniotomy (cranial window)",
+  "d": "Surgical removal of a piece of skull to expose the brain; in rodent ULM it gives a window free of bone aberration. A thinned skull is the alternative.",
+  "m": 31
+ },
+ {
+  "t": "hepatopetal",
+  "f": "hepatopetal flow",
+  "d": "Flow toward the liver: the normal direction in the portal vein, drawn above the baseline in the usual display.",
+  "m": 29
+ },
+ {
+  "t": "hepatofugal",
+  "f": "hepatofugal flow",
+  "d": "Flow away from the liver in the portal vein; a sign of severe portal hypertension (McNaughton and Abu-Yousef 2011).",
+  "m": 29
+ },
+ {
+  "t": "parvus tardus",
+  "f": "tardus–parvus waveform",
+  "d": "Arterial waveform beyond a tight upstream narrowing: slow systolic rise (tardus) and low, rounded peak (parvus), with flow through diastole.",
+  "m": 29
+ },
+ {
+  "t": "Lindegaard ratio",
+  "f": "Lindegaard ratio",
+  "d": "Mean velocity of the middle cerebral artery divided by that of the extracranial internal carotid artery; separates vasospasm (above 3; above 6 severe) from a general rise of flow (below 3).",
+  "m": 29
+ },
+ {
+  "t": "ABI",
+  "f": "ankle–brachial index",
+  "d": "Systolic pressure at the ankle divided by that at the arm, measured with a cuff and a Doppler probe: 0.90 or less abnormal, 0.91–0.99 borderline, 1.00–1.40 normal, above 1.40 non-compressible (2024 ACC/AHA guideline).",
+  "m": 29
+ },
+ {
+  "t": "2D-SWE",
+  "f": "two-dimensional shear-wave elastography",
+  "d": "Shear-wave method that uses several pushes and fast imaging to map the shear-wave speed over a color box; the reader places the measurement region in the map.",
+  "m": 30
+ },
+ {
+  "t": "elasticity score",
+  "f": "five-point elasticity (strain) score",
+  "d": "Visual score of a breast strain image: 1 soft, 2 mixed, 3 stiff center smaller than the B-mode lesion, 4 whole lesion stiff, 5 stiff area larger than the lesion. Scores 1–3 probably benign; biopsy recommended for 4 and 5 (WFUMB 2015).",
+  "m": 30
+ },
+ {
+  "t": "IQR/M",
+  "f": "interquartile range over median",
+  "d": "Quality index of a set of elastography acquisitions: at most 30 % for values in kPa and 15 % for values in m/s (SRU 2020).",
+  "m": 30
+ },
+ {
+  "t": "thalamotomy",
+  "f": "thalamotomy",
+  "d": "A small permanent lesion made in a nucleus of the thalamus (for tremor, the ventral intermediate nucleus); done through the intact skull by MR-guided focused-ultrasound heating to about 55-60 °C (Sections 39.1, 41.1).",
+  "m": 41
+ },
+ {
+  "t": "pallidotomy",
+  "f": "pallidotomy",
+  "d": "A small permanent lesion in the internal globus pallidus, used for motor complications of advanced Parkinson's disease; one of the US indications of transcranial focused-ultrasound ablation (Section 41.1).",
+  "m": 41
+ },
+ {
+  "t": "sonothrombolysis",
+  "f": "sonothrombolysis",
+  "d": "Ultrasound aimed at a blood clot, usually 2 MHz transcranial Doppler during clot-dissolving drug therapy, sometimes with microbubbles, to speed up reopening of the artery; not standard care (Section 40.1).",
+  "m": 40
+ },
+ {
+  "t": "leiomyoma",
+  "f": "leiomyoma (uterine fibroid)",
+  "d": "Benign tumor of smooth muscle; in the uterus, the fibroid treated by focused-ultrasound ablation (Section 39.1).",
+  "m": 39
+ },
+ {
+  "t": "NPV ratio",
+  "f": "non-perfused volume ratio",
+  "d": "Share of a fibroid that takes up no contrast on MR right after focused-ultrasound ablation; the technical endpoint of the treatment (90 % in the series cited in Section 39.1). Not the negative predictive value.",
+  "m": 39
+ },
+ {
+  "t": "MFV",
+  "f": "mean flow velocity",
+  "d": "Time-averaged velocity of the maximum-frequency Doppler envelope over a heartbeat, often estimated as (PSV + 2 EDV)/3; the main number of a transcranial Doppler exam (Section 41.1).",
+  "m": 41
+ },
+ {
+  "t": "TAMMV",
+  "f": "time-averaged mean of the maximum velocity",
+  "d": "The mean of the spectral envelope over several heartbeats; the quantity of the sickle cell screening criteria (below 170, 170-199, 200 cm/s or more; Section 41.1).",
+  "m": 41
+ },
+ {
+  "t": "MES",
+  "f": "microembolic signal",
+  "d": "Short, high-intensity, unidirectional event in a Doppler spectrum, at least 3 dB above the blood signal and usually shorter than 300 ms, caused by a gas or solid embolus in the sample volume (Section 41.1).",
+  "m": 41
+ },
+ {
+  "t": "Spencer grade",
+  "f": "Spencer logarithmic scale",
+  "d": "Grades 0 to V for the number of microbubble signals in a shunt test with agitated saline: none, 1-10, 11-30, 31-100, 101-300, more than 300 (Section 41.1).",
+  "m": 41
+ },
+ {
+  "t": "TCCD",
+  "f": "transcranial color-coded duplex",
+  "d": "Transcranial Doppler with a phased-array image, so the artery is seen and the angle can be corrected; angle-corrected velocities run higher than non-imaging ones (Section 41.1).",
+  "m": 41
+ },
+ {
+  "t": "ONSD",
+  "f": "optic nerve sheath diameter",
+  "d": "Width of the optic nerve with its sheath, measured 3 mm behind the globe on a B-mode image; widens with raised intracranial pressure, but no agreed cut-off exists (Section 41.1).",
+  "m": 41
+ },
+ {
+  "t": "ICP",
+  "f": "intracranial pressure",
+  "d": "Pressure inside the skull, normally below about 15 mmHg; above 20 mmHg is treated. Doppler pulsatility and the optic nerve sheath are indirect signs of it (Section 41.1).",
+  "m": 41
+ },
+ {
+  "t": "SAH",
+  "f": "subarachnoid hemorrhage",
+  "d": "Bleeding into the fluid space around the brain, usually from a ruptured aneurysm; days later the arteries may narrow (vasospasm), which transcranial Doppler monitors (Section 41.1).",
+  "m": 41
+ },
+ {
+  "t": "vasospasm",
+  "f": "cerebral vasospasm",
+  "d": "Narrowing of brain arteries days after a subarachnoid hemorrhage; seen on transcranial Doppler as a rise of mean velocity with a Lindegaard ratio above 3 (Section 41.1).",
+  "m": 41
+ },
+ {
+  "t": "circle of Willis",
+  "f": "circle of Willis",
+  "d": "Ring of arteries at the base of the brain joining the two internal carotid and the basilar circulation through the communicating arteries; the M1, A1 and P1 segments of transcranial Doppler leave it (Section 41.1).",
+  "m": 41
+ },
+ {
+  "t": "De Novo",
+  "f": "De Novo classification",
+  "d": "FDA route for a new, low-to-moderate-risk device type without a predicate; the grant creates a new class II regulation that later devices can be cleared against by 510(k) (Sections 39.1, 40.1, Module 36).",
+  "m": 36
+ },
+ {
+  "t": "sonoporation",
+  "f": "sonoporation",
+  "d": "Temporary pores in a cell membrane next to an oscillating microbubble, used to deliver drugs or genes; reseals after small openings, kills the cell after large ones (Section 40.1).",
+  "m": 40
+ },
+ {
+  "t": "fibroadenoma",
+  "f": "fibroadenoma",
+  "d": "Common benign breast mass of glandular and fibrous tissue; treated in studies by ultrasound-guided focused-ultrasound ablation (Section 39.1).",
+  "m": 39
+ },
+ {
+  "t": "MCA",
+  "f": "middle cerebral artery",
+  "d": "Largest branch of the internal carotid artery; it runs sideways from the circle of Willis toward the temple, 35–55 mm from a transcranial Doppler probe on the temporal window, with flow toward the probe.",
+  "m": 41
+ },
+ {
+  "t": "ACA",
+  "f": "anterior cerebral artery",
+  "d": "Branch of the internal carotid artery that runs forward and toward the midline from the circle of Willis; found at 60–70 mm through the temporal window, with flow away from the probe.",
+  "m": 41
+ },
+ {
+  "t": "BOLD",
+  "f": "blood-oxygen-level-dependent (signal)",
+  "d": "Contrast of functional MRI: the signal change caused by the change of deoxygenated hemoglobin when blood flow rises after neural activity. It starts within about 0.5 s and peaks after 3–5 s (Hillman 2014).",
+  "m": 42
+ },
+ {
+  "t": "FDR",
+  "f": "false discovery rate",
+  "d": "Expected fraction of false positives among the tests declared significant; controlled by the Benjamini–Hochberg procedure.",
+  "m": 42
+ },
+ {
+  "t": "MItc",
+  "f": "transcranial mechanical index",
+  "d": "Application-specific mechanical index proposed by the ITRUSST safety consensus for transcranial ultrasound: the in situ peak rarefactional pressure through the skull, estimated by simulation, analysis or measurement, divided by the square root of the frequency; level of non-significant risk 1.9. This course approximates it as the in situ pressure over the square root of the frequency.",
+  "m": 42
+ },
+ {
+  "t": "GLM",
+  "f": "general linear model",
+  "d": "Model y = Xβ + ε fitted by least squares; in functional imaging each pixel's time series is regressed on a predicted response and nuisance terms, and the response coefficient is tested with a t statistic.",
+  "m": 42
+ },
+ {
+  "t": "fTCD",
+  "f": "functional transcranial Doppler",
+  "d": "Use of transcranial Doppler to compare task-related velocity changes in the left and right middle cerebral arteries, for example to estimate language lateralization.",
+  "m": 42
+ },
+ {
+  "t": "LDA",
+  "f": "linear discriminant analysis",
+  "d": "Classifier that separates classes with a linear boundary using the class means and a shared covariance; the diagonal form ignores correlations between features.",
+  "m": 42
+ },
+ {
+  "t": "ITR",
+  "f": "information transfer rate",
+  "d": "Bits per selection, log2 N + P log2 P + (1 − P) log2[(1 − P)/(N − 1)], times selections per minute (Wolpaw et al. 2002); assumes equally likely targets and evenly spread errors. It is a lower bound when errors cluster on neighboring targets.",
+  "m": 42
+ },
+ {
+  "t": "FBP",
+  "f": "filtered back-projection",
+  "d": "Reconstruction of an image from its projections: each projection is filtered with a ramp |ω| and smeared back along its lines; exact for complete straight-ray (Radon) data by the Fourier slice theorem.",
+  "m": 43
+ },
+ {
+  "t": "SART",
+  "f": "simultaneous algebraic reconstruction technique",
+  "d": "Iterative solver for ray-tomography systems: each update back-projects every ray's residual divided by its length, normalized by the column sums; the number of iterations acts as a regularizer.",
+  "m": 43
+ },
+ {
+  "t": "BI-RADS",
+  "f": "Breast Imaging Reporting and Data System",
+  "d": "Standard breast-imaging lexicon and assessment categories of the American College of Radiology; its density categories a–d grade breast composition, c and d being dense.",
+  "m": 43
+ },
+ {
+  "t": "L-BFGS",
+  "f": "limited-memory Broyden–Fletcher–Goldfarb–Shanno method",
+  "d": "Quasi-Newton optimizer that approximates the inverse Hessian from the last few gradient differences; standard for large inversions such as full-waveform and bent-ray tomography.",
+  "m": 43
+ },
+ {
+  "t": "eikonal equation",
+  "f": "eikonal equation",
+  "d": "|∇T| = s: the high-frequency limit of the wave equation for the first-arrival time T in a medium of slowness s; rays follow −∇T.",
+  "m": 43
+ },
+ {
+  "t": "Rytov approximation",
+  "f": "Rytov approximation",
+  "d": "First-order scattering model that puts the Born term into a complex phase, u = u₀ exp(u_B/u₀); valid for large objects of small (a few percent) contrast.",
+  "m": 43
+ },
+ {
+  "t": "Fresnel zone",
+  "f": "Fresnel zone",
+  "d": "Region around a ray where path differences are below half a wavelength; at the middle of a path of length L its full width is √(λL), the resolution scale of ray tomography.",
+  "m": 43
+ },
+ {
+  "t": "cycle skipping",
+  "f": "cycle skipping",
+  "d": "Convergence of a waveform misfit to a wrong minimum because the starting model's delay error exceeds half a period; avoided by starting at frequencies below 1/(2|Δt|).",
+  "m": 43
+ },
+ {
+  "t": "NMSE",
+  "f": "normalized mean-squared error",
+  "d": "Squared error of an estimate divided by the energy of the true signal, usually in dB: 10 log₁₀(Σ‖x̂ − x‖²/Σ‖x‖²); 0 dB means an error as large as the signal.",
+  "m": 44
+ },
+ {
+  "t": "CUBDL",
+  "f": "Challenge on Ultrasound Beamforming with Deep Learning",
+  "d": "International challenge (2020) and its evaluation framework and open channel-data sets for learned ultrasound image formation, reported by Hyun et al. (2021).",
+  "m": 44
+ },
+ {
+  "t": "Adam",
+  "f": "adaptive moment estimation",
+  "d": "Stochastic gradient optimizer that scales each step by running averages of the gradient and of its square, with bias correction; the default optimizer for training networks.",
+  "m": 14,
+  "only": [
+   14,
+   44
+  ]
+ },
+ {
+  "t": "backpropagation",
+  "f": "backpropagation",
+  "d": "Computation of the gradient of a loss with respect to all network weights by applying the chain rule backwards from the output: reverse-mode automatic differentiation.",
+  "m": 44
+ },
+ {
+  "t": "cross-entropy",
+  "f": "cross-entropy loss",
+  "d": "Loss −t ln f − (1 − t) ln(1 − f) for an output f in (0, 1) and a label t; minimized in expectation by f = E[t | input], so a soft label gives a conditional mean.",
+  "m": 44
+ },
+ {
+  "t": "Lipschitz constant",
+  "f": "Lipschitz constant",
+  "d": "Smallest L with ‖f(a) − f(b)‖ ≤ L‖a − b‖ for all inputs: the worst-case amplification of an input perturbation; for a reconstruction it measures stability.",
+  "m": 44
+ },
+ {
+  "t": "algorithm unrolling",
+  "f": "algorithm unrolling",
+  "d": "Turning a fixed number of iterations of an algorithm (such as ISTA) into network layers, each with its own learned parameters, while keeping the known forward model inside.",
+  "m": 44
+ },
+ {
+  "t": "Noise2Noise",
+  "f": "Noise2Noise training",
+  "d": "Training a restoration network on pairs of independent noisy observations instead of noisy–clean pairs; unbiased with a squared-error loss because the noisy target has the right mean.",
+  "m": 44
+ },
+ {
+  "t": "hallucination",
+  "f": "hallucination (in image reconstruction)",
+  "d": "Structure in a reconstructed image that the measured data do not support, supplied by the prior learned from training data.",
+  "m": 44
+ },
+ {
+  "t": "aperture vector",
+  "f": "aperture vector",
+  "d": "The N element signals of one pixel after its receive delays (one complex value per element at one frequency); delay-and-sum reduces it to one number.",
+  "m": 44
+ },
+ {
+  "t": "echogenicity",
+  "f": "echogenicity",
+  "d": "Local mean backscatter of tissue (scatterer density times mean squared scattering strength); the quantity a speckle image estimates, and the only recoverable 'truth' for speckle.",
+  "m": 44
+ },
+ {
+  "t": "posterior sample",
+  "f": "posterior sample",
+  "d": "One image drawn from the distribution of images consistent with the data and the prior; plausible, not most likely, with twice the mean-squared error of the posterior mean.",
+  "m": 44
+ },
+ {
+  "t": "score",
+  "f": "score (of a distribution)",
+  "d": "Gradient of the log probability density, ∇ log p(x); diffusion models learn it at each noise level, and Bayes' rule adds the likelihood score for inverse problems.",
+  "m": 44,
+  "only": [
+   44
+  ]
+ },
+ {
+  "t": "diffusion model",
+  "f": "diffusion model",
+  "d": "Generative network trained to undo small steps of added Gaussian noise; run from noise backwards, it draws images from the learned distribution, and can serve as a prior for inverse problems.",
+  "m": 44
+ },
+ {
+  "t": "proximal operator",
+  "f": "proximal operator",
+  "d": "prox_θ(v) = argmin_x ½‖x − v‖² + θR(x); for R = ‖x‖₁ it is soft thresholding, the second half of an ISTA step.",
+  "m": 44
+ },
+ {
+  "t": "empirical risk",
+  "f": "empirical risk",
+  "d": "Average loss of a model over its training examples; training minimizes it as a stand-in for the expected loss on new data.",
+  "m": 44
+ },
+ {
+  "t": "ICC",
+  "f": "International Color Consortium (color); intraclass correlation coefficient (statistics)",
+  "d": "In DICOM (Module 37): body that defines color profiles; an ICC profile says how color values should be rendered. In agreement studies (Module 45): share of the total variance that is due to real differences between cases; the form ICC(A,1) also counts a bias between two methods as disagreement.",
+  "m": 37
+ },
+ {
+  "t": "LR",
+  "f": "luminance ratio (display); likelihood ratio (diagnostic tests)",
+  "d": "In display calibration (Module 34): maximum over minimum luminance, usually including reflected ambient light (LR′). For a test (Module 45): LR⁺ = sensitivity/(1 − specificity), the factor by which a positive result multiplies the pre-test odds.",
+  "m": 34,
+  "only": [
+   34,
+   45
+  ]
+ },
+ {
+  "t": "PPV",
+  "f": "positive predictive value",
+  "d": "Probability that a positive call is right: Se·π/(Se·π + (1 − Sp)(1 − π)); depends on prevalence π, so quote it at the deployment prevalence.",
+  "m": 45
+ },
+ {
+  "t": "NPV",
+  "f": "negative predictive value",
+  "d": "Probability that a negative call is right: Sp(1 − π)/(Sp(1 − π) + (1 − Se)π).",
+  "m": 45
+ },
+ {
+  "t": "FROC",
+  "f": "free-response receiver operating characteristic",
+  "d": "Lesion-level sensitivity against the mean number of false-positive marks per image or patient; used when a detection only counts in the right place.",
+  "m": 45
+ },
+ {
+  "t": "ECE",
+  "f": "expected calibration error",
+  "d": "Bin-weighted mean gap between observed fraction of positives and mean predicted probability, Σ(n_b/N)|ȳ_b − q̄_b|; biased upward in small samples.",
+  "m": 45
+ },
+ {
+  "t": "LoA",
+  "f": "limits of agreement",
+  "d": "Bland–Altman range, bias ± 1.96 SD of the differences, within which 95 % of differences between two measurement methods are expected to fall.",
+  "m": 45
+ },
+ {
+  "t": "IoU",
+  "f": "intersection over union",
+  "d": "Overlap of two regions, |A∩B|/|A∪B| (Jaccard index); equals Dice/(2 − Dice).",
+  "m": 45
+ },
+ {
+  "t": "HD95",
+  "f": "95th-percentile Hausdorff distance",
+  "d": "Robust boundary distance between two contours that ignores the worst 5 % of boundary points; definitions differ in detail, so state the one used.",
+  "m": 45
+ },
+ {
+  "t": "CUSUM",
+  "f": "cumulative sum (control chart)",
+  "d": "Monitoring statistic W_t = max(0, W_{t−1} + ℓ_t) that accumulates log-likelihood evidence case by case and alarms when it exceeds a threshold h.",
+  "m": 45
+ },
+ {
+  "t": "Dice coefficient",
+  "f": "Dice similarity coefficient",
+  "d": "Overlap of two regions, 2|A∩B|/(|A| + |B|); ignores where the disagreement lies and can disagree with the clinical number derived from the contour.",
+  "m": 45
+ },
+ {
+  "t": "design effect",
+  "f": "design effect (clustered data)",
+  "d": "Factor 1 + (m − 1)ρ by which correlated readings (m per patient, intraclass correlation ρ) inflate the variance of a proportion and the sample size needed.",
+  "m": 45
+ },
+ {
+  "t": "Wilson interval",
+  "f": "Wilson score interval",
+  "d": "Confidence interval for a proportion obtained by inverting the score test; stays inside [0, 1] and keeps close to nominal coverage near 0 and 1.",
+  "m": 45
+ },
+ {
+  "t": "Clopper–Pearson interval",
+  "f": "exact binomial confidence interval",
+  "d": "Interval from beta quantiles B⁻¹(α/2; x, n − x + 1) and B⁻¹(1 − α/2; x + 1, n − x); guarantees at least nominal coverage and is conservative.",
+  "m": 45
+ },
+ {
+  "t": "data leakage",
+  "f": "data leakage",
+  "d": "Any path by which information about test cases reaches the model or the choices made about it (shared patients, preprocessing on all data, selection on the test set); makes results optimistic.",
+  "m": 45
+ },
+ {
+  "t": "reference standard",
+  "f": "reference standard",
+  "d": "The method used to decide the correct answer for each case (pathology, follow-up, expert reading); replaces 'ground truth' because it has errors of its own.",
+  "m": 45
+ },
+ {
+  "t": "temperature scaling",
+  "f": "temperature scaling",
+  "d": "Post-hoc calibration that divides a model's log-odds or logits by one fitted number T; leaves the ranking and the AUC unchanged.",
+  "m": 45
+ },
+ {
+  "t": "automation bias",
+  "f": "automation bias",
+  "d": "Tendency of users to follow a machine's suggestion even when it is wrong; measured as reader accuracy when the suggestion is wrong.",
+  "m": 45
+ },
+ {
+  "t": "prior shift",
+  "f": "prior (label) shift",
+  "d": "Change of prevalence between development and deployment with unchanged class appearance; a calibrated output is corrected exactly by Bayes' rule.",
+  "m": 45
+ },
+ {
+  "t": "covariate shift",
+  "f": "covariate shift",
+  "d": "Change of the input distribution (scanner, probe, preset, operator) with unchanged relation between image and label; moves sensitivity, specificity and calibration.",
+  "m": 45
+ },
+ {
+  "t": "B-mode",
+  "f": "brightness mode",
+  "d": "The gray-scale image: envelope of the beamformed echo, log-compressed and mapped to brightness, one line or pixel per position.",
+  "m": 8
+ },
+ {
+  "t": "M-mode",
+  "f": "motion mode",
+  "d": "Echo amplitude along one fixed beam line displayed against time, so that moving structures such as valves trace curves.",
+  "m": 34
+ },
+ {
+  "t": "speckle",
+  "f": "speckle",
+  "d": "The granular pattern produced when echoes from many unresolved scatterers in one resolution cell add with random phases; deterministic for a fixed probe and tissue, random across tissue realizations. Its grain size is set by the PSF, not by the tissue.",
+  "m": 26
+ },
+ {
+  "t": "fully developed speckle",
+  "f": "fully developed speckle",
+  "d": "Speckle from many scatterers per resolution cell with uniformly distributed phases: Rayleigh-distributed envelope, exponential intensity and an envelope SNR of 1.91.",
+  "m": 26
+ },
+ {
+  "t": "apodization",
+  "f": "apodization",
+  "d": "Weighting of the element signals across the aperture, on transmit or receive; lowers sidelobes at the price of a wider main lobe and some SNR.",
+  "m": 23
+ },
+ {
+  "t": "k-space",
+  "f": "k-space (spatial-frequency domain)",
+  "d": "The domain of spatial frequencies (kx, kz) of a beam, a PSF or an image; for pulse-echo imaging its support is set by the transmit and receive apertures and the pulse band.",
+  "m": 23
+ },
+ {
+  "t": "sidelobe",
+  "f": "sidelobe",
+  "d": "Any lobe of a beam pattern or compressed pulse outside the main lobe; its level relative to the main-lobe peak, in dB, sets how much off-axis energy leaks into a pixel.",
+  "m": 23
+ },
+ {
+  "t": "log compression",
+  "f": "logarithmic compression",
+  "d": "Mapping of the detected envelope to decibels (or a similar compressive curve) so that a dynamic range of 40–80 dB fits the gray levels of a display.",
+  "m": 8
+ },
+ {
+  "t": "scan conversion",
+  "f": "scan conversion",
+  "d": "Interpolation of beam-line (for example polar) samples onto the display's pixel grid.",
+  "m": 34
+ },
+ {
+  "t": "persistence",
+  "f": "persistence (frame averaging)",
+  "d": "Recursive temporal averaging of successive displayed frames to reduce noise and speckle flicker, at the cost of motion blur.",
+  "m": 34
+ },
+ {
+  "t": "synthetic aperture",
+  "f": "synthetic aperture",
+  "d": "Forming an image from several transmits, each recorded separately, and combining them coherently so that every pixel is focused on transmit as well as receive.",
+  "m": 23
+ },
+ {
+  "t": "Nyquist limit",
+  "f": "Nyquist limit",
+  "d": "Half the sampling rate: the highest frequency a sampled signal can represent without aliasing. In pulsed Doppler the sampling rate is the PRF, which fixes the largest unaliased velocity.",
+  "m": 4
+ },
+ {
+  "t": "Field II",
+  "f": "Field II simulator",
+  "d": "Linear acoustic field simulator (Jensen) that computes pulse-echo fields from spatial impulse responses of the element geometry; no nonlinearity and no inhomogeneity.",
+  "m": 21
+ },
+ {
+  "t": "k-Wave",
+  "f": "k-Wave toolbox",
+  "d": "Open full-wave simulator (k-space pseudospectral method) for heterogeneous, absorbing and nonlinear media in 1D to 3D.",
+  "m": 21
+ },
+ {
+  "t": "L1",
+  "f": "L1 norm",
+  "d": "Sum of absolute values, ‖x‖₁ = Σ|xᵢ|. As a penalty it favors sparse solutions; as a misfit it is robust to outliers.",
+  "m": 13,
+  "only": [
+   5,
+   13,
+   14,
+   25,
+   35,
+   44
+  ]
+ },
+ {
+  "t": "L2",
+  "f": "L2 norm",
+  "d": "Root of the sum of squares, ‖x‖₂; the misfit of least squares and the penalty of Tikhonov regularization.",
+  "m": 13,
+  "only": [
+   5,
+   13,
+   14,
+   25,
+   35,
+   43
+  ]
+ },
+ {
+  "t": "Tikhonov",
+  "f": "Tikhonov regularization",
+  "d": "Stabilizes an ill-posed inversion by adding λ‖Lx‖² to the least-squares misfit; each singular component is filtered by σ²/(σ² + λ), trading noise for bias and resolution.",
+  "m": 13
+ },
+ {
+  "t": "Born approximation",
+  "f": "Born approximation",
+  "d": "First-order scattering model in which the field inside the object is replaced by the incident field; valid for weak scatterers and small total phase change.",
+  "m": 43
+ },
+ {
+  "t": "phase screen",
+  "f": "phase screen",
+  "d": "Model of aberration as a delay (phase) error applied to each element, as if a thin layer sat on the aperture; characterized by its rms delay and correlation length.",
+  "m": 33
+ },
+ {
+  "t": "isoplanatic patch",
+  "f": "isoplanatic patch",
+  "d": "Region of the image over which one aberration correction law stays valid; outside it the residual error grows.",
+  "m": 33
+ },
+ {
+  "t": "time reversal",
+  "f": "time reversal",
+  "d": "Focusing by recording the signal from a source at the target on every element and re-emitting it reversed in time (conjugated in phase); optimal focusing for a fixed transmit power.",
+  "m": 33
+ },
+ {
+  "t": "TR",
+  "f": "time reversal",
+  "d": "See time reversal.",
+  "m": 41,
+  "only": [
+   41
+  ]
+ },
+ {
+  "t": "reflection matrix",
+  "f": "reflection matrix",
+  "d": "Matrix of the echoes recorded by every receive channel for every transmit (element or plane wave); its analysis by SVD or focusing underlies DORT and matrix aberration correction.",
+  "m": 33
+ },
+ {
+  "t": "distortion matrix",
+  "f": "distortion matrix",
+  "d": "Reflection matrix in a focused basis with the ideal (homogeneous-medium) wavefront removed; its correlations reveal the local aberration laws from speckle.",
+  "m": 33
+ },
+ {
+  "t": "focal gain",
+  "f": "focal gain",
+  "d": "Ratio of the pressure amplitude at the focus to that at the transducer surface; for a focused bowl it grows with aperture area over wavelength times focal length.",
+  "m": 39
+ },
+ {
+  "t": "kerf",
+  "f": "kerf",
+  "d": "The cut (and its width) between adjacent array elements; sets mechanical and acoustic crosstalk and, with the element width, the pitch.",
+  "m": 17
+ },
+ {
+  "t": "matching layer",
+  "f": "matching layer",
+  "d": "Layer between the piezoelectric element and the load with intermediate impedance and, typically, a quarter-wavelength thickness; increases transmission and bandwidth.",
+  "m": 17
+ },
+ {
+  "t": "hydrophone",
+  "f": "hydrophone",
+  "d": "Small calibrated pressure sensor (needle or membrane) used to map acoustic fields and measure the quantities behind MI, TI and intensity limits.",
+  "m": 21
+ },
+ {
+  "t": "radiation force",
+  "f": "acoustic radiation force",
+  "d": "Steady force exerted by a sound beam on an absorbing or reflecting medium, proportional to the absorbed or reflected power over the sound speed; drives ARFI, shear-wave pushes and radiation force balances.",
+  "m": 30
+ },
+ {
+  "t": "standing wave",
+  "f": "standing wave",
+  "d": "Field formed when a wave and its reflection overlap, with fixed nodes and antinodes half a wavelength apart; in transcranial therapy it raises local pressure and heating.",
+  "m": 41
+ },
+ {
+  "t": "thermal dose",
+  "f": "thermal dose",
+  "d": "Accumulated thermal exposure expressed as cumulative equivalent minutes at 43 °C (CEM43); 240 CEM43 is the usual planning convention for an ablative lesion.",
+  "m": 39
+ },
+ {
+  "t": "cavitation",
+  "f": "cavitation",
+  "d": "Formation and activity of gas or vapor bubbles in a sound field: stable (sustained oscillation) or inertial (violent collapse).",
+  "m": 40
+ },
+ {
+  "t": "inertial cavitation",
+  "f": "inertial cavitation",
+  "d": "Bubble growth followed by a collapse dominated by the inertia of the surrounding liquid; produces broadband emissions, shocks and mechanical damage.",
+  "m": 40
+ },
+ {
+  "t": "stable cavitation",
+  "f": "stable cavitation",
+  "d": "Sustained, non-destructive bubble oscillation over many cycles; signaled by harmonics and ultraharmonics in the emitted sound.",
+  "m": 40
+ },
+ {
+  "t": "histotripsy",
+  "f": "histotripsy",
+  "d": "Mechanical tissue fractionation by bubble clouds formed by short, very high-amplitude pulses (intrinsic-threshold or shock-scattering regimes) or by millisecond boiling (boiling histotripsy).",
+  "m": 40
+ },
+ {
+  "t": "wall filter",
+  "f": "wall (clutter) filter",
+  "d": "High-pass filter along slow time that removes the strong, slowly moving tissue echoes before Doppler estimation.",
+  "m": 29
+ },
+ {
+  "t": "clutter filter",
+  "f": "clutter filter",
+  "d": "Any filter that separates blood or bubble echoes from tissue echoes in slow time: FIR/IIR or regression wall filters, or a data-adaptive SVD filter.",
+  "m": 6
+ },
+ {
+  "t": "ensemble",
+  "f": "ensemble (two meanings)",
+  "d": "In Doppler: the packet of pulses fired along one line (or frames at one pixel) whose slow-time samples are filtered and estimated together. In statistics: the set of all realizations of a random process, over which expectations are taken.",
+  "m": 29
+ },
+ {
+  "t": "SD",
+  "f": "standard deviation",
+  "d": "Square root of the variance; the spread of individual values, not of their mean (see SE).",
+  "m": 45,
+  "only": [
+   41,
+   42,
+   43,
+   45
+  ]
+ },
+ {
+  "t": "DeLong",
+  "f": "DeLong test (for AUC)",
+  "d": "Nonparametric estimate of the variance and covariance of AUCs computed on the same cases (DeLong, DeLong and Clarke-Pearson 1988), used to compare two models' AUCs.",
+  "m": 45,
+  "only": [
+   45
+  ]
+ },
+ {
+  "t": "TRIPOD",
+  "f": "TRIPOD+AI reporting guideline",
+  "d": "Checklist for reporting studies that develop or validate prediction models, including models built with machine learning (2024 update: TRIPOD+AI).",
+  "m": 45,
+  "only": [
+   45
+  ]
+ },
+ {
+  "t": "CLAIM",
+  "f": "Checklist for Artificial Intelligence in Medical Imaging",
+  "d": "Reporting checklist for AI studies in medical imaging (2024 update), including the reference standard, data partitions and test-set handling.",
+  "m": 45,
+  "only": [
+   45
+  ]
+ },
+ {
+  "t": "EEG",
+  "f": "electroencephalography",
+  "d": "Recording of the brain's electrical activity from scalp electrodes; millisecond timing, coarse spatial resolution.",
+  "m": 42
+ },
+ {
+  "t": "HTTPS",
+  "f": "Hypertext Transfer Protocol Secure",
+  "d": "HTTP carried over TLS, so that the server is authenticated and the traffic encrypted; the transport of DICOMweb services.",
+  "m": 38
+ },
+ {
+  "t": "transfer syntax",
+  "f": "transfer syntax",
+  "d": "DICOM rule for encoding a data set in bytes: byte order, explicit or implicit value representation, and pixel compression; negotiated per association.",
+  "m": 37
+ },
+ {
+  "t": "conformance statement",
+  "f": "DICOM conformance statement",
+  "d": "Document in which a manufacturer states which DICOM services, objects, roles and transfer syntaxes a product supports; the basis for connecting two devices.",
+  "m": 37
+ },
+ {
+  "t": "threat model",
+  "f": "threat model",
+  "d": "Structured analysis of a system's assets, data flows, trust boundaries and attackers, listing what can go wrong and which controls address it; expected throughout design by FDA cybersecurity guidance.",
+  "m": 38
+ },
+ {
+  "t": "pdf",
+  "f": "probability density function",
+  "d": "Curve whose area over a range of values is the probability of finding the quantity in that range.",
+  "m": 26
+ },
+ {
+  "t": "Rayleigh",
+  "f": "Rayleigh distribution",
+  "d": "Distribution of the envelope of fully developed speckle; its mean-to-standard-deviation ratio is 1.91.",
+  "m": 26,
+  "only": [
+   26
+  ]
+ },
+ {
+  "t": "Rician",
+  "f": "Rician distribution",
+  "d": "Distribution of the envelope when a steady echo is added to speckle; narrower, relative to its mean, than Rayleigh.",
+  "m": 26,
+  "only": [
+   26
+  ]
+ },
+ {
+  "t": "K distribution",
+  "f": "K distribution (envelope model)",
+  "d": "Envelope distribution of speckle whose local mean power varies; heavier bright tail than Rayleigh.",
+  "m": 26,
+  "only": [
+   26
+  ]
+ },
+ {
+  "t": "Nakagami parameter",
+  "f": "Nakagami shape parameter m",
+  "d": "Mean intensity squared over intensity variance; 1 for fully developed speckle, below 1 for sparse scatterers, above 1 with a steady echo.",
+  "m": 26
+ },
+ {
+  "t": "homodyned K",
+  "f": "homodyned K distribution",
+  "d": "Envelope model with both a steady echo and a varying local mean; the general model for tissue speckle.",
+  "m": 26
+ },
+ {
+  "t": "Siegert relation",
+  "f": "Siegert relation",
+  "d": "For circular Gaussian fields, the intensity autocovariance equals the squared magnitude of the field autocorrelation.",
+  "m": 26
+ },
+ {
+  "t": "speckle contrast",
+  "f": "speckle contrast",
+  "d": "Standard deviation of the intensity over its mean in a uniform region; 1 for fully developed speckle.",
+  "m": 26
+ },
+ {
+  "t": "resolution cell",
+  "f": "resolution cell",
+  "d": "Smallest region a system resolves: in an image, the volume (area in 2D) from which echoes add into one pixel, set by the pulse length and the beam width; in a spectrum, the frequency spacing 1/T.",
+  "m": 26
+ },
+ {
+  "t": "d′",
+  "f": "detectability index d′",
+  "d": "Difference of the mean responses with and without the target, in units of their standard deviation.",
+  "m": 26,
+  "only": [
+   26,
+   45
+  ]
+ },
+ {
+  "t": "SNR₀",
+  "f": "speckle SNR (SNR₀)",
+  "d": "Mean of the envelope divided by its standard deviation in a region of speckle; 1.91 for fully developed speckle. A ratio of amplitudes, not a power ratio in dB.",
+  "m": 26,
+  "only": [
+   23,
+   26
+  ]
+ },
+ {
+  "t": "speckle SNR",
+  "f": "speckle SNR (SNR₀)",
+  "d": "Mean over standard deviation in a region of speckle, normally of the envelope: 1.91 for fully developed speckle (the intensity version is 1). A ratio of amplitudes, not a power ratio in dB.",
+  "m": 26
+ },
+ {
+  "t": "calibration",
+  "f": "calibration (of an instrument or display); calibration (of predicted probabilities)",
+  "d": "Checking or adjusting a measurement or display against a reference. For a display (Module 34): adjusting the lookup table so that gray values follow a target curve such as the DICOM GSDF at the room's light level. For a measurement: the stored scale that turns pixels into millimeters, seconds or cm/s (Modules 34, 37), or the check of a probe, hydrophone or phantom measurement against a reference (Modules 21, 26, 27). In Module 45: agreement between predicted probabilities and observed frequencies; among cases given 0.9, about 90 % are positive.",
+  "m": 34
+ },
+ {
+  "t": "MLP",
+  "f": "multilayer perceptron",
+  "d": "Neural network made of fully connected (dense) layers: each layer is a weight matrix, a bias vector and an activation function applied element by element.",
+  "m": 44
+ },
+ {
+  "t": "CNN",
+  "f": "convolutional neural network",
+  "d": "Network built from convolutional layers, which apply the same small learned filters at every position of a signal or image, usually with downsampling between them.",
+  "m": 44,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "ReLU",
+  "f": "rectified linear unit",
+  "d": "Activation function max(0, z): passes positive values and sets negative ones to zero; its slope is 1 or 0, so gradients do not shrink in active units.",
+  "m": 44
+ },
+ {
+  "t": "sigmoid",
+  "f": "sigmoid (logistic) function",
+  "d": "σ(z) = 1/(1 + e^(−z)): maps any real number to the range 0 to 1; used as the output of a two-class classifier or of a gain. Its slope is at most 0.25.",
+  "m": 44
+ },
+ {
+  "t": "softmax",
+  "f": "softmax function",
+  "d": "Maps K real numbers (logits) to K positive numbers that add to 1, p_k = e^(z_k)/Σ e^(z_j); the output layer of a classifier with K classes.",
+  "m": 44,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "logit",
+  "f": "logit",
+  "d": "The number a classifier computes before its sigmoid or softmax; for two classes it is the log-odds ln(p/(1 − p)).",
+  "m": 44,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "neuron",
+  "f": "neuron (unit of a neural network)",
+  "d": "Elementary element of a neural network: a weighted sum of its inputs plus a bias, passed through an activation function.",
+  "m": 44,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "activation function",
+  "f": "activation function",
+  "d": "Fixed nonlinear function applied to the weighted sum of a neuron (ReLU, sigmoid, tanh); without it, any stack of layers reduces to one linear map.",
+  "m": 44
+ },
+ {
+  "t": "hidden layer",
+  "f": "hidden layer",
+  "d": "A layer of a neural network between the input and the output layer.",
+  "m": 44
+ },
+ {
+  "t": "hyperparameter",
+  "f": "hyperparameter",
+  "d": "A setting chosen before training and not changed by the optimizer: network size, learning rate, batch size, number of epochs, regularization strength; selected on a validation set.",
+  "m": 44,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "learning rate",
+  "f": "learning rate",
+  "d": "Step size η of gradient descent on the weights of a network: too small and training is slow, too large and the loss oscillates or diverges.",
+  "m": 44,
+  "only": [
+   14,
+   44
+  ]
+ },
+ {
+  "t": "epoch",
+  "f": "epoch",
+  "d": "One pass of training over the whole training set.",
+  "m": 44,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "mini-batch",
+  "f": "mini-batch",
+  "d": "The small set of training examples used for one gradient step; its size is the batch size.",
+  "m": 44,
+  "only": [
+   14,
+   44
+  ]
+ },
+ {
+  "t": "overfitting",
+  "f": "overfitting",
+  "d": "Fitting the accidents of the training set (noise, wrong labels, specific realizations): the training loss keeps falling while the loss on held-out data rises.",
+  "m": 44,
+  "only": [
+   13,
+   44,
+   45
+  ]
+ },
+ {
+  "t": "underfitting",
+  "f": "underfitting",
+  "d": "A model too simple, or too briefly trained, to follow the structure in the data: training and validation losses are both high.",
+  "m": 44
+ },
+ {
+  "t": "weight decay",
+  "f": "weight decay",
+  "d": "Regularization that shrinks every weight slightly at each update; equivalent for plain gradient descent to adding (λ/2)‖W‖² to the loss.",
+  "m": 44
+ },
+ {
+  "t": "dropout",
+  "f": "dropout",
+  "d": "Regularization that sets a random fraction of neuron outputs to zero in each training iteration; at inference all neurons are used.",
+  "m": 44,
+  "only": [
+   14,
+   44
+  ]
+ },
+ {
+  "t": "early stopping",
+  "f": "early stopping",
+  "d": "Ending training, or keeping the weights, at the epoch with the lowest validation loss; the number of epochs acts as a regularization parameter.",
+  "m": 44,
+  "only": [
+   13,
+   44
+  ]
+ },
+ {
+  "t": "data augmentation",
+  "f": "data augmentation",
+  "d": "Enlarging a training set with altered copies of its examples (gain, noise, new speckle realizations, small geometric changes) that keep the label true.",
+  "m": 44,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "batch normalization",
+  "f": "batch normalization",
+  "d": "Layer that rescales its inputs to zero mean and unit variance per mini-batch during training, and with stored averages at inference; allows higher learning rates.",
+  "m": 44
+ },
+ {
+  "t": "standardization",
+  "f": "standardization (of inputs)",
+  "d": "Subtracting the mean and dividing by the standard deviation of each input feature, both measured on the training set only.",
+  "m": 44,
+  "only": [
+   44
+  ]
+ },
+ {
+  "t": "receptive field",
+  "f": "receptive field",
+  "d": "The region of the input on which one output of a network depends; it grows with depth, kernel size and downsampling.",
+  "m": 45,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "feature map",
+  "f": "feature map",
+  "d": "Output of one kernel of a convolutional layer: one channel of that layer's output.",
+  "m": 44
+ },
+ {
+  "t": "max pooling",
+  "f": "max pooling",
+  "d": "Downsampling that keeps the largest value of each small block (usually 2 × 2) of a feature map.",
+  "m": 44
+ },
+ {
+  "t": "U-Net",
+  "f": "U-Net",
+  "d": "Encoder–decoder convolutional network with skip connections that copy encoder feature maps to the decoder at each scale (Ronneberger et al. 2015); the standard architecture for image-to-image tasks.",
+  "m": 45,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "skip connection",
+  "f": "skip connection",
+  "d": "A path that carries the output of an earlier layer directly to a later one; in a U-Net, from the encoder to the decoder at the same scale.",
+  "m": 44
+ },
+ {
+  "t": "attention",
+  "f": "attention (in neural networks)",
+  "d": "Operation in which each output is a weighted average of all input elements, with weights computed from the data themselves.",
+  "m": 44,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "transformer",
+  "f": "transformer",
+  "d": "Network built from attention layers and small fully connected networks, introduced by Vaswani et al. (2017); processes a set of tokens such as image patches.",
+  "m": 45,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "fine-tuning",
+  "f": "fine-tuning (transfer learning)",
+  "d": "Continuing the training of a network that was first trained on other data, for example simulation or another probe, on a smaller set from the target domain.",
+  "m": 45,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "inference",
+  "f": "inference (of a neural network)",
+  "d": "Running a trained network on new inputs: the forward pass only, with fixed weights.",
+  "m": 44
+ },
+ {
+  "t": "label noise",
+  "f": "label noise",
+  "d": "Errors or inconsistency in the targets of a training set, for example from differences between annotators.",
+  "m": 44,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "validation set",
+  "f": "validation (tuning) set",
+  "d": "Data held out from training and used to choose hyperparameters, thresholds and the stopping epoch; not the test set.",
+  "m": 45,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "test set",
+  "f": "test set",
+  "d": "Data used once, after all choices are frozen, to report performance; split from the rest by patient.",
+  "m": 45,
+  "only": [
+   44,
+   45
+  ]
+ },
+ {
+  "t": "kernel (convolution)",
+  "f": "kernel (of a convolutional layer)",
+  "d": "The small array of learned weights that a convolutional layer applies at every position; the taps of a learned FIR filter.",
+  "m": 44
+ },
+ {
+  "t": "quantization (network)",
+  "f": "quantization (of a network)",
+  "d": "Storing the weights and activations of a network in fewer bits, typically 8-bit integers instead of 32-bit floating point, to save memory and time.",
+  "m": 44
+ },
+ {
+  "t": "bolus",
+  "f": "bolus injection",
+  "d": "A dose injected at once, within a few seconds, usually followed by a saline flush. The bubble count in blood rises and falls, giving the time–intensity curve of Section 28.7.",
+  "m": 28
+ },
+ {
+  "t": "infusion",
+  "f": "continuous infusion",
+  "d": "A dose delivered slowly by a pump over minutes, which keeps the bubble count in blood roughly constant; used for refill measurements (Section 28.7) and for long ULM acquisitions (Section 31.1).",
+  "m": 28
+ },
+ {
+  "t": "blood-pool agent",
+  "f": "blood-pool (purely intravascular) agent",
+  "d": "A contrast agent that stays inside the blood vessels. Microbubbles are too large to cross the vessel wall, so their signal measures blood volume and flow only.",
+  "m": 28
+ },
+ {
+  "t": "portal vein",
+  "f": "portal vein",
+  "d": "The vein that carries blood from the gut and spleen to the liver; it supplies about three quarters of the liver's blood (Lautt 2007), later than the hepatic artery.",
+  "m": 28
+ },
+ {
+  "t": "hepatic artery",
+  "f": "hepatic artery",
+  "d": "The artery of the liver; it supplies about a quarter of the liver's blood and fills 10–20 s after an arm-vein injection, before the portal vein.",
+  "m": 28
+ },
+ {
+  "t": "arterial phase",
+  "f": "arterial phase (liver contrast exam)",
+  "d": "From the arrival of bubbles in the hepatic artery, 10–20 s after injection, until 30–45 s (Chammas and Bordini 2022).",
+  "m": 28
+ },
+ {
+  "t": "portal venous phase",
+  "f": "portal venous phase (liver contrast exam)",
+  "d": "From 30–45 s to about 120 s after injection, when portal blood has filled the liver.",
+  "m": 28
+ },
+ {
+  "t": "late phase",
+  "f": "late phase (liver contrast exam)",
+  "d": "After about 120 s until the bubbles have cleared from the blood, usually 4–6 min after injection.",
+  "m": 28,
+  "only": [
+   28
+  ]
+ },
+ {
+  "t": "washout",
+  "f": "washout",
+  "d": "Loss of enhancement of a lesion relative to the surrounding liver after it first enhanced; called early before 60 s and late after it, marked or mild by its depth at 2 min.",
+  "m": 28,
+  "only": [
+   28
+  ]
+ },
+ {
+  "t": "cardiac output",
+  "f": "cardiac output",
+  "d": "Volume of blood the heart pumps per minute: about 5.25 L/min at rest in an adult (range 4–8), so the whole blood volume of about 5 L passes the heart about once a minute.",
+  "m": 28
+ },
+ {
+  "t": "CCA",
+  "f": "common carotid artery",
+  "d": "Artery of the neck that divides into the internal and external carotid arteries. Lumen 6.1 mm (women) and 6.5 mm (men) on average; median peak systolic velocity 83 cm/s in adults (Section 29.1).",
+  "m": 29,
+  "only": [
+   29,
+   30
+  ]
+ },
+ {
+  "t": "hematocrit",
+  "f": "volume fraction of red cells",
+  "d": "Share of the blood volume taken up by red blood cells, 35–45 % under normal conditions. It sets how many scatterers a Doppler gate holds.",
+  "m": 29
+ },
+ {
+  "t": "rouleaux",
+  "f": "stacks of red blood cells",
+  "d": "Aggregates that red cells form at low shear rates and that break up when the shear rate rises; they change the echo level of blood.",
+  "m": 29
+ },
+ {
+  "t": "Womersley number",
+  "f": "pulsatile-flow number",
+  "d": "Vessel radius times the square root of angular heart frequency over kinematic viscosity. Above a few units the velocity profile is blunt instead of parabolic; 5.7–6.5 in the common carotid artery in one survey.",
+  "m": 29
+ },
+ {
+  "t": "Reynolds number",
+  "f": "ratio of inertia to viscosity in a flow",
+  "d": "Velocity times diameter over kinematic viscosity. Peak values in people: hundreds in the carotid arteries, thousands in the aorta (Section 29.1).",
+  "m": 29
+ },
+ {
+  "t": "skin-to-capsule distance",
+  "f": "thickness of the body wall over the liver",
+  "d": "Distance from the skin to the liver capsule along the beam; below 25 mm in most patients of one series and 32 mm (median) in candidates for obesity surgery. It sets how much of the push reaches the measurement box.",
+  "m": 30
+ },
+ {
+  "t": "fibrosis stage",
+  "f": "F0 to F4 (biopsy score)",
+  "d": "Grade of liver scarring from a biopsy, from none (F0) to cirrhosis (F4). Shear-wave cut-offs chosen by single studies overlap between neighboring stages (Section 30.1).",
+  "m": 30
+ },
+ {
+  "t": "capillary",
+  "f": "capillary",
+  "d": "Smallest blood vessel, 5–10 µm wide in humans (3–5 µm in rodent brain), where exchange with the tissue happens; red cells cross it at about 1 mm/s.",
+  "m": 31
+ },
+ {
+  "t": "arteriole",
+  "f": "arteriole",
+  "d": "Small artery that feeds a capillary bed, 30 µm or less in diameter in the textbook definition; blood speed of several mm/s in rodent cortex.",
+  "m": 31
+ },
+ {
+  "t": "venule",
+  "f": "venule",
+  "d": "Small vein that drains a capillary bed, 8–100 µm in diameter; blood is slower than in an arteriole of the same size.",
+  "m": 31
+ },
+ {
+  "t": "PSA",
+  "f": "prostate-specific antigen",
+  "d": "Protein made by the prostate and measured in blood; its level is followed after a prostate treatment (at 3, 6 and 12 months and then yearly in the review cited in Section 39.1).",
+  "m": 39,
+  "only": [
+   39
+  ]
+ },
+ {
+  "t": "fibroid",
+  "f": "uterine fibroid (leiomyoma)",
+  "d": "Benign tumor of the muscular wall of the uterus; the first target of MR-guided focused ultrasound ablation. In one treated series 6.6 ± 2.6 cm across and 92 ± 17 mm under the skin (Section 39.1).",
+  "m": 39
+ },
+ {
+  "t": "renal pelvis",
+  "f": "renal pelvis",
+  "d": "Funnel inside the kidney that collects urine from the calyces and passes it to the ureter; a common resting place of kidney stones (Section 40.1).",
+  "m": 40
+ },
+ {
+  "t": "calyx",
+  "f": "renal calyx",
+  "d": "Cup-shaped channel that receives urine from the tip of a kidney pyramid (the papilla); stones in a lower calyx must travel upward to drain (Section 40.1).",
+  "m": 40
+ },
+ {
+  "t": "tight junction",
+  "f": "tight junction",
+  "d": "Protein seal between neighboring endothelial cells of brain capillaries (claudin-5 is the most common component); the main structure of the blood–brain barrier (Section 40.1).",
+  "m": 40
+ },
+ {
+  "t": "pericyte",
+  "f": "pericyte",
+  "d": "Cell that wraps part of a capillary outside the endothelium, about one for every three endothelial cells in the brain (Section 40.1).",
+  "m": 40
+ },
+ {
+  "t": "breast density",
+  "f": "breast density (categories a to d)",
+  "d": "Radiologist's grade of the share of glandular and fibrous tissue on a mammogram: a almost entirely fat, b scattered, c heterogeneously dense, d extremely dense. Categories c and d are called dense; 43.3 % of women aged 40 to 74 in one United States sample (Section 43.1).",
+  "m": 43
+ },
+ {
+  "t": "fibroglandular tissue",
+  "f": "fibroglandular tissue",
+  "d": "The milk-producing lobules, the ducts and the fibrous tissue around them; faster than fat (about 1487 to 1567 m/s against 1422 m/s) and about twice as attenuating (Section 43.1).",
+  "m": 43
  }
 ]

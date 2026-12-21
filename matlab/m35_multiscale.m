@@ -1,4 +1,7 @@
 %% m35_multiscale.m  --  speckle cells vs pixels, log speckle, pyramid halos, CLAHE slope bound
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (1) Window averaging of correlated speckle, eq. (35.5): Monte Carlo speckle-SNR
 %           gain of a w x w mean filter on intensity vs the Gaussian-PSF formula and the
 %           cell-count asymptote sqrt(|W|/A_c). (2) Log speckle of L-look averages, eq. (35.4):

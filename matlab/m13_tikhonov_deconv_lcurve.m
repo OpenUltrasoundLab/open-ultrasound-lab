@@ -1,4 +1,7 @@
 %% m13_tikhonov_deconv_lcurve.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Tikhonov deconvolution of an RF line and four ways to choose lambda.
 % Purpose : RF = pulse * reflectivity + noise (circulant model, so the SVD is
 %           the DFT and sigma_i = |H(f_i)|). Tikhonov in Hansen's convention
@@ -23,8 +26,8 @@ sf = bw*f0/2/sqrt(2*log(2));                   % spectral std of the Gaussian am
 st = 1/(2*pi*sf);                              % envelope std (s)
 t  = ((0:N-1)' - N/2)/fs;
 h  = exp(-t.^2/(2*st^2)).*cos(2*pi*f0*t);
-h  = circshift(h, -N/2);                       % pulse centred at sample 0 (zero-phase)
-H  = fft(h); H = H/max(abs(H));                % normalise so sigma_max = 1
+h  = circshift(h, -N/2);                       % pulse centered at sample 0 (zero-phase)
+H  = fft(h); H = H/max(abs(H));                % normalize so sigma_max = 1
 f  = (0:N-1)'*fs/N; f(f >= fs/2) = f(f >= fs/2) - fs;   % frequency axis (Hz)
 Aop  = @(v) real(ifft(H.*fft(v)));
 
@@ -88,7 +91,7 @@ xl = real(ifft(conj(H)./(abs(H).^2 + lams(iw(1))^2).*fft(bw_)));
 tt = (0:N-1)/fs*1e6;
 subplot(2,2,3);
 plot(tt, xB, 'Color', [0.6 0.6 0.6]); hold on; plot(tt, xl, 'b');
-xlabel('time (\mus)'); ylabel('reflectivity'); title('band-limited truth (grey) and oracle Tikhonov (blue)');
+xlabel('time (\mus)'); ylabel('reflectivity'); title('band-limited truth (gray) and oracle Tikhonov (blue)');
 subplot(2,2,4);
 fp = f(1:N/2)/1e6; F = abs(H(1:N/2)).^2./(abs(H(1:N/2)).^2 + lams(iw(1))^2);
 plot(fp, abs(H(1:N/2)), 'k--'); hold on; plot(fp, F, 'b');

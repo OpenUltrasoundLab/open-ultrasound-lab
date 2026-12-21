@@ -1,4 +1,7 @@
 %% m11_ncc_subsample_bias.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : bias of subsample delay estimators on band-limited RF speckle.
 %           Two records share the same speckle; the second is delayed by a
 %           fractional shift d (0..1 sample) with an exact FFT phase shift.
@@ -19,7 +22,7 @@ rng(1);
 
 %% Parameters
 c   = 1540;          % speed of sound (m/s)
-f0  = 5e6;           % centre frequency (Hz)
+f0  = 5e6;           % center frequency (Hz)
 fs  = 40e6;          % sampling rate (Hz)
 B6  = 0.6;           % -6 dB fractional bandwidth of the amplitude spectrum
 N   = 512;           % record length (samples)

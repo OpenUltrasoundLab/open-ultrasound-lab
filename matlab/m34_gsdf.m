@@ -1,4 +1,7 @@
 %% m34_gsdf.m  --  DICOM Grayscale Standard Display Function: L(j), j(L), JND count, calibration LUT
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : DICOM PS3.14 (chapter 7) defines the GSDF as a rational function of x = ln j,
 %             log10 L(j) = (a + c x + e x^2 + g x^3 + m x^4) / (1 + b x + d x^2 + f x^3 + h x^4 + k x^5),
 %           j = 1 ... 1023 (JND index), L from 0.05 to about 4000 cd/m^2, and an inverse polynomial

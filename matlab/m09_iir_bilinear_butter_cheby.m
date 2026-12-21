@@ -1,4 +1,7 @@
 %% m09_iir_bilinear_butter_cheby.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Module 09 - IIR design without a toolbox: analog prototype + prewarped bilinear
 % transform, order formulas, biquads, and why direct form is fragile.
 %  1) Orders for the RF anti-alias spec (fs = 40 MHz, pass 8 MHz with Ap = 0.17 dB,

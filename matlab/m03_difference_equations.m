@@ -1,4 +1,7 @@
 %% m03_difference_equations.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : run the three basic recursions (moving average, first
 %           difference, one-pole smoother) by explicit loops and with
 %           filter, print the by-hand samples, and check the standard

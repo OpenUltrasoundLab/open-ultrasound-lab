@@ -1,4 +1,7 @@
 %% m13_tv_vs_tikhonov.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Average-to-local sound speed: naive inversion, Tikhonov (L = I, D1, D2) and TV.
 % Purpose : A depth-dependent average sound speed cbar(z) (for example from
 %           autofocus at each depth, vertical-path approximation) relates to

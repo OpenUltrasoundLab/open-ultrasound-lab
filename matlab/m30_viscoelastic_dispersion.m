@@ -1,10 +1,13 @@
 %% m30_viscoelastic_dispersion.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Shear-wave dispersion in Kelvin-Voigt and power-law (spring-pot)
 %           media: phase velocity, group velocity (numerical d(omega)/dk),
 %           attenuation, the dispersion slope (200-600 Hz) and the shape
 %           change of a pulse propagated as a 1D plane wave,
 %           U(x,w) = U(0,w) exp(-j k(w) x).
-% Change  : c0, etaList, n (power-law exponent), fc (pulse centre frequency).
+% Change  : c0, etaList, n (power-law exponent), fc (pulse center frequency).
 % Expect  : KV, c0 = 1.5 m/s, eta = 1 Pa s: c_ph = 1.54, 1.66, 2.21, 3.16 m/s
 %           at 100, 200, 500, 1000 Hz; alpha(200 Hz) = 197 Np/m;
 %           c_g(200 Hz) = 2.01 m/s. Low-frequency approximation

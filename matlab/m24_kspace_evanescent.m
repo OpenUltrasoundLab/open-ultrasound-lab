@@ -1,4 +1,7 @@
 %% m24_kspace_evanescent.m  --  channel data in (kx, f): the propagating cone, aliasing, evanescent waves
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (1) 2D FFT of 0-degree plane-wave channel data. The receive leg is a one-way
 %           wave field on the array, so its energy lies inside the cone |kx| <= f/c; the
 %           region outside is evanescent and empty. (2) Spatial aliasing: with pitch p the
@@ -8,12 +11,13 @@
 %           (4) Phase-shift imaging (depth loop, exact plane-wave map, no interpolation)
 %           against the Stolt version of the same map (one interpolation): equal images.
 % Change  : target depths, pitch, the depth step of the phase-shift loop.
-% Expect  : energy outside the cone below -40 dB (window leakage only); the share of
-%           energy beyond |kx| = 1/(2 x 0.30 mm) grows from a few % for deep targets to
-%           ~30 % for a target at 5 mm; Stolt vs phase-shift residual near -30 dB.
+% Expect  : energy outside the cone -22 to -35 dB with a rectangular aperture, -29 to -53 dB
+%           tapered (window leakage only); the share of energy beyond |kx| = 1/(2 x 0.30 mm)
+%           grows from 10 % for a target at 30 mm to 82 % at 5 mm; Stolt vs phase-shift
+%           residual -34 dB re peak (amplitude ratio 0.997-1.021, phase difference 0).
 % Model   : as m24_stolt_planewave.m (Born, point elements, no attenuation), pitch 0.15 mm
-%           (lambda/2 at 5 MHz, 256 elements) so the reference spectrum is not aliased.
-%           Runtime ~10 s in Octave.
+%           (lambda/2 at 5 MHz, 256 elements) so the reference spectrum is not aliased below 5.1 MHz.
+%           Runtime ~3 s in Octave.
 % Base MATLAB only; runs in MATLAB R2019b+ and GNU Octave 8.
 clear; close all; rng(1);
 tStart = tic;

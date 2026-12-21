@@ -1,4 +1,7 @@
 %% m27_ar_burg.m  -  parametric (AR) spectra for short gates: Burg vs Yule-Walker vs periodogram
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (1) two tones 0.4 MHz apart in a 64-sample gate (1.6 us at 40 MHz,
 %               1.23 mm of depth): the periodogram cannot separate them
 %               (Rayleigh resolution fs/N = 0.625 MHz); Burg AR(p) can once p

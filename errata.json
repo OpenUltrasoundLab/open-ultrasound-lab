@@ -1,15 +1,273 @@
 {
  "entries": [
   {
+   "version": "1.4.23",
+   "date": "2026-12-20",
+   "title": "Referenced documents in Modules 36 and 22",
+   "body": "Modules 36 and 22 now show what the outside documents they cite actually say, with links.",
+   "items": [
+    "Modules 36 and 22: inline 'What the document says' cards at the first mention of each outside document — FDA diagnostic ultrasound guidance (February 2023) Table 2, Table 3 with its notes, Sections 5.2.4 and 5.2.8 and Appendix F reproduced from the official PDF; IEC 60601-2-37, IEC 62359, ISO 13485 and AIUM documents summarized with edition and official link — and a linkable 'Documents used in this module' list.",
+    "Module 22: AIUM recommended maximum scanning times updated to the statement revised 1 November 2026 (no time limit only for TI ≤ 1.0 in non-obstetric scanning; it previously read TI ≤ 1.5)."
+   ]
+  },
+  {
+   "version": "1.4.22",
+   "date": "2026-12-19",
+   "title": "Clinical layer for Modules 28–31 and 39–43",
+   "body": "The application modules gained clinical applications tables, guideline criteria and expert-reviewed figures.",
+   "items": [
+    "Modules 28, 29, 30, 31, 39, 40, 41, 42, 43: new clinical applications tables in Sections N.1 (representative, not exhaustive), with criteria quoted from open society guidelines and primary studies, US regulatory records where verified, a uniform status label (Routine / Clinical use / Approved (US) / Clinical trials / Research), pitfalls and links; long tables show five rows with a button for the rest on phones.",
+    "New and redrawn figures: Doppler waveform gallery and orientation-labeled neck section (29), elastography method families with both liver stiffness scales (30), CEUS LI-RADS grid and liver lesion time–intensity patterns (28), ULM application gallery and translation barriers (31), therapy target map (39), cavitation regime map (40), transcranial Doppler insonation map and spectrum (41), newborn head and human/animal study timeline (42), tomography image triplet (43).",
+    "Expert review corrections, e.g. portal vein 16–40 cm/s is the published lower limit of normal, not the normal range; HCC enhancement curve shows late mild washout; fetal growth restriction definition per ISUOG; SRU liver stiffness bands including 9–13 kPa; EFSUMB 2018 recommendation numbers; US regulatory history of transcranial focused ultrasound; AAN 2004 ratings.",
+    "Glossary: 32 clinical terms added."
+   ]
+  },
+  {
+   "version": "1.4.21",
+   "date": "2026-12-19",
+   "title": "Modules 28, 29, 30, 31, 39, 40 and 43: anatomy and biology",
+   "body": "Seven more modules now open with a section on the anatomy, biology and clinical or experimental setting of their application; later sections and demos are renumbered by one.",
+   "items": [
+    "Modules 28 (contrast agents), 29 (Doppler), 30 (elastography), 31 (ultrasound localization microscopy), 39 (thermal therapy), 40 (cavitation therapy) and 43 (transmission tomography): new opening Sections 28.1, 29.1, 30.1, 31.1, 39.1, 40.1 and 43.1, each with own schematic figures, a biology box and a numbers table with sources, a probe-placement or scenario demo (new Demos 28.1, 29.1, 30.1, 31.1, 39.1, 40.1 and 43.1) and a clinical or experimental workflow strip.",
+    "Modules 28, 29, 30, 31, 39, 40 and 43: all later sections and demos renumbered by one (for example former Section 29.10 is now 29.11, former Demo 40.3 is now 40.4); equation numbers and figure letters are unchanged. References from other modules, the forward pointers, the MATLAB headers and the contents keywords were updated to the new numbers.",
+    "Glossary: 28 new terms for the anatomy and biology sections (for example bolus, portal venous phase, washout, capillary, hematocrit, Womersley number, fibrosis stage, fibroid, renal calyx, tight junction, pericyte, breast density).",
+    "Module 43: the arrival of a ray through 50 mm of fat is now described as 1.83 µs late, not early (fat is slower than water), in the note under (43.1), the first expert rule and the first visual-summary card.",
+    "Module 28: contrast agents are named by their gas and shell (for example a phospholipid-shelled sulfur hexafluoride agent) instead of by brand, in Section 28.2, its figure, the literature notes and Go deeper; a brand name remains only inside a cited paper title.",
+    "Modules 28–31, 39, 40, 43: independent verification of the new sections against reopened sources — 23 text corrections (e.g. Womersley number about 4.0, Module 39 treatment power 90–250 W, barrier-opening threshold 0.32 MPa, Module 43 density categories from measured breast-CT glandular fractions), Module 39 prostate panel redrawn as a midline sagittal view, and a note that the clinical examples are illustrative, not a complete list."
+   ]
+  },
+  {
+   "version": "1.4.20",
+   "date": "2026-12-19",
+   "title": "Module 44: AI fundamentals, workflow and applications; simulations rebuilt. Modules 41–42: anatomy and biology",
+   "body": "Module 44 now opens with seven sections on the fundamentals of learned methods and its simulations were rebuilt; Modules 41 and 42 gained anatomy and biology sections.",
+   "items": [
+    "Module 44: new Sections 44.1–44.7 on neural-network fundamentals (neurons, activation functions, layers, parameter counts; loss, gradient descent, backpropagation, train/validation/test split by patient; convolutional networks, the U-Net and attention; key terms), with eight new diagrams and a new Demo 44.1 that trains a small network live in the browser to show underfitting, overfitting and early stopping.",
+    "Module 44: an eleven-step training workflow for ultrasound (with a diagram, a checklist and common mistakes) and an applications map of ten uses of learning along the receive chain, each with a classical baseline and a failure mode, with the sources read.",
+    "Module 44: the simulation of Demos 44.3 and 44.6 was rebuilt as broadband pulse-echo data (Gaussian pulse, 60 % bandwidth, plane-wave transmit, element directivity) with fully developed speckle (11–17 scatterers per resolution cell); the networks were retrained and every quoted number recomputed.",
+    "Module 44: new PyTorch lab (python/m44_train_aperture_net.py) that reproduces the Octave-trained network with automatic differentiation; Python labs now get the same download bar as the MATLAB labs.",
+    "Module 44: sections, demos and equations renumbered (former Sections 44.1–44.19 are now 44.8–44.26, Demos 44.1–44.5 are now 44.2–44.6, Equations (44.1)–(44.19) are now (44.9)–(44.27)); summary, rule cards, cheat sheet, self-check, interview questions, glossary (35 new terms) and references from other modules updated.",
+    "Module 44: Demo 44.2 (what the loss estimates) rebuilt on correlated speckle with the grain of Demo 44.3, shown by default as a B-mode image (0 to −40 dB); the closed form (44.14) now uses an effective number of looks and is labeled approximate; networks retrained and numbers recomputed.",
+    "Module 44: Demo 44.6 (out-of-distribution stress test) now opens at the training conditions and uses a finer 0.05 × 0.1 mm grid; numbers recomputed.",
+    "Modules 41 and 42: new opening Sections 41.1 and 42.1 on anatomy and biology, with own schematic figures (acoustic windows, skull layers, transcranial array; rodent functional ultrasound, neurovascular coupling, access routes), a biology box and anatomy numbers table with sources, a probe-placement demo and clinical workflow strips; later sections renumbered by one.",
+    "Module 41: suboccipital insonation depths corrected (vertebral about 60–75 mm, basilar about 80–120 mm) and skull table thickness widened to about 1–3 mm, with sources."
+   ]
+  },
+  {
+   "version": "1.4.19",
+   "date": "2026-12-18",
+   "title": "Modules 9 and 10: deep audits, teaching additions and phone layout",
+   "body": "Modules 9 and 10 were deep-audited, corrected and independently re-checked.",
+   "items": [
+    "Module 9: Kaiser-window wording (β sets the peak ripple only to within a few tenths of a dB; a 147-tap filter meets the −60 dB example), Gibbs overshoot (9.7 % at 21 taps, 9.1 % at 81), two optimized transition samples reach about −67 dB; demo readouts no longer print infinities; eight teaching additions.",
+    "Module 10: FDA output limits now state the ophthalmic exception everywhere they appear; pulse energy carries its factor ½; compression gains compared against the same reference pulse; six teaching additions including the Golay motion budget.",
+    "Both modules fit a phone screen: equations broken into lines, wide tables shown as cards, phone versions of the schematics."
+   ]
+  },
+  {
+   "version": "1.4.18",
+   "date": "2026-12-18",
+   "title": "Modules 4–7: deep audits, teaching additions and phone layout",
+   "body": "Modules 4 to 7 of Part I were deep-audited, corrected and independently re-checked.",
+   "items": [
+    "Module 4: the attenuation-slope convention (dB, converted to nepers in formulas) is stated explicitly, F-number notation is made consistent, and the Doppler window resolution is corrected.",
+    "Module 5: the inverse and backslash numbers were corrected from the lab, a broken norm symbol and a matrix row were restored, and \"batch 2\" pointers were replaced by the actual sections.",
+    "Module 6: the distortion-matrix layout now follows Lambert et al. 2020, and the single-precision limit is given as a library-dependent range rather than one value.",
+    "Module 7: the SLSC short-lag Q is explained per Lediju et al. 2011, and a mislabeled noise-floor label was corrected.",
+    "Equations, figures, tables and demos of Modules 4–7 fit a phone screen."
+   ]
+  },
+  {
+   "version": "1.4.17",
+   "date": "2026-12-18",
+   "title": "Modules 1–3: deep audits, teaching additions and phone layout; rule cards fixed site-wide",
+   "body": "The first three modules of Part I were deep-audited, corrected and independently re-checked.",
+   "items": [
+    "Module 1: the quadrature (Q) mixer oscillator is now correctly described as advanced by a quarter period (−sin), consistent with Q = −2·LPF{x sin ω_d t}; one-way and round-trip distances are distinguished; the \"sub-nanosecond\" timing claim now states the SNR it needs; eight teaching additions.",
+    "Module 2: real-tone scalloping range (±0.9 dB at N = 16), the origin of the N/2 coherent gain, and a real-cosine quiz value corrected; eight teaching additions including a Doppler-direction self-check.",
+    "Module 3: band-pass filtering lengthens the pulse (+7 %, +26 %, +68 % for 2–8, 3–7, 4–6 MHz) rather than leaving it \"nearly unchanged\"; six teaching additions.",
+    "Site-wide: rule cards with two figures no longer squeeze their explanation into a narrow column (52 cards in 31 modules); equations, figures and tables of Modules 1–3 fit a phone screen."
+   ]
+  },
+  {
+   "version": "1.4.16",
+   "date": "2026-12-18",
+   "title": "Modules 21 and 24: deep audits; vendor names removed",
+   "body": "Two more modules were audited in depth (Module 21, simulation and characterization tools: 25 findings; Module 24, Stolt migration for plane waves: 25 findings). No high-priority item was found; all findings were corrected and re-checked by a separate reviewer.",
+   "items": [
+    "Module 21: hydrophone averaging is now stated as the same number of dB for intensity and pressure (only the percentage doubles); the grid-dispersion demo separates phase delay from group (envelope) delay; the crosstalk table is stated for half-wavelength pitch with a pitch selector in the demo; the measured effective diameter of needle hydrophones (Wear et al. 2025) is quoted from the paper's abstract.",
+    "Module 24: the depth-error and width claims for a layered medium and the level of the mis-migrated target were corrected (a 1450 m/s layer shifts a Stolt image by 0.50 mm and widens a point by about 6 %); the cause of the time-replica artifact was restated; the Octave lab gained a fan-edge taper option (-64 dB hard edge, -91 dB with a 20 % taper).",
+    "Modules 21 and 24: on phones, display equations are broken into aligned lines, schematics become stacked figures and wide tables become label/value cards.",
+    "Vendor names: commercial software and hardware names were replaced by generic descriptions in Modules 4, 5, 8, 17 and 23 (and the matching glossary entries removed); Module 22 now cross-checks its hydrophone averaging law against Module 21."
+   ]
+  },
+  {
+   "version": "1.4.15",
+   "date": "2026-12-18",
+   "title": "Modules 20 and 35: deep audits and phone layout",
+   "body": "Two more modules were audited in depth (Module 20, the analog front end: 22 findings; Module 35, image enhancement: 26 findings). No high-priority item was found; all findings were corrected and re-checked by a separate reviewer.",
+   "items": [
+    "Module 20: the demo of the receive chain now flags clipping. A strong echo at 1 cm with a high loop gain exceeds full scale (+7.0 dBFS); the readout says so and no longer prints a signal-to-noise ratio for a clipped echo. The row-column data rate now agrees with Module 19 (61.4 Gb/s with 128 receiving strips, 122.9 Gb/s with all 256), and the SNR definition is stated as rms signal over rms noise, with V_oc as a peak value.",
+    "Module 35: one of the three bright point targets of the bench phantom (Demo 35.1, Demo 35.11 and the speckle-filter lab) lay inside the reference ring of the lesion, so the lesion's CNR read 0.35 where about 0.85 is expected. The point pair was moved clear of every region; the lesion CNR now reads its true value (0.81 in the demo) and the filter ranking by lesion CNR and gCNR was corrected (for example Lee 1.81, SRAD 3.79, non-local means 2.31 in Demo 35.1).",
+    "Modules 20 and 35: on phones, display equations are broken into aligned lines, schematics are redrawn as stacked vertical figures and wide tables become label/value cards, so nothing overflows at 360 px.",
+    "Glossary: a capitalized one-word term no longer matches its plural form, so the author name \"Adams\" in a Module 35 reference is no longer tagged as the optimizer \"Adam\"; \"Adam\" now belongs to Module 14 and \"score\" opens its card only in Module 44."
+   ]
+  },
+  {
+   "version": "1.4.14",
+   "date": "2026-12-17",
+   "title": "Modules 26 and 34: deep audits and phone layout",
+   "body": "Two more modules were audited in depth (Module 26, speckle statistics and image-quality metrics: 27 findings; Module 34, display chain and calibration: 16 findings). No high-priority item was found; all findings were corrected and re-checked by a separate reviewer.",
+   "items": [
+    "Module 34: one of the three bright point targets in the phantom of the display-chain lab and Demo 34.1 lay inside the reference ring of the weak lesion, so the lesion's CNR read 0.35 where about 0.85 is expected in clean speckle. The target was moved clear of every reference ring: the lesion's envelope CNR now reads its true value (0.78 in the lab, 0.84 in the demo), the lesion's gCNR is 0.43, and every dependent number (59.1 JNDs for the lesion difference, 229 gray levels used, the S-curve and bit-depth cases) was recomputed. The display model of Demo 34.5 now reproduces the stated luminance range exactly (effective luminance ratio 572), and the scan-conversion lab reports the mean and the widest line gap separately.",
+    "Module 26: the CNR-versus-dynamic-range text was corrected. The CNR of an anechoic cyst on a dB image does not simply grow with the displayed dynamic range: it is flat while the floor lies below the cyst, rises when the floor cuts through its histogram and falls once the floor is above it. The \"Try\" values of Demo 26.5 now match what the demo shows (about 4.1 at 80 dB, 5 near 36 dB, 3.2 at 20 dB). A new part of Section 26.7 defines the ROC curve and the AUC, and shows that gCNR is the largest gap between detection and false-alarm probability; Module 45 already referred to it. The quantity formerly called κ in Module 26 is now β₄, so that κ means thermal conductivity only.",
+    "Module 26, Demo 26.2 now simulates 8000 pixels at 1 and 10 scatterers per cell (2000 elsewhere), so the readout at 10 per cell reads 0.867 against 0.878 in theory instead of a one-in-thirteen low realization; the figure of the cyst regions of interest has a stacked layout that fits a phone screen, and the display equations of both modules fit a 360 px screen. Module 26 gained two intuition boxes and two self-check questions (Q8, Q9); Module 34 gained three intuition boxes, one interview question (I12) and exact-formula figures on rule cards 3, 7 and 10.",
+    "Site: the glossary has 826 terms; \"calibration\" now has one two-meaning entry (instrument or display; predicted probabilities) and \"SNR\" shows both the power ratio and the speckle SNR₀, so the pop-ups no longer give the probability meaning for a display or hydrophone calibration. The gCNR figure numbers quoted from Rodriguez-Molares et al. (2020) were confirmed, which closes the last open check in Module 26."
+   ]
+  },
+  {
+   "version": "1.4.13",
+   "date": "2026-12-17",
+   "title": "Course-wide consistency pass: notation, links, glossary and American spelling",
+   "body": "A course-wide review of all 45 modules for consistent notation, numbers, links and spelling, run after the last module was completed.",
+   "items": [
+    "Notation unified across all 45 modules: thermal conductivity is κ and thermal diffusivity D_th (k stays the wavenumber); the attenuation slope α₀ is quoted in dB/cm/MHz everywhere, with the conversion to nepers shown where a formula needs it; the imaginary unit is j throughout (Module 43 keeps the e^{−iωt} convention of the tomography literature, with a note). Affected numbers were recomputed (Modules 8, 22, 27, 30).",
+    "Modules 31 and 33 now describe Demené et al. 2021 correctly: aberration measured from individual microbubble wavefronts in isoplanatic regions, motion from IQ cross-correlation and block registration.",
+    "Site structure: prerequisite (\"Builds on\") links now open the intended module and section; 38 forward pointers from earlier modules to Modules 37–45; 47 new glossary terms (814 in all) and corrected two-meaning entries; learning paths extended, with new therapy and product paths; review record counts made consistent.",
+    "The course now uses American spelling throughout (titles of cited works and quotations keep their original spelling)."
+   ]
+  },
+  {
+   "version": "1.4.12",
+   "date": "2026-12-16",
+   "title": "Module 45: AI for image analysis — the course is complete",
+   "body": "The last of the 45 modules, deep-audited before release with all findings corrected and independently re-checked. Part VII is now complete.",
+   "items": [
+    "New Module 45, AI for image analysis: data, validation, bias and lifecycle: reference standards and reader agreement; splits by patient, site and time and how a frame-level split leaks the answer; segmentation and detection metrics; sensitivity, specificity and predictive values at the deployment prevalence; Wilson, exact, bootstrap and DeLong intervals and sample size with the design effect of clustered data; calibration; subgroup performance; drift monitoring with a CUSUM chart; change control; five interactive demos, two MATLAB/Octave labs and figures from the open literature.",
+    "Before release an audit found that the number of positive cases needed to detect a subgroup gap had been given only by the normal-approximation formula (1223); the exact calculation reaches 80 % power at about 850, and the module now shows both. The CUSUM run lengths were also recomputed with every simulated stream run to its alarm, and the slope of a Bland–Altman plot is now described as a prompt to look for proportional error, not as a measure of it.",
+    "The claim that frame-level leakage survives many input dimensions is now stated as an argument with one measured case and a published example; all 28 display equations were broken into lines that fit a phone screen, and unread background claims about transformers and foundation models were replaced by cited sources.",
+    "Site: the course now has 45 modules and Part VII lists Modules 39–45; the glossary merges 19 terms (PPV, NPV, FROC, ECE, LoA, IoU, HD95, CUSUM, Dice coefficient, design effect, Wilson interval, Clopper–Pearson interval, data leakage, reference standard, calibration, temperature scaling, automation bias, prior shift, covariate shift), and ICC and LR now show both of their meanings (color profile or intraclass correlation; luminance ratio or likelihood ratio); a new learning path, AI in ultrasound, runs from the estimation background through learned image formation to Module 45."
+   ]
+  },
+  {
+   "version": "1.4.11",
+   "date": "2026-12-16",
+   "title": "Module 44: learned image formation",
+   "body": "One new Part VII module, deep-audited before release with all findings corrected and independently re-checked.",
+   "items": [
+    "New Module 44, Learned image formation: what a trained network estimates under each loss (mean, median, geometric mean) with exact speckle examples; learned aperture weights compared with the coherence factor; unrolled sparse deconvolution against ISTA; why contrast metrics can be gamed and how gCNR with a resolution test and held-out data guards against it; hallucination, instability and out-of-distribution stress tests; five demos running small trained networks in the page, and three labs.",
+    "Before release an audit found that the claim that the learned weight ties the coherence factor on speckle images was too generous: the coherence factor is slightly but consistently ahead there, and the module now says so.",
+    "Site: Part VII now lists Modules 39–44; the glossary merges 16 terms (NMSE, CUBDL, Adam, backpropagation, cross-entropy, Lipschitz constant, algorithm unrolling, Noise2Noise, hallucination, aperture vector, echogenicity, posterior sample, score, diffusion model, proximal operator, empirical risk); Module 44 is added to the learning path on ultrasound localization microscopy, which holds the beamforming and image-quality modules; Module 43 now points to Module 44."
+   ]
+  },
+  {
+   "version": "1.4.10",
+   "date": "2026-12-15",
+   "title": "Module 43: ultrasound tomography",
+   "body": "One new Part VII module, deep-audited before release with all findings corrected and independently re-checked.",
+   "items": [
+    "New Module 43, Ultrasound tomography: straight-ray travel-time tomography with the Fourier slice theorem, singular-value spectra and filtered back-projection; bent rays and the eikonal equation; attenuation from amplitude and spectral shift and its confounders; diffraction tomography with the Born and Rytov models; frequency-domain full-waveform inversion with its adjoint gradient and cycle skipping; what limits real systems; and the breast-imaging record and FDA status; six demos and three labs. Before release an audit found that the claim that echo-like rays within ±25 degrees leave a quarter of the image unmeasured was an artifact of the ray count, not of the angle; the module now explains the effect through the conditioning of the system and the decay of its singular values.",
+    "Site: Part VII now lists Modules 39–43; the glossary merges eight tomography terms (FBP, SART, BI-RADS, L-BFGS, eikonal equation, Rytov approximation, Fresnel zone, cycle skipping); Module 43 is added to the learning path Sound speed and aberration.",
+    "Site-wide consistency: the theme button sits in the same place on the phone top bar of every page, previous and next bars at the end of each module are generated from the course structure, and cross-module links use one form."
+   ]
+  },
+  {
+   "version": "1.4.9",
+   "date": "2026-12-15",
+   "title": "Modules 41–42: through the skull, and neuro-ultrasound",
+   "body": "Two new Part VII modules, each deep-audited before release with all findings corrected and independently re-checked.",
+   "items": [
+    "New Module 41, Through the skull: skull acoustics from CT (density, sound speed and attenuation mappings with their spread), layered-plate transmission with mode conversion, phase aberration and focal shift, time-reversal and CT-based correction with a 2-D finite-difference skull solver whose source is kept in the author's repository, skull heating and the cranial thermal index, the temporal and transorbital windows, transcranial Doppler and helmet arrays, and the FDA records; five demos and three labs. Before release an audit found the standing-wave ratio at the far skull wall understated; it now reads 4.3 to 7.1 for a layered skull.",
+    "New Module 42, Neuro-ultrasound: functional ultrasound (power Doppler noise with correlated samples, SVD clutter filtering, activation maps and false positives with temporally correlated noise), transcranial Doppler, ultrasound neuromodulation (exposure, heating, the auditory confound from both sides, safety consensus levels) and ultrasound brain–computer interfaces (decoding, the circular-selection pitfall), with a dated FDA status check; five demos and three labs. Before release an audit found the cavitation margin for long neuromodulation pulses overstated; the protocol table now compares each protocol with the consensus mechanical-index level.",
+    "Site: Part VII now lists Modules 39–42; Module 29 §29.10 points to Module 42; glossary merges TCD, HU, SDR and the Module 42 terms."
+   ]
+  },
+  {
+   "version": "1.4.8",
+   "date": "2026-12-08",
+   "title": "Part VII and Modules 39–40: therapeutic ultrasound",
+   "body": "New Part VII (Therapy, brain, tomography & AI) opens with Module 39 (focused fields, heating and thermal ablation) and Module 40 (cavitation therapies, lithotripsy, drug delivery and device regulation), each deep-audited before release with all findings corrected and independently re-checked.",
+   "items": [
+    "New Module 39: focused-bowl fields (O'Neil gain, Rayleigh integral), Pennes bioheat and perfusion, thermal dose (CEM43 and Arrhenius), lesion formation and packing, nonlinear and shock heating from a KZK solver whose source is kept in the author's repository, MR and echo-shift thermometry, and the standards and FDA records for focused-ultrasound devices; five demos and three labs.",
+    "New Module 40: bubble dynamics (Rayleigh collapse, Blake threshold, Keller–Miksis), histotripsy intrinsic threshold and regimes, boiling histotripsy heating with conduction, shock-wave and burst-wave lithotripsy, blood–brain barrier opening with passive cavitation detection and mapping (delay-and-sum and Capon), drug delivery, and the standards (IEC 61846:2025, 60601-2-36, 60601-2-62) and FDA records for these devices; five demos, three labs and a reproducible emission-table generator (kept in the author's repository). Before release, an audit found the emission bands above onset were inflated by coarse sampling of collapse spikes; output is now interval-averaged and converged.",
+    "Before release, an independent audit found that shock formation at 15 MPa depended on the solver grid; the converged result (shock onset between 13.3 and 15.0 MPa) is now used, harmonic heating below shock onset and the difference between CEM43 and the Arrhenius model are stated in the non-conservative direction, and the shock-heating numbers are labeled as a lower bound under the stated shock definition.",
+    "Site: Part VI now covers Modules 34–38; Part VII covers 39–45, with modules 41–45 in preparation."
+   ]
+  },
+  {
+   "version": "1.4.7",
+   "date": "2026-12-04",
+   "title": "Module 18 deep audit; new Modules 37 and 38",
+   "body": "Deep technical audit of Module 18 with all findings corrected and independently re-checked, and two new Part VI modules: 37 (DICOM, workflow and data exchange) and 38 (device cybersecurity).",
+   "items": [
+    "New Module 37, From scanner to archive: DICOM data model and bytes on disk, ultrasound objects and regions, structured reports, associations and DIMSE, worklist/MPPS, DICOMweb, HL7/FHIR/IHE, conformance statements, de-identification, research and AI data; three demos and three labs. New Module 38, Securing the scanner: section 524B and FDA premarket guidance, threat modeling, CVSS, controls, DICOM over TLS, SBOM, testing, postmarket vulnerability management, EU rules and the 510(k) cyber package; two demos and three labs. 126 glossary terms added.",
+    "Modules 37 and 38 deep-audited before release and independently re-checked: Module 37 now codes the liver attenuation result with the DICOM ultrasound attenuation section (TID 12002, CP-2467), writes (0028,0303) as REMOVED under the Basic Profile, gives Transducer Frequency in kHz and keeps Patient Identity Removed at NO while burned-in text remains; Module 38 corrects the STRIDE summary counts, states the severity rule as the module's convention, applies HIPAA to manufacturers acting as business associates, fixes the SBOM dependency table and notes the pending EU MDR revision. Both gain worked examples and teaching additions.",
+    "CMUT bandwidth (18.8): the fill factor now multiplies the water load (f_low = k/(2πηZ_w), f_high = ηZ_w/(2πm)); a sparser array has less radiation damping, not a wider band. Demo 18.3 and its lab corrected: the default CMUT −6 dB band is 1.16–10.08 MHz (159 %), was 0.80–13.99 MHz (178 %); Q in water 0.23 at fill 0.8.",
+    "Crosstalk compared like for like (Bayram et al. 2007): first neighbor −17 dB conventional; all-neighbor averages −24.4 dB conventional against −39 dB in collapse (FEM), measured in oil; the PDMS effect applies in collapse only.",
+    "Corrections: contact-offset snap-back ratio 0.49 (was 0.43); annulus ratio 13.7 at b/a = 0.6 (was 13.5); Demo 18.5 sol-gel PZT film uses e31,f 12 with ε 1200 and an epitaxial option is added; Demo 18.4 readout evaluated at a fixed frequency with a model-range warning; catheter chip 1.5 mm (array 1.4 mm); PIN-PMN-PT T_rt 115–135 °C everywhere; PVDF g33 ratio 15–18× depending on ε^T; Table 18.1 crystal rows captioned against Module 16's peer-reviewed values; leakage limits cited to IEC 60601-1 ed. 3.1, subclause 8.7.3; company names removed; lab solver warnings removed.",
+    "Module 18 explanations expanded: the default cell worked from dimensions to volts, scaling rules, resonance and antiresonance with bias (new (18.7)), reading a C–V sweep, where the small-deflection model fails, fill factor against band, crosstalk table, dielectric charging, three PMUT films on one cell, drive field against coercive field; demo reading guides and 16 glossary terms. Equations (18.7)–(18.13) are renumbered (18.8)–(18.14).",
+    "Site: the light/dark switch now sits in the same place on every page (top right; on phones beside the menu), and the switch on the formula sheet now works."
+   ]
+  },
+  {
+   "version": "1.4.6",
+   "date": "2026-12-03",
+   "title": "Module 16: deep audit and expanded transducer explanations",
+   "body": "Deep technical audit of Module 16 (piezoelectric transduction, Mason and KLM models) with all findings corrected, plus expanded explanations; independently re-checked.",
+   "items": [
+    "Demo 16.3: with constants c^D(1 + j/Q_m), ε^S(1 − j tan δ) and real e, the model is passive only for Q_m ≤ 1/(k_t² tan δ) (192 at the defaults); the slider is now clamped there and the condition is stated under the loss equations. All quoted design numbers are unchanged.",
+    "Corrections: Demo 16.1 ε^S/ε^T readout relabeled (\"free along this mode\"); the cable-loss field note separates the open-circuit limit from the tuned 50 Ω gain; the series inductor (29.5 µH) leaves 346 + j137 Ω, not a pure 346 Ω; the air-backed row is 6.6 %, −5.1 dB; k₃₃ 0.91 applies at −50 °C; PIN-PMN-PT coercive field 4.5–6 kV/cm and T_rt 115–135 °C (Modules 16 and 18); interview I12 \"about ten times\"; supplier names and product codes removed (Modules 16 and 18).",
+    "Module 16 explanations expanded: the plate as mass, spring and damper (equivalent circuit values), how to read an impedance sweep, the radiation resistance at antiresonance, why k_t sets the bandwidth (Q_a·Q_e = π²/(8k_t²)), where the decibels go, KLM constants for a sub-diced sliver, matrix-array element numbers (1.06 pF, about −40 dB into 1 m of cable), d₃₃ against g₃₃ and hydrophones, loss as complex constants and the passivity test, and the third-harmonic passband; four new numbered equations; 11 glossary terms."
+   ]
+  },
+  {
+   "version": "1.4.5",
+   "date": "2026-11-27",
+   "title": "2D arrays and 3D imaging, part 2: unfocused volumes, sparse and row-column arrays, and the display link",
+   "body": "Second release of the 2D-array and volumetric-imaging upgrade: new theory in Modules 19, 20, 23, 34 and 35, three upgraded demos and one new demo, two lab extensions and a new lab, and a 3D/4D learning path; independently re-checked.",
+   "items": [
+    "Module 23: new Section 23.8c on 3D plane and diverging waves, (23.27)–(23.29) and Demo 23.11 (one 90° diverging wave is 36.7 dB below a focused line; 81 sources leave −17.6 dB; the plane-wave count that rebuilds the focus also restores the SNR in the model, 36 waves at 50 mm), with validity flags; Section 23.8d on motion, ECG gating and stitching; new lab m23_3d_unfocused.m.",
+    "Module 19: sparse 2D arrays and the energy price of thinning, new (19.9) (−18 dB at K = N²/4 needs 64 emissions); Fermat-spiral and density-tapered layouts in Demo 19.4, with the condition that the 1/K floor needs element spacing near λ and a beam near broadside; row-column arrays with orthogonal plane waves (19.15)–(19.16), field of view and volume rate in Demo 19.7; later equations renumbered to (19.19).",
+    "Module 20: where the beamformer lives in a matrix-array system, with data-rate presets (all elements wired out: 491.5 Gb/s at the stated sampling). Modules 34 and 35: from the line budget to voxel spacing, and biplane against multiplanar views.",
+    "Home page: a 3D/4D imaging learning path; new glossary terms (diverging wave, plane wave, coherent compounding, ECG gating, stitching, sparse array, Fermat spiral, biplane and others); tissue-speed figure now sourced to the ASE 2016 diastolic-function guideline.",
+    "Before release, an independent Fable deep audit of all the new 2D-array and 3D content (0 high, 4 medium, 10 low) added the missing conditions: lines-per-transmit lobes depend on line spacing (−42/−24/−4 dB at the Nyquist spacing of Section 23.8a); the synthetic-transmit-beam motion limit in a 3D raster is set by the slow-axis lag (17 mm/s for 8 × 8 groups, after Bjåstad 2009); a sparse array's low sidelobe level is not a low total (integrated clutter −16 dB two-way); plane-wave SNR parity holds on the axis only."
+   ]
+  },
+  {
+   "version": "1.4.4",
+   "date": "2026-11-26",
+   "title": "2D arrays and 3D imaging, part 1: micro-beamformer delays, multiline acquisition and the volume-rate budget",
+   "body": "First release of the 2D-array and volumetric-imaging upgrade planned with an expert coverage audit: new theory in Modules 19 and 23, three new or upgraded demos, a new lab and corrections; independently re-checked.",
+   "items": [
+    "Module 19: micro-beamformer delay rounding is periodic across subarrays, so its error returns at the coarse grating-lobe directions (3 × 3 subarrays, T/6 step at 5 MHz: worst lobe −8.7 dB one-way, rms −14.3 dB), not as a flat floor; new equation (19.11), table, rule card and Demo 19.6 controls (delay step, randomized rounding, transmit aperture, transmit pair). The earlier \"ideal delays give the whole error budget\" wording is corrected.",
+    "Module 19: two-way view (19.12) and lines-per-transmit table; a pre-steered transmit pair cancels subarray lobes one-way (−14.9 → −29.7 dB, 3 × 3, ±5°) but gains only 2–3 dB two-way, stated as this course's own derivation; interview answer I13 corrected; probe-designation-like labels replaced by generic wording.",
+    "Module 23: new Section 23.8 Volumetric acquisition: volume-rate budget (23.23)–(23.24) with Demo 23.9 (90° × 90° at 16 cm: 7772 lines, 0.62 vol/s line by line, 9.9 vol/s with 16 lines per transmit) and the multiline artifact and its remedies (23.25)–(23.26) with Demo 23.10 (4 lines, full transmit aperture: 3.8 dB ripple, outer line warped by 0.75 of a line spacing); synthetic transmit beams remove the warp at the cost of extra receive beams; later sections renumbered 23.9–23.16.",
+    "New lab m23_volume_rate_multiline.m and extended m19_microbeamforming.m; 12 new glossary terms (multiline, synthetic transmit beams, retrospective transmit beamforming, direction sine, delay quantization and others)."
+   ]
+  },
+  {
+   "version": "1.4.3",
+   "date": "2026-11-26",
+   "title": "Module 27: second expert audit and expanded QUS explanations",
+   "body": "Second, expert-level audit of the quantitative-ultrasound half of Module 27 (attenuation, backscatter coefficient, scatterer size) with all findings corrected, plus expanded step-by-step explanations; independently re-checked.",
+   "items": [
+    "Gate windows: a rectangular gate biases the attenuation slope at first order (0.66 for a true 0.70 dB/cm/MHz with a 4 mm gate); only a tapered (Hann) gate gives a second-order bias, now given in closed form, new equation (27.23): slope scaled by 0.985, 0.94 and 0.80 at 4, 2 and 1 mm. Former (27.23)–(27.26) are now (27.24)–(27.27).",
+    "The frequency fit has a free intercept: it absorbs a backscatter level step (a 2 dB step reads 0.70 against 0.605 through the origin) at the cost of a 4.3× larger standard deviation (0.069 against 0.016 dB/cm/MHz); stated in the text, rules and Demo 27.5 (new fit selector and backscatter-step slider).",
+    "Power-law attenuation: the fitted slope is y·α(f_c)/f_c, not α/f (0.83 against 0.69 dB/cm/MHz for y = 1.2); window correlation factor γ_w given in closed form; overlap gain corrected to 15–20 %; depth rescaling by sound speed; Lizzi 1983/1987 attribution; ka ranges made consistent; natural-log power wording; manufacturer names removed.",
+    "Module 27 explanations expanded: why a spectrum measures attenuation, the reference phantom method step by step, when spectral shift fails, estimator families, gate length bias against variance, electronic-noise bias, what the backscatter coefficient and effective acoustic concentration mean (a 10 % size error is about 2.5 dB), the error chain, what the scanner does to the data, and a liver precision budget; 7 new glossary terms."
+   ]
+  },
+  {
    "version": "1.4.2",
    "date": "2026-11-20",
-   "title": "Module 15: deep audit and expanded explanations",
+   "title": "Module 15: deep audit and expanded explanations; zoom and pan on plots",
    "body": "Deep technical audit of Module 15 (wave physics, nonlinear propagation and harmonic imaging) with all findings corrected, plus expanded step-by-step explanations; independently re-checked.",
    "items": [
     "Demo 15.4: the harmonic solver now uses 48, 96 or 192 harmonics depending on the Gol'dberg number and flags results beyond its validity; past the shock in water (4 MPa, 1 MHz, 110 mm) it now gives −6.1 / −12.3 / −15.8 dB for the first three harmonics (previously −19.1 dB for the second harmonic).",
     "Demo 15.6 and rule card 17: tissue motion of 10 mm/s leaves a fundamental residual about 13 dB below the pulse-inversion harmonic (equal at about 50 mm/s), not one that swamps it.",
     "Module 15 corrections: Demo 15.3 attenuation figure, validity limit of the Gaussian downshift (15.8), time-causal (not \"nearly local\") label of the dispersion formula, interpolated two-way beam widths in m15_harmonic_beam.m (1.56° and 0.90°), transmit-only side-lobe advantage, aberration benefit narrowed (Pinton et al. 2011), source contribution near the aperture, pulse-inversion SNR gain (+3 dB), units of α₀′, consistent water sound speed and PZT impedance, readouts at limits, and the Ward, Baker and Humphrey (1997) reference.",
-    "Module 15 explanations expanded: how harmonics form (derivation of c₀ + βu, shock distance, second-harmonic growth p₂ ∝ βωp₀²x/(2ρ₀c₀³)), where along the beam the harmonic is generated (computed Figure 15.B), why harmonic imaging improves images and what it costs (tables), pulse inversion and amplitude modulation with the motion residual 4πf₀v/(c·PRF), and generation versus absorption with the optimum depth z* ≈ 1/α(2f₀); 13 new glossary terms."
+    "Module 15 explanations expanded: how harmonics form (derivation of c₀ + βu, shock distance, second-harmonic growth p₂ ∝ βωp₀²x/(2ρ₀c₀³)), where along the beam the harmonic is generated (computed Figure 15.B), why harmonic imaging improves images and what it costs (tables), pulse inversion and amplitude modulation with the motion residual 4πf₀v/(c·PRF), and generation versus absorption with the optimum depth z* ≈ 1/α(2f₀); 13 new glossary terms.",
+    "Site-wide: line plots can be moved and zoomed (drag or two fingers to move; Ctrl/⌘ + scroll, pinch or Shift + drag to zoom; \"Set axes\" and \"Reset\" under each plot). Image maps and geometric diagrams are not zoomable. Demos 15.1 and 15.5 have reading guides, pulse labels, guide lines and clearer legends."
    ]
   },
   {
@@ -30,18 +288,18 @@
    "title": "Technical audits of fourteen modules; new Explorers tab",
    "body": "An external audit of Module 04 and deep technical audits of Modules 08, 17, 22, 23, 25, 27, 28, 29, 30, 31, 32, 33 and 36; all high and medium findings corrected and independently re-checked. New Explorers tab with a first interactive explorer on retrospective transmit beamforming.",
    "items": [
-    "Module 23 Demo 23.2: the two-way (transmit × receive) pattern is now drawn to −120 dB and emphasised, so it is no longer hidden below the −80 dB floor.",
-    "Module 04: bandpass sampling now distinguishes hard spectral support from −6 dB edges (a Gaussian has components of −7 to −8 dB at the zone edges); quarter-cycle samples are interleaved I and Q at different times, not simultaneous pairs; tone (coherent-gain) and noise/PSD (Σw²) normalizations separated, with the −4.26 dB Hann noise case; 0.227 mm labelled as the envelope FWHM of the specified transform-limited Gaussian; Gabor equality stated for the complex envelope (a real RF pulse gives about 0.449); focal-plane phase restored in (04.16); \"every linear stage is a Fourier multiplier\" restricted to LTI/LSI stages; additive noise kept in (04.9); Doppler alias signed and the velocity defined as its axial component; d = λ/2 is grating-lobe free only for steering strictly inside ±90°; the element factor can favour a grating lobe over a strongly steered beam; delay-rounding floor tied to its random-error model; plane-wave k-space figure redrawn with receive-only support and frequency-dependent shift; several statistics and normalization statements qualified.",
+    "Module 23 Demo 23.2: the two-way (transmit × receive) pattern is now drawn to −120 dB and emphasized, so it is no longer hidden below the −80 dB floor.",
+    "Module 04: bandpass sampling now distinguishes hard spectral support from −6 dB edges (a Gaussian has components of −7 to −8 dB at the zone edges); quarter-cycle samples are interleaved I and Q at different times, not simultaneous pairs; tone (coherent-gain) and noise/PSD (Σw²) normalizations separated, with the −4.26 dB Hann noise case; 0.227 mm labeled as the envelope FWHM of the specified transform-limited Gaussian; Gabor equality stated for the complex envelope (a real RF pulse gives about 0.449); focal-plane phase restored in (04.16); \"every linear stage is a Fourier multiplier\" restricted to LTI/LSI stages; additive noise kept in (04.9); Doppler alias signed and the velocity defined as its axial component; d = λ/2 is grating-lobe free only for steering strictly inside ±90°; the element factor can favor a grating lobe over a strongly steered beam; delay-rounding floor tied to its random-error model; plane-wave k-space figure redrawn with receive-only support and frequency-dependent shift; several statistics and normalization statements qualified.",
     "Module 04 demos: the window demo keeps tone 2 below Nyquist; the circular-convolution demo requires N ≥ max(L, M); the array demo measures both −6 dB crossings and no longer clips the full-angle plot at −80 dB.",
-    "Modules 08, 10, 19, 23: −6 dB widths no longer used as hard band limits (M08); fs = 4f0 samples described as time-skewed I and Q (M08); Kasai Nyquist velocity labelled axial (M08); compressed-pulse width tied to received bandwidth and taper (M10); the grating-lobe pitch bound written as a strict inequality and the element-factor ratio E(θg)/E(θ0) noted as able to exceed 1 (M19, M23).",
+    "Modules 08, 10, 19, 23: −6 dB widths no longer used as hard band limits (M08); fs = 4f0 samples described as time-skewed I and Q (M08); Kasai Nyquist velocity labeled axial (M08); compressed-pulse width tied to received bandwidth and taper (M10); the grating-lobe pitch bound written as a strict inequality and the element-factor ratio E(θg)/E(θ0) noted as able to exceed 1 (M19, M23).",
     "Module 22: the bone thermal index is now taken only beyond the break-point depth, as IEC 62359:2010 defines it (the focus sweep now reads 1.85 at 20 mm, not 3.62); the FDA measurement-uncertainty rule follows the guidance ratio (40 % uncertainty lowers the comparison level by 7.1 %, not 10 %); the TIB form the demo uses is named; hydrophone intensity error no longer doubled in dB; duty-factor card matches its chart; single-angle plane-wave and ULM presets treated as non-scanning; standards-edition notes updated (secondary sources noted).",
     "Module 23: plane-wave transmit and receive grating lobes are now treated as separate one-way artifacts (the transmit × receive suppression argument applies to focused beams); focusing beyond D²/(4λ) \"buys little\" (+4 dB at N_F = 1) rather than nothing; the 0.53–0.69 F-number is an SNR break-even, shown next to the Perrot et al. −3 dB rule (F# ≈ 1.4); several demo readouts fixed at slider limits.",
     "Module 08: decimation-aliasing numbers given as echo-dependent ranges; Demo 08.5 now forms IQ through a real mixer, filter and decimator; no-rotation loss range corrected (−15.4 dB at 12.5 mm); Demo 08.6 stops fitting where the shifted spectrum reaches 0 Hz; Parker 1988 summary corrected; the factor 2 after low-pass filtering used consistently.",
     "Module 29: wall-filter cut-offs described as half-power points, not hard removal; Demo 29.7/29.8/29.9 texts and statistics now match their readouts; (29.25) marked as an approximation; IEC 61685:2001 edition cited.",
     "Module 25: Demo 25.1 off-axis target moved off the transmit-beam null (3 mm); speckle and noise coherence values name their estimator; ADMIRE path parametrization described correctly; PSL shown as n/a when no main lobe can be identified.",
     "Modules 30, 31, 32: the short-push displacement FT²/2ρ is now an upper bound outside its short-push condition (the model gives 2.0 µm at 200 µs, not 3.0 µm); companding and strain-filter demo texts match their readouts; the shear-wave timing demo record no longer ends before the wave arrives; the rule of five credited correctly (Baveno VII 10/15/20/25 kPa; WFUMB 2024 adds ≤ 5 kPa); ULM false alarms per frame corrected to about 0.03 for a per-pixel detector; registration residual included in Demo 31.2; FRC thresholds use the three-ring pixel count; sound-speed sweep widened so the F² widening shows, and the layered-phantom text matches the default data.",
-    "Module 17: the still-air thermal case now uses the air-loaded element power (B-mode 0.128 W, 2.9 °C; PW Doppler 0.542 W, 12.3 °C); the dematched backing plate claims centre frequency only; the matching worksheet uses the Desilets thresholds; Demo 17.2 sweeps to 2.5 f0; the attenuation downshift gives both the closed form (0.13 MHz) and the numerical centroid (0.19 MHz); the round-trip power-gain convention and the Q definition are stated.",
-    "Module 27: multitaper variance figures (per-bin 0.19, pooled 0.17) and attenuation-slope values corrected; Demo 27.7 flags ka above 2 where the Gaussian form factor no longer applies; Demo 27.2 ripple readout relabelled with its estimation noise.",
+    "Module 17: the still-air thermal case now uses the air-loaded element power (B-mode 0.128 W, 2.9 °C; PW Doppler 0.542 W, 12.3 °C); the dematched backing plate claims center frequency only; the matching worksheet uses the Desilets thresholds; Demo 17.2 sweeps to 2.5 f0; the attenuation downshift gives both the closed form (0.13 MHz) and the numerical centroid (0.19 MHz); the round-trip power-gain convention and the Q definition are stated.",
+    "Module 27: multitaper variance figures (per-bin 0.19, pooled 0.17) and attenuation-slope values corrected; Demo 27.7 flags ka above 2 where the Gaussian form factor no longer applies; Demo 27.2 ripple readout relabeled with its estimation noise.",
     "Module 28: Demo 28.4 perfusion fit is bounded and reports non-convergence instead of infinite values, and warns that refill rates above about 2 /s are not resolved at 4 frames/s; the log-compression MTT inflation is presented as example-specific (×1.4 to ×8); Demo 28.2 and 28.3 readouts flag sub-10-cycle bursts, large-amplitude bubble motion and tissue harmonics beyond the plane-wave, lossless, pre-shock range; buckled-shell resonance shown as two branches.",
     "Module 33: Demo 33.1 flags −6 dB widths clipped by the plot window; Demo 33.2 no longer claims an optimum number of lags (inverse-variance least squares only saturates); Demo 33.3 single-screen claims qualified (first-pass error 0.003–0.92 rad over 15 screens); the speckle-limited width is 0.40 mm to 20 ns, 0.48 mm at 30 ns; Demo 33.4 caps the screen depth below the image plane; literature entry 5 retitled to match Demené 2021.",
     "Module 36: the tolerance-factor approximation (36.4) is flagged as not applicable for n < 3 and its sign at g = 0.95 corrected; the MDUFA VI letter is due to Congress by 15 January 2027; the 95 % goal no longer attached to the acceptance review; EU notified-body durations stated as measured from the signed agreement; Demo 36.7 uses Wilson half-widths where the normal approximation is poor; categorical regulatory statements reworded as typical outcomes to confirm with regulatory counsel or FDA.",
@@ -65,11 +323,11 @@
    "version": "1.3",
    "date": "2026-10-30",
    "title": "Modules 34–36, more pulsed-wave Doppler, key messages, field lessons, legends and a fuller glossary",
-   "body": "New Part VI, Systems & practice: Module 34, From echo to photon: the ultrasound display chain (bit depth, compression, gray maps, the DICOM GSDF, monitors, scan conversion, timing, colour, measurements, DICOM storage and display QA; 9 demos, 4 labs). Module 29 gains pulsed-wave sections on high-PRF Doppler, burst and gate design, direction separation, duplex timing, spectrogram estimation, envelope tracing and Doppler indices, volume flow and the simplified Bernoulli relation (3 demos, 2 labs). Both were independently audited before release; corrections are listed below. Modules 28–30 gain a \"From signal to clinical number\" section (contrast quantification, spectral Doppler measurements and criteria, shear-wave speed to kPa with protocol and cut-offs), and every module now has a compact header with a linked contents list. Module 35, Image enhancement (speckle filters, multiscale contrast, temporal filtering, compounding, 3D denoising and rendering, deep-learning denoisers and their failure modes, evaluation, lessons from other fields). Module 36, From prototype to product (FDA 510(k), Q-Sub, the FDA ultrasound guidance, standards, changing a device after clearance, AI-enabled features in a submission, the path from clearance to launch, recalls to learn from, EU MDR). Module 17 is expanded into a full design-to-production guide (specification to stack, tolerance analysis, fabrication step by step, thermal design, reliability and cleaning, acceptance testing and yield, and the build side of matrix probes and micro-beamforming), with related additions to Modules 16 (material behaviour in use: depoling, self-heating, aging) and 18 (packaging, bias and lifetime of micromachined transducers). Module 25 is reorganized around a method map with consolidated demos. Every module now opens with an \"In 60 seconds\" box and a \"From the field\" box of practical lessons, and ends each section with key takeaways; every multi-trace plot has a legend that distinguishes traces by colour and line style (legends shown by default; a switch hides them) and visual-summary panels name their y and x axes; glossary links now appear in every paragraph, card, table and heading, and the glossary has grown from 188 to 466 terms.",
+   "body": "New Part VI, Systems & practice: Module 34, From echo to photon: the ultrasound display chain (bit depth, compression, gray maps, the DICOM GSDF, monitors, scan conversion, timing, color, measurements, DICOM storage and display QA; 9 demos, 4 labs). Module 29 gains pulsed-wave sections on high-PRF Doppler, burst and gate design, direction separation, duplex timing, spectrogram estimation, envelope tracing and Doppler indices, volume flow and the simplified Bernoulli relation (3 demos, 2 labs). Both were independently audited before release; corrections are listed below. Modules 28–30 gain a \"From signal to clinical number\" section (contrast quantification, spectral Doppler measurements and criteria, shear-wave speed to kPa with protocol and cut-offs), and every module now has a compact header with a linked contents list. Module 35, Image enhancement (speckle filters, multiscale contrast, temporal filtering, compounding, 3D denoising and rendering, deep-learning denoisers and their failure modes, evaluation, lessons from other fields). Module 36, From prototype to product (FDA 510(k), Q-Sub, the FDA ultrasound guidance, standards, changing a device after clearance, AI-enabled features in a submission, the path from clearance to launch, recalls to learn from, EU MDR). Module 17 is expanded into a full design-to-production guide (specification to stack, tolerance analysis, fabrication step by step, thermal design, reliability and cleaning, acceptance testing and yield, and the build side of matrix probes and micro-beamforming), with related additions to Modules 16 (material behavior in use: depoling, self-heating, aging) and 18 (packaging, bias and lifetime of micromachined transducers). Module 25 is reorganized around a method map with consolidated demos. Every module now opens with an \"In 60 seconds\" box and a \"From the field\" box of practical lessons, and ends each section with key takeaways; every multi-trace plot has a legend that distinguishes traces by color and line style (legends shown by default; a switch hides them) and visual-summary panels name their y and x axes; glossary links now appear in every paragraph, card, table and heading, and the glossary has grown from 188 to 466 terms.",
    "items": [
     "Module 29: the Hann −6 dB spectral width in the existing text and lab is 78.1 Hz (2·PRF/N<sub>w</sub>), not 79.3 Hz; lab now interpolates the crossing.",
     "Module 29: diameter-error contribution to volume flow stated consistently as +10.25 / −9.75 %; Hatle et al. and Pourcelot references completed.",
-    "Module 34 (pre-release audit): GSDF step at 100 cd/m² is 0.75 % (lab fixed); characteristic-curve wording aligned with PS3.14; gCNR under clipping shown as ≈1 with its formula; duplex timing bound corrected; colour-vision-deficiency prevalence sourced (about 8 % of men, 0.4 % of women).",
+    "Module 34 (pre-release audit): GSDF step at 100 cd/m² is 0.75 % (lab fixed); characteristic-curve wording aligned with PS3.14; gCNR under clipping shown as ≈1 with its formula; duplex timing bound corrected; color-vision-deficiency prevalence sourced (about 8 % of men, 0.4 % of women).",
     "Legend pass (all modules): several demo legends listed curves that were not drawn or missed curves that were, and a few legend swatches were blank; all corrected (e.g. Demo 34.2, 34.5, 24.5, 17.4, 22.4, 22.5, 29.3, 29.8, 25.1).",
     "Module 32: a takeaway range for the layer prior was aligned with the rule card and demo (±0.7–2.5 m/s per layer).",
     "Module 04: the Demo 04.2 note now describes the smooth band shape actually drawn.",
@@ -87,13 +345,13 @@
     "Independent pre-publication audit (30 Oct 2026): MVDR wording now distinguishes exact distortionless response from cancellation under steering mismatch or coherent interference (M25); complex least squares written with the conjugate transpose (M5); EU MDR classification qualified (Class IIa typical, Rule 10 IIb exceptions, Rule 11 software) (M36); FDA Pre-Sub day-70 stated as a target, subgroup sample size identified as a Wald approximation (M36); FDA ±30 %/±15 % measurement uncertainty attached to the Track 1 table, not Track 3, and not headroom above a limit (M22); probe temperature limits tied to edition and test conditions (M20, M22); λ/4 vs λ/2 capacitance label (M17); ULM detection losses include threshold misses (M31); gCNR invariance and scan-line density stated with their assumptions (M34); provenance of the precomputed ADMIRE benchmark documented (M25); several heuristics qualified (M2, M6, M10, M26, M32, M35).",
     "Site wording: the claim that every number was checked by code, and that every lab runs on each change, replaced by an accurate statement of what is checked and when.",
     "Summary boxes rewritten (all modules): each In 60 seconds line now explains one idea in words first, defines every symbol where it appears and uses only earlier concepts; From the field lessons follow action, mechanism, one check.",
-    "Demos and charts (all modules): control labels give name, symbol, unit and a short hint; readouts say what they measure; method cards and tables define their terms; every chart axis has a title with units outside the tick labels; legends can be clicked to show or hide traces; traces use distinct colours as well as line styles; \"Symbols used here\" notes under demos. Fixed along the way: legend swatches that did not match the drawn colours (M6, M9, M10, M20, M27), M18 effective gap wording (divided by relative permittivity), M26 fourth-moment wording, M24 β/γ wording, a blank metrics panel in M35 Demo 35.3, and module pages now open at the top with vertical scrolling over demos on phones."
+    "Demos and charts (all modules): control labels give name, symbol, unit and a short hint; readouts say what they measure; method cards and tables define their terms; every chart axis has a title with units outside the tick labels; legends can be clicked to show or hide traces; traces use distinct colors as well as line styles; \"Symbols used here\" notes under demos. Fixed along the way: legend swatches that did not match the drawn colors (M6, M9, M10, M20, M27), M18 effective gap wording (divided by relative permittivity), M26 fourth-moment wording, M24 β/γ wording, a blank metrics panel in M35 Demo 35.3, and module pages now open at the top with vertical scrolling over demos on phones."
    ]
   },
   {
    "version": "1.2",
    "date": "2026-10-26",
-   "title": "Corrections from two external reviews; glossary, search, cross-links and licence updates",
+   "title": "Corrections from two external reviews; glossary, search, cross-links and license updates",
    "body": "Four external reviews (26–27 Oct 2026) were checked against the source; every confirmed issue is fixed below. Prompted by the second review, 15 modules (06–10, 13, 16–18, 20–22, 25, 30, 32) then had a second equation-by-equation pass for domains, units, index ranges and stated assumptions, with every worked number recomputed; 58 small corrections, summarized below. The second review also ran all 159 MATLAB/Octave scripts in GNU Octave 8.4 (all completed) and 609 numerical checks (604 passed; the 5 failures were the defects fixed here). Glossary extended to 177 terms, plain \"Module NN\" and \"Section NN.x\" references are now links, page titles and search metadata improved. Licensing clarified: content stays CC BY 4.0 and the MATLAB scripts and demo code stay MIT; from this version the site design and build tools are all rights reserved (see About).",
    "items": [
     "Module 08, after Eq. 08.3: the factor 2 does not \"restore the energy of the discarded half\"; it makes Re{x<sub>a</sub>} = x, and the analytic signal then carries twice the energy of a zero-mean x. Text corrected.",
@@ -101,7 +359,7 @@
     "Module 25, 25.1 and Demo 25.6: method counts made consistent (twelve methods introduced; eleven compared in Demo 25.6, ten of them computed live in the page and ADMIRE precomputed).",
     "Module 27, Eq. 27.1: autocorrelation written with the complex conjugate, r[l] = E{x[n+l] x*[n]}, consistent with Module 07 (no change for real RF).",
     "Module 01, Eq. 01.12: the period is T = 1/|f| for f ≠ 0 (negative frequencies are allowed; a constant has no period).",
-    "Module 02, Demo 02.3: the 1/N scaling option is labelled \"two-sided coefficients\".",
+    "Module 02, Demo 02.3: the 1/N scaling option is labeled \"two-sided coefficients\".",
     "Module 07, Eq. 07.7 and summary table: ρ = cos θ and the range [−1, 1] hold for real variables; complex correlations satisfy |ρ| ≤ 1. Eq. 07.24 is now stated as the narrowband (separated-lobe) approximation.",
     "Module 10, Eq. 10.8: the stationary-phase window argument is (f − f<sub>0</sub>)/B, not (f − f<sub>0</sub>)T/B; S is the analytic-signal spectrum.",
     "Module 11, Eq. 11.7: summation limits corrected for negative lags, n = max(0, −k) … min(N−1, N−1−k).",
@@ -140,7 +398,7 @@
    "version": "1.0",
    "date": "2026-10-26",
    "title": "First public release",
-   "body": "33 modules in five parts, formula sheet, interview collection and MATLAB/Octave scripts. Before release every module was audited claim by claim (about 1,400 claims checked; wrong and imprecise statements fixed and the fixes re-verified). The 57 flags that audit could not confirm (56 distinct claims; one flag was a duplicate) were rechecked against primary sources on 26 October 2026: 32 confirmed, 9 corrected, 12 reworded or removed; the 3 items below are still open.",
+   "body": "33 modules in five parts, formula sheet, interview collection and MATLAB/Octave scripts. Before release every module was audited claim by claim (about 1,400 claims checked; wrong and imprecise statements fixed and the fixes re-verified). The 57 flags that audit could not confirm (56 distinct claims; one flag was a duplicate) were rechecked against primary sources on 26 October 2026: 33 confirmed, 9 corrected, 12 reworded or removed; the 2 items below are still open.",
    "items": [],
    "flagged": "from-audits"
   }

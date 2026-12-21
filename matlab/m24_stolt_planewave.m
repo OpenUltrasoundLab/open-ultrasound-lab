@@ -1,4 +1,7 @@
 %% m24_stolt_planewave.m  --  Stolt f-k migration for plane waves versus DAS
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : simulate complex baseband (IQ) channel data of a 128-element linear array for
 %           steered plane waves (point targets, and an anechoic cyst in speckle), then form
 %           the image three ways on the same pixel grid:
@@ -14,16 +17,17 @@
 %           Printed: time per angle, -6 dB widths, peak sidelobe, peak position error at
 %           0 and 9 deg, cyst contrast, clutter beside the speckle block, residual against
 %           DAS, and how interpolation, zero-padding and time-centering change the result.
-% Change  : thetaDeg (compounding set), Fnum, ntFFT, tCenter, useFan, pitch.
-% Expect  : widths equal to DAS within ~2 % (lateral 0.55 mm single angle, 0.50 mm for
-%           7 angles; axial 0.24 mm), PSL within ~1.5 dB, cyst contrast within ~1 dB.
+% Change  : thetaDeg (compounding set), Fnum, ntFFT, tCenter, useFan, fanTaper, pitch.
+% Expect  : lateral widths within ~6 % of DAS (0.535 / 0.565 / 0.555 mm at 0 deg for DAS / ERM /
+%           exact, 0.505 mm for 7 angles; axial 0.24 mm), PSL within ~1.5 dB, cyst contrast
+%           within ~1.3 dB.
 %           ERM at 9 deg: peak displaced laterally by tens of um; exact map: < 5 um.
 %           Linear interpolation on a 2048-point FFT (no centering) smears every strong
 %           echo laterally (clutter beside the block -11 dB instead of -19 dB); 4096 points
-%           with time-centering removes it. f-k is a few times faster than DAS in Octave.
+%           with time-centering removes it. f-k is about 1.5-2.5x faster than DAS in Octave (machine-dependent).
 % Model   : linear acoustics, first-order Born, infinite plane-wave transmit, point-like
 %           elements (no directivity), no attenuation or spreading, Gaussian two-way pulse
-%           (60 % band). Runtime ~20 s in Octave.
+%           (60 % band). Runtime ~15 s in Octave.
 % Base MATLAB only; runs in MATLAB R2019b+ and GNU Octave 8.
 clear; close all; rng(1);
 tStart = tic;
@@ -39,6 +43,7 @@ xe    = ((0:Nel-1) - (Nel-1)/2) * pitch;   % element positions (mm)
 Fnum  = 1.5;                   % receive F-number (DAS aperture z/Fnum, f-k fan filter)
 alphaMax = atan(1/(2*Fnum));   % receive half-angle allowed by the F-number (rad)
 useFan = true;                 % receive fan filter in f-k (the k-space F-number)
+fanTaper = 0;                    % raised-cosine roll-off over the outer fraction of the fan (0 = hard edge; try 0.2)
 thetaDeg = -9:3:9;             % plane-wave angles (deg); must contain 0 and 9
 theta = thetaDeg*pi/180;  Nang = numel(theta);  iMid = find(thetaDeg == 0);
 density = 40;                  % speckle scatterers per mm^2
@@ -136,7 +141,7 @@ for ia = 1:Nang
             D  = fft(S{ph}, ntq, 1);
             D  = D(bq, :) .* exp(1i*2*pi*fB*tc);         % RF frequency rows, time-centered
             D  = fft(D, nxp, 2);                         % data wavenumber kx_d
-            if useFan, D = D .* (abs(kxd) <= fB*sin(alphaMax)/c); end
+            if useFan, rf = abs(kxd)./(fB*sin(alphaMax)/c);  D = D .* ((rf <= 1 - fanTaper) + (rf > 1 - fanTaper & rf <= 1).*(1 + cos(pi*(rf - 1 + fanTaper)/max(fanTaper, eps)))/2); end
             Du = zeros(nB, nxf);  Du(:, 1:nxp/2) = D(:, 1:nxp/2);  Du(:, end-nxp/2+1:end) = D(:, nxp/2+1:end);
             d  = ifft(Du, [], 2) .* exp(1i*2*pi*(fB*sin(th)/c)*xf);   % steering compensation
             D2 = fft(d, [], 2);                          % nB x nxf, image Kx
@@ -183,7 +188,9 @@ for s = 1:3
 end
 fprintf('theory: receive-only 1.207 lam F# = %.3f mm; axial -6 dB of the envelope 2.355 sig_t c/2 = %.3f mm\n', ...
     1.207*lam*Fnum, 2*sqrt(2*log(2))*sig_t*c/2);
-fprintf('pixel grid: dx %.0f um, dz %.0f um (peak positions are spline-refined)\n\n', dxf*1e3, (zg(2)-zg(1))*1e3);
+fprintf('pixel grid: dx %.0f um, dz %.0f um (peak positions are spline-refined)\n', dxf*1e3, (zg(2)-zg(1))*1e3);
+above = abs(XG) <= 12 & ZG >= 10 & ZG <= 13;  E0 = abs(img(:,:,iMid,3,1));
+fprintf('fan edge (fanTaper = %.1f): mean level above the targets (z 10-13 mm, |x| <= 12 mm) %.1f dB re peak (f-k exact, 0 deg)\n\n', fanTaper, 20*log10(mean(E0(above))/max(E0(:))));
 
 %% Speckle: cyst contrast, clutter beside the block, residual against DAS
 rr   = sqrt((XG-cx).^2 + (ZG-cz).^2);

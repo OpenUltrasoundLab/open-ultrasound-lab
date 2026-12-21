@@ -1,4 +1,7 @@
 %% m24_fk_migration_zero_offset.m  --  exploding reflector and Stolt migration of zero-offset data
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : zero-offset (monostatic synthetic aperture) data: every element fires alone and
 %           records only its own echo, so the two-way delay to a point is 2r/c. That is the
 %           one-way delay of a source at the point radiating at speed c/2 (the exploding
@@ -10,9 +13,11 @@
 %           p <= c/(4 f_max) to avoid spatial aliasing at all angles.
 % Change  : pitch list, v factor, target positions, f0.
 % Expect  : Stolt and SAFT peaks at the true positions (errors of a few um), the same
-%           lateral width (two-way, full 38.4 mm aperture: ~0.1-0.2 mm) within a few %.
-%           v = c puts the point at twice its depth and defocuses it. Artifact level away
-%           from the targets drops sharply from pitch 0.30 mm (lambda) to 0.075 mm (lambda/4).
+%           lateral width (F# 1.5: ~0.28-0.29 mm; theory 0.294 mm) within a few %.
+%           v = c puts the 10 mm point at 20 mm and defocuses it (-17 to -19 dB re the
+%           point's own focused peak; -21 to -24 dB re the brightest target of the correct
+%           image). Artifact level away from the targets drops sharply from pitch 0.30 mm
+%           (lambda) to 0.075 mm (lambda/4).
 % Model   : linear acoustics, Born, point-like elements, no attenuation or spreading,
 %           Gaussian pulse, IQ at 20 MHz. Runtime ~10 s in Octave.
 % Base MATLAB only; runs in MATLAB R2019b+ and GNU Octave 8.
@@ -88,8 +93,12 @@ for ip = 1:numel(pitches)
         end
     end
     %% wrong velocity: where does the target at 10 mm go?
-    Ew = store{ip}.Ew;  sel = abs(xf) < 3;  [pw, k] = max(max(Ew(zf < 26, sel), [], 2));
-    fprintf('       v = c instead of c/2: brightest point near x = 0 at z = %.2f mm (true 10), peak %.1f dB re correct\n\n', zf(k), 20*log10(pw));
+    Ew = store{ip}.Ew;  sel = abs(xf) < 3;  zm = zf < 26;
+    prof = max(Ew(zm, sel), [], 2);  zz = zf(zm);  zz = zz(:);  [pw, k] = max(prof);
+    zi = zz(k) + (-0.2:0.002:0.2);  [~, kb] = max(interp1(zz, prof, zi, 'spline'));   % spline-refined depth
+    own = max(max(store{ip}.E(abs(zf - 10) <= 1, abs(xf) < 1)));            % focused peak of the 10 mm target (correct image)
+    fprintf('       v = c instead of c/2: brightest point near x = 0 at z = %.2f mm (true 10); peak %.1f dB re the 10 mm target''s own focused peak, %.1f dB re the brightest target\n\n', ...
+        zi(kb), 20*log10(pw/own), 20*log10(pw));
 end
 fprintf('uniform kx support |kx| <= 2 sin(alpha)/lam gives a -6 dB width 1.207 lam/(4 sin alpha) = %.3f mm\n', 1.207*lam/(4*sin(alphaMax)));
 fprintf('fan edge reaches the pitch Nyquist 1/(2p) at f = c/(4 p sin alpha): %.1f MHz (p = 0.30), %.1f MHz (0.15), %.1f MHz (0.075)\n', ...

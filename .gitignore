@@ -7,3 +7,12 @@ __pycache__/
 # vendor/ is tracked on purpose (offline MathJax for --local builds)
 tools/m25-admire-tuning/out/
 *.log
+
+# Private: solvers, table generators and page sources for new modules (kept in the author's private repo)
+tools/m39/
+tools/m4*/
+tools/consistency_*.py
+tools/check_prereq_links.py
+tools/insert_pointers_B.py
+tools/m[0-9]/
+tools/m[0-9][0-9]/

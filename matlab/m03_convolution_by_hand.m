@@ -1,4 +1,7 @@
 %% m03_convolution_by_hand.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : compute one convolution four ways (input-side scatter loop,
 %           output-side flip-and-slide loop, conv, convolution matrix),
 %           show the wrap-around of a too-short FFT, check the convolution

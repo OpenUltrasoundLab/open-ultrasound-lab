@@ -1,4 +1,7 @@
 %% m04_rf_convolution.m  -- Module 04: RF line = pulse * reflectivity, spectra multiply, axial resolution
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : model an RF line as a Gaussian pulse convolved with a reflectivity profile,
 %           verify that spectra multiply (noiseless, with enough zero padding), measure the
 %           -6 dB pulse length and axial envelope FWHM, test two reflectors, and compute the
@@ -40,8 +43,8 @@ i1 = above(1); i2 = above(end);
 t1 = tp(i1-1) + (max(env_p)/2 - env_p(i1-1))/(env_p(i1) - env_p(i1-1))/fs;
 t2 = tp(i2) + (env_p(i2) - max(env_p)/2)/(env_p(i2) - env_p(i2+1))/fs;
 tau_meas = t2 - t1;
-% Gabor product: centred rms widths of |x|^2 and |X(f)|^2 for ONE signal and its FULL transform
-fax = ((0:Nf-1) - Nf/2)*fs/Nf;                    % centred frequency axis (MHz), fftshift order
+% Gabor product: centered rms widths of |x|^2 and |X(f)|^2 for ONE signal and its FULL transform
+fax = ((0:Nf-1) - Nf/2)*fs/Nf;                    % centered frequency axis (MHz), fftshift order
 rmsw = @(ax, d) sqrt(sum((ax - sum(ax.*d)/sum(d)).^2.*d)/sum(d));
 gab  = @(x) rmsw(tp, abs(x).^2) * rmsw(fax, abs(fftshift(fft(x, Nf))).^2);
 pc = exp(-tp.^2/(2*sig_t^2)) .* exp(1j*2*pi*f0*tp);  % complex Gaussian pulse g(t) e^{j 2 pi f0 t}

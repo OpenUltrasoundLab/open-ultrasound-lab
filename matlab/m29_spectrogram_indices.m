@@ -1,4 +1,7 @@
 %% m29_spectrogram_indices.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Spectral (PW) Doppler from slow-time IQ to clinical numbers.
 %           Part 1: STFT windows (rect, Hann, Blackman): -6 dB width,
 %                   sidelobes, time/velocity resolution, and the window that
@@ -38,7 +41,7 @@ Tcyc  = 1;             % cardiac period (s), 60 beats per minute
 kf    = 2*f0*cos(theta)/c;      % Doppler Hz per m/s along the vessel
 fprintf('kf = %.1f Hz per m/s, v_Nyq = %.3f m/s, peak f_D = %.0f Hz\n', kf, c*PRF/(4*f0*cos(theta)), kf*1.0);
 
-% periodic illustrative waveform of the centreline (maximum) velocity, m/s
+% periodic illustrative waveform of the centerline (maximum) velocity, m/s
 gw   = @(t, m, s) exp(-((mod(t - m + 0.5, 1) - 0.5)/s).^2);
 vfun = @(t) 0.2 + 0.8*gw(mod(t/Tcyc,1), 0.12, 0.05) - 0.08*gw(mod(t/Tcyc,1), 0.27, 0.025) + 0.1*gw(mod(t/Tcyc,1), 0.34, 0.05);
 tt = (0:1e-5:1-1e-5)';  vv = vfun(tt);
@@ -165,7 +168,7 @@ dth = 5*pi/180;  dd = 0.3e-3;
 ea = cos(theta)./cos(theta + [dth -dth]) - 1;  ed = ((d + [dd -dd])/d).^2 - 1;
 fprintf('   angle 60 +/- 5 deg: %+.1f / %+.1f %% (linear %.1f %%); diameter %.1f +/- %.1f mm: %+.2f / %+.2f %% (linear %.1f %%); RSS %.1f %%\n', ...
     100*ea, 100*tan(theta)*dth, d*1e3, dd*1e3, 100*ed, 100*2*dd/d, 100*hypot(tan(theta)*dth, 2*dd/d));
-fprintf('   profile: centreline-only sample of a parabolic profile reads TAMEAN = TAMAX -> Q x 2.00\n');
+fprintf('   profile: centerline-only sample of a parabolic profile reads TAMEAN = TAMAX -> Q x 2.00\n');
 fprintf('   Womersley number (R = 3 mm, 1 Hz, rho 1060, mu 3.5 mPa s) = %.1f\n', d/2*sqrt(2*pi*1*1060/3.5e-3));
 
 %% Part 5: simplified Bernoulli

@@ -1,4 +1,7 @@
 %% m02_leakage_zero_padding.m  -- Module 02: leakage, scalloping, Dirichlet kernel, zero padding
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : show that a tone between bins spreads over every bin (leakage), that the bins sample
 %           the Dirichlet kernel D_N(delta) = sin(pi*delta)/sin(pi*delta/N), measure the scalloping
 %           loss for rectangular and Hann windows, and show that zero padding samples the same
@@ -79,7 +82,7 @@ stem(0:N/2, Xb(1:N/2+1), 'filled', 'BaseValue', -80);
 plot(fd(1:P*N/2), 20*log10(abs(Xp(1:P*N/2))/(N/2) + 1e-12), '.'); hold off;
 xlim([0 N/2]); ylim([-80 5]); grid on;
 xlabel('frequency (bins of the N-sample record)'); ylabel('dB re A N/2');
-title(sprintf('Real tone at k_0 = %.1f: DTFT (grey), N-point bins (stems), %dx padded (dots)', k0, P));
+title(sprintf('Real tone at k_0 = %.1f: DTFT (gray), N-point bins (stems), %dx padded (dots)', k0, P));
 subplot(2, 1, 2);
 dd = linspace(-4, 4, 801);
 plot(dd, 20*log10(abs(dirichlet(dd + 1e-9))), dd, 20*log10(abs(arrayfun(@(q) sum(hann.*exp(2j*pi*q*n/N)), dd))/(N/2)));

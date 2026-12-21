@@ -1,4 +1,7 @@
 %% m06_svd_clutter_filter.m  --  Module 06: SVD clutter filter on a simulated ultrafast ensemble
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Simulate an ultrafast IQ ensemble (pixels x frames): moving tissue
 %           speckle, a slow-flow vessel, a faster vessel, a few microbubble tracks,
 %           white noise. Build the Casorati matrix, take its SVD, look at the
@@ -18,7 +21,7 @@
 %           all stay near 0 dB. The oracle k_lo rises 2 -> 5 -> 9 -> 11 -> 15 for
 %           vt = 0, 4, 8, 16, 24 mm/s; k_hi from the MP edge is 45-47. The Gram
 %           route matches svd() to ~1e-11 in double; in single it misplaces
-%           sigma_k by > 1 % about 66-69 dB below sigma_1.
+%           sigma_k by > 1 % about 64-68 dB below sigma_1 (library-dependent).
 %           These are oracle (ground-truth-mask) choices: in vivo you have no masks.
 % Runtime : ~20 s in Octave (five simulated ensembles; the simulation dominates).
 clear; close all; rng(1);

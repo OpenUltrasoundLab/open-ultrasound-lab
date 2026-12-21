@@ -1,4 +1,7 @@
 %% m10_barker_golay.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Binary phase codes: Barker-13 (matched and least-squares mismatched filter)
 % and Golay complementary pairs, including what motion between the two
 % firings does to the Golay sidelobe cancellation.
@@ -18,7 +21,7 @@ clear; close all; rng(1);
 
 dB = @(x) 20*log10(max(abs(x), 1e-300));
 c  = 1540;                 % sound speed (m/s)
-f0 = 5e6;                  % centre frequency (Hz)
+f0 = 5e6;                  % center frequency (Hz)
 
 %% 1. Barker-13, matched filter
 b13 = [1 1 1 1 1 -1 -1 1 1 -1 1 -1 1]';
@@ -34,7 +37,7 @@ hbest = [];
 for L = Lmm
     M = 13 + L - 1; C = zeros(M, L);
     for j = 1:L, C(j:j+12, j) = b13; end           % convolution matrix: y = C*h
-    d = zeros(M,1); d((M+1)/2) = 1;                % desired output: a centred spike
+    d = zeros(M,1); d((M+1)/2) = 1;                % desired output: a centered spike
     h = C \ d; y = C*h;
     [pk, k] = max(abs(y)); ys = y; ys(k) = [];
     loss = 10*log10(pk^2/(sum(h.^2)*sum(b13.^2)));  % relative to the matched filter (13)

@@ -1,4 +1,7 @@
 %% m03_lti_eigenfunctions.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : show that sinusoids pass through an LTI filter at the same
 %           frequency, scaled by |H| and shifted by angle(H); measure the
 %           in-phase and quadrature gains by least squares and compare them

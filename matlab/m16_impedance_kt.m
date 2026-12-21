@@ -1,4 +1,7 @@
 %% m16_impedance_kt.m  Plate impedance, fr/fa, and the IEEE Std 176 kt extraction
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (1) tabulate fr/fa versus kt from the free-plate resonance condition kt^2 = x cot x,
 %           x = (pi/2) fr/fa, and compare the IEEE 176 formula, the small-gap approximation and the
 %           lumped keff; (2) "measure" fr and fa on simulated |Z| curves (KLM model) and show how loss

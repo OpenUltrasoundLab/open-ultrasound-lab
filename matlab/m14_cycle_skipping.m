@@ -1,4 +1,7 @@
 %% m14_cycle_skipping.m  --  why RF misfits trap gradient descent, and how to widen the basin
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : delay estimation by minimizing L(tau) = sum (d(t) - s(t - tau))^2 for a 5 MHz
 %           Gaussian pulse (60 % bandwidth). Compares three misfits computed numerically
 %           on sampled signals: RF, envelope (|analytic signal|, FFT Hilbert), and RF after
@@ -16,7 +19,7 @@
 rng(1);
 
 %% 1. Signals
-f0 = 5e6; sg = 0.125e-6;           % centre frequency (Hz), envelope std (s)
+f0 = 5e6; sg = 0.125e-6;           % center frequency (Hz), envelope std (s)
 fs = 1e9; t = (-3e-6:1/fs:3e-6).';  % fine grid so delays are continuous (1 ns)
 nT = numel(t);  nf = 2^nextpow2(2*nT);
 fax = [0:nf/2-1, -nf/2:-1].' * fs / nf;              % FFT frequency axis (Hz)

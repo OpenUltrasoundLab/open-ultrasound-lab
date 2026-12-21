@@ -1,4 +1,7 @@
 %% m32_layered_inversion.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % From average to local sound speed in a layered medium (straight-ray model).
 % Purpose : A global estimator (Section 32.2) returns the average speed down
 %           to each depth, c_avg(z) = z / T(z), T(z) = int_0^z s(z') dz'.
@@ -21,7 +24,7 @@
 clear; close all; rng(1);
 
 dz = 1e-3; zg = (dz:dz:60e-3)';              % cell bottoms (m), 60 cells of 1 mm
-n = numel(zg); zc = zg - dz/2;               % cell centres
+n = numel(zg); zc = zg - dz/2;               % cell centers
 iface = [8e-3 14e-3];                        % fat | muscle | liver interfaces (m)
 cl = [1450 1585 1550];                       % fat, muscle, liver speeds (m/s)
 lay = 1 + (zc > iface(1)) + (zc > iface(2)); % layer index of every cell

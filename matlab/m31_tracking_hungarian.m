@@ -1,6 +1,9 @@
 %% m31_tracking_hungarian.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : frame-to-frame linking of ULM localizations. Compares nearest
-%           neighbour (NN), greedy global assignment, the optimal (Hungarian)
+%           neighbor (NN), greedy global assignment, the optimal (Hungarian)
 %           assignment and Hungarian with a constant-velocity prediction (the
 %           predict step of a Kalman filter), against the Poisson prediction
 %           for NN: P(correct) = exp(-pi * n * d^2).

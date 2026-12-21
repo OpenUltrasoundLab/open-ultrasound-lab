@@ -1,4 +1,7 @@
 %% m05_das_as_matrix.m  Module 05: delay-and-sum as a sparse matrix, and its adjoint
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : build the DAS operator B (pixels x channel samples) for a 32-element
 %           linear array and a 0-degree plane-wave transmit, with linear-interpolation
 %           weights (2 nonzeros per element per pixel); apply it to simulated
@@ -33,7 +36,7 @@ Ip = zeros(2*Ne*Np, 1); Jc = Ip; Vw = Ip; k = 0;
 for e = 1:Ne
     tau = (Zp(:) + sqrt((Xp(:) - xe(e)).^2 + Zp(:).^2)) / c;   % two-way delay, 0-degree plane wave (s)
     u = tau*fs;                                                 % fractional sample index (0-based)
-    n0 = floor(u);  fr = u - n0;                                % neighbours n0, n0+1 and weights
+    n0 = floor(u);  fr = u - n0;                                % neighbors n0, n0+1 and weights
     ok = n0 >= 0 & n0 + 1 <= Nt - 1;
     idx = find(ok);  m = numel(idx);
     Ip(k+1:k+m) = idx;        Jc(k+1:k+m) = (e-1)*Nt + n0(idx) + 1;  Vw(k+1:k+m) = we(e)*(1 - fr(idx));  k = k + m;
@@ -79,7 +82,7 @@ aj = reshape(full(B(j,:)).', Nt, Ne);           % B' e_j: two-tap kernels on the
 tp = (-ceil(4*sig_t*fs):ceil(4*sig_t*fs)).'/fs; gp = g(tp);
 ajf = zeros(Nt, Ne);  hj = zeros(Nt, Ne);
 for e = 1:Ne
-    full_c = conv(aj(:,e), gp);  ajf(:,e) = full_c((1:Nt) + (numel(gp)-1)/2);   % 'same'-centred convolution
+    full_c = conv(aj(:,e), gp);  ajf(:,e) = full_c((1:Nt) + (numel(gp)-1)/2);   % 'same'-centered convolution
     tau = (Zp(j) + sqrt((Xp(j) - xe(e))^2 + Zp(j)^2))/c;  hj(:,e) = g(t - tau);  % H e_j: true echo of a point at pixel j
 end
 rho = abs(ajf(:)'*hj(:)) / (norm(ajf(:))*norm(hj(:)));

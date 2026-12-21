@@ -1,12 +1,18 @@
 %% m16_backing_tradeoff.m  Backing impedance vs bandwidth, insertion loss and ring-down (KLM/ABCD)
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : sweep the backing impedance ZB of a 5 MHz PZT-5H plate radiating into water, with no
 %           matching layer, one layer (Zp^1/3 ZL^2/3) or two layers (Zp^4/7 ZL^3/7, Zp^1/7 ZL^6/7),
 %           untuned, 50 ohm source and receiver. Report the -6 dB fractional bandwidth, the peak
 %           insertion loss IL = 20 log10|2H| and the -40 dB envelope length, and check the mechanical
 %           Q formula Q = (pi/2) Zp/(ZB + ZF) against the open-circuit KLM response.
 % Change  : the layer set, material, R, the ZB grid.
-% Expected: no matching: FBW 7 -> 19 -> 30 -> 58 -> 118 % and IL -5.6 -> -22.7 -> -31.2 -> -41.0 -> -48.1 dB
+% Expected: no matching: FBW 6.6 -> 18 -> 30 -> 58 -> 118 % and IL -5.1 -> -22.7 -> -31.2 -> -41.0 -> -48.1 dB
 %           at ZB = 0, 5, 10, 20, 34.5 MRayl; two layers: 65-80 % at -17 to -34 dB.
+%           A band narrower than 25 % is re-evaluated on a 2 kHz grid around the peak, because the
+%           125 kHz analysis grid puts only 2-3 bins across the 0.29 MHz band of the air-backed plate
+%           (coarse grid alone: 7.3 %, -5.6 dB).
 clear; close all; rng(1);
 
 e0   = 8.854187817e-12;
@@ -47,6 +53,16 @@ for s = 1:size(sets,1)
         i1 = find(mag(1:ip) <= lev, 1, 'last'); i2 = ip - 1 + find(mag(ip:end) <= lev, 1, 'first');
         if isempty(i1), fl = fb(1); else fl = fb(i1) + (lev-mag(i1))/(mag(i1+1)-mag(i1))*(fb(i1+1)-fb(i1)); end
         fu = fb(i2-1) + (lev-mag(i2-1))/(mag(i2)-mag(i2-1))*(fb(i2)-fb(i2-1));
+        if (fu - fl)/((fu + fl)/2) < 0.25      % a band of only a few 125 kHz bins is under-resolved: re-evaluate on a fine local grid
+            ff = (max(df, fb(ip)-8*df):fa*4e-4:min(2*fa, fb(ip)+8*df))';
+            Mf = klm(ff, P, ZBs(q)*1e6*P.A);
+            for L = 1:numel(sets{s,2}), Mf = mm(Mf, tl(sets{s,2}(L)*1e6*P.A*ones(size(ff)), 2*pi*ff/(4*fm))); end
+            mag = abs(2*R*ZL./(Mf(:,1)*ZL + Mf(:,2) + R*(Mf(:,3)*ZL + Mf(:,4))).^2); fb = ff;
+            [pk, ip] = max(mag); lev = pk/2;
+            i1 = find(mag(1:ip) <= lev, 1, 'last'); i2 = ip - 1 + find(mag(ip:end) <= lev, 1, 'first');
+            if isempty(i1), fl = fb(1); else fl = fb(i1) + (lev-mag(i1))/(mag(i1+1)-mag(i1))*(fb(i1+1)-fb(i1)); end
+            fu = fb(i2-1) + (lev-mag(i2-1))/(mag(i2)-mag(i2-1))*(fb(i2)-fb(i2-1));
+        end
         Hs = zeros(Nfft,1); Hs(2:Nfft/2) = 2*H(2:Nfft/2).*wlp(2:Nfft/2); env = abs(ifft(Hs)); [epk, ie] = max(env);
         a = ie; while a > 1 && env(a) > 0.01*epk, a = a-1; end
         b = ie; while b < Nfft && env(b) > 0.01*epk, b = b+1; end

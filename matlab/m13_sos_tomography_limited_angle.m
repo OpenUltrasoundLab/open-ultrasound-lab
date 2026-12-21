@@ -1,4 +1,7 @@
 %% m13_sos_tomography_limited_angle.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Echo-mode (CUTE-type) sound-speed tomography toy with limited angular aperture.
 % Purpose : Unknown: slowness deviation ds = 1/c - 1/c0 on a 24 x 20 grid of
 %           1.6 mm pixels (x = +-19.2 mm under a 38.4 mm, 128 x 0.3 mm array;
@@ -16,7 +19,7 @@
 %           bilinear 0.4 mm steps on the coarse grid, to avoid the inverse crime.
 %           The 0-3 mm band above the grid is lumped into the top row (clamped weights).
 %           The model-resolution matrix R = (A'A + lam^2 G'G)^-1 A'A shows
-%           what the inversion can see: row k = how pixel k mixes its neighbours.
+%           what the inversion can see: row k = how pixel k mixes its neighbors.
 % Change  : thmax_list, noise_ns, the truth (kind = 'vpair', 'disk', 'hpair').
 % Expect  : two inclusions 12 mm apart in depth merge into one vertical streak
 %           at 10 deg and separate at 30 deg; the resolution row is several
@@ -27,8 +30,8 @@ clear; close all; rng(1);
 
 c0 = 1540;                                   % reference sound speed (m/s)
 Nx = 24; Nz = 20; dx = 1.6;                  % grid (pixels, mm)
-xc = ((0:Nx-1) - (Nx-1)/2)*dx;               % lateral centres (mm)
-zc = 3 + ((0:Nz-1) + 0.5)*dx;                % depth centres (mm)
+xc = ((0:Nx-1) - (Nx-1)/2)*dx;               % lateral centers (mm)
+zc = 3 + ((0:Nz-1) + 0.5)*dx;                % depth centers (mm)
 Xh = 19.2;                                   % aperture half-width (mm)
 np = Nx*Nz; K = 7; noise_ns = 5;             % unknowns, angles, delay noise std (ns)
 kind = 'vpair';
@@ -41,7 +44,7 @@ end
 dsf = @(c) (1./c - 1/c0)*1e6;                % slowness deviation in ns/mm
 [XX, ZZ] = meshgrid(xc, zc); ctrue = truth(XX, ZZ); ctrue = reshape(ctrue', [], 1);  % row-major: index = iz*Nx + ix
 
-% gradient operator G (horizontal and vertical neighbour differences)
+% gradient operator G (horizontal and vertical neighbor differences)
 I = speye(np); G = [];
 for iz = 0:Nz-1, for ix = 0:Nx-2, k = iz*Nx + ix + 1; G = [G; I(k + 1, :) - I(k, :)]; end, end %#ok<AGROW>
 for iz = 0:Nz-2, for ix = 0:Nx-1, k = iz*Nx + ix + 1; G = [G; I(k + Nx, :) - I(k, :)]; end, end %#ok<AGROW>

@@ -1,13 +1,16 @@
 %% m17_lens_design.m  --  silicone elevation lens: focal length, aberration, apodization, downshift
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : design a plano-convex RTV-silicone lens for a 40 mm elevation focus,
 %           check the paraxial focal length F = R/(c_t/c_l - 1) against an exact
 %           Snell ray trace, and quantify what lens attenuation does: a
-%           centre-heavy loss (inverse apodization) and a downshift of the
+%           center-heavy loss (inverse apodization) and a downshift of the
 %           pulse-echo spectrum.
 % Change  : cl (900-1100 m/s), ct, H (elevation aperture), alpha5, nexp, te.
-% Expect  : R = 21.6 mm, sag 0.209 mm, centre 0.509 mm; marginal ray crosses
+% Expect  : R = 21.6 mm, sag 0.209 mm, center 0.509 mm; marginal ray crosses
 %           the axis 0.92 mm short of the paraxial focus; two-way loss at 5 MHz
-%           3.06 dB (centre) vs 1.80 dB (edge); -6 dB elevation width at focus
+%           3.06 dB (center) vs 1.80 dB (edge); -6 dB elevation width at focus
 %           1.82 mm uniform, 1.80 mm lens-weighted, first sidelobe -26.5 ->
 %           -25.7 dB; spectrum centroid 5.00 -> 4.81 MHz; F = 48.0 mm in fat-like
 %           1450 m/s tissue.
@@ -19,21 +22,21 @@ cl = 1000; ct = 1540;          % lens and tissue sound speed (m/s)
 Ftarget = 40e-3;               % elevation focus (m)
 H = 6e-3;                      % elevation aperture (m)
 te = 0.3e-3;                   % lens thickness at the elevation edge (m)
-f0 = 5e6;                      % centre frequency (Hz)
+f0 = 5e6;                      % center frequency (Hz)
 alpha5 = 3.0; nexp = 1.5;      % lens attenuation: alpha5 dB/mm at 5 MHz, alpha ~ f^nexp
 lam = ct/f0;
 
 %% Geometry
 R = Ftarget*(ct/cl - 1);                     % radius of curvature for the target focus
-sag = R - sqrt(R^2 - (H/2)^2); Tc = te + sag; % sagitta and centre thickness
+sag = R - sqrt(R^2 - (H/2)^2); Tc = te + sag; % sagitta and center thickness
 T = @(y) Tc - (R - sqrt(R^2 - y.^2));        % lens thickness at elevation y
-fprintf('R = %.2f mm, sag = %.3f mm, centre thickness = %.3f mm, F# = %.2f\n', R*1e3, sag*1e3, Tc*1e3, Ftarget/H);
+fprintf('R = %.2f mm, sag = %.3f mm, center thickness = %.3f mm, F# = %.2f\n', R*1e3, sag*1e3, Tc*1e3, Ftarget/H);
 
 %% Exact ray trace (rays leave the face normally, refract at the spherical surface)
 ys = linspace(0.05e-3, H/2, 40); zc = zeros(size(ys));
 for k = 1:numel(ys)
   y = ys(k); zs = T(y);                      % surface point (z measured from the face)
-  nrm = [y, zs - (Tc - R)]/R;                % outward unit normal (y, z), centre at z = Tc - R
+  nrm = [y, zs - (Tc - R)]/R;                % outward unit normal (y, z), center at z = Tc - R
   thi = asin(abs(nrm(1)));                   % incidence angle (ray direction is +z)
   tht = asin(ct/cl*sin(thi));                % Snell: sin(tht)/ct = sin(thi)/cl
   dev = tht - thi;                           % ray turns toward the axis by dev
@@ -50,7 +53,7 @@ end
 alpha = @(fr) alpha5*(fr/5e6).^nexp;                 % dB/mm
 y = linspace(-H/2, H/2, 601); dy = y(2) - y(1);
 w = 10.^(-alpha(f0)*T(y)*1e3/20);                    % one-way amplitude weight
-fprintf('Two-way loss at %.0f MHz: centre %.2f dB, edge %.2f dB\n', f0/1e6, 2*alpha(f0)*Tc*1e3, 2*alpha(f0)*te*1e3);
+fprintf('Two-way loss at %.0f MHz: center %.2f dB, edge %.2f dB\n', f0/1e6, 2*alpha(f0)*Tc*1e3, 2*alpha(f0)*te*1e3);
 x = linspace(-4e-3, 4e-3, 801);
 Bu = abs(exp(-1i*2*pi*x(:)*y/(lam*Ftarget))*ones(numel(y),1))*dy;
 Bw = abs(exp(-1i*2*pi*x(:)*y/(lam*Ftarget))*w(:))*dy;
@@ -85,5 +88,5 @@ subplot(2,2,2); plot(y*1e3, T(y)*1e3, 'LineWidth', 1.5); hold on; plot(y*1e3, w,
 xlabel('elevation y (mm)'); legend('thickness (mm)', 'one-way weight at f_0', 'Location', 'south'); title('Lens profile and attenuation weight');
 subplot(2,2,3); plot(x*1e3, 20*log10(P2u + 1e-6), x*1e3, 20*log10(P2w + 1e-6), 'LineWidth', 1.3); grid on; ylim([-60 0]);
 xlabel('elevation x at focus (mm)'); ylabel('two-way (dB)'); legend('uniform', 'lens-weighted'); title('Elevation beam at 40 mm');
-subplot(2,2,4); plot(fr/1e6, S0, fr/1e6, S1/max(S1), 'LineWidth', 1.3); grid on; xlabel('frequency (MHz)'); ylabel('normalised');
-legend('before lens', 'after lens (two-way, normalised)'); title('Lens loss is a low-pass filter');
+subplot(2,2,4); plot(fr/1e6, S0, fr/1e6, S1/max(S1), 'LineWidth', 1.3); grid on; xlabel('frequency (MHz)'); ylabel('normalized');
+legend('before lens', 'after lens (two-way, normalized)'); title('Lens loss is a low-pass filter');

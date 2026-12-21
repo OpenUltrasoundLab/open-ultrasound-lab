@@ -1,4 +1,7 @@
 %% m23_planewave_gratinglobe.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Plane-wave imaging: transmit vs receive beams, lateral resolution vs angle
 % span, and the grating lobe of a steered plane wave.
 %

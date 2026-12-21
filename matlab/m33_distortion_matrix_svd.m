@@ -1,4 +1,7 @@
 %% m33_distortion_matrix_svd.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Reflection matrix, focused basis and distortion matrix of a speckle medium
 % behind a phase screen; aberration law from the first eigenvector, iteration,
 % and the eigenvalue spectrum when the screen is away from the array.

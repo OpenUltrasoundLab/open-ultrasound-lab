@@ -1,4 +1,7 @@
 %% m31_ulm_pipeline.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : a complete, minimal ULM pipeline on simulated beamformed IQ data:
 %           synthesis -> SVD clutter filter -> matched-filter detection ->
 %           sub-pixel localization (weighted average, Gaussian 3-point) ->
@@ -7,12 +10,12 @@
 %           simulation provides (true bubble positions and identities).
 % Model   : 64 x 64 pixels of lambda/4 (5 MHz, lambda = 308 um), 1000 frames/s,
 %           3 blocks of 100 frames. Six vessels (120, 60, 60, 30, 30, 20 um;
-%           centreline speeds 25 ... 1.5 mm/s, parabolic profile). Bubbles:
+%           centerline speeds 25 ... 1.5 mm/s, parabolic profile). Bubbles:
 %           Gaussian PSF, FWHM lambda (lateral) x 0.75 lambda (axial),
 %           log-normal amplitude (4 dB), random phase, Doppler phase -4*pi*z/lambda.
 %           Clutter: 3 speckle fields with slow complex gains, 30 dB above the
 %           median bubble. White complex noise set by the median-bubble ENR.
-%           Same model as Demo 31.1 (different random numbers).
+%           Same model as Demo 31.2 (different random numbers).
 % Change  : ENRdB, Nb (bubbles in the field), rList (SVD cut-offs), Pfa,
 %           gate (linking distance, lambda), Lmin (minimum track length).
 % Expect  : three clutter components (0-4 Hz mean Doppler, then a drop of
@@ -38,11 +41,11 @@ rList = [0 1 2 3 4 6 8 12];                               % SVD cut-offs to comp
 rUse = 3;                                                 % cut-off for the full pipeline
 sigp = sqrt(pi*wx*wz/10^(ENRdB/10));                      % per-pixel complex noise std
 
-%% Vessels: centrelines resampled to 0.02 lambda, normals, lengths
+%% Vessels: centerlines resampled to 0.02 lambda, normals, lengths
 P = {[0.5 2;4 3;7 5.2;10 7.8;12.5 10.2;15.5 12.6], [7 5.2;5.6 7.8;4.6 10.2;3.6 12.6;3 15.5], ...
      [10 7.8;12 6;13.6 4.2;15.5 2.2], [4.6 10.2;6.4 11.8;8.2 13.6;9.4 15.5], ...
      [13.6 4.2;12 2.6;10.6 1.6;9 0.6], [12.5 10.2;11.6 12.2;12.2 14;12 15.5]};
-dV = [120 60 60 30 30 20]; vV = [25 10 8 3 2.5 1.5];      % diameter (um), centreline speed (mm/s)
+dV = [120 60 60 30 30 20]; vV = [25 10 8 3 2.5 1.5];      % diameter (um), centerline speed (mm/s)
 nV = numel(P); VX = cell(1,nV); VZ = VX; NXv = VX; NZv = VX; Lv = zeros(1,nV);
 for k = 1:nV
     Q = P{k}; t = [0; cumsum(sqrt(sum(diff(Q).^2, 2)))];

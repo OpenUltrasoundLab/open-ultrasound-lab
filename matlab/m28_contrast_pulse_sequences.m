@@ -1,4 +1,7 @@
 %% m28_contrast_pulse_sequences.m  --  PI, AM and AM+PI residuals for a bubble and for tissue
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : transmit the pulse families used in contrast imaging, compute the echo of a
 %           lipid-coated bubble (Rayleigh-Plesset/Marmottant, RK4) and of a linear tissue
 %           scatterer that sees the same nonlinearly propagated incident pulse, combine the

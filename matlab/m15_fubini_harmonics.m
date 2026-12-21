@@ -1,4 +1,7 @@
 %% m15_fubini_harmonics.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : plane-wave nonlinear propagation. Shock distance xbar = rho c^3/(beta omega p0),
 %           Fubini harmonics B_n = 2 J_n(n sigma)/(n sigma), and a coupled-harmonic solution of
 %           the Burgers equation with power-law absorption (Haran & Cook style):

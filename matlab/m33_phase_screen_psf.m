@@ -1,4 +1,7 @@
 %% m33_phase_screen_psf.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Thin near-field phase screen: Strehl ratio, PSF broadening and the loss of
 % spatial coherence, by Monte Carlo against the closed forms.
 % Purpose : A Gaussian random delay screen tau(x) (rms sigma_tau, correlation

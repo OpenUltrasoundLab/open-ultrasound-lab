@@ -1,4 +1,7 @@
 %% m29_doppler_spectrum_profile.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Doppler power spectrum of flow in a straight vessel. The spectrum
 %           is the histogram of f_D = 2 v f0 cos(theta)/c over the scatterers
 %           in the sample volume, broadened by the spread of beam angles
@@ -21,10 +24,10 @@ rng(1);
 
 %% Parameters
 c     = 1540;          % speed of sound (m/s)
-f0    = 5e6;           % centre frequency (Hz)
+f0    = 5e6;           % center frequency (Hz)
 theta = 60*pi/180;     % beam-to-flow angle (rad)
 a     = 3e-3;          % vessel radius (m)
-vmax  = 0.8;           % centreline velocity (m/s)
+vmax  = 0.8;           % centerline velocity (m/s)
 Fnum  = 2;             % F-number of tx and rx apertures
 alpha = atan(1/(2*Fnum));   % aperture half-angle (rad)
 fDmax = 2*vmax*f0*cos(theta)/c;
@@ -53,7 +56,7 @@ end
 fprintf('Part 2 (parabolic):\n');
 gates = [1 0.3];  S2 = zeros(4, nb);  ii = 0;
 for elev = [1 0]                      % 1 = wide elevation beam, 0 = thin (y = 0 only)
-    for g = gates                     % gate covers |u| < g*a (centred)
+    for g = gates                     % gate covers |u| < g*a (centered)
         ii = ii + 1;
         if elev, m = in & abs(U) < g*a; uu = U(m); yy = Y(m);
         else,    uu = linspace(-g*a, g*a, 4001)'; yy = zeros(size(uu)); end

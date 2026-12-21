@@ -1,4 +1,7 @@
 %% m01_euler_three_ways.m  --  e^{j theta} = cos(theta) + j sin(theta), three ways
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : verify Euler's formula numerically by the three routes of section 01.3:
 %   (1) Taylor series: partial sums of sum (j theta)^k / k!
 %   (2) ODE: f' = j f means velocity is position turned by 90 deg, so |f| stays 1

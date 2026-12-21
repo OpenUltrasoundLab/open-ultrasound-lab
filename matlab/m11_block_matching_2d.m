@@ -1,4 +1,7 @@
 %% m11_block_matching_2d.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : 2D speckle tracking by block matching. An RF speckle image
 %           (axial: f0 carrier under a Gaussian envelope; lateral: Gaussian
 %           beam, no carrier) is translated by a random subsample shift.
@@ -8,7 +11,7 @@
 %           (b) axial-first: an axial parabola in each of the 3 lateral
 %           columns, then a lateral parabola through the 3 interpolated peak
 %           heights, (c) a 2D quadratic least-squares fit (with cross term)
-%           on the 3x3 neighbourhood.
+%           on the 3x3 neighborhood.
 % Change  : FWHMx (lateral beam width), dx (line spacing), snrdB,
 %           kernel size, useEnv (track the envelope instead of RF).
 % Expect  : f0 = 5 MHz, 60 % BW, lateral FWHM 0.6 mm, 20 dB, RF tracking

@@ -1,4 +1,7 @@
 %% m14_gauss_newton_lm.m  --  gradient descent vs Gauss-Newton vs Levenberg-Marquardt
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : fit a Gaussian-pulse echo model to a noisy RF echo by nonlinear least squares
 %             s(t; A, t0, sg, f) = A exp(-(t-t0)^2/(2 sg^2)) cos(2 pi f (t - t0))
 %           (units: t, t0, sg in us; f in MHz) and compare

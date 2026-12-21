@@ -1,4 +1,7 @@
 %% m05_matrix_basics.m  Module 05: the matrix workbench (Demo 05.2) in numbers
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : print every operation of the Module 05 workbench on the same small
 %           matrices as the page, so each number on the page can be checked here:
 %           A*x two ways, A*B vs B*A, .' vs ' on IQ data, inv/det of 2x2 and 3x3,
@@ -10,7 +13,8 @@
 %           z.'*z = 0 but z'*z = 2; A\b = [1 -1 0.5]; tall fit slope -0.98 dB/MHz;
 %           rank(M) = 2 with null vector [1 1 -1]; F4'*F4 = 4*I; T*x = conv(h,x);
 %           DAS: nnz(B) = 10, B*d = [2 0.75]; hilb(10): A\b residual ~1e-16 vs
-%           inv(A)*b ~4e-5 at equal forward error ~5e-4 (backslash is backward stable).
+%           inv(A)*b ~1e-5, and a forward error about 30x larger (backslash is backward stable;
+%           the exact digits depend on the linear-algebra library, the ratios do not).
 % Runtime : < 1 s.  Base MATLAB only; runs in MATLAB R2019b+ and GNU Octave 8.
 rng(1);
 pm = @(name, M) fprintf(['%s =\n' repmat([repmat('%9.4g', 1, size(M,2)) '\n'], 1, size(M,1))], name, M.');   % print a real matrix row by row

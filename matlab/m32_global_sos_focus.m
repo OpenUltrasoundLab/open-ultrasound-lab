@@ -1,4 +1,7 @@
 %% m32_global_sos_focus.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Global sound speed by focus-quality maximization in a two-layer medium.
 % Purpose : Simulate channel data (0 deg plane-wave transmit, 64-element
 %           receive, 5 MHz) from wire targets under a 10 mm fat layer
@@ -22,7 +25,7 @@
 clear; close all; rng(1);
 
 c_fat = 1450; d_fat = 10e-3; c_liv = 1580;   % layer speeds (m/s), fat thickness (m)
-f0 = 5e6; fs = 40e6; sig_t = 0.12e-6;        % centre frequency, sampling, Gaussian envelope std (s)
+f0 = 5e6; fs = 40e6; sig_t = 0.12e-6;        % center frequency, sampling, Gaussian envelope std (s)
 Nel = 64; pitch = 0.3e-3;                    % receive elements, pitch (m)
 xe = ((0:Nel-1) - (Nel-1)/2)*pitch;          % element positions (m)
 zt = [6 15 20 25 30 35 40 45 50]*1e-3;       % wire depths on axis (m)

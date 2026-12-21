@@ -1,4 +1,7 @@
 %% m12_frequency_crlb.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : frequency of a tone in noise (slow-time Doppler is this problem).
 %   Part 1: complex tone y[n] = A exp(j(w n + phi)) + w[n], n = 0..N-1, in
 %           circular complex Gaussian noise of variance sigma^2. The MLE is

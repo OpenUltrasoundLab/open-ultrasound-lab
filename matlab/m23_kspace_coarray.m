@@ -1,4 +1,7 @@
 %% m23_kspace_coarray.m  --  the coarray: two-way PSF = Fourier transform of (Tx aperture * Rx aperture)
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : narrowband focal-plane (paraxial) model at depth z. A transmit "aperture" (real
 %           elements, or virtual sources xi_n = z sin(theta_n) for plane waves) and a receive
 %           aperture give one-way factors T(x), R(x). The two-way PSF T(x)R(x) is the Fourier

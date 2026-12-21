@@ -1,4 +1,7 @@
 %% m32_cute_phase_shift.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % CUTE-style echo phase shifts between steered acquisitions (ray model) and
 % the phase jitter that limits them (speckle Monte Carlo).
 % Purpose : (A) Straight-ray, first-order model of the beamforming delay
@@ -14,7 +17,7 @@
 %              sigma_phi ~ sqrt(1 - rho^2) / (rho sqrt(2N))   (large N),
 %           checked by Monte Carlo; sigma_tau = sigma_phi / (2 pi f0).
 % Change  : th_deg, dc_inc, r_inc, the fat layer, rho_list, N_list.
-% Expect  : at 15 deg the shift below the inclusion centre (0 deg path through
+% Expect  : at 15 deg the shift below the inclusion center (0 deg path through
 %           the full chord, 15 deg path missing it) reaches the chord delay
 %           (164 ns) plus 5.7 ns from the fat layer, ~169 ns, several phase wraps at 5 MHz; a 2 deg step
 %           stays below 100 ns (no wrap), zero above the inclusion; the layer adds only (sec th - 1) of its
@@ -26,7 +29,7 @@ clear; close all; rng(1);
 c0 = 1540; f0 = 5e6;
 dx = 0.1; x = -19.2:dx:19.2; z = 0:dx:40;    % grid (mm)
 [X, Z] = meshgrid(x, z);
-dc_inc = 40; r_inc = 5; zi = 15;             % inclusion: +40 m/s, radius 5 mm, centre depth 15 mm
+dc_inc = 40; r_inc = 5; zi = 15;             % inclusion: +40 m/s, radius 5 mm, center depth 15 mm
 c = c0 + dc_inc./(1 + exp((hypot(X, Z - zi) - r_inc)/0.3));   % smooth edge, 0.3 mm
 d_fat = 4; c(Z < d_fat) = 1450;              % 4 mm fat layer at the top
 ds = (1./c - 1/c0)*1e6;                      % slowness deviation (ns/mm)
@@ -44,7 +47,7 @@ end
 d_tx  = L{3} - L{2};                         % transmit-only pair (th vs 0)
 d_cma = L{3} + L{1} - 2*L{2};                % common mid-angle pair (th,-th) vs (0,0)
 in_ap = abs(X) < 12;                         % keep away from the lateral edges
-fprintf('Inclusion %+d m/s: ds = %.2f ns/mm, vertical delay through its centre %.1f ns\n', dc_inc, ...
+fprintf('Inclusion %+d m/s: ds = %.2f ns/mm, vertical delay through its center %.1f ns\n', dc_inc, ...
     (1/(c0 + dc_inc) - 1/c0)*1e6, (1/(c0 + dc_inc) - 1/c0)*1e6*2*r_inc);
 fprintf('Peak |d| at th = %d deg: transmit-only %.1f ns (%.2f rad at %.0f MHz), common mid-angle %.1f ns (%.2f rad)\n', th_deg, ...
     max(abs(d_tx(in_ap))), 2*pi*f0*max(abs(d_tx(in_ap)))*1e-9, f0/1e6, max(abs(d_cma(in_ap))), 2*pi*f0*max(abs(d_cma(in_ap)))*1e-9);

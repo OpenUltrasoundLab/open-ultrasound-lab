@@ -1,7 +1,10 @@
 %% m10_snr_budget_output.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % SNR budget of coded excitation and its acoustic-output cost.
 %   - Penetration gain: Delta z = G / (2 alpha f0) with alpha in dB/cm/MHz,
-%     two-way path, narrowband. Broadband check: SNR(z) = int |E0(f)|^2 exp(-4 alpha0 f z) df.
+%     two-way path, narrowband. Broadband check: SNR(z) = int |E0(f)|^2 exp(-4 alpha_Np f z) df.
 %   - Acoustic output at equal peak pressure: MI is unchanged; PII, ISPTA and
 %     time-averaged power (hence TI) rise by the energy ratio, which is the
 %     coding gain itself.
@@ -40,7 +43,7 @@ SNRnb = -2*alpha_dB*f0*z;                             % narrowband rule
 budget = 40;                                          % short pulse: detectable down to -40 dB re z = 0
 zsp_nb = budget/(2*alpha_dB*f0); zsp_bb = interp1(-SNRdB, z, budget);
 fprintf('\nBroadband check (alpha %.1f, f0 %.0f MHz, %.0f%% band), short-pulse budget %d dB\n', alpha_dB, f0, fbw*100, budget);
-fprintf('   G (dB)   depth gain narrowband   depth gain broadband   centre frequency there (MHz)\n');
+fprintf('   G (dB)   depth gain narrowband   depth gain broadband   center frequency there (MHz)\n');
 for Gk = [10 15 20]
     zG = interp1(-SNRdB, z, budget+Gk);
     fprintf('   %4.0f        %5.2f cm              %5.2f cm               %4.2f\n', Gk, Gk/(2*alpha_dB*f0), zG - zsp_bb, sum(f.*E0sq.*exp(-4*a0*f*zG))/sum(E0sq.*exp(-4*a0*f*zG)));

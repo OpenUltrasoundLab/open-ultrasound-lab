@@ -1,4 +1,7 @@
 %% m25_dmas.m  -  delay-multiply-and-sum (DMAS / F-DMAS)
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : verify the O(N) identity sum_{i<j} s_i s_j = ((sum s)^2 - sum s^2)/2 for the
 %           signed-square-root products, show the DC + 2f0 spectrum of the DMAS sum,
 %           compute the narrowband sum-coarray beam (DMAS at 2f0) against DAS, and

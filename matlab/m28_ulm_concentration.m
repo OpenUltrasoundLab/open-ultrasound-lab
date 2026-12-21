@@ -1,4 +1,7 @@
 %% m28_ulm_concentration.m  --  ULM: isolation probability, optimal density, capillary waiting time
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : bubbles in the image plane are a Poisson process of areal density n (per mm^2).
 %           A bubble is usable when no other bubble lies inside the ellipse
 %           (dx/(k Fx))^2 + (dz/(k Fz))^2 < 1 (Fx, Fz = PSF FWHM). Then

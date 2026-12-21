@@ -1,4 +1,7 @@
 %% m26_nakagami_density.m  --  how many scatterers make speckle "fully developed"?
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : sum unit phasors with uniform random phases in each resolution cell and
 %           measure the envelope statistics as the number of scatterers per cell grows.
 %             Poisson count, mean N  : C_I^2 = 1 + 1/N  ->  Nakagami m = N/(N+1)  (K-like, m < 1)

@@ -1,10 +1,13 @@
 %% m10_matched_filter_snr.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Matched filter output SNR in white Gaussian noise, three conventions, and
 % the cost of using the wrong filter.
 %   - Real RF samples, white noise of variance sigma^2: peak SNR = sum(s.^2)/sigma^2,
 %     which is 2E/N0 for a two-sided noise PSD N0/2 (sigma^2 = (N0/2)*fs).
 %   - Complex (analytic / IQ) data, SNR defined as |y|^2 / E|n_out|^2: 3 dB lower (E/N0).
-%   - Gaussian band-pass filter of the wrong bandwidth (ratio r) or centre:
+%   - Gaussian band-pass filter of the wrong bandwidth (ratio r) or center:
 %     efficiency 2r/(1+r^2) and exp(-D^2/(sf^2+sh^2)) (narrowband theory).
 % What to change: bw (fractional bandwidth), EsN0_dB, r_list, Ntrial.
 % Expected output: measured RF SNR within 0.1 dB of theory; analytic |y|^2 SNR
@@ -14,7 +17,7 @@ clear; close all; rng(1);
 
 %% Pulse and noise
 fs = 40e6;              % sampling rate (Hz)
-f0 = 5e6;               % centre frequency (Hz)
+f0 = 5e6;               % center frequency (Hz)
 bw = 0.60;              % -6 dB fractional bandwidth of the amplitude spectrum
 sf = bw*f0/2.3548;      % std of the Gaussian amplitude spectrum (Hz)
 st = 1/(2*pi*sf);       % std of the Gaussian envelope (s)
@@ -29,7 +32,7 @@ fprintf('Gain over the best single sample: %.2f dB\n', 10*log10(sum(s.^2)/max(s.
 
 %% Monte Carlo: matched filter on RF and on the analytic signal (and mismatched filters)
 Nchunk = 2; Nper = 4000; Ntrial = Nchunk*Nper;  % 8000 trials in chunks to save memory
-Nrec = 512; i0 = 256;                          % record length, echo centre index
+Nrec = 512; i0 = 256;                          % record length, echo center index
 x0 = zeros(Nrec,1); L = numel(s); x0(i0-(L-1)/2 : i0+(L-1)/2) = s;
 win = i0-(L-1)/2 : i0+(L-1)/2;
 wA = zeros(Nrec,1); wA(1) = 1; wA(2:Nrec/2) = 2; wA(Nrec/2+1) = 1;   % analytic-signal weights
@@ -76,7 +79,7 @@ for D = [0.5 1 2]
     h = exp(-t.^2/(2*st^2)).*cos(2*pi*(f0+D*sf)*t);
     ys = conv(s,h); Nz = 2048; wz = [1; 2*ones(Nz/2-1,1); 1; zeros(Nz/2-1,1)];
     A = abs(ifft(fft(ys, Nz).*wz));               % envelope of the filter output
-    fprintf('centre offset %.1f sf (%.2f MHz): loss %.2f dB, theory exp(-D^2/2) = %.2f dB\n', D, D*sf/1e6, ...
+    fprintf('center offset %.1f sf (%.2f MHz): loss %.2f dB, theory exp(-D^2/2) = %.2f dB\n', D, D*sf/1e6, ...
         10*log10(max(A)^2/(sigma^2*sum(h.^2))/SNRth), 10*log10(exp(-D^2/2)));
 end
 

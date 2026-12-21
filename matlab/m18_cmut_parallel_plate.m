@@ -1,4 +1,7 @@
 %% m18_cmut_parallel_plate.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % CMUT electromechanics: lumped parallel-plate model versus a distributed
 % clamped-plate model (axisymmetric finite differences), conventional and
 % collapse branches, snap-back, spring softening and coupling versus bias.
@@ -6,16 +9,16 @@
 % What it shows
 %   1) Lumped piston: (V/Vpi)^2 = 27/4 xi (1-xi)^2, kT^2 = 2xi/(1-xi), pull-in at xi = 1/3.
 %   2) Distributed clamped plate D*del^4 w = eps0 V^2 / (2 (g_eff - w)^2):
-%      conventional branch traced by fixing the centre deflection (the voltage
+%      conventional branch traced by fixing the center deflection (the voltage
 %      that holds it is the unknown), collapsed branch traced by fixing the
 %      contact radius (zero contact reaction at its edge). Both are Newton solves.
-%   3) Pull-in voltage, centre and average deflection at pull-in, snap-back voltage.
+%   3) Pull-in voltage, center and average deflection at pull-in, snap-back voltage.
 %   4) Coupling k^2 = 1 - lambda_V / lambda_Q from the two lowest eigenvalues
 %      (constant voltage vs constant charge) on the conventional branch.
 % What to change: a, h, g0, ti, er (geometry), N (grid), E/nu/rho (membrane).
 % Expected output (defaults: Si membrane a = 20 um, h = 1 um, g0 = 0.2 um,
 %   0.1 um nitride): f0 = 10.24 MHz, Vpi = 53.1 V distributed vs 76.0 V lumped
-%   (ratio 0.699), centre deflection at pull-in 0.46 g_eff (0.459 printed below), average 0.15 g_eff,
+%   (ratio 0.699), center deflection at pull-in 0.46 g_eff (0.459 printed below), average 0.15 g_eff,
 %   snap-back about 26 V, k^2 = 0.26 at 0.9 Vpi (lumped model: 0.43).
 % Runtime: about 5 s in Octave.
 clear; close all; rng(1);
@@ -57,7 +60,7 @@ fprintf('FD check: f0 = %.3f MHz (exact 10.2158 constant gives %.3f MHz)\n', sqr
 
 modal = @(KV, KQ, F) [min(real(eig(KV(F,F), M(F,F)))), min(real(eig(KQ(F,F), M(F,F))))];
 
-%% Conventional branch: control the centre deflection wc, unknowns w and lambda = V^2
+%% Conventional branch: control the center deflection wc, unknowns w and lambda = V^2
 wcs = linspace(0.01, 0.99, 99)*g0;
 w = zeros(N,1); lam = 0;
 Vc = zeros(size(wcs)); k2c = Vc; fc = Vc; wav = Vc;
@@ -66,7 +69,9 @@ for s = 1:numel(wcs)
     fe = Wf*e0./(2*(ge-w).^2); fp = Wf*e0./(ge-w).^3;
     R = [K*w - lam*fe; w(1) - wcs(s)];
     J = [K - lam*diag(fp), -fe; [1, zeros(1,N-1)], 0];
-    dx = -J\R; w = w + dx(1:N); lam = lam + dx(end);
+    sr = max(abs(diag(K))); sc = sr/max(fe);                 % scale the lambda column and the constraint row
+    J(:,end) = J(:,end)*sc; J(end,:) = J(end,:)*sr; R(end) = R(end)*sr;   % (avoids a badly scaled Jacobian)
+    dx = -J\R; dx(end) = dx(end)*sc; w = w + dx(1:N); lam = lam + dx(end);
     if max(abs(dx(1:N))) < 1e-15, break; end
   end
   Vc(s) = sqrt(lam); wav(s) = sum(Wf.*w)/sum(Wt);
@@ -80,7 +85,7 @@ for s = 1:numel(wcs)
 end
 [Vpi, ip] = max(Vc);
 fprintf('Distributed: Vpi = %.1f V (lumped %.1f V, ratio %.3f)\n', Vpi, Vpi_l, Vpi/Vpi_l);
-fprintf('  at pull-in: centre deflection %.3f g_eff, average deflection %.3f g_eff\n', wcs(ip)/ge, wav(ip)/ge);
+fprintf('  at pull-in: center deflection %.3f g_eff, average deflection %.3f g_eff\n', wcs(ip)/ge, wav(ip)/ge);
 fprintf('  closed form fit: Vpi^2 = %.2f D g_eff^3 / (eps0 a^4)\n', Vpi^2*e0*a^4/(D*ge^3));
 st = 1:ip;                             % stable part of the conventional branch
 for fr = [0.5 0.8 0.9 0.95]

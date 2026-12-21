@@ -1,7 +1,10 @@
 %% m29_kasai_loupas.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Kasai (1D, lag-one slow-time) versus Loupas (2D) autocorrelation
 %           velocity estimators on simulated IQ ensembles of moving speckle.
-%           The received pulse centre frequency fc is lower than the
+%           The received pulse center frequency fc is lower than the
 %           demodulation frequency fdem (attenuation downshift). Kasai uses
 %           fdem in the Doppler equation and is biased by fc/fdem; Loupas
 %           estimates the mean RF frequency from the lag-one correlation along
@@ -18,7 +21,7 @@ rng(1);
 %% Parameters
 c     = 1540;      % speed of sound (m/s)
 fdem  = 5e6;       % demodulation (nominal transmit) frequency (Hz)
-fc    = 4.5e6;     % received centre frequency after attenuation (Hz)
+fc    = 4.5e6;     % received center frequency after attenuation (Hz)
 B     = 0.6;       % -6 dB fractional bandwidth of the received pulse
 fs    = 20e6;      % IQ sampling rate along depth (Hz)
 PRF   = 4e3;       % pulse repetition frequency (Hz)
@@ -38,8 +41,8 @@ loupas = @(Z) c/2 * (PRF/(2*pi) * angle(sum(sum(Z(:, 2:end) .* conj(Z(:, 1:end-1
               (fdem + fs/(2*pi) * angle(sum(sum(Z(2:end, :) .* conj(Z(1:end-1, :))))));
 
 %% Simulation loop
-z0   = 30e-3;  t0 = 2*z0/c;                 % gate centre depth and its delay
-dens = 20e3;                                % scatterers per metre (20 per mm)
+z0   = 30e-3;  t0 = 2*z0/c;                 % gate center depth and its delay
+dens = 20e3;                                % scatterers per meter (20 per mm)
 nT   = 400;                                 % trials per setting
 cases = [4 8 16];  v = 0.15;  sigv = 0.02;  M = 8;  snrdB = 20;
 fprintf('v = %.3f m/s, sigma_v = %.3f m/s, M = %d range samples, SNR = %d dB, %d trials\n', v, sigv, M, snrdB, nT);

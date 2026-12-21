@@ -1,4 +1,7 @@
 %% m14_autofocus_sound_speed.m  --  sound speed by gradient ascent on a focus metric
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : simulate plane-wave IQ channel data (64 elements, 5 MHz) from a point
 %           target in speckle in a medium with c_true = 1480 m/s, beamform at an
 %           assumed speed ch, and estimate c by gradient ascent on four metrics:
@@ -19,7 +22,7 @@ rng(1);
 %% 1. Geometry, pulse and scatterers
 c_true = 1480;            % true sound speed (m/s)
 z      = 30e-3;           % target depth (m)
-f0 = 5e6; w0 = 2*pi*f0;   % centre frequency (Hz)
+f0 = 5e6; w0 = 2*pi*f0;   % center frequency (Hz)
 sig = 0.125e-6;           % Gaussian envelope std (s): -6 dB bandwidth 3 MHz (60 %)
 fs = 40e6;                % IQ sampling rate (Hz)
 N = 64; pitch = 0.3e-3;   % elements, pitch (m): aperture 19.2 mm, F/1.56 at 30 mm

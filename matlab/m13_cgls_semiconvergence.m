@@ -1,4 +1,7 @@
 %% m13_cgls_semiconvergence.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Iteration count as the regularization parameter: CGLS and Landweber.
 % Purpose : Same RF deconvolution problem as m13_tikhonov_deconv_lcurve.m.
 %           Run CGLS (conjugate gradients on the normal equations, never

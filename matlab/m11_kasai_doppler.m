@@ -1,4 +1,7 @@
 %% m11_kasai_doppler.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : lag-one autocorrelation (Kasai) velocity estimator on a slow-time
 %           IQ ensemble: (1) estimate vs true velocity with aliasing beyond
 %           v_Nyq = c*PRF/(4 f0); (2) velocity std vs ensemble length M,
@@ -16,7 +19,7 @@ rng(1);
 
 %% Parameters
 c   = 1540;     % speed of sound (m/s)
-f0  = 5e6;      % transmit centre frequency (Hz)
+f0  = 5e6;      % transmit center frequency (Hz)
 PRF = 5e3;      % pulse repetition frequency (Hz)
 G   = 8;        % axial gates averaged in R(1)
 M   = 8;        % ensemble length (pulses)

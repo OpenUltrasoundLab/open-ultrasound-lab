@@ -1,4 +1,7 @@
 %% m23_planewave_compounding.m  --  coherent plane-wave compounding, simulated end to end
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : a self-contained plane-wave simulator. It synthesizes complex baseband (IQ)
 %           channel data of a 128-element linear array for (A) five point targets,
 %           (B) a speckle phantom with an anechoic cyst and (C) electronic noise, for 31

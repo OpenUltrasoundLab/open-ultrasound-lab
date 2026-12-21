@@ -156,7 +156,8 @@ td.num, th.num { text-align: right; font-family: var(--f-mono); font-variant-num
 /* ---------- Expert rules of thumb ---------- */
 .rules { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 16px 0 22px; counter-reset: rule; }
 .rule { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px 12px; display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 4px 12px; counter-increment: rule; }
-.rule::before { content: counter(rule, decimal-leading-zero); grid-row: 1 / span 4; font: 600 0.8rem/1.9 var(--f-mono); color: var(--accent); }
+.rule::before { content: counter(rule, decimal-leading-zero); grid-column: 1; grid-row: 1 / span 4; font: 600 0.8rem/1.9 var(--f-mono); color: var(--accent); }
+.rule > * { grid-column: 2; min-width: 0; }
 .rule .say { font: 650 1.06rem/1.35 var(--f-display); font-stretch: 92%; color: var(--ink); text-wrap: balance; }
 .rule .keynum { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
 .rule .keynum span { font: 600 0.76rem/1 var(--f-mono); padding: 5px 7px; border-radius: 4px; background: var(--accent-wash); color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -435,7 +436,7 @@ details.code pre code { font: inherit; }
     ctx.stroke(); ctx.restore();
   };
   Lab.dots = function (ctx, ax, xs, ys, color, r) {
-    ctx.save(); ctx.fillStyle = color; for (let i = 0; i < xs.length; i++) { ctx.beginPath(); ctx.arc(ax.X(xs[i]), ax.Y(ys[i]), r || 2.5, 0, 6.2832); ctx.fill(); } ctx.restore();
+    ctx.save(); ctx.fillStyle = color; const b = ax.box; for (let i = 0; i < xs.length; i++) { const px = ax.X(xs[i]), py = ax.Y(ys[i]); if (b && (px < b.x || px > b.x + b.w || py < b.y || py > b.y + b.h)) continue; ctx.beginPath(); ctx.arc(px, py, r || 2.5, 0, 6.2832); ctx.fill(); } ctx.restore();  /* points outside the plot box are not drawn (zoom/pan) */
   };
   Lab.arrow = function (ctx, x0, y0, x1, y1, color, width) {
     const a = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0), hl = Math.min(10, L * 0.35);
@@ -671,7 +672,7 @@ const sinc = x => Math.abs(x) < 1e-9 ? 1 : Math.sin(PI * x) / (PI * x);
     s.time(x, ml, c, T); s.freq(x, mr, c, T);
     x.fillStyle = c.mu; x.font = '600 15px ' + c.mono; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s.arrow || '↔', L.x + L.w + gap / 2 + 2, L.y + L.h / 2); }
   Lab.mini = { sinc, rect, tri, jinc, db, col, size, panel, curve, stems, text, pair: drawPair };
-  /* legend items: [label, colourKey (a b c d mu fg) or CSS colour, style: solid|dash|dot|mark|fill|stem] */
+  /* legend items: [label, colourKey (a b c d mu fg) or CSS color, style: solid|dash|dot|mark|fill|stem] */
   const LEGC = { a: 'var(--accent)', b: 'var(--sig2)', c: 'var(--sig3)', d: 'var(--sig4)', e: 'var(--sig5)', f: 'var(--sig6)', g: 'var(--sig7)', mu: 'var(--muted)', fg: 'var(--ink)' };
   function legHTML(leg) { if (!leg || !leg.length) return '';
     return '<div class="rf-leg">' + leg.map(([l, k, st]) => { const cl = LEGC[k] || k; st = st || 'solid';

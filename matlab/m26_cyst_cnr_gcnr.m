@@ -1,4 +1,7 @@
 %% m26_cyst_cnr_gcnr.m  --  cyst phantom: contrast, CNR (four definitions) and gCNR
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : simulate a speckle phantom with a circular cyst (5 MHz, 60 % bandwidth, F#2,
 %           Hann apodization), then measure image quality as reviewers see it reported.
 %   Contrast   C   = 10 log10(<I_in>/<I_out>)  (dB, mean intensities)
@@ -12,9 +15,11 @@
 %   Rayleigh theory for intensity ratio r = <I_out>/<I_in>:  gCNR = r^(-1/(r-1)) (1 - 1/r)
 %   CNR_env theory = (sqrt(pi)/2)(1 - q) / sqrt((1 - pi/4)(1 + q^2)), q = 1/sqrt(r)
 % Change  : cyst contrasts cset_dB, radius Rc, dynamic ranges DRs, apodization.
-% Expect  : CNR_env saturates near 1.91 for an anechoic cyst, CNR on dB images grows with
-%           contrast and with clipping; gCNR is identical for log, power and linear maps
-%           and can only drop when the display clips (loss of information).
+% Expect  : CNR_env saturates near 1.91 for an anechoic cyst. CNR on a dB image grows with
+%           contrast; its dependence on the dynamic range has three regimes (floor far below the
+%           cyst: none; floor inside the cyst histogram: rises; floor above the cyst: falls, as
+%           (DR - 2.51)/5.57 for an ideal anechoic cyst). gCNR is identical for log, power and linear
+%           maps and can only drop when the display clips (loss of information).
 % Base MATLAB only; runs in MATLAB R2019b+ and GNU Octave 8.
 rng(1);
 c = 1540;  f0 = 5e6;  lam = c/f0;  B = 0.6*f0;  Fn = 2;
@@ -81,7 +86,7 @@ half1 = outR & X < 0;  half2 = outR & X >= 0;
 mu = abs(ifft2(abs(H_hann).^2));  mu = mu/mu(1,1);  Ac = sum(mu(:).^2)*dx*dz;   % speckle correlation area (m^2)
 fprintf('\nsame-statistics regions (%d and %d pixels, but only about %.0f independent speckle cells each):\n', ...
     sum(half1(:)), sum(half2(:)), sum(half1(:))*dx*dz/Ac);
-fprintf('   gCNR should be 0; the excess is sampling noise set by the cell count, not by the pixel count\n');
+fprintf('   gCNR should be 0; the excess is sampling noise: it falls with more cells and with more pixels per cell,\n   and it grows with the number of bins, so quote it for regions of the same statistics and the same size\n');
 for nb = [10 20 50 100]
     fprintf('   %3d bins: gCNR(same) = %.3f   gCNR(-20 dB cyst) = %.3f\n', nb, gcnrn(A(half1), A(half2), nb), gcnrn(A(inR), A(outR), nb));
 end

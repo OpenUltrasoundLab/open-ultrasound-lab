@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-20",
+ "updated": "2026-12-18",
  "passes": [
   {
    "date": "Oct 2026",
@@ -9,7 +9,7 @@
   {
    "date": "Oct 2026",
    "title": "Expert review",
-   "detail": "The author, a practising ultrasound engineer, and several reviewers from the ultrasound field reviewed modules in their areas for technical accuracy, clarity and practical relevance."
+   "detail": "The author, a practicing ultrasound engineer, and several reviewers from the ultrasound field reviewed modules in their areas for technical accuracy, clarity and practical relevance."
   },
   {
    "date": "Oct 2026",
@@ -19,7 +19,7 @@
   {
    "date": "26 Oct 2026",
    "title": "Primary-source recheck",
-   "detail": "The 56 claims the audit could not confirm were rechecked against primary sources: 32 confirmed, 9 corrected, 12 reworded or removed, 3 still open (listed below)."
+   "detail": "The 56 claims the audit could not confirm were rechecked against primary sources: 33 confirmed, 9 corrected, 12 reworded or removed, 2 still open (listed below)."
   },
   {
    "date": "26 Oct 2026",
@@ -62,9 +62,9 @@
    "detail": "Summary boxes rewritten to be self-contained (owner-reviewed before embedding). Demo controls, readouts, method cards, chart axes and legends revised in all 36 modules; labels flagged by the writers were checked independently against each module's equations and code (11 corrected)."
   },
   {
-   "date": "2026-11-03",
-   "title": "Deep technical audits (Modules 04, 08, 15, 17, 19, 22, 23, 25, 27, 28, 29, 30, 31, 32, 33, 36)",
-   "detail": "One external audit of Module 04 (30 findings) and fifteen AI-assisted deep audits re-derived equations, ran every demo at default and limit settings and every lab (164 findings, 5 high priority). All high and medium findings were corrected and re-checked by a separate reviewer; a few low-priority items are listed in the errata."
+   "date": "Nov–Dec 2026",
+   "title": "Deep technical audits (Modules 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45)",
+   "detail": "One external audit of Module 04 (30 findings) and forty-three AI-assisted deep audits (40 modules, Modules 27 and 44 twice; the last on 18 December 2026) re-derived equations, ran every demo at default and limit settings and every lab (681 findings, 17 high priority). All high and medium findings were corrected and re-checked by a separate reviewer; a few low-priority items are listed in the errata."
   },
   {
    "date": "ongoing",
@@ -75,88 +75,95 @@
  "modules": {
   "1": {
    "claims": 31,
-   "fixed_first": 3,
+   "fixed_first": 8,
    "unconfirmed_first": 0,
    "passes": [
     "Claim-by-claim audit",
     "Primary-source recheck of doubtful claims",
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
    "open": []
   },
   "2": {
    "claims": 32,
-   "fixed_first": 3,
+   "fixed_first": 11,
    "unconfirmed_first": 0,
    "passes": [
     "Claim-by-claim audit",
     "Primary-source recheck of doubtful claims",
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
    "open": []
   },
   "3": {
    "claims": 37,
-   "fixed_first": 3,
+   "fixed_first": 10,
    "unconfirmed_first": 2,
    "passes": [
     "Claim-by-claim audit",
     "Primary-source recheck of doubtful claims",
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
    "open": []
   },
   "4": {
    "claims": 36,
-   "fixed_first": 5,
+   "fixed_first": 9,
    "unconfirmed_first": 3,
    "passes": [
     "Claim-by-claim audit",
     "Primary-source recheck of doubtful claims",
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
     "Independent pre-publication audit (30 Oct 2026)",
-    "External technical audit, 30 findings (Nov 2026)"
+    "External technical audit, 30 findings (Nov 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
    "open": []
   },
   "5": {
    "claims": 25,
-   "fixed_first": 3,
+   "fixed_first": 13,
    "unconfirmed_first": 1,
    "passes": [
     "Claim-by-claim audit",
     "Primary-source recheck of doubtful claims",
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
    "open": []
   },
   "6": {
    "claims": 23,
-   "fixed_first": 7,
+   "fixed_first": 13,
    "unconfirmed_first": 1,
    "passes": [
     "Claim-by-claim audit",
     "Primary-source recheck of doubtful claims",
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
     "Second equation-by-equation pass",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
    "open": []
   },
   "7": {
    "claims": 37,
-   "fixed_first": 6,
+   "fixed_first": 8,
    "unconfirmed_first": 1,
    "passes": [
     "Claim-by-claim audit",
     "Primary-source recheck of doubtful claims",
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
     "Second equation-by-equation pass",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
    "open": []
   },
@@ -178,20 +185,7 @@
   },
   "9": {
    "claims": 29,
-   "fixed_first": 6,
-   "unconfirmed_first": 1,
-   "passes": [
-    "Claim-by-claim audit",
-    "Primary-source recheck of doubtful claims",
-    "Reproducible external audit (scripts run, numerical checks, DOIs)",
-    "Second equation-by-equation pass",
-    "Independent pre-publication audit (30 Oct 2026)"
-   ],
-   "open": []
-  },
-  "10": {
-   "claims": 24,
-   "fixed_first": 4,
+   "fixed_first": 12,
    "unconfirmed_first": 1,
    "passes": [
     "Claim-by-claim audit",
@@ -199,7 +193,22 @@
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
     "Second equation-by-equation pass",
     "Independent pre-publication audit (30 Oct 2026)",
-    "Cross-module pattern sweep after the Module 04 audit"
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
+   ],
+   "open": []
+  },
+  "10": {
+   "claims": 24,
+   "fixed_first": 11,
+   "unconfirmed_first": 1,
+   "passes": [
+    "Claim-by-claim audit",
+    "Primary-source recheck of doubtful claims",
+    "Reproducible external audit (scripts run, numerical checks, DOIs)",
+    "Second equation-by-equation pass",
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Cross-module pattern sweep after the Module 04 audit",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
    "open": []
   },
@@ -277,7 +286,8 @@
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
     "Second equation-by-equation pass",
     "Independent audit of the new transducer material (v1.3)",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Deep technical audit and teaching review, fixes independently re-checked (Dec 2026)"
    ],
    "open": []
   },
@@ -306,7 +316,8 @@
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
     "Second equation-by-equation pass",
     "Independent audit of the new transducer material (v1.3)",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Deep technical audit with teaching review (Dec 2026)"
    ],
    "open": []
   },
@@ -320,33 +331,39 @@
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
     "Independent pre-publication audit (30 Oct 2026)",
     "Cross-module pattern sweep after the Module 04 audit",
-    "Deep technical audit, fixes independently re-checked (Nov 2026)"
+    "Deep technical audit, fixes independently re-checked (Nov 2026)",
+    "Volumetric-imaging coverage audit and new theory, independently re-checked (Nov 2026)",
+    "Sparse and row-column array additions, independently re-checked (Nov 2026)",
+    "Deep audit of the new 3D content by a second reviewer, fixes independently re-checked (Nov 2026)"
    ],
    "open": []
   },
   "20": {
    "claims": 35,
-   "fixed_first": 10,
+   "fixed_first": 22,
    "unconfirmed_first": 1,
    "passes": [
     "Claim-by-claim audit",
     "Primary-source recheck of doubtful claims",
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
     "Second equation-by-equation pass",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Matrix-array beamformer placement addition, independently re-checked (Nov 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
    "open": []
   },
   "21": {
    "claims": 33,
-   "fixed_first": 7,
+   "fixed_first": 25,
    "unconfirmed_first": 3,
    "passes": [
     "Claim-by-claim audit",
     "Primary-source recheck of doubtful claims",
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
     "Second equation-by-equation pass",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
    "open": []
   },
@@ -377,19 +394,23 @@
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
     "Independent pre-publication audit (30 Oct 2026)",
     "Cross-module pattern sweep after the Module 04 audit",
-    "Deep technical audit, fixes independently re-checked (Nov 2026)"
+    "Deep technical audit, fixes independently re-checked (Nov 2026)",
+    "Volumetric-imaging coverage audit and new Section 23.8, independently re-checked (Nov 2026)",
+    "Unfocused-volume and gating additions (Sections 23.8c–d), independently re-checked (Nov 2026)",
+    "Deep audit of the new 3D content by a second reviewer, fixes independently re-checked (Nov 2026)"
    ],
    "open": []
   },
   "24": {
    "claims": 36,
-   "fixed_first": 7,
+   "fixed_first": 25,
    "unconfirmed_first": 1,
    "passes": [
     "Claim-by-claim audit",
     "Primary-source recheck of doubtful claims",
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
    "open": []
   },
@@ -412,17 +433,16 @@
   },
   "26": {
    "claims": 42,
-   "fixed_first": 5,
+   "fixed_first": 27,
    "unconfirmed_first": 1,
    "passes": [
     "Claim-by-claim audit",
     "Primary-source recheck of doubtful claims",
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
-   "open": [
-    "gCNR paper figure numbers (Figs. 4, 5, 7–9)"
-   ]
+   "open": []
   },
   "27": {
    "claims": 36,
@@ -434,7 +454,8 @@
     "Reproducible external audit (scripts run, numerical checks, DOIs)",
     "External review 1",
     "Independent pre-publication audit (30 Oct 2026)",
-    "Deep technical audit, fixes independently re-checked (Nov 2026)"
+    "Deep technical audit, fixes independently re-checked (Nov 2026)",
+    "Second expert-level audit and teaching review, fixes independently re-checked (Nov 2026)"
    ],
    "open": []
   },
@@ -529,15 +550,31 @@
   },
   "34": {
    "claims": 128,
-   "fixed_first": 7,
+   "fixed_first": 16,
    "unconfirmed_first": 9,
    "passes": [
     "Claim-by-claim audit",
     "Equation pass (domains, units, assumptions)",
     "Lab outputs checked in Octave",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Scan-to-voxel link addition, independently re-checked (Nov 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
    "open": []
+  },
+  "35": {
+   "passes": [
+    "Writer numerical verification",
+    "Independent equation and claim audit",
+    "Lab outputs checked in Octave",
+    "Independent pre-publication audit (30 Oct 2026)",
+    "Scan-to-voxel link addition, independently re-checked (Nov 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
+   ],
+   "open": [],
+   "claims": 180,
+   "fixed_first": 26,
+   "unconfirmed_first": 5
   },
   "36": {
    "claims": 210,
@@ -552,17 +589,95 @@
    ],
    "open": []
   },
-  "35": {
+  "37": {
+   "claims": "—",
+   "fixed_first": 18,
+   "unconfirmed_first": 0,
    "passes": [
-    "Writer numerical verification",
-    "Independent equation and claim audit",
-    "Lab outputs checked in Octave",
-    "Independent pre-publication audit (30 Oct 2026)"
+    "Independent audit during writing (Dec 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
    ],
-   "open": [],
-   "claims": 180,
-   "fixed_first": 9,
-   "unconfirmed_first": 5
+   "open": []
+  },
+  "38": {
+   "claims": "—",
+   "fixed_first": 18,
+   "unconfirmed_first": 0,
+   "passes": [
+    "Independent audit during writing (Dec 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
+   ],
+   "open": []
+  },
+  "39": {
+   "claims": "—",
+   "fixed_first": 22,
+   "unconfirmed_first": 0,
+   "passes": [
+    "Independent model validation during writing (Dec 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
+   ],
+   "open": []
+  },
+  "40": {
+   "claims": "—",
+   "fixed_first": 20,
+   "unconfirmed_first": 0,
+   "passes": [
+    "Independent model validation during writing (Dec 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
+   ],
+   "open": []
+  },
+  "41": {
+   "claims": "—",
+   "fixed_first": 25,
+   "unconfirmed_first": 0,
+   "passes": [
+    "Independent model validation during writing (Dec 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
+   ],
+   "open": []
+  },
+  "42": {
+   "claims": "—",
+   "fixed_first": 32,
+   "unconfirmed_first": 0,
+   "passes": [
+    "Independent model validation during writing (Dec 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
+   ],
+   "open": []
+  },
+  "43": {
+   "claims": "—",
+   "fixed_first": 26,
+   "unconfirmed_first": 0,
+   "passes": [
+    "Independent model validation during writing (Dec 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
+   ],
+   "open": []
+  },
+  "44": {
+   "claims": "—",
+   "fixed_first": 28,
+   "unconfirmed_first": 0,
+   "passes": [
+    "Independent model validation during writing (Dec 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
+   ],
+   "open": []
+  },
+  "45": {
+   "claims": "—",
+   "fixed_first": 24,
+   "unconfirmed_first": 0,
+   "passes": [
+    "Independent model validation during writing (Dec 2026)",
+    "Deep technical audit with teaching review, fixes independently re-checked (Dec 2026)"
+   ],
+   "open": []
   }
  }
 }

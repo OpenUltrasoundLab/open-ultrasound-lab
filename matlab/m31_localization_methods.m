@@ -1,4 +1,7 @@
 %% m31_localization_methods.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : compare the sub-pixel localizers used in ULM (the PALA family)
 %           with the Cramer-Rao bound, then show what overlap does to them.
 % Model   : one bubble = Gaussian PSF (amplitude std w = FWHM/2.3548,
@@ -9,7 +12,7 @@
 % Estimators, all started from the brightest pixel of |IQ|:
 %   WA  : amplitude-weighted average of |IQ| in a 5 x 5 box (lambda/4 pixels)
 %   GAU : separable 3-point Gaussian fit (parabola through log|IQ|)
-%   RS  : radial symmetry centre (Parthasarathy 2012) on a 7 x 7 patch of |IQ|
+%   RS  : radial symmetry center (Parthasarathy 2012) on a 7 x 7 patch of |IQ|
 %   INT : cubic interpolation of |IQ| on a 0.05-pixel grid, then the maximum
 %   MLE : maximum of |<y, g(x0, z0)>|^2 over a 9 x 9 window (grid of 0.1 px
 %         over +-1.5 px, then 0.01 px; separable templates), the ML estimate for unknown complex amplitude
@@ -39,13 +42,13 @@ rmse = zeros(numel(pixList), numel(enrList), nM); frac = cell(1, nM);
 tic;
 for ip = 1:numel(pixList)
     pix = pixList(ip); wx = wxl/pix; wz = wzl/pix;            % PSF std in pixels
-    N = 2*ceil(3*wx) + 9; c0 = (N + 1)/2; g = (1:N) - c0;     % patch, centre index c0
+    N = 2*ceil(3*wx) + 9; c0 = (N + 1)/2; g = (1:N) - c0;     % patch, center index c0
     h = 4;                                                    % MLE half-window (pixels)
     for ie = 1:numel(enrList)
         sigp = sqrt(pi*wx*wz/10^(enrList(ie)/10));
         err = zeros(nTrial, nM); fx = zeros(nTrial, nM);
         for k = 1:nTrial
-            x0 = rand - 0.5; z0 = rand - 0.5;                 % true offset from the centre pixel
+            x0 = rand - 0.5; z0 = rand - 0.5;                 % true offset from the center pixel
             Y = exp(1i*2*pi*rand)*exp(-(g' - z0).^2/(2*wz^2))*exp(-(g - x0).^2/(2*wx^2)) + sigp/sqrt(2)*(randn(N) + 1i*randn(N));
             A = abs(Y); A([1:c0-4, c0+4:N], :) = 0; A(:, [1:c0-4, c0+4:N]) = 0;   % search the peak within +-3 pixels
             [~, m] = max(A(:)); [i0, j0] = ind2sub([N N], m); A = abs(Y);

@@ -1,4 +1,7 @@
 %% m10_attenuation_mismatch.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % A chirp through attenuating tissue, compressed with (a) the filter matched to
 % the transmitted echo, (b) a depth-adapted matched filter, (c) an equalizing
 % (Wiener-type) filter that restores the surface pulse shape.
@@ -19,7 +22,7 @@ clear; close all; rng(1);
 
 %% Parameters
 fs  = 50e6;                    % sampling rate (Hz)
-f0  = 5e6;                     % chirp centre frequency (Hz)
+f0  = 5e6;                     % chirp center frequency (Hz)
 T   = 10e-6;                   % chirp duration (s)
 B   = 5e6;                     % swept bandwidth (Hz), 2.5-7.5 MHz
 fbw = 0.8;                     % -6 dB fractional bandwidth of the two-way transducer response
@@ -35,7 +38,7 @@ sf = fbw*f0/2.3548;
 Htr = exp(-(abs(fax)-f0).^2/(2*sf^2));                % Gaussian two-way transducer response
 E0 = S.*Htr;                                          % echo spectrum at z = 0
 an = zeros(Nfft,1); an(1) = 1; an(2:Nfft/2) = 2; an(Nfft/2+1) = 1;
-env = @(Y) fftshift(abs(ifft(Y.*an)));                % envelope of a filter output, lag 0 centred
+env = @(Y) fftshift(abs(ifft(Y.*an)));                % envelope of a filter output, lag 0 centered
 k0 = Nfft/2 + 1;
 xR  = @(a,i,v) i-1 + (a(i-1)-v)./(a(i-1)-a(i));
 xL  = @(a,i,v) i+1 - (a(i+1)-v)./(a(i+1)-a(i));
@@ -64,9 +67,9 @@ for z = zlist
         w6(2)*1e9, w20(2)*1e9, psl(2), w6(3)*1e9, w20(3)*1e9, psl(3), 10*log10(snr(3)/snr(2)), dtc*1e6, (fc-f0)*T/B*1e6);
     if z == 6, E6 = E; end
 end
-alpha0 = alpha_dB/8.686;       % Np/cm/MHz
-fprintf('Gaussian-spectrum shift for reference: fc = f0 - 2 alpha0 sigma_f^2 z, sigma_f = %.2f MHz -> %.2f MHz at 6 cm (the flat chirp band makes the true shift smaller)\n', ...
-    sf/1e6, f0/1e6 - 2*alpha0*(sf/1e6)^2*6);
+alpha_Np = alpha_dB/8.686;     % Np/cm/MHz (alpha0 = alpha_dB is the dB slope)
+fprintf('Gaussian-spectrum shift for reference: fc = f0 - 2 alpha_Np sigma_f^2 z, sigma_f = %.2f MHz -> %.2f MHz at 6 cm (the flat chirp band makes the true shift smaller)\n', ...
+    sf/1e6, f0/1e6 - 2*alpha_Np*(sf/1e6)^2*6);
 
 %% Figures
 figure('Position',[100 100 900 600]);

@@ -1,4 +1,7 @@
 %% m22_hydrophone_spatial_averaging.m  -  How a finite hydrophone under-reads a focus, and a correction
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : average a focal pressure field over a disc of diameter d (the hydrophone face) and
 %           report the pressure (MI) and intensity (I_SPTA, I_SPPA) errors versus d/W6, where W6 is
 %           the -6 dB beam width; compare with the closed form for a round Gaussian focus; apply

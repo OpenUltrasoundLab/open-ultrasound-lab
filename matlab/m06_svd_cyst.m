@@ -1,4 +1,7 @@
 %% m06_svd_cyst.m  --  Module 06: low-rank approximation of a B-mode cyst phantom
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Build a synthetic B-mode image (random scatterers * 2-D RF PSF,
 %           anechoic cyst, point targets, layers), detect the envelope with an
 %           FFT-based analytic signal, log-compress, then study rank-k

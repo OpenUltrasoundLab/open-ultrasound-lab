@@ -1,4 +1,7 @@
 %% m09_pole_zero_response.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Module 09 - The response of a filter read off its pole-zero map.
 %  1) |H| = |g| prod|e^jw - z_k| / prod|e^jw - p_k|: geometry vs polynomial evaluation
 %  2) A pole at radius r: -3 dB width ~ 2(1-r) rad/sample, peak group delay r/(1-r),

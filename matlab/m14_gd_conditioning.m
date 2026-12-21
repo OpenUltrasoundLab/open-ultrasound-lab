@@ -1,4 +1,7 @@
 %% m14_gd_conditioning.m  --  gradient descent, momentum and the condition number
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : minimize the quadratic f(x) = 1/2 x'*A*x (minimum at 0) with eigenvalues
 %           mu = 1 and L = kappa, and count iterations to reduce the error norm by 1e-6.
 %           Compares gradient descent with the optimal fixed step 2/(L+mu), with step 1/L,

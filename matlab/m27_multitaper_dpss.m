@@ -1,4 +1,7 @@
 %% m27_multitaper_dpss.m  -  Slepian (DPSS) tapers from eig, and Thomson's multitaper spectrum
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (1) build the K = 2NW - 1 discrete prolate spheroidal sequences of
 %           length N without a toolbox, as eigenvectors of the symmetric
 %           tridiagonal matrix that commutes with the sinc (prolate) kernel;

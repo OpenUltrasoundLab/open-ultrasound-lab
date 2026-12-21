@@ -1,4 +1,7 @@
 %% m02_fft_practice.m  -- Module 02: FFTs in practice
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : build frequency axes for fft and fftshift output (even and odd N), read a one-sided
 %           amplitude spectrum in MHz, compute two real FFTs with one complex FFT, verify that
 %           fft2 is fft over rows then columns, and measure the coherent processing gain N/2.
@@ -12,9 +15,9 @@ clear; close all; rng(1);
 
 %% 1. Frequency axes for an RF pulse
 fs = 40;                         % sampling rate (MHz)
-f0 = 5;                          % centre frequency (MHz)
+f0 = 5;                          % center frequency (MHz)
 N  = 1024;                       % FFT length
-t  = ((0:N-1) - N/2)/fs;         % time (us), pulse centred in the record
+t  = ((0:N-1) - N/2)/fs;         % time (us), pulse centered in the record
 x  = exp(-(t/0.25).^2) .* cos(2*pi*f0*t);   % Gaussian-envelope RF pulse, 1/e half-width 0.25 us
 X  = fft(x);
 f_fft   = (0:N-1)*fs/N;                          % fft order
@@ -31,7 +34,7 @@ fprintf('one-sided amplitude peak = %.4f (pulse spectrum, not a tone)\n', max(A1
 No = 7; v = 0:No-1;
 fprintf('\n--- odd N = %d ---\n', No);
 fprintf('fftshift(0:6)            = [%s]\n', num2str(fftshift(v)));
-fprintf('centred axis (bins)      = [%s]\n', num2str(-floor(No/2):ceil(No/2)-1));
+fprintf('centered axis (bins)      = [%s]\n', num2str(-floor(No/2):ceil(No/2)-1));
 fprintf('ifftshift(fftshift(v))   = [%s]  (restores)\n', num2str(ifftshift(fftshift(v))));
 fprintf('fftshift(fftshift(v))    = [%s]  (does not)\n', num2str(fftshift(fftshift(v))));
 

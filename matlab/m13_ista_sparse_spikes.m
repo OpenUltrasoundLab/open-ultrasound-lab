@@ -1,4 +1,7 @@
 %% m13_ista_sparse_spikes.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Sparse-spike deconvolution: L2 (Tikhonov) vs L1 (ISTA and FISTA).
 % Purpose : Recover point reflectors from a band-limited RF line by
 %              min_x 0.5 ||A x - b||^2 + lam ||x||_1

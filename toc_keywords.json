@@ -153,22 +153,22 @@
   "27.7": "Backscatter coefficient"
  },
  "28": {
-  "28.3": "Rayleigh–Plesset equation",
-  "28.5": "Contrast-specific pulse sequences",
-  "28.7": "Separating bubbles from tissue"
+  "28.4": "Rayleigh–Plesset equation",
+  "28.6": "Contrast-specific pulse sequences",
+  "28.8": "Separating bubbles from tissue"
  },
  "29": {
-  "29.1": "Doppler equation",
-  "29.5": "Spectrogram estimation",
-  "29.10": "Power Doppler",
-  "29.12": "Aliasing and unwrapping"
+  "29.2": "Doppler equation",
+  "29.6": "Spectrogram estimation",
+  "29.11": "Power Doppler",
+  "29.13": "Aliasing and unwrapping"
  },
  "30": {
-  "30.3": "Acoustic radiation force",
-  "30.8": "Guided waves"
+  "30.4": "Acoustic radiation force",
+  "30.9": "Guided waves"
  },
  "31": {
-  "31.1": "chain of estimators"
+  "31.2": "chain of estimators"
  },
  "32": {
   "32.2": "Global sound speed",

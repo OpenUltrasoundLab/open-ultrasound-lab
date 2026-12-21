@@ -1,4 +1,7 @@
 %% m25_fxpf.m  -  f-x prediction filtering (FXPF) of delayed channel data
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (1) show that q plane waves across the aperture obey an order-q linear
 %           recursion (exact prediction for p >= q); (2) Monte Carlo of the FXPF gain on
 %           white noise and on a focused echo versus channel SNR (regression dilution);

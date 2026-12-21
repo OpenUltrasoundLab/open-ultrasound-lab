@@ -91,6 +91,9 @@ if __name__ == '__main__':
     a = ap.parse_args()
     files = sorted(str(f.relative_to(PUB)) for f in PUB.rglob('*.html') if a.only in str(f))
     if not files: sys.exit('no html files in public/ (run build_site.py first)')
+    xp_left = [f for f in files if '{{XP:' in (PUB / f).read_text(encoding='utf-8', errors='ignore')]
+    for f in xp_left: print(f'[FAIL] {f}  unresolved {{{{XP:slug}}}} link')
+    if xp_left: sys.exit(1)
     chunks = [files[i::a.jobs] for i in range(a.jobs) if files[i::a.jobs]]
     bad = 0
     with ProcessPoolExecutor(len(chunks)) as ex:

@@ -1,4 +1,7 @@
 %% m30_supersonic_mach.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Supersonic shear source. 2D finite-difference (leapfrog) solution
 %           of the scalar elastic shear-wave equation in the imaging plane:
 %           pushes 2 mm apart along the beam axis, each lasting 2 mm / V, so

@@ -1,4 +1,7 @@
 %% m28_resonance_shell.m  --  Minnaert, surface tension, shell stiffness, damping, cross-section
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : (1) evaluate the Minnaert constant f0*R0 for the usual assumptions;
 %           (2) add surface tension and a Marmottant shell to the linear resonance;
 %           (3) verify the linear formula by a small-amplitude RK4 ring-down;

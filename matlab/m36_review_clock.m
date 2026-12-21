@@ -1,4 +1,7 @@
 %% m36_review_clock.m  510(k) calendar time = FDA days + holds (Monte Carlo, illustrative)
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Equation (36.5): T_cal = T_FDA + sum(T_hold). FDA's MDUFA V goals concern FDA days
 %           (decision within 90 FDA days for 95 % of 510(k)s); holds stop the clock. A hold must be
 %           resolved within 180 calendar days or the 510(k) is considered withdrawn.

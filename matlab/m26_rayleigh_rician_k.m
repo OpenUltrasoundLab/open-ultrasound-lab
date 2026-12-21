@@ -1,4 +1,7 @@
 %% m26_rayleigh_rician_k.m  --  envelope statistics: Rayleigh, Rician, K, and the log image
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : draw speckle IQ samples from three models and check their first-order
 %           statistics against closed forms:
 %             Rayleigh : circular complex Gaussian (fully developed speckle)

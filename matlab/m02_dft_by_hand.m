@@ -1,4 +1,7 @@
 %% m02_dft_by_hand.m  -- Module 02: the DFT by hand for N = 4 and N = 8
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : compute X[k] = sum_n x[n] exp(-j*2*pi*k*n/N) three ways (explicit loops with every
 %           multiply printed, the DFT matrix F, and fft), then read each bin as cosine content
 %           (real part), minus sine content (imaginary part), amplitude and phase.
@@ -62,7 +65,7 @@ for n = 0:N-1
             cos(th), -sin(th), x8(n+1)*cos(th), -x8(n+1)*sin(th), sre, sim);
 end
 X8 = fft(x8);
-fprintf('X[1] = %s, |X[1]| = %.3f, angle = %.1f deg (pulse centred at n = 1.5: -2*pi*1.5/8 = %.1f deg)\n', ...
+fprintf('X[1] = %s, |X[1]| = %.3f, angle = %.1f deg (pulse centered at n = 1.5: -2*pi*1.5/8 = %.1f deg)\n', ...
         cfmt(X8(2)), abs(X8(2)), angle(X8(2))*180/pi, -2*pi*1.5/8*180/pi);
 fprintf('all 8 bins:\n');
 for kk8 = 0:N-1

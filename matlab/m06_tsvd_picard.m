@@ -1,4 +1,7 @@
 %% m06_tsvd_picard.m  --  Module 06: truncated SVD, Tikhonov and the Picard plot
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Deconvolve a blurred, noisy 1-D reflectivity profile b = A x + noise,
 %           where A is a 64 x 64 Gaussian blur (the same problem as Demo 06.5).
 %           Compare the plain pseudo-inverse, truncated SVD (TSVD) and Tikhonov,

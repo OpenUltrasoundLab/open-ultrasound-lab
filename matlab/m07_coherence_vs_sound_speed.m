@@ -1,4 +1,7 @@
 %% m07_coherence_vs_sound_speed.m  --  toy coherence-based sound-speed estimator
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : simulate narrowband focused channel data from diffuse scatterers in a medium
 %           of sound speed c_true, then re-focus (transmit and receive delays) with an
 %           assumed speed c_hat swept over 1440-1640 m/s. The coherence factor and the

@@ -1,4 +1,7 @@
 %% m01_complex_basics.m  --  complex numbers as arrows
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : check by computer every hand calculation of Module 01, sections 01.1-01.2:
 %           rectangular <-> polar, addition (tip to tail), multiplication
 %           (rotate and scale), conjugate (mirror), |z|^2 = z z*, division,

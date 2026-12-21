@@ -1,4 +1,7 @@
 %% m06_noise_floor_mp.m  --  Module 06: the noise floor of the SVD
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : Singular values of a pure-noise matrix fill the Marchenko-Pastur
 %           bulk  sigma*(sqrt(m)-sqrt(n)) ... sigma*(sqrt(m)+sqrt(n)).
 %           A rank-1 coherent component of strength theta separates from the

@@ -1,4 +1,7 @@
 %% m23_angle_step_rule.m  --  transmit replicas, the angle-step rule, and motion between angles
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : fast analytic plane-wave synthesis (no channel data): for a point target the
 %           DAS value at pixel p for angle theta is
 %             v(p, theta) = sum_e w_e(p) g(tau_tx(p,theta) + tau_rx(p,e) - tau_tx(t,theta) - tau_rx(t,e))

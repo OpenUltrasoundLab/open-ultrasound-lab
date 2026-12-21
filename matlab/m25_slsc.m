@@ -1,4 +1,7 @@
 %% m25_slsc.m  -  short-lag spatial coherence (SLSC) imaging
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : simulate 64-channel plane-wave data (9 angles, -4..4 deg) of speckle with an
 %           anechoic cyst and a point target, measure the spatial coherence R(m) of the
 %           delayed RF in speckle, at the point and in the cyst, compare speckle R(m)

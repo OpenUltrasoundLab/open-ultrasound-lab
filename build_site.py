@@ -5,7 +5,7 @@ Usage: python3 build_site.py            -> public/ with MathJax from the jsDeliv
        python3 build_site.py --local    -> same, but MathJax served from public/vendor/ (offline testing)
 
 Reads at build time: shell.html, m1.html ... m33.html, rail1-5.html (short nav titles), home1-5.html
-(part ledes, card subtitles), matlab/*.m, AUDIT_*.md (private) or audit_summary.json, errata.json, CITATION.cff, site.config.json and
+(part ledes, card subtitles), matlab/*.m, python/*.py, AUDIT_*.md (private) or audit_summary.json, errata.json, CITATION.cff, site.config.json and
 the output of build_sheet.py. Never edits any of those. Re-run after any module edit.
 
 Layout of public/:
@@ -14,7 +14,7 @@ Layout of public/:
   interview/index.html            every module's interview questions
   formula-sheet/index.html        build_sheet.py output
   about.html disclaimer.html errata.html cite.html contribute.html
-  matlab/*.m  CITATION.cff  .nojekyll  (vendor/ only with --local)
+  matlab/*.m  python/*.py  CITATION.cff  .nojekyll  (vendor/ only with --local)
 """
 import os, re, sys, json, shutil, html, posixpath, pathlib, subprocess, unicodedata
 
@@ -47,21 +47,36 @@ PARTS = [  # (roman, name, first, last)
     ('III', 'Physics & hardware', 15, 22),
     ('IV', 'Image formation & quality', 23, 27),
     ('V', 'Imaging modes & capstones', 28, 33),
-    ('VI', 'Systems & practice', 34, 40),
+    ('VI', 'Systems & practice', 34, 38),
+    ('VII', 'Therapy, brain, tomography & AI', 39, 45),
 ]
 def part_of(n):
     return next(i + 1 for i, p in enumerate(PARTS) if p[2] <= n <= p[3])
 
 PATHS = [
     ('ulm', 'Ultrasound localization microscopy',
-     'From phasors and SVD clutter filtering to microbubble detection, localization, tracking and resolution metrics.',
-     [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 23, 25, 26, 28, 31]),
+     'From phasors and SVD clutter filtering (with matched-filter detection and ultrafast Doppler) to microbubble detection, localization, tracking and resolution metrics, and finally functional ULM in the brain.',
+     [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 23, 25, 26, 28, 29, 31, 42]),
     ('sos', 'Sound speed and aberration',
-     'Delay estimation, inverse problems and optimization, then coherence, k-space and the two capstones.',
-     [1, 2, 3, 4, 6, 8, 11, 12, 13, 14, 23, 24, 32, 33]),
+     'Delay estimation, coherence, inverse problems and optimization, then k-space and the two capstones, the skull as the hard aberrator, and finally ultrasound tomography.',
+     [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 23, 24, 25, 32, 33, 41, 43]),
     ('hw', 'Transducer and hardware engineer',
-     'The signal basics, then wave physics, piezoelectrics, stacks, CMUT/PMUT, arrays, front ends, characterization and acoustic output.',
-     [1, 2, 3, 4] + list(range(15, 23))),
+     'The signal basics (including IQ and matched filtering), then wave physics, piezoelectrics, stacks, CMUT/PMUT, arrays, front ends, characterization, acoustic output and the beam patterns the hardware makes, and finally the 510(k) test plan.',
+     [1, 2, 3, 4, 8, 10] + list(range(15, 24)) + [36]),
+    ('vol', '3D/4D imaging with 2D arrays',
+     'How a matrix probe is built, wired and beamformed, what a volume costs in lines and volume rate, how unfocused waves and row-column arrays trade quality for speed, and how the volume reaches the display.',
+     [17, 19, 20, 23, 34, 35],
+     [('17.15', 'matrix probe build'), ('19.4', 'sparse and 2D grating lobes'), ('19.5', 'micro-beamforming'), ('19.6', 'row-column arrays'), ('20.6', 'where the beamformer lives'),
+      ('23.8', 'volume rate, multiline, unfocused waves'), ('explorers/rtb/index.html', 'RTB explorer'), ('34.6', 'scan conversion'), ('35.7', 'voxels, MPR and rendering'), ('37.5', 'volumes in DICOM'), ('42.7', 'whole-brain 3D')]),
+    ('ai', 'AI in ultrasound',
+     'From matrices, covariance and estimation to optimization, beam patterns, adaptive beamforming and image-quality metrics, then learned image formation, and finally how an AI function is stored, validated, audited for bias, regulated and monitored.',
+     [5, 7, 12, 13, 14, 23, 25, 26, 35, 36, 37, 44, 45]),
+    ('ther', 'Therapeutic and transcranial ultrasound',
+     'Wave physics and shocks, acoustic output and bioeffects, bubbles, then focused heating, cavitation therapies, the skull and the brain.',
+     [15, 16, 19, 21, 22, 28, 39, 40, 41, 42]),
+    ('prod', 'From prototype to product',
+     'What a device must show and store: acoustic output, the display chain, clearance, DICOM, cybersecurity and the evidence for an AI function.',
+     [21, 22, 34, 36, 37, 38, 45]),
     ('int', 'Interview preparation',
      'Every module’s interview and qualifying-exam questions with model answers, on one page, grouped by module.',
      None),
@@ -114,13 +129,13 @@ def balanced(s, start, tag):
 
 # ---------------------------------------------------------------- read modules
 short = {}
-for k in range(1, 7):
+for k in range(1, 8):
     f = root / f'rail{k}.html'
     if f.exists():
         for m in re.finditer(r'data-view="m(\d+)"><span class="num">\d+</span><span class="t">(.*?)</span>', f.read_text(encoding="utf-8")):
             short[int(m.group(1))] = html.unescape(m.group(2))
 subs, part_lede = {}, {}
-for k in range(1, 7):
+for k in range(1, 8):
     f = root / f'home{k}.html'
     if not f.exists():
         continue
@@ -132,9 +147,10 @@ for k in range(1, 7):
         part_lede[k] = plain(m.group(1))
 
 MODS = {}
-for n in range(1, 41):
+SKIP_MODS = {int(x) for x in os.environ.get('OUL_SKIP_MODS', '').split(',') if x.strip()}   # e.g. OUL_SKIP_MODS=43 while a module is unfinished
+for n in range(1, 46):
     f = root / f'm{n}.html'
-    if not f.exists():
+    if not f.exists() or n in SKIP_MODS:
         continue
     s = f.read_text(encoding="utf-8")
     title = html.unescape(re.search(r'data-title="([^"]*)"', s).group(1))
@@ -181,11 +197,15 @@ def rewrite_links(t, from_dir, cur):
         elif re.fullmatch(r'#m\d+-[\w-]+', h):
             n = int(re.match(r'#m(\d+)', h).group(1))
             new = modhref(n, h)
+        elif re.fullmatch(r'\{\{XP:[a-z0-9-]+\}\}', h) and h[5:-2] in {x['slug'] for x in EXPLORERS}:
+            new = rel(f'explorers/{h[5:-2]}/index.html', from_dir)
         elif h.startswith('{{PART'):
             pm = re.match(r'\{\{PART(\d)_URL\}\}(#.*)?$', h)
             txt = plain(inner)
             mm = re.search(r'\bModules? (\d{1,2})\b', txt) or re.match(r'^(?:←\s*)?Part [IVX]+ · (\d{1,2})\b', txt)
             frag = pm.group(2) or '' if pm else ''
+            if not mm:   # 17 Dec 2026 (F1): link text without "Module NN" (compacted Builds-on item, "Section 36.12"): take the module from the fragment
+                mm = re.match(r'#m(\d{1,2})-', frag)
             if mm and int(mm.group(1)) in MODS:
                 n = int(mm.group(1))
                 new = modhref(n, frag if frag.startswith(f'#m{n}-') else '')
@@ -339,10 +359,10 @@ SITE_CSS = r'''<style>
 .aperture a.el { display: flex; align-items: flex-end; justify-content: center; height: 78px; border-radius: 3px 3px 1px 1px; text-decoration: none;
   background: color-mix(in srgb, var(--pc) 24%, var(--panel)); color: var(--ink); font: 600 0.7rem/1 var(--f-mono); padding-bottom: 6px; transition: background .25s, color .25s, transform .25s; }
 .aperture a.el:hover, .aperture a.el:focus-visible { background: var(--pc); color: var(--panel); }
-:root { --part1: #1F5FD1; --part2: #0F7A63; --part3: #A86E05; --part4: #C2366F; --part5: #6B48C8; --part6: #0E7C86; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --part1: #7FA3FF; --part2: #4CCFAE; --part3: #E3B04B; --part4: #F07DAE; --part5: #B39CFF; --part6: #5FD3DC; } }
-:root[data-theme="dark"] { --part1: #7FA3FF; --part2: #4CCFAE; --part3: #E3B04B; --part4: #F07DAE; --part5: #B39CFF; --part6: #5FD3DC; }
-.p1 { --pc: var(--part1); } .p2 { --pc: var(--part2); } .p3 { --pc: var(--part3); } .p4 { --pc: var(--part4); } .p5 { --pc: var(--part5); } .p6 { --pc: var(--part6); }
+:root { --part1: #1F5FD1; --part2: #0F7A63; --part3: #A86E05; --part4: #C2366F; --part5: #6B48C8; --part6: #0E7C86; --part7: #C2410C; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --part1: #7FA3FF; --part2: #4CCFAE; --part3: #E3B04B; --part4: #F07DAE; --part5: #B39CFF; --part6: #5FD3DC; --part7: #FF8F6B; } }
+:root[data-theme="dark"] { --part1: #7FA3FF; --part2: #4CCFAE; --part3: #E3B04B; --part4: #F07DAE; --part5: #B39CFF; --part6: #5FD3DC; --part7: #FF8F6B; }
+.p1 { --pc: var(--part1); } .p2 { --pc: var(--part2); } .p3 { --pc: var(--part3); } .p4 { --pc: var(--part4); } .p5 { --pc: var(--part5); } .p6 { --pc: var(--part6); } .p7 { --pc: var(--part7); }
 .tier { border-left: 4px solid var(--pc, var(--accent)); padding: 2px 12px 6px 14px; background: color-mix(in srgb, var(--pc, var(--accent)) 6%, transparent); border-radius: 0 10px 10px 0; }
 .tier h3 { color: var(--pc, inherit); }
 .tier li .num, .site-rail .part .num { color: var(--pc, var(--muted)) !important; }
@@ -445,8 +465,8 @@ SITE_CSS = SITE_CSS.replace('</style>', '''.thm { width: 40px; height: 40px; fle
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .thm .i-sun { display: inline; } :root:not([data-theme="light"]) .thm .i-moon { display: none; } }
 :root[data-theme="dark"] .thm .i-sun { display: inline; } :root[data-theme="dark"] .thm .i-moon { display: none; }
 .top .thm { margin-left: 8px; }
-.site-rail .quick { position: relative; } .site-rail .thm-dt { position: absolute; top: 0; right: 0; } .site-rail > .thm-ph { display: none; }
-@media (max-width: 860px) { .top .thm { margin-left: auto; border: 0; width: 40px; height: 44px; } .top .ico { width: 40px; } .site-rail > .thm-ph { display: inline-flex; border: 0; width: 40px; height: 40px; margin-left: 2px; } }
+.page-meta { align-items: center; } .page-meta .thm-dt { margin-left: 4px; } .site-rail > .thm-ph { display: none; }
+@media (max-width: 860px) { .top .thm { margin-left: 0; border: 0; width: 40px; height: 44px; } .top .ico { width: 40px; } .site-rail > .thm-ph { display: inline-flex; position: sticky; right: 50px; margin-left: auto; border: 0; width: 40px; height: 40px; background: var(--paper); z-index: 2; } .site-rail .rmenu { margin-left: 0 !important; } .page-meta .thm-dt { display: none; } }
 @media (max-width: 400px) { .top .brand span { font-size: 0.95rem; } }
 </style>''')
 SITE_CSS = SITE_CSS.replace('</style>', '''.rv-steps { padding-left: 1.2em; } .rv-steps li { margin: 6px 0; } .rv-d { display: inline-block; min-width: 6.5em; color: var(--muted); font-size: 0.9em; }
@@ -536,7 +556,7 @@ def gl_id(t):
     return 'g-' + re.sub(r'[^A-Za-z0-9]+', '-', t).strip('-')
 
 
-HEADER_V2 = set(range(1, 41))   # all modules (28 Oct 2026): compact header, contents, collapsed objectives, "↑ Contents" links
+HEADER_V2 = set(range(1, 46))   # all modules (28 Oct 2026): compact header, contents, collapsed objectives, "↑ Contents" links
 
 
 def header_v2(body, n):
@@ -550,7 +570,13 @@ def header_v2(body, n):
         # Compact only the canonical form "<a>Module NN</a> · Title: hint"; keep any other phrasing verbatim
         # (31 Oct 2026: free-form items rendered as "Builds on );" in M16/M33 and lost module refs elsewhere).
         a = re.match(r'\s*(<a [^>]*>)Module (\d+)</a>\s*·\s*([^<]*?):\s*(.*)$', li, re.S)
-        items.append(a.group(1) + a.group(2) + '</a> ' + a.group(4).strip() if a else li.strip())
+        if a:
+            # 17 Dec 2026 (F1): the compacted link text is only "NN", so a bare {{PARTn_URL}} href would lose its target module in rewrite_links();
+            # write the same-module anchor instead (rewrite_links resolves #mNN to the module page).
+            tag = re.sub(r'href="\{\{PART\d_URL\}\}"', 'href="#m%d"' % int(a.group(2)), a.group(1))
+            items.append(tag + a.group(2) + '</a> ' + a.group(4).strip())
+        else:
+            items.append(li.strip())
     builds = '<p class="builds"><span class="lbl">Builds on</span> ' + ' · '.join(items) + '</p>' if items else ''
     heads = re.findall(r'<h2 id="(m%d-(?:s[^"]+|interview))">\s*<span class="sec">([\d.]+)</span>(.*?)</h2>' % n, body, re.S)
     kw = TOC_KW.get(str(n), {})
@@ -675,6 +701,8 @@ def tag_terms(body, n):
                 res.append(part); continue
             def rep(mm):
                 t = mm.group(1); g = GL_BY[t]
+                if mm.string.startswith('s', mm.end()) and re.fullmatch(r'[A-Z][a-z]+', t):
+                    return t   # a capitalized single word (a name) takes no plural: "Adams" is not "Adam"
                 if 'only' in g and n not in g['only']:
                     return t
                 GL_USED.setdefault(t, set()).add(n)
@@ -940,8 +968,8 @@ def topbar(depth, cur=''):
           "t.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)t.querySelectorAll('details').forEach(function(o){if(o!==d)o.open=false;});});});"
           "t.querySelectorAll('details a').forEach(function(l){l.addEventListener('click',function(){t.querySelectorAll('details[open]').forEach(function(d){d.open=false;});});});document.addEventListener('keydown',function(e){if(e.key==='Escape')t.querySelectorAll('details[open]').forEach(function(d){d.open=false;});});document.addEventListener('click',function(e){if(!t.contains(e.target))t.querySelectorAll('details[open]').forEach(function(d){d.open=false;});});})();</script>")
     return (f'<a class="skip" href="#main">Skip to content</a><header class="top"><a class="brand" href="{up}index.html">{MARK}<span>Open Ultrasound Lab</span></a>'
-            f'<nav class="main" aria-label="Site">{nav}</nav>{search_box("top", depth)}{ICON_THEME}'
-            f'<button class="ico ico-srch" type="button" aria-label="Search the course" aria-expanded="false">{ICON_SEARCH}</button>'
+            f'<nav class="main" aria-label="Site">{nav}</nav>{search_box("top", depth)}'
+            f'<button class="ico ico-srch" type="button" aria-label="Search the course" aria-expanded="false">{ICON_SEARCH}</button>{ICON_THEME}'
             f'<details class="menu"><summary class="ico" aria-label="Menu">{ICON_MENU}</summary><nav class="menu-pop" aria-label="Site menu">{menu}</nav></details>'
             f'{js}</header>\n')
 
@@ -974,8 +1002,8 @@ def rail_html(cur):
     up = rel('.', from_dir) if from_dir else '.'
     up = up + '/'
     h = [f'<aside class="rail site-rail" aria-label="Course modules">',
-         f'<a class="brand" href="{up}index.html">{MARK}<span class="bt"> Open Ultrasound Lab</span><small>Math · physics · hardware · signal processing</small></a>' + ICON_THEME.replace('class="thm"', 'class="thm thm-ph"'),
-         f'<div class="quick">' + ICON_THEME.replace('class="thm"', 'class="thm thm-dt"') + f'<a href="{up}index.html#paths">Learning paths</a><a href="{up}formula-sheet/index.html">Formula sheet</a>'
+         f'<a class="brand" href="{up}index.html">{MARK}<span class="bt"> Open Ultrasound Lab</span><small>Math · physics · hardware · signal processing</small></a>',
+         f'<div class="quick"><a href="{up}index.html#paths">Learning paths</a><a href="{up}formula-sheet/index.html">Formula sheet</a>'
          f'<a href="{up}explorers/index.html">Explorers</a><a href="{up}interview/index.html">Interview prep</a></div>', search_box('rail', 2)]
     for i, (ro, name, a, z) in enumerate(PARTS, 1):
         links = []
@@ -999,6 +1027,7 @@ def rail_html(cur):
     site = ''.join(f'<a href="{up}{hh}">{tt}</a>' for hh, tt in [('index.html', 'Home'), ('index.html#paths', 'Learning paths'), ('formula-sheet/index.html', 'Formula sheet'),
                                                                   ('explorers/index.html', 'Explorers'), ('glossary.html', 'Glossary'), ('interview/index.html', 'Interview prep'),
                                                                   ('errata.html', 'Review &amp; errata'), ('about.html', 'About')])
+    h.append(ICON_THEME.replace('class="thm"', 'class="thm thm-ph"'))
     h.append(f'<details class="rmenu"><summary class="ico" aria-label="Menu">{ICON_MENU}</summary><div class="rmenu-pop">{search_box("menu", 2)}'
              f'<p class="mh">All modules</p>{"".join(mparts)}<p class="mh">Site</p><div class="msite">{site}</div></div></details>')
     h.append("<script>(function(){var d=document.currentScript.previousElementSibling;if(!d)return;var close=function(){d.open=false;};"
@@ -1033,114 +1062,7 @@ for a, b in SHELL_FIXES:
         sys.exit('shell.html changed; cannot apply fix: ' + a[:60])
     shell_body = shell_body.replace(a, b, 1)
 
-for _n, _M in MODS.items():   # glossary pre-pass: where each term is first used in its teaching module
-    _b = re.sub(r'<script\b[^>]*>.*?</script>', '', _M['src'], flags=re.S)
-    _b = re.sub(r'<h2>(<span class="sec">[\d.]+</span>Interview and qualifying-exam questions)</h2>', f'<h2 id="m{_n}-interview">\\1</h2>', _b, count=1)
-    tag_terms(add_anchors(_b, _n), _n)
-
-link_count = 0
-for n, M in MODS.items():
-    from_dir = posixpath.dirname(M['url'])
-    s = M['src']
-    scripts = re.findall(r'<script\b[^>]*>.*?</script>', s, flags=re.S)
-    body = re.sub(r'<script\b[^>]*>.*?</script>', '', s, flags=re.S).strip()
-    # single-module page: section visible without a hash
-    body = re.sub(r'(<section class="view" id="m%d"[^>]*?)\s+hidden(\s*>)' % n, r'\1\2', body, count=1)
-    # stable anchor on the interview heading
-    body = re.sub(r'<h2>(<span class="sec">[\d.]+</span>Interview and qualifying-exam questions)</h2>',
-                  f'<h2 id="m{n}-interview">\\1</h2>', body, count=1)
-    body = add_anchors(body, n)
-    _ids = set(re.findall(r'\bid="([^"]+)"', body))
-    def _fixref(mm):
-        h = mm.group(1)
-        if h in _ids: return mm.group(0)
-        k = re.match(r'm(\d+)-s0*(\d+)-(\d+)$', h)
-        if k:
-            for cand in (f'm{k.group(1)}-s{int(k.group(2)):02d}-{k.group(3)}', f'm{k.group(1)}-s{int(k.group(2))}-{k.group(3)}', f'm{k.group(1)}-interview'):
-                if cand in _ids and (cand != f'm{k.group(1)}-interview' or 'Interview' in body[body.find('id="' + cand + '"'):body.find('id="' + cand + '"') + 200]):
-                    return f'href="#{cand}"'
-        return mm.group(0)
-    body = re.sub(r'href="#([^"]+)"', _fixref, body)
-    if n in HEADER_V2:
-        body = header_v2(body, n)
-    body = compact_rules(body)
-    index_module(n, M, body)
-    body = inline_code(body)
-    body, gl_used = tag_terms(body, n)
-    files = re.findall(r'<code data-file="(matlab/[^"]+)"', body)
-    if files:
-        seen = list(dict.fromkeys(files))
-        links = ' · '.join(f'<a href="../../{f}" download>{esc(f.split("/")[-1])}</a>' for f in seen)
-        bar = (f'<p class="dl-bar">Download the scripts: {links}. Base MATLAB R2019b+ or GNU Octave 8, no toolboxes; '
-               f'<a href="{attr(REPO)}/tree/main/matlab">all scripts in the repository</a>.</p>')
-        i = body.index('<details class="code"')
-        body = body[:i] + bar + '\n' + body[i:]
-    body, c1 = rewrite_links(body, from_dir, n)
-    scripts_txt, c2 = rewrite_links('\n'.join(scripts), from_dir, n)
-    link_count += c1 + c2
-    title = (SEO_T[str(n)] if str(n) in SEO_T else f'{n:02d} · {M["title"]}') + ' | Open Ultrasound Lab'
-    issue = f'{REPO}/issues/new?title=Module%20{n:02d}:%20'
-    meta = (f'<div class="page-meta" id="top">{search_box("meta", 2)}<a href="{attr(issue)}">Report an error</a>'
-            + (f'<a class="rv-badge" href="../../errata.html#review-m{n}" title="Review passes for this module">✓ Reviewed · {len(REV["modules"][str(n)]["passes"])} passes</a>' if REV and str(n) in REV['modules'] else f'<a href="../../errata.html">Errata</a>')
-            + '</div>')
-    main = meta + '\n' + body + '\n' + footer(2)
-    out = shell_body.replace('<!--RAIL-->', rail_html(n)).replace('<!--HOME-->', '').replace('<!--MODULES-->', main)
-    js_terms = {t for t in set(GL_RX.findall('\n'.join(scripts))) if 'only' not in GL_BY[t] or n in GL_BY[t]['only']} if GL_RX else set()
-    for t in js_terms - gl_used: GL_USED.setdefault(t, set()).add(n)
-    out = out.replace('<!--MODULE-SCRIPTS-->', scripts_txt + '\n' + ANCHOR_JS + '\n' + gl_data(gl_used | js_terms, 2) + GL_JS)
-    out = out.replace('<!--MATHJAX-->', mj_tag(2))
-    secs = [re.sub(r'^\d+\.\d+\s*', '', ptxt(h)) for h in re.findall(r'<h2 id="m\d+-s[^"]*">(.*?)</h2>', body, re.S)]
-    secs = [x for x in secs if x and not re.match(r'(Cheat sheet|Interview|Check yourself|References|Further reading|MATLAB|Summary)', x)]
-    crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-        {'@type': 'ListItem', 'position': 1, 'name': 'Open Ultrasound Lab', 'item': SITE_URL},
-        {'@type': 'ListItem', 'position': 2, 'name': f'Module {n:02d}: {M["title"]}', 'item': canon(M['url'])}]}
-    mld = {'@context': 'https://schema.org', '@type': 'LearningResource', 'teaches': secs[:20],
-           'keywords': ', '.join(sorted(GL_BY[t]['f'] + f' ({t})' for t in gl_used)[:40]), 'name': f'Module {n:02d}: {M["title"]}', 'url': canon(M['url']),
-           'description': clip(M['lede']), 'learningResourceType': 'Interactive course module', 'isAccessibleForFree': True,
-           'inLanguage': 'en', 'license': 'https://creativecommons.org/licenses/by/4.0/', 'author': AUTHOR_LD,
-           'isPartOf': {'@type': 'Course', '@id': SITE_URL + '#course', 'name': 'Open Ultrasound Lab', 'url': SITE_URL}}
-    out = head(title, clip(M['lede']), 2, GL_CSS + jsonld(mld) + jsonld(crumbs), M['url'], 'article') + f'<body data-single="m{n}">\n' + out + '\n</body>\n</html>\n'
-    leftover = re.findall(r'\{\{[A-Z][A-Z0-9_]+\}\}', out)
-    if leftover:
-        sys.exit(f'm{n}: unresolved placeholders {sorted(set(leftover))}')
-    write(M['url'], out)
-
-
-# ---------------------------------------------------------------- interview page
-def interview_page():
-    parts_html, toc, total = [], [], 0
-    for n, M in MODS.items():
-        s = M['src']
-        i = s.find('Interview and qualifying-exam questions')
-        if i < 0:
-            continue
-        j = s.find('<h2', i + 10)
-        seg = s[i:j if j > 0 else len(s)]
-        qs = []
-        for m in re.finditer(r'<details class="quiz"', seg):
-            qs.append(seg[m.start():balanced(seg, m.start(), 'details')])
-        if not qs:
-            continue
-        total += len(qs)
-        qhtml, _ = rewrite_links('\n'.join(qs), 'interview', n)
-        href = '../' + M['url'] + f'#m{n}-interview'
-        toc.append(f'<li><span class="num">{n:02d}</span><a href="#iv-m{n}">{esc(M["short"])}</a></li>')
-        parts_html.append(f'<section class="iv-mod" id="iv-m{n}"><h2><span class="n">{n:02d}</span>'
-                          f'<a href="../{M["url"]}">{esc(M["title"])}</a></h2>'
-                          f'<p class="muted">{len(qs)} questions · <a href="{href}">open in the module</a></p>\n{qhtml}</section>')
-    body = (f'<div class="hero"><h1>Interview preparation</h1><p class="lede">{total} interview and qualifying-exam questions '
-            f'from all {len(MODS)} modules, each with a model answer and the follow-up an interviewer would ask next. '
-            'Tags mark the level: screen, onsite or research. Click a question to reveal the answer.</p></div>'
-            f'<h2>Modules</h2><ul class="iv-toc">{"".join(toc)}</ul>\n' + '\n'.join(parts_html))
-    static_page('interview/index.html', 'Interview preparation — Open Ultrasound Lab',
-                f'{total} ultrasound interview and qualifying-exam questions with model answers, grouped by module.',
-                body, 'interview', mathjax=True)
-    return total
-
-
-n_questions = interview_page()
-
-
+# Explorers are loaded here, before the modules are linked, so that {{XP:slug}} links in module text can be checked against the EXPLORERS list.
 # ---------------------------------------------------------------- explorers
 # Standalone interactive demos at /explorers/<slug>/. Public sources live in explorers_src/:
 #   explorers_src/registry.json          ordered list: {"slug", "badge", optional "dist", optional "changelog"}
@@ -1202,6 +1124,153 @@ def explorers_load():
 
 
 EXPLORERS = explorers_load()
+
+
+for _n, _M in MODS.items():   # glossary pre-pass: where each term is first used in its teaching module
+    _b = re.sub(r'<script\b[^>]*>.*?</script>', '', _M['src'], flags=re.S)
+    _b = re.sub(r'<h2>(<span class="sec">[\d.]+</span>Interview and qualifying-exam questions)</h2>', f'<h2 id="m{_n}-interview">\\1</h2>', _b, count=1)
+    tag_terms(add_anchors(_b, _n), _n)
+
+
+ROMAN = {i: p[0] for i, p in enumerate(PARTS, 1)}
+
+
+def next_bar(n, body):
+    """Previous/next bar at the end of a module, derived from the course structure so that Part boundaries are always right.
+    A hand-written bar is kept only when both of its targets are the expected ones; otherwise it is regenerated."""
+    pi = part_of(n)
+    first = n == PARTS[pi - 1][2]
+    exp_prev = '#home' if first else f'#m{n - 1}'
+    nxt = n + 1 if (n + 1) in MODS else None
+    m = re.search(r'<div class="next">(.*?)</div>', body, re.S)
+    if m:
+        hrefs = re.findall(r'<a\b[^>]*\bhref="([^"]*)"[^>]*>(.*?)</a>', m.group(1), re.S)
+        ok = len(hrefs) == 2 and hrefs[0][0] == exp_prev
+        if ok and nxt:
+            h, t = hrefs[1]
+            ok = h == f'#m{nxt}' or (h.startswith('{{PART') and re.match(r'^Part [IVX]+ · 0*%d\b' % nxt, plain(t)))
+        elif ok:
+            ok = hrefs[1][0] == '#home'
+        if ok:
+            return body
+    prev = (f'<a href="#home">← Part {ROMAN[pi]} home</a>' if first
+            else f'<a href="#m{n - 1}">← {n - 1:02d} {esc(MODS[n - 1]["short"])}</a>' if (n - 1) in MODS else '<a href="#home">← Home</a>')
+    if nxt:
+        lab = (f'Part {ROMAN[part_of(nxt)]} · ' if part_of(nxt) != pi else '') + f'{nxt:02d} {esc(MODS[nxt]["short"])}'
+        nx = f'<a href="#m{nxt}">{lab} →</a>'
+    else:
+        nx = f'<a href="#home">Part {ROMAN[pi]} home →</a>'
+    bar = f'<div class="next">{prev}{nx}</div>'
+    if m:
+        return body[:m.start()] + bar + body[m.end():]
+    i = body.rindex('</section>')
+    return body[:i] + '  ' + bar + '\n' + body[i:]
+
+link_count = 0
+for n, M in MODS.items():
+    from_dir = posixpath.dirname(M['url'])
+    s = M['src']
+    scripts = re.findall(r'<script\b[^>]*>.*?</script>', s, flags=re.S)
+    body = re.sub(r'<script\b[^>]*>.*?</script>', '', s, flags=re.S).strip()
+    # single-module page: section visible without a hash
+    body = re.sub(r'(<section class="view" id="m%d"[^>]*?)\s+hidden(\s*>)' % n, r'\1\2', body, count=1)
+    # stable anchor on the interview heading
+    body = re.sub(r'<h2>(<span class="sec">[\d.]+</span>Interview and qualifying-exam questions)</h2>',
+                  f'<h2 id="m{n}-interview">\\1</h2>', body, count=1)
+    body = add_anchors(body, n)
+    _ids = set(re.findall(r'\bid="([^"]+)"', body))
+    def _fixref(mm):
+        h = mm.group(1)
+        if h in _ids: return mm.group(0)
+        k = re.match(r'm(\d+)-s0*(\d+)-(\d+)$', h)
+        if k:
+            for cand in (f'm{k.group(1)}-s{int(k.group(2)):02d}-{k.group(3)}', f'm{k.group(1)}-s{int(k.group(2))}-{k.group(3)}', f'm{k.group(1)}-interview'):
+                if cand in _ids and (cand != f'm{k.group(1)}-interview' or 'Interview' in body[body.find('id="' + cand + '"'):body.find('id="' + cand + '"') + 200]):
+                    return f'href="#{cand}"'
+        return mm.group(0)
+    body = re.sub(r'href="#([^"]+)"', _fixref, body)
+    if n in HEADER_V2:
+        body = header_v2(body, n)
+    body = compact_rules(body)
+    body = next_bar(n, body)
+    index_module(n, M, body)
+    body = inline_code(body)
+    body, gl_used = tag_terms(body, n)
+    files = re.findall(r'<code data-file="((?:matlab|python)/[^"]+)"', body)
+    if files:
+        seen = list(dict.fromkeys(files))
+        links = ' · '.join(f'<a href="../../{f}" download>{esc(f.split("/")[-1])}</a>' for f in seen)
+        bar = (f'<p class="dl-bar">Download the scripts: {links}. Base MATLAB R2019b+ or GNU Octave 8, no toolboxes; '
+               f'<a href="{attr(REPO)}/tree/main/matlab">all scripts in the repository</a>'
+               + (f'; Python labs need numpy and torch (<a href="{attr(REPO)}/tree/main/python">Python scripts in the repository</a>)' if any(f.startswith('python/') for f in seen) else '') + '.</p>')
+        i = body.index('<details class="code"')
+        body = body[:i] + bar + '\n' + body[i:]
+    body, c1 = rewrite_links(body, from_dir, n)
+    scripts_txt, c2 = rewrite_links('\n'.join(scripts), from_dir, n)
+    link_count += c1 + c2
+    title = (SEO_T[str(n)] if str(n) in SEO_T else f'{n:02d} · {M["title"]}') + ' | Open Ultrasound Lab'
+    issue = f'{REPO}/issues/new?title=Module%20{n:02d}:%20'
+    meta = (f'<div class="page-meta" id="top">{search_box("meta", 2)}<a href="{attr(issue)}">Report an error</a>'
+            + (f'<a class="rv-badge" href="../../errata.html#review-m{n}" title="Review passes for this module">✓ Reviewed · {len(REV["modules"][str(n)]["passes"])} passes</a>' if REV and str(n) in REV['modules'] else f'<a href="../../errata.html">Errata</a>')
+            + ICON_THEME.replace('class="thm"', 'class="thm thm-dt"') + '</div>')
+    main = meta + '\n' + body + '\n' + footer(2)
+    out = shell_body.replace('<!--RAIL-->', rail_html(n)).replace('<!--HOME-->', '').replace('<!--MODULES-->', main)
+    js_terms = {t for t in set(GL_RX.findall('\n'.join(scripts))) if 'only' not in GL_BY[t] or n in GL_BY[t]['only']} if GL_RX else set()
+    for t in js_terms - gl_used: GL_USED.setdefault(t, set()).add(n)
+    out = out.replace('<!--MODULE-SCRIPTS-->', scripts_txt + '\n' + ANCHOR_JS + '\n' + gl_data(gl_used | js_terms, 2) + GL_JS)
+    out = out.replace('<!--MATHJAX-->', mj_tag(2))
+    secs = [re.sub(r'^\d+\.\d+\s*', '', ptxt(h)) for h in re.findall(r'<h2 id="m\d+-s[^"]*">(.*?)</h2>', body, re.S)]
+    secs = [x for x in secs if x and not re.match(r'(Cheat sheet|Interview|Check yourself|References|Further reading|MATLAB|Summary)', x)]
+    crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Open Ultrasound Lab', 'item': SITE_URL},
+        {'@type': 'ListItem', 'position': 2, 'name': f'Module {n:02d}: {M["title"]}', 'item': canon(M['url'])}]}
+    mld = {'@context': 'https://schema.org', '@type': 'LearningResource', 'teaches': secs[:20],
+           'keywords': ', '.join(sorted(GL_BY[t]['f'] + f' ({t})' for t in gl_used)[:40]), 'name': f'Module {n:02d}: {M["title"]}', 'url': canon(M['url']),
+           'description': clip(M['lede']), 'learningResourceType': 'Interactive course module', 'isAccessibleForFree': True,
+           'inLanguage': 'en', 'license': 'https://creativecommons.org/licenses/by/4.0/', 'author': AUTHOR_LD,
+           'isPartOf': {'@type': 'Course', '@id': SITE_URL + '#course', 'name': 'Open Ultrasound Lab', 'url': SITE_URL}}
+    out = head(title, clip(M['lede']), 2, GL_CSS + jsonld(mld) + jsonld(crumbs), M['url'], 'article') + f'<body data-single="m{n}">\n' + out + '\n</body>\n</html>\n'
+    leftover = re.findall(r'\{\{[A-Z][A-Z0-9_]+\}\}', out)
+    if leftover:
+        sys.exit(f'm{n}: unresolved placeholders {sorted(set(leftover))}')
+    write(M['url'], out)
+
+
+# ---------------------------------------------------------------- interview page
+def interview_page():
+    parts_html, toc, total = [], [], 0
+    for n, M in MODS.items():
+        s = M['src']
+        i = s.find('Interview and qualifying-exam questions')
+        if i < 0:
+            continue
+        j = s.find('<h2', i + 10)
+        seg = s[i:j if j > 0 else len(s)]
+        qs = []
+        for m in re.finditer(r'<details class="quiz"', seg):
+            qs.append(seg[m.start():balanced(seg, m.start(), 'details')])
+        if not qs:
+            continue
+        total += len(qs)
+        qhtml, _ = rewrite_links('\n'.join(qs), 'interview', n)
+        href = '../' + M['url'] + f'#m{n}-interview'
+        toc.append(f'<li><span class="num">{n:02d}</span><a href="#iv-m{n}">{esc(M["short"])}</a></li>')
+        parts_html.append(f'<section class="iv-mod" id="iv-m{n}"><h2><span class="n">{n:02d}</span>'
+                          f'<a href="../{M["url"]}">{esc(M["title"])}</a></h2>'
+                          f'<p class="muted">{len(qs)} questions · <a href="{href}">open in the module</a></p>\n{qhtml}</section>')
+    body = (f'<div class="hero"><h1>Interview preparation</h1><p class="lede">{total} interview and qualifying-exam questions '
+            f'from all {len(MODS)} modules, each with a model answer and the follow-up an interviewer would ask next. '
+            'Tags mark the level: screen, onsite or research. Click a question to reveal the answer.</p></div>'
+            f'<h2>Modules</h2><ul class="iv-toc">{"".join(toc)}</ul>\n' + '\n'.join(parts_html))
+    static_page('interview/index.html', 'Interview preparation — Open Ultrasound Lab',
+                f'{total} ultrasound interview and qualifying-exam questions with model answers, grouped by module.',
+                body, 'interview', mathjax=True)
+    return total
+
+
+n_questions = interview_page()
+
+
 SHELL_TAIL = shell_body[shell_body.index('<script>'):]   # shell scripts (Lab helpers, MathJax config) after the app grid
 XP_INTRO = ('Standalone interactive demos, each linked to the module that explains it; each says how it was checked (against an independent simulation, Field II or the governing equations). '
             'New ones are added regularly.')
@@ -1289,6 +1358,13 @@ n_demos = count(r'<div class="demo"')
 n_eq = count(r'<div class="eqn(?: key)?" id=')
 n_lit = count(r'<div class="litfig"')
 n_scripts = len(list((root / 'matlab').glob('m*.m')))
+# 17 Dec 2026 (F4): state the "From the field" coverage as it is (modules 39-45 do not have the block yet)
+_fm = sorted(k for k, m_ in MODS.items() if 'class="field"' in m_['src'])
+if len(_fm) == len(MODS):
+    FIELD_PHRASE, FIELD_PHRASE2 = ' and practical lessons "From the field"', ' and with practical lessons from industry practice'
+else:
+    _rng = f'Modules {_fm[0]}–{_fm[-1]}' if _fm == list(range(_fm[0], _fm[-1] + 1)) else 'most modules'
+    FIELD_PHRASE, FIELD_PHRASE2 = f' (and, in {_rng}, practical lessons "From the field")', f' (in {_rng}, also with practical lessons from industry practice)'
 
 
 
@@ -1321,7 +1397,7 @@ def landing():
                      + f'<ol>{items}</ol></div>')
 
     paths, btns = [], []
-    for key, name, desc, mods in PATHS:
+    for key, name, desc, mods, *extra in PATHS:
         if mods is None:
             body = (f'<p>{esc(desc)}</p><p><a class="btn solid" href="interview/index.html" style="text-decoration:none;display:inline-block">'
                     f'Open the {n_questions} questions</a></p>')
@@ -1329,6 +1405,13 @@ def landing():
         else:
             lis = ''.join(f'<li><span class="num">{n:02d}</span><a href="{MODS[n]["url"]}">{esc(MODS[n]["short"])}</a></li>' for n in mods if n in MODS)
             body = f'<p>{esc(desc)}</p><details class="pmods" open><summary>The {len(mods)} modules, in order</summary><ol>{lis}</ol></details>'
+            if extra:   # optional section-level route: [(section number or page path, label)]
+                def sec_link(k, lab):
+                    if '/' in k:
+                        return f'<a href="{k}">{esc(lab)}</a>'
+                    n = int(k.split('.')[0])
+                    return f'<a href="{MODS[n]["url"]}#m{n}-s{n}-{k.split(".")[1]}">{k} {esc(lab)}</a>' if n in MODS else ''
+                body += '<p class="pmods-secs">Route by section: ' + ' → '.join(x for x in (sec_link(k, lab) for k, lab in extra[0]) if x) + '</p>'
             data = ' data-mods="' + ','.join(str(n) for n in mods) + '"'
         paths.append(f'<div class="path" id="path-{key}"{data}><h3>{esc(name)}</h3>{body}</div>')
         btns.append(f'<button class="btn" type="button" data-path="{key}" aria-pressed="false" aria-controls="path-{key}">{esc(name)}</button>')
@@ -1392,13 +1475,13 @@ def landing():
 
 
 
-<h2 id="map">The six parts</h2>
-<div class="prose"><p>{len(MODS)} modules, {n_demos} interactive demos, {n_eq} numbered equations and {n_scripts} MATLAB/Octave scripts. Each module follows the same arc: an "In 60 seconds" summary and practical lessons "From the field", derivations with live figures and key takeaways per section, a visual summary, how experts think about it, a cheat sheet, interview questions, a MATLAB lab, a self-check, figures from the literature and further reading.</p></div>
+<h2 id="map">The seven parts</h2>
+<div class="prose"><p>{len(MODS)} modules, {n_demos} interactive demos, {n_eq} numbered equations and {n_scripts} MATLAB/Octave scripts. Each module follows the same arc: an "In 60 seconds" summary{FIELD_PHRASE}, derivations with live figures and key takeaways per section, a visual summary, how experts think about it, a cheat sheet, interview questions, a MATLAB lab, a self-check, figures from the literature and further reading.</p></div>
 <div class="map">{"".join(tiers)}</div>
 
 <h2 id="different">What makes it different</h2>
 <div class="diff">
-  <div><h3>Key messages first</h3><p>Every module opens with the five to seven messages an expert wants you to keep and with practical lessons from industry practice, and every section ends with its key takeaways. Tap any abbreviation for its definition; the glossary has {len(GLOSS)} terms.</p></div>
+  <div><h3>Key messages first</h3><p>Every module opens with an "In 60 seconds" summary of the messages an expert wants you to keep{FIELD_PHRASE2}, and every section ends with its key takeaways. Tap any abbreviation for its definition; the glossary has {len(GLOSS)} terms.</p></div>
   <div><h3>Every figure says where it comes from</h3><p>Each plot carries one of four badges: <span class="prov exact">Exact formula</span><span class="prov sim">Simulation</span><span class="prov model">Approx. model</span><span class="prov schem">Schematic</span>. Simulations name the solver that actually ran; approximate models state their assumptions beside the figure.</p></div>
   <div><h3>Runnable MATLAB and Octave</h3><p>{n_scripts} scripts in base MATLAB with no toolboxes. Each runs unchanged in GNU Octave 8; all of them are run headless before a release (and on every change once the release workflow's checks are in place), and the numbers they print were matched to the page text when each script was written.</p></div>
   <div><h3>Literature you can check</h3><p>{n_lit} "Figures from the literature" entries point to a specific figure in a published paper, with citation and DOI, each looked up before it was included. Unverifiable details are removed or listed on the <a href="errata.html">errata page</a>.</p></div>
@@ -1532,12 +1615,13 @@ def autolink_xrefs():
         html_in = f.read_text(encoding="utf-8")
         out, stack = [], []
         def href(n, sec=None):
-            h = up + MODS[n]['url']
+            # same link form as the module-to-module links written by rewrite_links(): '../NN-slug/index.html', or '#frag' inside the same page
+            h = '' if n == selfn else rel(MODS[n]['url'], posixpath.dirname(path))
             if sec:
                 for cand in (f'm{n}-s{sec.replace(".", "-")}', f'm{n}-s{int(sec.split(".")[0]):02d}-{sec.split(".")[1]}', f'm{n}-s{int(sec.split(".")[0])}-{sec.split(".")[1]}'):
                     if cand in ids.get(n, ()):
                         return h + '#' + cand
-            return h
+            return h or '#top'
         def rep(m):
             nonlocal count
             word, sp, first, rest, sec_lbl, sec = m.groups()
@@ -1645,7 +1729,7 @@ def errata_page():
                        f'<td class="num">{v["claims"]}</td><td class="num">{v["fixed_first"]}</td><td class="num">{len(v["passes"])}</td>'
                        f'<td>{esc(", ".join(v["passes"][3:])) or "–"}</td><td>{op}</td></tr>')
         rv = ('<section id="review"><h2>How this course is checked</h2>'
-              '<p>The author, a practising ultrasound engineer, and several reviewers from the ultrasound field reviewed modules in their areas, and every module has been through independent audits that re-derive the key results, check every quantitative claim and citation, and run every lab script. '
+              '<p>The author, a practicing ultrasound engineer, and several reviewers from the ultrasound field reviewed modules in their areas, and every module has been through independent audits that re-derive the key results, check every quantitative claim and citation, and run every lab script. '
               'Each round is listed below with what it found; every correction is listed under the versions further down, and anything not yet confirmed stays visible as an open check rather than being hidden.</p>'
               f'<ol class="rv-steps">{steps}</ol>'
               '<h3>Review record by module</h3><div class="tablewrap"><table class="rv-table"><thead><tr><th>Module</th><th>Claims checked (first audit)</th><th>Fixed (first audit)</th><th>Review passes</th><th>Extra passes</th><th>Still open</th></tr></thead><tbody>'
@@ -1670,7 +1754,7 @@ static_page('about.html', 'About — Open Ultrasound Lab', 'What Open Ultrasound
 <div class="hero"><h1>About</h1><p class="lede">Open Ultrasound Lab is a free course on the mathematics, physics, hardware and signal processing of ultrasound imaging, written for engineers and researchers who build, evaluate or bring ultrasound systems to market, and for those who want to read, and then extend, current research in localization microscopy, sound-speed estimation and aberration correction.</p></div>
 <div class="prose">
 <h2>The project</h2>
-<p>The course has {len(MODS)} modules in six parts: (1) math and signal foundations, (2) ultrasound signal processing and estimation, (3) physics and hardware, (4) image formation and quality, (5) imaging modes and the three research capstones, and (6) systems and practice: the display chain, image enhancement, and taking a device from prototype to an FDA 510(k) clearance and CE marking. Each module opens with an "In 60 seconds" summary and practical lessons "From the field", derives its results with {n_demos // len(MODS)}-odd interactive demos next to the equations, ends each section with key takeaways, collects the rules of thumb experts quote, and closes with interview questions, a MATLAB lab and a self-check. Every abbreviation links to the {len(GLOSS)}-term glossary, and modules link to each other by number, so you can start anywhere and follow the prerequisites back.</p>
+<p>The course has {len(MODS)} modules in seven parts: (1) math and signal foundations, (2) ultrasound signal processing and estimation, (3) physics and hardware, (4) image formation and quality, (5) imaging modes and the three research capstones, and (6) systems and practice: the display chain, image enhancement, and taking a device from prototype to an FDA 510(k) clearance and CE marking, and (7) therapy, brain, tomography and AI, beginning with focused ultrasound heating and thermal ablation. Each module opens with an "In 60 seconds" summary and practical lessons "From the field", derives its results with {n_demos // len(MODS)}-odd interactive demos next to the equations, ends each section with key takeaways, collects the rules of thumb experts quote, and closes with interview questions, a MATLAB lab and a self-check. Every abbreviation links to the {len(GLOSS)}-term glossary, and modules link to each other by number, so you can start anywhere and follow the prerequisites back.</p>
 <h2>How it was built</h2>
 <p>M. Nguyen, an ultrasound engineer, planned the course, set its scope and accuracy rules, and reviewed modules together with several reviewers from the ultrasound field. Most of the text, demos and scripts were drafted with an AI model (Claude, by Anthropic) working to the author's written accuracy and style rules. Because a language model can state wrong things fluently, the build relies on checks rather than trust:</p>
 <ul>
@@ -1751,7 +1835,7 @@ def formula_sheet():
     s = re.sub(r'<h3 class="kmod" id="k-m(\d+)"><a href="[^"]*"(?: target="_blank")?(?: rel="noopener")?>', kmod, s)
     s = s.replace('<title>Ultrasound Formula Sheet</title>',
                   '<title>Formula sheet — Open Ultrasound Lab</title>\n<meta name="description" content="Key equations of all Open Ultrasound Lab modules on one page, organized by part.">', 1)
-    s = s.replace('</head>', seo_tags('Formula sheet', '', 'formula-sheet/index.html') + SITE_CSS + '\n' + search_script(1) + '</head>', 1)
+    s = s.replace('</head>', seo_tags('Formula sheet', '', 'formula-sheet/index.html') + THEME_JS + '\n' + SITE_CSS + '\n' + search_script(1) + '</head>', 1)
     s = s.replace('<body>', '<body>\n' + topbar(1, 'sheet') + '<span id="main"></span>', 1)
     s = s.replace('</body>', f'<div class="page" style="padding-top:0">{footer(1)}</div>\n</body>', 1)
     write('formula-sheet/index.html', s)
@@ -1763,6 +1847,10 @@ def assets():
     d.mkdir(parents=True, exist_ok=True)
     for f in sorted((root / 'matlab').glob('*.m')):
         shutil.copy2(f, d / f.name)
+    dp = PUB / 'python'
+    dp.mkdir(parents=True, exist_ok=True)
+    for f in sorted((root / 'python').glob('*.py')):
+        shutil.copy2(f, dp / f.name)
     (PUB / '.nojekyll').write_text('', encoding="utf-8")
     for fn in ('og-card.png', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png'):
         if (root / fn).exists():
@@ -1789,6 +1877,9 @@ XP_DATES = {x['url']: x.get('date', DATE) for x in EXPLORERS}
 (PUB / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'<url><loc>{esc(canon(w))}</loc><lastmod>{esc(XP_DATES.get(w, DATE))}</lastmod><priority>{"1.0" if w == "index.html" else "0.8" if w.startswith("modules/") else "0.5"}</priority></url>\n' for w in pages)
     + '</urlset>\n', encoding='utf-8')
+_xp_left = sorted(str(f.relative_to(PUB)) for f in PUB.rglob('*.html') if '{{XP:' in f.read_text(encoding='utf-8', errors='ignore'))
+if _xp_left:
+    sys.exit('unresolved {{XP:slug}} link (no such explorer in EXPLORERS, or malformed) in: ' + ', '.join(_xp_left))
 total = sum(f.stat().st_size for f in PUB.rglob('*') if f.is_file())
 print(f'public/: {len(written)} pages, {len(MODS)} modules, {n_questions} interview questions, {n_explorers} explorers, {n_flags} flagged audit items, '
       f'{link_count} module links rewritten, {total / 1e6:.1f} MB, MathJax {"local" if LOCAL else "CDN"}, search index {idx_n} entries / {idx_bytes / 1e3:.0f} kB')

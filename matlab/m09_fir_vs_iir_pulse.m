@@ -1,4 +1,7 @@
 %% m09_fir_vs_iir_pulse.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Module 09 - The same RF band-pass spec met by an equiripple FIR and by a
 % Chebyshev I IIR: order, delay, group-delay dispersion and pulse distortion.
 % Spec: pass 3-7 MHz (0.5 dB), stop <= 2 and >= 8 MHz (40 dB), fs = 40 MHz.

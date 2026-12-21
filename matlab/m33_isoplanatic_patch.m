@@ -1,4 +1,7 @@
 %% m33_isoplanatic_patch.m
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Isoplanatic patch of a phase screen away from the array: how far from the
 % guide point one aberration law stays useful, by Monte Carlo against the
 % exact Gaussian-screen formula and its large-aperture limit.

@@ -1,11 +1,16 @@
 %% m16_electrical_tuning.m  Tuning inductors, a transformer and a coaxial cable as ABCD factors
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : take the reference stack (PZT-5H plate, fa = 5 MHz, 1.5 mm^2, ZB = 5 MRayl, two layers at
 %           4.5 MHz, water load) and compare electrical networks between it and the system:
 %           none, series L, shunt L, series L + ideal transformer, and a 50-ohm coaxial cable
 %           (100 pF/m) into a 50-ohm or a 1-kohm receiver. Prints peak two-way gain 20 log10|2 Vout/Vs|
 %           (equal to the insertion loss when the source and receiver impedances are equal).
 % Change  : transformer ratio n, cable length, receiver impedance, which capacitance L resonates.
-% Expected: untuned -21.6 dB, series L -10.1 dB, shunt L within 0.03 dB of untuned (50 ohm source),
+% Expected: Z seen at 4.5 MHz: untuned 346 - j696 ohm, series L (29.5 uH) 346 + j137 ohm; 24.6 uH (L/Lopt = 0.835)
+%           cancels the reactance exactly and gives -9.3 dB;
+%           untuned -21.6 dB, series L -10.1 dB, shunt L within 0.03 dB of untuned (50 ohm source),
 %           series L + n = 0.4 about -2.6 dB; 50-ohm system: cable length has no effect on |H|;
 %           1-kohm receiver: 2 m of cable costs about 9.6 dB.
 clear; close all; rng(1);
@@ -50,6 +55,8 @@ Hx  = gain(mm(xfm(0.4*ones(size(f))), ser(1i*w*Lopt)), Rs);
 fprintf('\n 50-ohm system                          peak gain (dB)\n');
 fprintf('  untuned                               %7.2f\n', peak(Hn));
 fprintf('  series L                              %7.2f\n', peak(Hse));
+Zu0 = zin(Mt, ZL); Lcan = -imag(Zu0(round(fm/df) + 1))/(2*pi*fm);   % inductance that cancels the whole reactance of the element at fm
+fprintf('  series L = %.1f uH (cancels reactance)  %7.2f  (L/Lopt = %.3f)\n', Lcan*1e6, peak(gain(ser(1i*w*Lcan), Rs)), Lcan/Lopt);
 fprintf('  shunt L                               %7.2f  (difference from untuned %.4f dB)\n', peak(Hsh), peak(Hsh)-peak(Hn));
 for n = [0.5 0.4 0.35]
     fprintf('  series L + transformer n = %.2f      %7.2f\n', n, peak(gain(mm(xfm(n*ones(size(f))), ser(1i*w*Lopt)), Rs)));

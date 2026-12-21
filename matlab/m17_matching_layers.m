@@ -1,7 +1,10 @@
 %% m17_matching_layers.m  --  KLM + ABCD model of a backed plate with 0-3 matching layers
+% Open Ultrasound Lab -- https://openultrasoundlab.org
+% Copyright (c) 2026 M. Nguyen. MIT License (see LICENSE in the repository).
+% If you use this code, please cite: M. Nguyen, Open Ultrasound Lab (2026), https://openultrasoundlab.org
 % Purpose : compare matching-layer design rules (quarter-wave sqrt, Desilets
 %           1978, binomial) with one self-contained KLM/ABCD model and print
-%           centre frequency, -6 dB fractional bandwidth, -20 dB pulse length
+%           center frequency, -6 dB fractional bandwidth, -20 dB pulse length
 %           and two-way insertion loss (perfect reflector at the face).
 % Model   : PZT-5H-like plate (rho 7500 kg/m^3, v 4560 m/s, kt 0.50,
 %           eps_S/eps0 1470), lambda/2 at 5 MHz, area 20 mm^2, 50 ohm
@@ -44,7 +47,7 @@ for q = 1:numel(Zs)
     w = 2*pi*f(k); th = w*t/v;
     X1 = h2*sin(th)/(w^2*Z0); phi = (w*Z0/(2*sqrt(h2)))/sin(th/2);
     half = lineM(Z0, t/2, v, f(k), 0);
-    Zb = zin(half, ZB*1e6*A);                          % back branch seen from the centre node
+    Zb = zin(half, ZB*1e6*A);                          % back branch seen from the center node
     Mf = half;
     for L = 1:numel(Zs{q})
       Mf = Mf*lineM(Zs{q}(L)*1e6*A, cLay/(4*f0), cLay, f(k), alpha_dB*f(k)/1e6*1000/8.686);
@@ -111,7 +114,7 @@ subplot(2,2,2); plot(f/1e6, 20*log10(eta([4 5 6 7],:))', 'LineWidth', 1.3); grid
 xlabel('frequency (MHz)'); ylabel('dB'); title('Two and three layers'); legend(names([4 5 6 7]), 'Location', 'south');
 subplot(2,2,3); sel = [1 3 4 5];
 for k = 1:4, plot(tvec - tau0*1e6, rf(sel(k),:)/max(abs(rf(sel(k),:))) - 2.2*(k-1), 'LineWidth', 1.1); hold on; end
-xlim([-0.3 3]); grid on; xlabel('time (\mus)'); ylabel('normalised, offset'); title('Pulse-echo impulse responses');
+xlim([-0.3 3]); grid on; xlabel('time (\mus)'); ylabel('normalized, offset'); title('Pulse-echo impulse responses');
 legend(names(sel), 'Location', 'southeast');
 subplot(2,2,4); [ax, h1, h2] = plotyy(Zgrid, L20g, Zgrid, 100*fbwg); grid on;
 xlabel('single-layer Z_1 (MRayl)'); ylabel(ax(1), '-20 dB pulse length (\mus)'); ylabel(ax(2), '-6 dB FBW (%)');

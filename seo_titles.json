@@ -34,5 +34,7 @@
  "33": "Aberration correction in ultrasound imaging",
  "34": "Ultrasound display chain: gray maps, DICOM GSDF, monitors",
  "35": "Ultrasound image enhancement: speckle filters, denoising, 3D rendering",
- "36": "Ultrasound device regulation: FDA 510(k), Q-Sub, EU MDR"
+ "36": "Ultrasound device regulation: FDA 510(k), Q-Sub, EU MDR",
+ "37": "DICOM for ultrasound: objects, networking, DICOMweb, de-identification",
+ "38": "Medical device cybersecurity: FDA 524B, SBOM, threat modeling"
 }
