@@ -1,0 +1,15 @@
+{
+ "id": "who-is-in-the-snow",
+ "title": "Who is hiding in the snow?",
+ "question": "Tap a piano, send a pulse, and let the echoes fall like snow until a picture appears.",
+ "description": "A one-minute holiday game about pulse-echo imaging. Every tap plays the next note of a familiar tune and adds echoes to a hidden picture. Six tunes (random by default), seven pictures and four views: fan, straight, raw beam lines (scan conversion happens as you finish the song) and a shaded 3D look.",
+ "validation": "A holiday game: drawn pictures, not a simulation or a real scan.",
+ "date": "2026-12-23",
+ "version": "1.0",
+ "credit": "M. Nguyen. Tunes are in the public domain.",
+ "prov": "schem",
+ "mathjax": false,
+ "modules": [
+  "m34"
+ ]
+}

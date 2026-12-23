@@ -1406,7 +1406,7 @@ n_questions = interview_page()
 
 
 SHELL_TAIL = shell_body[shell_body.index('<script>'):]   # shell scripts (Lab helpers, MathJax config) after the app grid
-XP_INTRO = ('Standalone interactive demos, each linked to the module that explains it; each says how it was checked (against an independent simulation, Field II or the governing equations). '
+XP_INTRO = ('Standalone interactive demos, each linked to the module that explains it; each says how it was checked (against an independent simulation, Field II or the governing equations) or that it is an illustration. '
             'New ones are added regularly.')
 
 
@@ -1428,7 +1428,7 @@ def explorers_pages():
     ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Open Ultrasound Lab Explorers',
           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': canon(x['url']), 'name': x['title']} for i, x in enumerate(EXPLORERS)]}
     static_page('explorers/index.html', 'Explorers — Open Ultrasound Lab',
-                'Standalone interactive ultrasound demos, each linked to the module that explains it and checked against an independent simulation, Field II or the governing equations.',
+                'Standalone interactive ultrasound demos, each linked to the module that explains it, with a note on how it was checked.',
                 f'<div class="hero"><h1>Explorers</h1><p class="lede xp-intro">{esc(XP_INTRO)}</p></div>\n<div class="xp-grid">{cards}</div>', 'explorers', ld=ld)
     SEARCH_INDEX['mods']['x'] = ['Explorers', 'explorers/index.html']
     SEARCH_INDEX['e'].append(['xp', 'Explorers: ' + XP_INTRO, 'x', ''])
@@ -1568,7 +1568,7 @@ def landing():
 })();
 </script>'''
 
-    xp_entry = (f'<p class="xp-entry"><span class="lbl">Explorers</span>{len(EXPLORERS)} standalone interactive demo{"s" if len(EXPLORERS) != 1 else ""}, each checked against an independent simulation. '
+    xp_entry = (f'<p class="xp-entry"><span class="lbl">Explorers</span>{len(EXPLORERS)} standalone interactive demo{"s" if len(EXPLORERS) != 1 else ""}; each says how it was checked. '
                 f'<a href="explorers/index.html">Browse the explorers</a></p>') if EXPLORERS else ''
     body = f'''<div class="hero hero2">
   <div class="hero-text">

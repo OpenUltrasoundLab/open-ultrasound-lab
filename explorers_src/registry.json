@@ -9,5 +9,9 @@
     "slug": "focal-point",
     "badge": "Note timings checked against the delay laws",
     "dist": "notes/focal-point/dist"
+  },
+  {
+    "slug": "who-is-in-the-snow",
+    "badge": "Holiday game: an illustration, not a simulation"
   }
 ]
