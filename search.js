@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   var me = document.currentScript, ROOT = (me && me.getAttribute('data-root')) || '';
-  var TYPES = { mod: 'Module', sec: 'Section', demo: 'Demo', eq: 'Equation', rule: 'Rule', cheat: 'Cheat sheet', iv: 'Interview', chk: 'Self-check', gl: 'Glossary', xp: 'Explorer' };
-  var BASE = { mod: 100, sec: 60, demo: 50, eq: 35, rule: 30, cheat: 25, iv: 22, chk: 20, gl: 70, xp: 95 };
+  var TYPES = { mod: 'Module', sec: 'Section', demo: 'Demo', eq: 'Equation', rule: 'Rule', cheat: 'Cheat sheet', iv: 'Interview', chk: 'Self-check', gl: 'Glossary', xp: 'Explorer', es: 'Essentials' };
+  var BASE = { mod: 1.3, sec: 1.2, demo: 1.1, eq: 0.6, rule: 0.62, cheat: 0.62, iv: 0.55, chk: 0.5, gl: 1.05, xp: 1.1, es: 1 };   /* weight of each kind of result */
   var GREEK = { 'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ε': 'epsilon', 'ζ': 'zeta', 'η': 'eta', 'θ': 'theta', 'κ': 'kappa', 'λ': 'lambda', 'μ': 'mu', 'ν': 'nu',
     'ξ': 'xi', 'π': 'pi', 'ρ': 'rho', 'σ': 'sigma', 'ς': 'sigma', 'τ': 'tau', 'φ': 'phi', 'χ': 'chi', 'ψ': 'psi', 'ω': 'omega', 'Δ': 'delta', 'Γ': 'gamma', 'Σ': 'sigma', 'Ω': 'omega',
     'Φ': 'phi', 'Ψ': 'psi', 'Λ': 'lambda', 'Θ': 'theta', 'ϑ': 'theta', 'ϕ': 'phi', 'ϵ': 'epsilon', '×': 'x', '−': '-', '–': '-', '’': "'" };
@@ -35,42 +35,106 @@
     if (data || loading) return loading;
     loading = fetch(ROOT + 'search-index.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
       data = j;
-      data.n = j.e.map(function (e) { return { t: norm(e[1]), x: e[4] ? norm(e[4]) : '' }; });
-      data.mt = {}; Object.keys(j.mods).forEach(function (k) { data.mt[k] = norm(j.mods[k][0]); });
     }).catch(function () { failed = true; });
     return loading;
   }
 
-  function search(q) {
-    var terms = norm(q).split(/[^a-z0-9.'+\-]+/).filter(Boolean);
-    if (!terms.length) return { terms: terms, groups: [] };
-    var phrase = terms.join(' '), hits = [];
-    for (var i = 0; i < data.e.length; i++) {
-      var e = data.e[i], nn = data.n[i], hay = nn.t + ' \u0001 ' + nn.x, ok = true, sc = BASE[e[0]] || 10;
-      for (var k = 0; k < terms.length; k++) {
-        var p = hay.indexOf(terms[k]);
-        if (p < 0) { ok = false; break; }
-        if (p < nn.t.length) {
-          sc += 4;
-          if (p === 0 || /[^a-z0-9]/.test(nn.t.charAt(p - 1))) sc += 6;  /* word start */
-          if (p < 40) sc += 3;
-        } else sc -= 4;  /* only matched in TeX / where-list text */
-      }
-      if (!ok) continue;
-      if (terms.length > 1 && nn.t.indexOf(phrase) >= 0) sc += 25;
-      if (e[0] === 'mod' || e[0] === 'sec') { var tt = e[0] === 'mod' ? data.mt[e[2]] : nn.t; if (terms.every(function (t) { return tt.indexOf(t) >= 0; })) sc += 30; }
-      sc -= Math.min(nn.t.length, 400) / 80;
-      hits.push({ e: e, sc: sc });
+  /* Word search shared by Open Ultrasound Lab and Essentials. (c) 2026 M. Nguyen. Site design: all rights reserved.
+     Any word order; plurals and word endings; common synonyms; small typing errors; best match first. */
+  function oulEngine(docs, norm) {
+    /* docs: [{ t: title text, x: extra text, k: weight }] */
+    var STOP = {}, SYN = {}, V = {}, memo = {}, N = docs.length || 1;
+    'a an the of in on at to for from by with and or is are was be do does did how what why when where which who can could should i my me it its this that these those as vs versus between about into than then use using explain meaning mean definition define work works go get ultrasound'.split(' ').forEach(function (w) { STOP[w] = 1; });
+    function stem(w) {
+      if (/\d/.test(w)) return w.replace(/^0+(?=\d)/, '');
+      if (w.length > 4 && /ies$/.test(w)) w = w.slice(0, -3) + 'y';
+      else if (w.length > 4 && /(ch|sh|x|ss)es$/.test(w)) w = w.slice(0, -2);
+      else if (w.length > 3 && /s$/.test(w) && !/(ss|us|is|as)$/.test(w)) w = w.slice(0, -1);
+      if (w.length > 5 && /ing$/.test(w)) w = w.slice(0, -3); else if (w.length > 4 && /ed$/.test(w)) w = w.slice(0, -2); else if (w.length > 5 && /er$/.test(w)) w = w.slice(0, -2);
+      if (w.length > 3 && /([bdgmnprt])\1$/.test(w)) w = w.slice(0, -1);
+      return w.length > 3 ? w.replace(/e$/, '') : w;
     }
-    hits.sort(function (a, b) { return b.sc - a.sc; });
-    var order = [], by = {};
+    ['gray grey grayscale', 'color colour', 'probe transducer', 'speed velocity', 'pitch frequency', 'picture image', 'attenuation fading fade loss', 'stiffness elasticity elastography hardness', 'bubble microbubble contrast', 'blood flow',
+     'ai learning neural network', 'narrowing stenosis', 'clot thrombosis dvt', 'baby fetal fetus pregnancy', 'security cybersecurity hacker', 'fda clearance regulatory', 'sharpness resolution', 'heating heat thermal warming', 'steer steering', 'echo reflection',
+     'speckle grain texture', 'penetration depth deep', 'calibration calibrate', 'privacy anonymize anonymous deidentification', 'storage archive pacs', 'tomography ust', 'matlab octave script'].forEach(function (g) { g = g.split(' ').map(stem); g.forEach(function (w) { SYN[w] = (SYN[w] || []).concat(g.filter(function (z) { return z !== w; })); }); });
+    var PHR = [['frame rate', 'pictures per second'], ['pulses per second', 'prf'], ['sound speed', 'speed of sound'], ['time gain compensation', 'tgc'], ['mechanical index', 'mi'], ['thermal index', 'ti'], ['shear wave', 'swe'], ['ultrasound localization microscopy', 'ulm'], ['super resolution', 'ulm'],
+      ['contrast enhanced ultrasound', 'ceus'], ['quantitative ultrasound', 'qus'], ['ejection fraction', 'ef'], ['minimum variance', 'capon'], ['delay and sum', 'das'], ['point spread function', 'psf'], ['singular value decomposition', 'svd'], ['high intensity focused ultrasound', 'hifu'], ['side lobe', 'sidelobe'], ['plane wave', 'planewave'], ['gray map', 'grayscale display'], ['how deep', 'penetration depth'], ['cutoff', 'cut off'], ['cutoffs', 'cut off']];
+    function words(s) { return s.match(/[a-z0-9]+(?:\.[0-9]+)*/g) || []; }
+    docs.forEach(function (d, i) {
+      var w = words(d.t), seen = {}; d.n = w.length || 1;
+      w.forEach(function (z, p) { var s = stem(z); if (!seen[s]) { seen[s] = 1; (V[s] = V[s] || { a: [], f: z }).a.push(i, 1, p); } });
+      words(d.x || '').forEach(function (z) { var s = stem(z); if (!seen[s]) { seen[s] = 1; (V[s] = V[s] || { a: [], f: z }).a.push(i, 0.5, 99); } });
+    });
+    var keys = Object.keys(V);
+    function near(a, b, m) {   /* edit distance with swapped letters, stopped at m */
+      if (Math.abs(a.length - b.length) > m) return 9;
+      var p2, p = [], c, i, j; for (j = 0; j <= b.length; j++) p[j] = j;
+      for (i = 1; i <= a.length; i++) { c = [i]; var lo = i; for (j = 1; j <= b.length; j++) { var k = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1; c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + k); if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) c[j] = Math.min(c[j], p2[j - 2] + 1); if (c[j] < lo) lo = c[j]; } if (lo > m) return 9; p2 = p; p = c; }
+      return p[b.length];
+    }
+    function expand(q) {   /* query word -> [[index word, how good], ...] */
+      if (memo[q]) return memo[q];
+      var s = stem(q), out = [], got = {};
+      function add(k, w) { if (V[k] && !(got[k] >= w)) { got[k] = w; } }
+      add(s, 1);
+      if (q.length > 2) keys.forEach(function (k) { if (k !== s && k.length > s.length && k.lastIndexOf(s, 0) === 0) add(k, s.length > 3 ? 0.6 + 0.3 * s.length / k.length : 0.45); else if (k !== s && k.length > 4 && s.lastIndexOf(k, 0) === 0 && s.length - k.length < 4) add(k, 0.6); else if (s.length > 4 && k.indexOf(s) > 0) add(k, 0.5); });
+      (SYN[s] || []).forEach(function (k) { add(k, 0.62); });
+      if (!Object.keys(got).length && s.length > 3 && !/\d/.test(s)) { var m = s.length > 6 ? 2 : 1, best = 9, L = []; keys.forEach(function (k) { if (/\d/.test(k)) return; var d = near(s, k, m); if (d < best) { best = d; L = [k]; } else if (d === best && d < 9) L.push(k); }); L.forEach(function (k) { add(k, 0.7 - 0.12 * best); }); }
+      Object.keys(got).forEach(function (k) { out.push([k, got[k]]); });
+      return (memo[q] = out);
+    }
+    function once(text, scale, hits) {
+      var T = words(text), U = T.filter(function (w) { return !STOP[w]; }), seen = {}; if (U.length) T = U;
+      T = T.filter(function (w) { var s = stem(w); if (seen[s]) return false; seen[s] = 1; return true; });
+      if (!T.length) return;
+      var S = {}, tot = 0;
+      T.forEach(function (w, ti) {
+        var b = {}, df = 0;
+        expand(w).forEach(function (e) { var a = V[e[0]].a; for (var i = 0; i < a.length; i += 3) { var v = e[1] * a[i + 1], o = b[a[i]]; if (!o || v > o[0]) { if (!o && e[1] >= 0.9) df++; b[a[i]] = [v, a[i + 2], V[e[0]].f]; } } });
+        var idf = Math.log(1 + N / (df + 1)); tot += idf;
+        Object.keys(b).forEach(function (i) { var d = (S[i] = S[i] || { s: 0, c: 0, p: [], w: [], n: 0 }); d.s += idf * b[i][0]; d.c += idf; d.w.push(b[i][2]); if (b[i][1] < 99) { d.p.push(b[i][1]); d.n++; } });
+      });
+      var ph = T.join(' ');
+      Object.keys(S).forEach(function (i) {
+        var d = S[i], D = docs[i], cov = d.c / tot, r = d.s / tot;
+        r *= 0.25 + 0.75 * cov * cov;                                   /* entries with more of the words win */
+        r *= 1 + 0.35 * d.n / T.length * Math.min(1, 2.5 * d.n / D.n);  /* short titles made of these words win */
+        if (d.p.length > 1) { var a = Math.min.apply(0, d.p), z = Math.max.apply(0, d.p); r *= 1 + 0.25 * d.p.length / (z - a + 1); }   /* words close together, in any order */
+        if (d.p.length && Math.min.apply(0, d.p) < 3) r *= 1.05;
+        if (T.length > 1 && D.t.indexOf(ph) >= 0) r *= 1.12;
+        r *= (D.k || 1) * scale;
+        if (!hits[i] || hits[i].sc < r) hits[i] = { i: +i, sc: r, cov: cov, w: d.w };
+      });
+    }
+    return function (query) {
+      var q = norm(query).replace(/[^a-z0-9.]+/g, ' ').trim(), H = {}; if (!q) return [];
+      once(q, 1, H);
+      PHR.forEach(function (p) { [[0, 1], [1, 0]].forEach(function (z) { var a = p[z[0]].split(' '), Q = q.split(' '), S = Q.map(stem); if (a.every(function (w) { return S.indexOf(stem(w)) >= 0; })) { var A = a.map(stem); once(Q.filter(function (w) { return A.indexOf(stem(w)) < 0; }).concat(p[z[1]]).join(' '), 0.93, H); } }); });
+      var L = Object.keys(H).map(function (i) { return H[i]; }).sort(function (a, b) { return b.sc - a.sc || a.i - b.i; });
+      var full = L.some(function (h) { return h.cov > 0.99; }), top = L.length ? L[0].sc : 0;
+      L = L.filter(function (h) { return h.sc > top * 0.22 && (!full || h.cov > 0.6); });
+      L.full = full; return L;
+    };
+  }
+
+  function search(q) {
+    if (!data.run) {
+      data.run = oulEngine(data.e.map(function (e) {
+        var t = e[1], x = e[4] || '', c;   /* title words count most: a module's introduction and a glossary definition are extra text */
+        if (e[0] === 'mod' && (c = t.indexOf(' — ')) > 0) { x = t.slice(c); t = t.slice(0, c); }
+        else if (e[0] === 'gl' && (c = t.indexOf('. ')) > 0) { x = t.slice(c); t = t.slice(0, c); }
+        else if (e[0] !== 'mod' && data.mods[e[2]]) x += ' ' + data.mods[e[2]][0];
+        return { t: norm(t), x: norm(x), k: (BASE[e[0]] || 0.6) * (e[0] === 'sec' && /Go deeper|Cheat sheet|Figures from the literature|Self-check|Check yourself|Visual summary|How experts think|MATLAB lab|Interview/.test(t) ? 0.35 : 1) };
+      }), norm);
+    }
+    var hits = data.run(q), order = [], by = {};
     hits.slice(0, 120).forEach(function (h) {
-      var n = h.e[2];
+      var e = data.e[h.i], n = e[2];
       if (!by[n]) { by[n] = { n: n, best: h.sc, list: [] }; order.push(by[n]); }
-      if (by[n].list.length < 5) by[n].list.push(h);
+      if (by[n].list.length < 5) by[n].list.push({ e: e, sc: h.sc, w: h.w });
     });
     order.sort(function (a, b) { return b.best - a.best; });
-    return { terms: terms, groups: order.slice(0, 8) };
+    return { full: hits.full, groups: order.slice(0, 8) };
   }
 
   function snippet(text, terms) {
@@ -128,14 +192,15 @@
     if (!data) { list.innerHTML = '<div class="os-none">Loading index…</div>'; setOpen(true); return; }
     var res = search(q), html = '', id = 0;
     res.groups.forEach(function (g) {
-      var m = data.mods[g.n], nn = /^\d+$/.test(String(g.n)) ? ('0' + g.n).slice(-2) : 'EX';
+      var m = data.mods[g.n], nn = /^\d+$/.test(String(g.n)) ? ('0' + g.n).slice(-2) : String(g.n).slice(0, 2) === 'e-' ? 'ES' : 'EX';
       html += '<div class="os-grp" role="presentation"><b>' + nn + '</b>' + esc(m[0]) + '</div>';
       g.list.forEach(function (h) {
         var e = h.e, href = ROOT + m[1] + (e[3] ? '#' + e[3] : '');
         html += '<a role="option" id="os-opt-' + (id++) + '" aria-selected="false" tabindex="-1" href="' + esc(href) + '"><span class="os-t t-' + e[0] + '">' + TYPES[e[0]] +
-          '</span><span class="os-s">' + snippet(e[1], res.terms) + '</span></a>';
+          '</span><span class="os-s">' + snippet(e[1], h.w) + '</span></a>';
       });
     });
+    if (html && !res.full) html = '<div class="os-none">No single entry has all these words. Closest first:</div>' + html;
     if (!html) html = '<div class="os-none">No results for “' + esc(q) + '”.</div>';
     list.innerHTML = html;
     setOpen(true);

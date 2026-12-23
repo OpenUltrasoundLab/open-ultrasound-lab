@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this course, please cite it as below."
 title: "Open Ultrasound Lab: an interactive course on ultrasound signal processing, physics and imaging"
 type: dataset
-version: "1.4.23"
-date-released: "2026-12-20"
+version: "1.5.0"
+date-released: "2026-12-21"
 doi: "10.5281/zenodo.23676982"
 authors:
   - family-names: "Nguyen"
@@ -12,7 +12,7 @@ authors:
 repository-code: "https://github.com/OpenUltrasoundLab/open-ultrasound-lab"
 url: "https://openultrasoundlab.org/"
 license: CC-BY-4.0
-abstract: "Free, open, interactive course (45 modules) on the mathematics, physics, hardware and signal processing of ultrasound imaging. Developed with Claude (Anthropic); text CC BY 4.0, MATLAB scripts and demo code MIT; site design all rights reserved."
+abstract: "Free, open, interactive course (45 modules) on the mathematics, physics, hardware and signal processing of ultrasound imaging, with Ultrasound Essentials, a short visual companion (20 modules) for beginners. Developed with Claude (Anthropic); text CC BY 4.0, MATLAB scripts and demo code MIT; site design all rights reserved."
 keywords:
   - ultrasound
   - signal processing

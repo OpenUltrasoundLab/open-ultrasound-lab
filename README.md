@@ -2,6 +2,8 @@
 
 A free, open, interactive course on the mathematics, physics, hardware and signal processing of ultrasound imaging: 45 modules in seven parts, live in-browser figures, a formula sheet, interview questions with model answers, and runnable MATLAB/Octave scripts. By M. Nguyen, with Claude (Anthropic). Partly reviewed; it will contain errors (see the disclaimer and errata pages on the site).
 
+`essentials/` holds Ultrasound Essentials, a short visual companion for beginners (20 modules), as ready-built pages; `build_site.py` copies it to `/essentials/` and links both ways through `essentials/links.json`.
+
 Site URL: `COURSE_URL` in `site.config.json` (placeholders there are substituted at build time).
 
 ## Build

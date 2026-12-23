@@ -498,7 +498,7 @@ XP_CSS = '''<style>
 .xp-about dt { font: 600 .78rem/1.6 var(--f-display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); } .xp-about dd { margin: 0; }
 .xp-about ul { margin: 0; padding-left: 1.1em; } .xp-about li { margin: 2px 0; }
 @media (max-width: 560px) { .xp-about dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .xp-about dd { margin-bottom: 8px; } }
-#os-list .os-t.t-xp { background: var(--accent); }
+#os-list .os-t.t-xp { background: var(--accent); } #os-list .os-t.t-es { background: var(--sig4); }
 .xp-entry { margin: 18px 0 0; font-size: .95rem; } .xp-entry .lbl { font: 600 .72rem/1 var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-right: 8px; }
 </style>'''
 SITE_CSS = SITE_CSS.replace('</style>', XP_CSS[len('<style>'):], 1)   # explorers index, explorer pages, home entry line
@@ -577,7 +577,7 @@ def header_v2(body, n):
             items.append(tag + a.group(2) + '</a> ' + a.group(4).strip())
         else:
             items.append(li.strip())
-    builds = '<p class="builds"><span class="lbl">Builds on</span> ' + ' · '.join(items) + '</p>' if items else ''
+    builds = (ess_line(n, 2) if ESS_L else '') + ('<p class="builds"><span class="lbl">Builds on</span> ' + ' · '.join(items) + '</p>' if items else '')
     heads = re.findall(r'<h2 id="(m%d-(?:s[^"]+|interview))">\s*<span class="sec">([\d.]+)</span>(.*?)</h2>' % n, body, re.S)
     kw = TOC_KW.get(str(n), {})
     theory, practice, in_p = [], [], False
@@ -834,13 +834,25 @@ def add_anchors(body, n):
     return body
 
 
+BAG_STOP = set('the of in on at to for from by with and or is are was were be been do does did how what why when where which who can could should may might will would it its this that these those as than then not no so if but one two you your they them their there here has have had more most less only also into over under out up down each every same other some many much very about between still too just like because while after before both all any see shows show means mean demo module section figure table equation use used using left right set value values'.split())
+
+
+def word_bag(t, k=45):
+    """The most frequent telling words of a section, so that the search finds it by content and not only by its title."""
+    from collections import Counter
+    t = re.sub(r'<(script|style|svg|pre)\b.*?</\1>', ' ', t, flags=re.S)
+    t = re.sub(r'\\\(.*?\\\)|\\\[.*?\\\]', ' ', t, flags=re.S)
+    c = Counter(w for w in re.findall(r'[a-zà-ÿ][a-zà-ÿ-]{2,}', plain(t).lower()) if w not in BAG_STOP)
+    return ' '.join(w for w, _ in c.most_common(k))
+
+
 def index_module(n, M, body):
     ents = SEARCH_INDEX['e']
     SEARCH_INDEX['mods'][str(n)] = [M['title'], M['url']]
     ents.append(['mod', ptxt(M['title'] + ' — ' + M['lede']), n, ''])
-    heads = [(m.start(), m.group(1), ptxt(m.group(2))) for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', body, re.S)]
-    for _, i, t in heads:
-        ents.append(['sec', re.sub(r'^(\d+\.\d+)(?=\S)', r'\1 ', t), n, i])
+    heads = [(m.start(), m.group(1), ptxt(re.sub(r'(<span class="sec">[^<]*</span>)', r'\1 ', m.group(2), count=1))) for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', body, re.S)]
+    for k, (p, i, t) in enumerate(heads):
+        ents.append(['sec', t, n, i, word_bag(body[p:heads[k + 1][0] if k + 1 < len(heads) else len(body)])])
     for m in re.finditer(r'<div class="demo" id="([^"]+)">.{0,600}?<h3>(.*?)</h3>', body, re.S):
         tag = re.search(r'<span class="tag">(.*?)</span>', m.group(0))
         ents.append(['demo', ptxt((tag.group(1) + ': ' if tag else '') + m.group(2)), n, m.group(1)])
@@ -946,21 +958,56 @@ ICON_THEME = ('<button class="thm" type="button" onclick="oulToggleTheme()" aria
               '<svg class="i-sun" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10h2.2M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>')
 THEME_JS = ("<script>(function(){try{var t=localStorage.getItem('oul-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}"
             "window.oulToggleTheme=function(){var d=document.documentElement,c=d.getAttribute('data-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';"
-            "d.setAttribute('data-theme',n);try{localStorage.setItem('oul-theme',n);}catch(e){}};})();</script>")
+            "d.setAttribute('data-theme',n);try{localStorage.setItem('oul-theme',n);}catch(e){}};"
+            "var sync=function(){var v=null;try{v=localStorage.getItem('oul-theme');}catch(e){}var d=document.documentElement;if((v==='light'||v==='dark')&&d.getAttribute('data-theme')!==v)d.setAttribute('data-theme',v);};"
+            "addEventListener('pageshow',function(e){if(e.persisted)sync();});addEventListener('storage',function(e){if(e.key==='oul-theme')sync();});})();</script>")
 ICON_MENU = '<svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+
+
+# ---------------------------------------------------------------- Essentials (the short companion at /essentials/)
+# essentials/ holds the ready-built pages; essentials/links.json maps every module here to the Essentials module that introduces it.
+ESS = root / 'essentials'
+ESS_L = json.loads((ESS / 'links.json').read_text(encoding='utf-8')) if (ESS / 'links.json').exists() else None
+
+
+def ess_line(n, depth):
+    """'New to this topic?' line in a module header."""
+    k, slug, title = ESS_L['oul'][str(n)]
+    return (f'<p class="builds ess-line"><span class="lbl">New to this topic?</span> Start with '
+            f'<a href="{"../" * depth}essentials/{slug}/index.html">{esc(title)}</a> in Essentials, the short visual version.</p>')
+
+
+def essentials_pages():
+    if not ESS_L:
+        return 0
+    shutil.copytree(ESS, PUB / 'essentials', ignore=shutil.ignore_patterns('links.json'), dirs_exist_ok=True)
+    nav = json.loads((ESS / 'nav.js').read_text(encoding='utf-8').split('window.NAV=', 1)[1])
+    bags = {}
+    if (ESS / 'find.js').exists():
+        bags = {(a, b): w for a, b, w in json.loads((ESS / 'find.js').read_text(encoding='utf-8').split('window.FIND=', 1)[1].split(';window.oulEngine', 1)[0])}
+    for slug, num, title, items in nav:
+        key = 'e-' + slug
+        SEARCH_INDEX['mods'][key] = [title + ' (Essentials)', f'essentials/{slug}/index.html']
+        SEARCH_INDEX['e'].append(['es', title, key, ''])
+        for kind, i, q, t, w in items:
+            if i:
+                SEARCH_INDEX['e'].append(['es', (('Demo ' if kind == 'd' else '') + q + ' ' + t).strip() + (f' · {w}' if w else ''), key, i, bags.get((slug, i), '')])
+    for f in sorted((PUB / 'essentials').rglob('*.html')):
+        written.append(str(f.relative_to(PUB)).replace('\\', '/'))
+    return len(nav)
 
 
 def topbar(depth, cur=''):
     up = '../' * depth
     def a(h, t, k):
         return f'<a href="{up}{h}"' + (' aria-current="page"' if k == cur else '') + f'>{t}</a>'
-    main = [('index.html#map', 'Modules', 'map'), ('index.html#paths', 'Learning paths', 'paths'),
-            ('formula-sheet/index.html', 'Formula sheet', 'sheet'), ('explorers/index.html', 'Explorers', 'explorers')]
-    more = [('interview/index.html', 'Interview prep', 'interview'), ('glossary.html', 'Glossary', 'glossary'), ('about.html', 'About', 'about'),
+    main = ([('essentials/index.html', 'Essentials', 'essentials')] if ESS_L else []) + [('map.html', 'Modules', 'map'), ('index.html#paths', 'Learning paths', 'paths'),
+            ('explorers/index.html', 'Explorers', 'explorers')]
+    more = [('formula-sheet/index.html', 'Formula sheet', 'sheet'), ('interview/index.html', 'Interview prep', 'interview'), ('glossary.html', 'Glossary', 'glossary'), ('about.html', 'About', 'about'),
             ('errata.html', 'Review &amp; errata', 'errata')]
-    groups = [('Learn', [main[0], main[1], main[3]]), ('Reference', [main[2], more[1], more[0]]), ('About', [('about.html', 'About this lab', 'about'), more[3]])]
+    groups = [('Learn', main), ('Reference', [more[0], more[2], more[1]]), ('About', [('about.html', 'About this lab', 'about'), more[4]])]
     nav = ''.join(a(*i) for i in main)
-    nav += ('<details class="more"><summary' + (' class="cur"' if cur in ('interview', 'glossary', 'about', 'errata') else '') + '>More</summary><div class="more-pop">'
+    nav += ('<details class="more"><summary' + (' class="cur"' if cur in ('sheet', 'interview', 'glossary', 'about', 'errata') else '') + '>More</summary><div class="more-pop">'
             + ''.join(a(*i) for i in more) + '</div></details>')
     menu = ''.join(f'<div class="mgrp"><p>{g}</p>' + ''.join(a(*i) for i in items) + '</div>' for g, items in groups)
     js = ("<script>(function(){var t=document.currentScript.parentNode,b=t.querySelector('.ico-srch'),q=t.querySelector('.os-top input');"
@@ -1003,7 +1050,7 @@ def rail_html(cur):
     up = up + '/'
     h = [f'<aside class="rail site-rail" aria-label="Course modules">',
          f'<a class="brand" href="{up}index.html">{MARK}<span class="bt"> Open Ultrasound Lab</span><small>Math · physics · hardware · signal processing</small></a>',
-         f'<div class="quick"><a href="{up}index.html#paths">Learning paths</a><a href="{up}formula-sheet/index.html">Formula sheet</a>'
+         f'<div class="quick">' + (f'<a href="{up}essentials/index.html">Essentials</a>' if ESS_L else '') + f'<a href="{up}map.html">All sections and demos</a><a href="{up}index.html#paths">Learning paths</a><a href="{up}formula-sheet/index.html">Formula sheet</a>'
          f'<a href="{up}explorers/index.html">Explorers</a><a href="{up}interview/index.html">Interview prep</a></div>', search_box('rail', 2)]
     for i, (ro, name, a, z) in enumerate(PARTS, 1):
         links = []
@@ -1024,7 +1071,7 @@ def rail_html(cur):
         ml = ''.join(f'<a href="{"#top" if n == cur else rel(MODS[n]["url"], from_dir)}"' + (' aria-current="page"' if n == cur else '') + f'><span class="num">{n:02d}</span>{esc(MODS[n]["short"])}</a>'
                      for n in range(a, z + 1) if n in MODS)
         mparts.append(f'<details class="mpart p{i}"' + (' open' if part_of(cur) == i else '') + f'><summary>Part {ro} · {esc(name)}</summary>{ml}</details>')
-    site = ''.join(f'<a href="{up}{hh}">{tt}</a>' for hh, tt in [('index.html', 'Home'), ('index.html#paths', 'Learning paths'), ('formula-sheet/index.html', 'Formula sheet'),
+    site = ''.join(f'<a href="{up}{hh}">{tt}</a>' for hh, tt in [('index.html', 'Home')] + ([('essentials/index.html', 'Essentials')] if ESS_L else []) + [('map.html', 'All sections and demos'), ('index.html#paths', 'Learning paths'), ('formula-sheet/index.html', 'Formula sheet'),
                                                                   ('explorers/index.html', 'Explorers'), ('glossary.html', 'Glossary'), ('interview/index.html', 'Interview prep'),
                                                                   ('errata.html', 'Review &amp; errata'), ('about.html', 'About')])
     h.append(ICON_THEME.replace('class="thm"', 'class="thm thm-ph"'))
@@ -1047,7 +1094,30 @@ SHELL_FIXES = [
     ("let start = location.hash.slice(1); if (!start) {", "let start = SINGLE || location.hash.slice(1); if (!start) {"),
 ]
 # keep a section anchor in view after fonts / MathJax change the layout
-ANCHOR_JS = '''<script>
+ANCHOR_JS = '''<style>
+.oul-lk { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-left: 4px; vertical-align: middle; color: var(--muted); border-radius: 6px; } .oul-lk:hover { color: var(--accent); background: var(--grid); }
+.oul-lk svg { width: 16px; height: 16px; } .demo-head .oul-lk { margin: -8px -8px -8px auto; }
+#oul-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--paper); font: 600 .92rem/1.3 var(--f-display); padding: 10px 16px; border-radius: 8px; z-index: 60; max-width: calc(100vw - 32px); }
+@media print { .oul-lk { display: none; } }
+</style>
+<script>
+/* share a link to any section or demo */
+(function () {
+  var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>', to;
+  function toast(t) { var e = document.getElementById('oul-toast'); if (!e) { e = document.createElement('div'); e.id = 'oul-toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); } e.textContent = t; e.hidden = false; clearTimeout(to); to = setTimeout(function () { e.hidden = true; }, 2200); }
+  function add(host, id, what) {
+    var a = document.createElement('a'); a.className = 'oul-lk'; a.href = '#' + id; a.setAttribute('aria-label', 'Copy a link to this ' + what); a.title = 'Copy link'; a.innerHTML = S;
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); var u = location.href.split('#')[0] + '#' + id; history.replaceState(null, '', '#' + id);
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) { navigator.share({ title: document.title, url: u }).catch(function () {}); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { toast('Link copied'); }, function () { toast(u); }); else toast(u);
+    }); host.appendChild(a);
+  }
+  document.querySelectorAll('main h2[id^="m"]').forEach(function (h) { if (h.querySelector('.sec')) add(h, h.id, 'section'); });
+  document.querySelectorAll('main .demo[id]').forEach(function (d) { var h = d.querySelector('.demo-head'); if (h) add(h, d.id, 'demo'); });
+})();
+</script>
+<script>
 (function () { if (!location.hash || location.hash === '#top') return;
   var go = function () { try { var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); } catch (e) {} };
   window.addEventListener('load', function () { go(); setTimeout(go, 600);
@@ -1166,6 +1236,22 @@ def next_bar(n, body):
     i = body.rindex('</section>')
     return body[:i] + '  ' + bar + '\n' + body[i:]
 
+def map_items(body):
+    """Sections and demos of one module in page order: (kind, id, number, title)."""
+    out = []
+    for m in re.finditer(r'<h2 id="([^"]+)">\s*<span class="sec">([\d.]+)</span>(.*?)</h2>', body, re.S):
+        t = ptxt(m.group(3))
+        if any(plain(m.group(3)).strip().startswith(k) for k, _ in STD_SECS):   # review and practice sections: listed in every module's own contents
+            break
+        out.append((m.start(), 's', m.group(1), m.group(2), t))
+    for m in re.finditer(r'<div class="demo[^"]*" id="([^"]+)"[^>]*>(?:(?!<div class="demo[ "]).){0,2500}?<h3>(.*?)</h3>', body, re.S):
+        tag = re.search(r'<span class="tag">Demo ([\d.]+)</span>', m.group(0))
+        if tag:
+            out.append((m.start(), 'd', m.group(1), tag.group(1), ptxt(m.group(2))))
+    return [x[1:] for x in sorted(out)]
+
+
+MAP_D = {}
 link_count = 0
 for n, M in MODS.items():
     from_dir = posixpath.dirname(M['url'])
@@ -1194,6 +1280,7 @@ for n, M in MODS.items():
     body = compact_rules(body)
     body = next_bar(n, body)
     index_module(n, M, body)
+    MAP_D[n] = map_items(body)
     body = inline_code(body)
     body, gl_used = tag_terms(body, n)
     files = re.findall(r'<code data-file="((?:matlab|python)/[^"]+)"', body)
@@ -1234,6 +1321,53 @@ for n, M in MODS.items():
     if leftover:
         sys.exit(f'm{n}: unresolved placeholders {sorted(set(leftover))}')
     write(M['url'], out)
+
+
+# ---------------------------------------------------------------- map of everything
+def map_page():
+    ns = sum(1 for v in MAP_D.values() for x in v if x[0] == 's')
+    h = ['''<style>
+.omap .find { margin-top: 12px; width: 100%; height: 46px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); color: var(--ink); padding: 0 14px; font: 400 1rem var(--f-display); }
+.omap .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; } .omap .cnt { color: var(--muted); min-height: 1.4em; margin: 4px 0 0; }
+.omap h2 { margin: 26px 0 8px; font-size: 1.25rem; } .omap details { border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); margin: 8px 0; padding: 0 14px; }
+.omap summary { cursor: pointer; padding: 12px 0; font: 600 1.02rem/1.35 var(--f-display); } .omap summary b { color: var(--accent); margin-right: .35em; }
+.omap .go { font: .95rem/1.5 var(--f-display); margin: 0 0 6px; } .omap ul { list-style: none; margin: 0; padding: 0 0 10px; } .omap li { margin: 0; break-inside: avoid; }
+.omap li a { display: block; padding: 8px 0; border-top: 1px solid var(--grid); text-decoration: none; color: var(--ink); font: .97rem/1.35 var(--f-display); } .omap li a:hover { color: var(--accent); } .omap li span { color: var(--muted); margin-right: .35em; } .omap li.d span { color: var(--sig2); }
+.omap [hidden] { display: none; } @media (min-width: 900px) { .omap ul { columns: 2; column-gap: 28px; } }
+</style>''', f'<div class="omap"><h1>All modules, sections and demos</h1><p class="lede">{len(MAP_D)} modules, {ns} sections and every numbered demo, each with its own link.</p>'
+         '<input class="find" id="omq" type="search" placeholder="Find a section or demo" aria-label="Find a section or demo">'
+         '<div class="bar" role="group" aria-label="Show"><button class="btn" type="button" data-f="a" aria-pressed="true">Everything</button><button class="btn" type="button" data-f="s" aria-pressed="false">Sections</button><button class="btn" type="button" data-f="d" aria-pressed="false">Demos</button><button class="btn" type="button" id="omo">Open all</button></div><p class="cnt" id="omn" role="status"></p>']
+    for i, (ro, name, a, z) in enumerate(PARTS, 1):
+        h.append(f'<h2 id="part-{i}">Part {ro} · {esc(name)}</h2>')
+        for n in range(a, z + 1):
+            if n not in MODS:
+                continue
+            u = MODS[n]['url']
+            simp = ''
+            if ESS_L:
+                k, slug, t = ESS_L['oul'][str(n)]
+                simp = f' · Simpler: <a href="essentials/{slug}/index.html">{esc(t)}</a>'
+            h.append(f'<details id="m-{n}"><summary><b>{n:02d}</b> {esc(MODS[n]["title"])}</summary><p class="go"><a href="{u}">Open the module</a>{simp}</p><ul>'
+                     + ''.join(f'<li class="{k}"><a href="{u}#{i_}"><span>{"Demo " if k == "d" else ""}{q.lstrip("0")}</span> {esc(t)}</a></li>' for k, i_, q, t in MAP_D[n]) + '</ul></details>')
+    h.append('''</div><script>(function () {
+  var q = document.getElementById('omq'), M = [].slice.call(document.querySelectorAll('.omap details')), B = [].slice.call(document.querySelectorAll('.omap [data-f]')), o = document.getElementById('omo'), n = document.getElementById('omn'), f = 'a';
+  function lab() { o.textContent = M.some(function (m) { return !m.hidden && !m.open; }) ? 'Open all' : 'Close all'; }
+  function go() {
+    var v = q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean), on = v.length || f !== 'a', c = 0;
+    var hit = function (t) { t = t.toLowerCase(); return v.every(function (w) { return t.indexOf(w) >= 0; }); };
+    M.forEach(function (m) { var own = v.length && hit(m.querySelector('summary').textContent), k = 0;
+      m.querySelectorAll('li').forEach(function (l) { var ok = (f === 'a' || l.className === f) && (!v.length || own || hit(l.textContent)); l.hidden = !ok; if (ok) k++; });
+      c += k; m.hidden = !!on && !k; m.open = !!on && k > 0; });
+    document.querySelectorAll('.omap h2').forEach(function (h) { var e = h.nextElementSibling, s = 0; while (e && e.tagName === 'DETAILS') { if (!e.hidden) s++; e = e.nextElementSibling; } h.hidden = !s; });
+    n.textContent = on ? c + ' found' : ''; lab();
+  }
+  q.addEventListener('input', go); B.forEach(function (b) { b.addEventListener('click', function () { f = b.dataset.f; B.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); go(); }); });
+  o.addEventListener('click', function () { var op = M.some(function (m) { return !m.hidden && !m.open; }); M.forEach(function (m) { m.open = op; }); lab(); });
+})();</script>''')
+    static_page('map.html', 'All modules, sections and demos | Open Ultrasound Lab', f'Every module, section and live demo of Open Ultrasound Lab on one page, each with its own link.', '\n'.join(h), 'map')
+
+
+map_page()
 
 
 # ---------------------------------------------------------------- interview page
@@ -1441,7 +1575,7 @@ def landing():
   <p class="eyebrow">Free · open · interactive</p>
   <h1>Open Ultrasound Lab</h1>
   <p class="lede">The mathematics, physics and signal processing behind ultrasound imaging, from phasors to beamforming, Doppler and getting a device cleared. Every idea comes with a figure you can change.</p>
-  <div class="cta"><a class="btn solid" href="{MODS[min(MODS)]["url"]}">Start with module 01</a><a class="btn" href="#paths">Choose a learning path</a></div>
+  <div class="cta"><a class="btn solid" href="{MODS[min(MODS)]["url"]}">Start with module 01</a><a class="btn" href="#paths">Choose a learning path</a>{'<a class="btn" href="essentials/index.html">New to ultrasound? Essentials</a>' if ESS_L else ''}</div>
   <p class="statline">{len(MODS)} modules · {n_demos} live demos · {n_eq} equations · {n_scripts} MATLAB/Octave labs · {n_questions} interview questions · {len(GLOSS)} glossary terms</p>
   </div>
 </div>
@@ -1477,6 +1611,7 @@ def landing():
 
 <h2 id="map">The seven parts</h2>
 <div class="prose"><p>{len(MODS)} modules, {n_demos} interactive demos, {n_eq} numbered equations and {n_scripts} MATLAB/Octave scripts. Each module follows the same arc: an "In 60 seconds" summary{FIELD_PHRASE}, derivations with live figures and key takeaways per section, a visual summary, how experts think about it, a cheat sheet, interview questions, a MATLAB lab, a self-check, figures from the literature and further reading.</p></div>
+<p><a class="btn" href="map.html">Every section and demo, with search</a></p>
 <div class="map">{"".join(tiers)}</div>
 
 <h2 id="different">What makes it different</h2>
@@ -1605,7 +1740,7 @@ def autolink_xrefs():
             ids[n] = set(re.findall(r'\bid="(m\d+-s[^"]+)"', f.read_text(encoding="utf-8")))
     count = 0
     for path in sorted(set(written) | {'formula-sheet/index.html'}):
-        if not path.endswith('.html'):
+        if not path.endswith('.html') or path.startswith('essentials/'):   # 'Module 8' there means Essentials module 8
             continue
         f = PUB / path
         if not f.exists():
@@ -1869,13 +2004,14 @@ if __name__ == '__main__':
 formula_sheet()
 assets()
 glossary_page()
+n_ess = essentials_pages()
 idx_bytes, idx_n = write_search_index()
 xref_n = autolink_xrefs()
 print(f'cross-reference links added: {xref_n}')
 pages = sorted(set(w for w in written if w.endswith('.html')) | {'formula-sheet/index.html'})
 XP_DATES = {x['url']: x.get('date', DATE) for x in EXPLORERS}
 (PUB / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join(f'<url><loc>{esc(canon(w))}</loc><lastmod>{esc(XP_DATES.get(w, DATE))}</lastmod><priority>{"1.0" if w == "index.html" else "0.8" if w.startswith("modules/") else "0.5"}</priority></url>\n' for w in pages)
+    + ''.join(f'<url><loc>{esc(canon(w))}</loc><lastmod>{esc(XP_DATES.get(w, DATE))}</lastmod><priority>{"1.0" if w == "index.html" else "0.8" if w.startswith(("modules/", "essentials/")) else "0.5"}</priority></url>\n' for w in pages)
     + '</urlset>\n', encoding='utf-8')
 _xp_left = sorted(str(f.relative_to(PUB)) for f in PUB.rglob('*.html') if '{{XP:' in f.read_text(encoding='utf-8', errors='ignore'))
 if _xp_left:

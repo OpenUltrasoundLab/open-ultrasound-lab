@@ -1,6 +1,19 @@
 {
  "entries": [
   {
+   "version": "1.5.0",
+   "date": "2026-12-21",
+   "title": "Ultrasound Essentials, a map of everything, and links you can share",
+   "body": "A short, visual companion for beginners joins the course. In the 45 modules, one explanatory box was added (Module 29, Section 29.3); no existing text, number or formula changed.",
+   "items": [
+    "New: <a href=\"essentials/index.html\">Ultrasound Essentials</a>, 20 short modules with diagrams, demos and a glossary, at two levels: Beginner (no math) and Intermediate (college-level math, design problems and Python). Its anatomy figures come from Modules 28, 29, 30, 41 and 43.",
+    "Every module now names the Essentials module to start with if the topic is new; Essentials links back to the matching sections and demos.",
+    "New: <a href=\"map.html\">All modules, sections and demos</a> on one page, with search. The Modules tab opens it; the Formula sheet moved into the More menu.",
+    "Every section and demo has a button that copies its link. The site search now accepts words in any order, plurals, common synonyms and small typing errors, shows the best match first, and also covers Essentials. The light or dark setting now also follows the Back button and other open tabs.",
+    "Module 29, Section 29.3: new box explaining why pulsed and color Doppler measure a pulse-to-pulse phase change, not a frequency shift inside one echo."
+   ]
+  },
+  {
    "version": "1.4.23",
    "date": "2026-12-20",
    "title": "Referenced documents in Modules 36 and 22",

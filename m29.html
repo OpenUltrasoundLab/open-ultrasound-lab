@@ -210,6 +210,11 @@
       <dl class="where"><dt>\(\mathrm{PRF}\)</dt><dd>pulse repetition frequency (slow-time sampling rate), Hz</dd><dt>\(v_{\mathrm{Nyq}}\)</dt><dd>Nyquist (aliasing) velocity, m/s</dd><dt>\(f_D,\ v,\ f_0,\ \theta,\ c\)</dt><dd>as in (29.1)</dd></dl>
       <span class="note">5 MHz, PRF 4 kHz, \(\theta\) = 0: \(v_{\mathrm{Nyq}}\) = 0.308 m/s. A complex (IQ) sequence distinguishes ±\(f_D\), so the full band is one PRF wide, from −PRF/2 to +PRF/2.</span>
     </div>
+    <div class="callout intuit" id="m29-really"><span class="label">Is it really a Doppler shift?</span>
+      <p>Not one measured inside a single echo. Take 1 m/s at 60° and 5 MHz: the shift is 3.25 kHz, while a 4-cycle burst has a −6 dB bandwidth of about 1.5 MHz, some 470 times wider. Attenuation alone moves the center frequency much further, by roughly 140 kHz for a gate at 3 cm (Gaussian pulse of that bandwidth, 0.5 dB/cm/MHz each way).</p>
+      <p>Pulsed Doppler, spectral or color, instead compares the echo phase at the same depth from one pulse to the next. At a PRF of 10 kHz the same flow turns the phase by 117° per pulse, which is easy to measure. Attenuation is the same for every pulse, so it adds no pulse-to-pulse rotation, although it does slightly rescale the velocity (Section 29.9).</p>
+      <p>The name still fits: the phase turns at exactly the \(f_D\) of <span class="eqref">(29.1)</span>, because both describe the same change in path length.</p>
+    </div>
     <p>The next pulse cannot be fired until the echo from the gate has returned, \(T \ge 2z/c\). Combining \(\mathrm{PRF} \le c/(2z_{\max})\) with <span class="eqref">(29.3)</span> removes the PRF:</p>
     <div class="eqn key" id="m29-eq4">
       <div class="eqn-body"><div class="eqn-math">\[ z_{\max} = \frac{c}{2\,\mathrm{PRF}}, \qquad v_{\max}\, z_{\max} = \frac{c^{2}}{8 f_0\cos\theta} \]</div><span class="eqn-no">(29.4)</span></div>
