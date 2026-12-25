@@ -107,7 +107,11 @@
         <div class="readout" id="m34-d1-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Model:</strong> L<sub>min</sub> = 0.5 cd/m². "Seen" maps the JND index of the modeled luminance (panel plus ambient) linearly to your screen, black = \(j(L_{\min})\), white = \(j(L_{\max})\): raised blacks mean lost JNDs. CNR = \(\lvert\mu_{\mathrm{in}} - \mu_{\mathrm{out}}\rvert/\sqrt{\sigma_{\mathrm{in}}^2 + \sigma_{\mathrm{out}}^2}\) and gCNR (64 quantile bins) are computed on the envelope, the P-values and the JND index. <strong>Try</strong> (default scatterers): DR 60 → 20 dB: cyst CNR on P-values 4.90 → 2.05 and gCNR 0.984 → 0.937, because speckle troughs and the cyst are clipped to the same black. S-curve: CNR 3.28, gCNR 0.980 (third-decimal changes come from the estimator and 8-bit ties). At 4 bits the cyst reads 0.990 against 0.985 on the envelope: that is the 64-bin estimator on 16 levels, not a gain; (34.7) is a statement about the distributions. Ambient 50 cd/m²: the lesion's mean difference halves (59 → 29 JND) even on a display calibrated for that light; "GSDF, dark room" (calibrated for 0.2 cd/m²) keeps only 165 of 235 used levels at least 1 JND apart (gamma 2.2: 202), while gCNR in P-values does not move. TGC 50%: brightness falls with depth and the automatic gain re-centers the median.<span class="symnote">Symbols used here: DR, the dynamic range in dB mapped from black to white; M(x), the gray map from display value x (0–1); b<sub>o</sub>, output bits; P-value, the stored gray level (0 to 2<sup>b<sub>o</sub></sup> − 1); L<sub>max</sub> and L<sub>min</sub>, peak and black luminance in cd/m²; L<sub>amb</sub>, reflected room light in cd/m²; L′, luminance at the eye (panel plus ambient); j, the JND (just-noticeable difference) index of a luminance; LR′, the white/black luminance ratio at the eye.</span></div>
+    <div class="demo-foot"><strong>Model:</strong> L<sub>min</sub> = 0.5 cd/m². "Seen" maps the JND index of the modeled luminance (panel plus ambient) linearly to your screen, black = \(j(L_{\min})\), white = \(j(L_{\max})\): raised blacks mean lost JNDs. CNR = \(\lvert\mu_{\mathrm{in}} - \mu_{\mathrm{out}}\rvert/\sqrt{\sigma_{\mathrm{in}}^2 + \sigma_{\mathrm{out}}^2}\) and gCNR (64 quantile bins) are computed on the envelope, the P-values and the JND index. <strong>Try</strong> (default scatterers):<ol class="try-steps"><li>DR 60 → 20 dB: cyst CNR on P-values 4.90 → 2.05 and gCNR 0.984 → 0.937, because speckle troughs and the cyst are clipped to the same black.</li>
+<li>S-curve: CNR 3.28, gCNR 0.980 (third-decimal changes come from the estimator and 8-bit ties).</li>
+<li>At 4 bits the cyst reads 0.990 against 0.985 on the envelope: that is the 64-bin estimator on 16 levels, not a gain; (34.7) is a statement about the distributions.</li>
+<li>Ambient 50 cd/m²: the lesion's mean difference halves (59 → 29 JND) even on a display calibrated for that light; "GSDF, dark room" (calibrated for 0.2 cd/m²) keeps only 165 of 235 used levels at least 1 JND apart (gamma 2.2: 202), while gCNR in P-values does not move.</li>
+<li>TGC 50%: brightness falls with depth and the automatic gain re-centers the median.</li></ol><span class="symnote">Symbols used here: DR, the dynamic range in dB mapped from black to white; M(x), the gray map from display value x (0–1); b<sub>o</sub>, output bits; P-value, the stored gray level (0 to 2<sup>b<sub>o</sub></sup> − 1); L<sub>max</sub> and L<sub>min</sub>, peak and black luminance in cd/m²; L<sub>amb</sub>, reflected room light in cd/m²; L′, luminance at the eye (panel plus ambient); j, the JND (just-noticeable difference) index of a luminance; LR′, the white/black luminance ratio at the eye.</span></div>
   </div>
 
   <div class="demo">
@@ -214,7 +218,8 @@
         <div class="readout" id="m34-d3-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Model:</strong> L<sub>min</sub> 0.5, L<sub>max</sub> 400 cd/m²; the GSDF display is calibrated for the chosen ambient. The lesion's mean P-value is computed without rounding because speckle dithers the quantizer. <strong>Try:</strong> 1 dB at 3% gray, then raise the ambient to 50 cd/m²: the gamma curve drops below 1 JND near black while the speckle d′ is unchanged. Choose "reject 15%" and put the background at 10%: the lesion is clipped to black together with its surroundings, ΔJ = 0.<span class="symnote">Symbols used here: |C|, lesion contrast in dB; C<sub>I</sub> = 1 − 10<sup>−|C|/10</sup>, the intensity contrast; d, lesion diameter in mm; n<sub>c</sub>, speckle cells per mm²; d′, the speckle-limited detectability index; DR, dynamic range in dB; x<sub>b</sub>, background gray fraction (0–1); ΔJ, the displayed mean difference in JNDs; L<sub>amb</sub>, reflected room light in cd/m².</span></div>
+    <div class="demo-foot"><strong>Model:</strong> L<sub>min</sub> 0.5, L<sub>max</sub> 400 cd/m²; the GSDF display is calibrated for the chosen ambient. The lesion's mean P-value is computed without rounding because speckle dithers the quantizer. <strong>Try:</strong><ol class="try-steps"><li>1 dB at 3% gray, then raise the ambient to 50 cd/m²: the gamma curve drops below 1 JND near black while the speckle d′ is unchanged.</li>
+<li>Choose "reject 15%" and put the background at 10%: the lesion is clipped to black together with its surroundings, ΔJ = 0.</li></ol><span class="symnote">Symbols used here: |C|, lesion contrast in dB; C<sub>I</sub> = 1 − 10<sup>−|C|/10</sup>, the intensity contrast; d, lesion diameter in mm; n<sub>c</sub>, speckle cells per mm²; d′, the speckle-limited detectability index; DR, dynamic range in dB; x<sub>b</sub>, background gray fraction (0–1); ΔJ, the displayed mean difference in JNDs; L<sub>amb</sub>, reflected room light in cd/m².</span></div>
   </div>
   <div class="callout us"><span class="label">Ultrasound link</span><p>Why the scanner's look must survive PACS: the DICOM Ultrasound Image module stores MONOCHROME2 B-mode images with 8 bits allocated and stored (PS3.3, C.8.5.6.1), after compression and gray map. A PACS workstation displays those P-values through its own calibrated display function. If the gray maps were tuned on an uncalibrated scanner monitor, the same pixel values look different in reading; designing presets on a GSDF-calibrated reference display makes the look portable.</p></div>
 
@@ -301,7 +306,11 @@
         <div class="readout" id="m34-d4-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> the defaults give 615 JNDs, LR′ 572, 2.41 JND per step for the GSDF. Raise the ambient from 0.2 to 2 cd/m²: LR′ falls from 572 to 161 but only 58 JNDs are lost (557), all at the dark end. Switch to 10 bits: the GSDF step drops to 0.60 JND (no banding possible), while the gamma display still has steps over 1 JND in the dark grays at low ambient. Raise L<sub>min</sub> to 2 cd/m²: 564 JNDs, and the gamma display's first step falls to 0.05 JND. Raise L<sub>max</sub> to 1000 cd/m² (L<sub>min</sub> 0.5): 753 JNDs, 2.95 per 8-bit step: a brighter display realizes more JNDs and bands more easily at 8 bits.<span class="symnote">Symbols used here: L<sub>min</sub> and L<sub>max</sub>, black and peak luminance in cd/m²; L<sub>amb</sub>, reflected room light in cd/m²; L′ = L + L<sub>amb</sub>, luminance at the eye; p<sub>max</sub> = 2<sup>b</sup> − 1, the top P-value for b bits; γ, the exponent of the uncalibrated display; N<sub>JND</sub>, JNDs from black to white; LR = L<sub>max</sub>/L<sub>min</sub>, and LR′ the same ratio with ambient added.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>The defaults give 615 JNDs, LR′ 572, 2.41 JND per step for the GSDF.</li>
+<li>Raise the ambient from 0.2 to 2 cd/m²: LR′ falls from 572 to 161 but only 58 JNDs are lost (557), all at the dark end.</li>
+<li>Switch to 10 bits: the GSDF step drops to 0.60 JND (no banding possible), while the gamma display still has steps over 1 JND in the dark grays at low ambient.</li>
+<li>Raise L<sub>min</sub> to 2 cd/m²: 564 JNDs, and the gamma display's first step falls to 0.05 JND.</li>
+<li>Raise L<sub>max</sub> to 1000 cd/m² (L<sub>min</sub> 0.5): 753 JNDs, 2.95 per 8-bit step: a brighter display realizes more JNDs and bands more easily at 8 bits.</li></ol><span class="symnote">Symbols used here: L<sub>min</sub> and L<sub>max</sub>, black and peak luminance in cd/m²; L<sub>amb</sub>, reflected room light in cd/m²; L′ = L + L<sub>amb</sub>, luminance at the eye; p<sub>max</sub> = 2<sup>b</sup> − 1, the top P-value for b bits; γ, the exponent of the uncalibrated display; N<sub>JND</sub>, JNDs from black to white; LR = L<sub>max</sub>/L<sub>min</sub>, and LR′ the same ratio with ambient added.</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -402,7 +411,10 @@
         <div class="readout" id="m34-d6-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> 24–48 lines with IQ interpolation: radial dark bands between lines, and the point targets wink in and out as you change N. Switch to log interpolation: the bands go but speckle is smeared laterally. Nearest neighbor at low line counts: blocky wedges and moiré. Write zoom with 48 lines puts all 48 lines inside the box, which is why it looks sharp where the read zoom of the same data cannot. The demo spaces 48 lines evenly, 1.67° apart (−6.9 dB midway); the lab's widest gap is 1.72° (−7.4 dB).</div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>24–48 lines with IQ interpolation: radial dark bands between lines, and the point targets wink in and out as you change N.</li>
+<li>Switch to log interpolation: the bands go but speckle is smeared laterally.</li>
+<li>Nearest neighbor at low line counts: blocky wedges and moiré.</li>
+<li>Write zoom with 48 lines puts all 48 lines inside the box, which is why it looks sharp where the read zoom of the same data cannot. The demo spaces 48 lines evenly, 1.67° apart (−6.9 dB midway); the lab's widest gap is 1.72° (−7.4 dB).</li></ol></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -463,7 +475,9 @@
         <div class="readout" id="m34-d7-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Model:</strong> target of −6 dB width 1 mm moving at constant speed across the image; the displayed profile is the persistence-weighted sum of its past positions. <strong>Try:</strong> fixed α = 0.5 and change the frame rate from 15 to 120 Hz: τ and the lag shrink eightfold. Switch to τ control: τ stays at 100 ms and the lag moves only from 1.41 to 1.92 mm between 15 and 120 Hz (it tends to vτ = 2 mm), while the noise variance ratio falls from 0.322 to 0.042, because more frames fit into the same 100 ms (N<sub>eff</sub> 3.1 → 24). Set ρ = 1 (static speckle): no reduction at any α.<span class="symnote">Symbols used here: f<sub>F</sub>, frame rate in Hz; α, the weight of the newest frame (0–1); τ, the persistence time constant in ms; ρ, frame-to-frame correlation of the fluctuation (0–1); v, target speed in mm/s; N<sub>eff</sub>, the effective number of frames averaged; var y / var x, fluctuation variance after persistence over before.</span></div>
+    <div class="demo-foot"><strong>Model:</strong> target of −6 dB width 1 mm moving at constant speed across the image; the displayed profile is the persistence-weighted sum of its past positions. <strong>Try:</strong><ol class="try-steps"><li>Fixed α = 0.5 and change the frame rate from 15 to 120 Hz: τ and the lag shrink eightfold.</li>
+<li>Switch to τ control: τ stays at 100 ms and the lag moves only from 1.41 to 1.92 mm between 15 and 120 Hz (it tends to vτ = 2 mm), while the noise variance ratio falls from 0.322 to 0.042, because more frames fit into the same 100 ms (N<sub>eff</sub> 3.1 → 24).</li>
+<li>Set ρ = 1 (static speckle): no reduction at any α.</li></ol><span class="symnote">Symbols used here: f<sub>F</sub>, frame rate in Hz; α, the weight of the newest frame (0–1); τ, the persistence time constant in ms; ρ, frame-to-frame correlation of the fluctuation (0–1); v, target speed in mm/s; N<sub>eff</sub>, the effective number of frames averaged; var y / var x, fluctuation variance after persistence over before.</span></div>
   </div>
   <div class="callout us"><span class="label">Ultrasound link</span><p>Cine review replays stored frames, usually the processed ones. If persistence was applied before storage, the stored loop carries its lag and smear; storing pre-persistence frames (or IQ) and applying persistence on replay keeps both options. The same applies to frame-rate conversion for video outputs.</p></div>
 
@@ -513,7 +527,9 @@
         <div class="readout" id="m34-d8-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> raise T<sub>B</sub> to 1: bright tissue loses its priority and the low-velocity flash on the moving wall is colored (8.7% of tissue pixels; 15.6% with T<sub>P</sub> = 0 dB, when noise is colored too). With T<sub>B</sub> at 0.6, lowering T<sub>P</sub> barely matters here because most tissue is brighter than the write-priority threshold. The rainbow's L* curve falls on 101 of its 256 steps moving away from zero (bright yellow and cyan bands that look like velocity boundaries); the other two maps have none. Deuteranopia: the red–blue map keeps its two directions apart; the rainbow's green and red merge.<span class="symnote">Symbols used here: T<sub>P</sub>, Doppler power threshold in dB above noise; T<sub>B</sub>, the B-mode gray (0–1) above which tissue keeps priority over color; a, color opacity (0–1); L*, CIE lightness (0–100).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Raise T<sub>B</sub> to 1: bright tissue loses its priority and the low-velocity flash on the moving wall is colored (8.7% of tissue pixels; 15.6% with T<sub>P</sub> = 0 dB, when noise is colored too).</li>
+<li>With T<sub>B</sub> at 0.6, lowering T<sub>P</sub> barely matters here because most tissue is brighter than the write-priority threshold. The rainbow's L* curve falls on 101 of its 256 steps moving away from zero (bright yellow and cyan bands that look like velocity boundaries); the other two maps have none.</li>
+<li>Deuteranopia: the red–blue map keeps its two directions apart; the rainbow's green and red merge.</li></ol><span class="symnote">Symbols used here: T<sub>P</sub>, Doppler power threshold in dB above noise; T<sub>B</sub>, the B-mode gray (0–1) above which tissue keeps priority over color; a, color opacity (0–1); L*, CIE lightness (0–100).</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -592,7 +608,9 @@
         <div class="readout" id="m34-d9-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> 1450 m/s, φ = 0: the 20 mm diameter reads 21.24 mm (+6.2%); turn φ to 90°: no error. An area (ellipse) reads 6.2% large, a volume from three orthogonal diameters about 6.2% large too (only one axis scales). DICOM stores the pixel spacing in cm (Physical Delta, units code 0003H). At 1450 m/s the error is +6.2% along the beam, +4.7% at 30°, +3.2% at 45°, +1.6% at 60° and zero across it. Under 30 mm of fat over 1540 m/s tissue a structure is drawn 1.9 mm too deep, but its own length is right.<span class="symnote">Symbols used here: c, the true sound speed in m/s; c₀ = 1540 m/s, the speed the scanner assumes; φ, caliper angle from the beam axis in degrees; σ<sub>L</sub>, rms length uncertainty from pixel quantization in mm.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>1450 m/s, φ = 0: the 20 mm diameter reads 21.24 mm (+6.2%); turn φ to 90°: no error. An area (ellipse) reads 6.2% large, a volume from three orthogonal diameters about 6.2% large too (only one axis scales). DICOM stores the pixel spacing in cm (Physical Delta, units code 0003H).</li>
+<li>At 1450 m/s the error is +6.2% along the beam, +4.7% at 30°, +3.2% at 45°, +1.6% at 60° and zero across it.</li>
+<li>Under 30 mm of fat over 1540 m/s tissue a structure is drawn 1.9 mm too deep, but its own length is right.</li></ol><span class="symnote">Symbols used here: c, the true sound speed in m/s; c₀ = 1540 m/s, the speed the scanner assumes; φ, caliper angle from the beam axis in degrees; σ<sub>L</sub>, rms length uncertainty from pixel quantization in mm.</span></div>
   </div>
 
   <div class="prose">
@@ -935,7 +953,7 @@
   function hist(vals, lo, hi, nb) { const h = new Float64Array(nb), w = (hi - lo) / nb; let mx = 0; for (let i = 0; i < vals.length; i++) { const k = Math.floor((vals[i] - lo) / w); if (k >= 0 && k < nb) h[k]++; else if (k >= nb) h[nb - 1]++; else h[0]++; } for (let k = 0; k < nb; k++) mx = Math.max(mx, h[k]); if (mx) for (let k = 0; k < nb; k++) h[k] /= mx; return h; }
   function vline(ctx, ax, xv, col, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1.3; if (dash) ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(ax.X(xv), ax.box.y); ctx.lineTo(ax.X(xv), ax.box.y + ax.box.h); ctx.stroke(); ctx.restore(); }
   function label(ctx, s, x, y, col, al) { const c = Lab.colors(); ctx.save(); ctx.fillStyle = col || c.fg; ctx.font = '600 11.5px ' + c.display; ctx.textAlign = al || 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(s, x, y); ctx.restore(); }
-  function small(ctx, s, x, y, col, al) { const c = Lab.colors(); ctx.save(); ctx.fillStyle = col || c.muted; ctx.font = '10.5px ' + c.mono; ctx.textAlign = al || 'left'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+  function small(ctx, s, x, y, col, al) { const c = Lab.colors(); ctx.save(); ctx.fillStyle = col || c.muted; ctx.font = '11px ' + c.mono; ctx.textAlign = al || 'left'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
   function shade(ctx, ax, x0, x1, col, alpha) { ctx.save(); ctx.fillStyle = col; ctx.globalAlpha = alpha; const a = Math.max(ax.box.x, ax.X(x0)), b = Math.min(ax.box.x + ax.box.w, ax.X(x1)); if (b > a) ctx.fillRect(a, ax.box.y, b - a, ax.box.h); ctx.restore(); }
   const dist01 = (lv, jlo, jhi) => clamp((lv - jlo) / (jhi - jlo), 0, 1);
   function countJND(Jsorted) { if (!Jsorted.length) return 0; let n = 1, last = Jsorted[0]; for (let i = 1; i < Jsorted.length; i++) if (Jsorted[i] - last >= 1) { n++; last = Jsorted[i]; } return n; }
@@ -1311,3 +1329,14 @@
   Lab.enableZoom('m34', ["m34-d1-cv", "m34-d4-cv", "m34-d8-cv"]); Lab.onShow('m34', drawAll);
 })();
 </script>
+
+<!-- ux-audit-2026-12 m28_36 -->
+<style>
+/* Demo usability audit (Dec 2026): phone touch targets of at least 40 px (the reset button and the phone layout are in shell.html) */
+@media (max-width: 860px), (pointer: coarse) {
+  #m34 .demo .ctrl select, #m34 .demo .btn, #m34 .demo .zbar button { min-height: 40px; flex-shrink: 0; }
+  #m34 .demo .ctrl input[type=range] { height: 40px; margin: -8px 0; flex-shrink: 0; }
+  #m34 .demo .ctrl label:has(> input[type=checkbox]), #m34 .demo .ctrl label:has(> input[type=radio]) { min-height: 40px; align-items: center; flex-shrink: 0; }
+  #m34 .demo .ctrl input[type=checkbox], #m34 .demo .ctrl input[type=radio] { width: 20px; height: 20px; }
+}
+</style>

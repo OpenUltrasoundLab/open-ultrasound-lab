@@ -112,7 +112,8 @@
         <div class="readout" id="m3-d1-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> TGC passes the linearity test for every \(a, b\) and fails time invariance for every \(k &gt; 0\); the squarer does the opposite. Set the offset system to \(a = 0.5\), \(b = 0.5\): the linearity test passes by accident because \(a + b = 1\). One passing test proves nothing; one failing test is a proof.<span class="symnote">Symbols used here: T, the system; x₁ and x₂, the two test sequences; a and b, the weights of the linearity test (no unit); k, the shift in samples; n, the sample index; δ, the unit impulse; h = T{δ}, the impulse response.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>TGC passes the linearity test for every \(a, b\) and fails time invariance for every \(k &gt; 0\); the squarer does the opposite.</li>
+<li>Set the offset system to \(a = 0.5\), \(b = 0.5\): the linearity test passes by accident because \(a + b = 1\). One passing test proves nothing; one failing test is a proof.</li></ol><span class="symnote">Symbols used here: T, the system; x₁ and x₂, the two test sequences; a and b, the weights of the linearity test (no unit); k, the shift in samples; n, the sample index; δ, the unit impulse; h = T{δ}, the impulse response.</span></div>
   </div>
   <div class="callout us"><span class="label">Ultrasound link</span><p>From the element to the beamformer output the receive chain is close to linear until something clips (quantization adds noise but is not a gain). TGC makes it time-varying, but the gain is known and can be divided out, which is why QUS methods either work on pre-TGC data or remove the TGC curve first. Nonlinear propagation at high mechanical index breaks linearity in the medium (the second harmonic that harmonic imaging uses), and envelope detection and log compression are nonlinear on purpose. So filter, beamform and deconvolve before the envelope, never after.</p></div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>Linearity (\(T\{ax_1 + bx_2\}\) \(= aT\{x_1\} + bT\{x_2\}\), so zero in gives zero out) and time invariance (a delayed input only delays the output) are separate tests; one failing case is a proof, one passing case proves nothing.</li><li>TGC is linear but time-varying; the squarer, an offset, envelope detection and log compression are time-invariant but nonlinear.</li><li>Filter, beamform and deconvolve before the envelope, never after.</li></ul></div>
@@ -336,7 +337,9 @@
         <div class="readout" id="m3-d3-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> in the by-hand pair at \(\omega/\pi = 0.5\), the readout multiplies \(X = -2 - 2j\) by \(H = 3 - j\) and gets \(-8 - 4j\), which equals \(Y\) computed straight from \(y = [2, 5, 7, 1, -3]\). Switch to "Real and imaginary": \(\mathrm{Re}\,Y\) is not \(\mathrm{Re}\,X \cdot \mathrm{Re}\,H\). In "Rect 6 ∗ rect 4" the flat top of the trapezoid is the range of \(n\) where the short rect is entirely inside the long one, and the zeros of \(\lvert Y\rvert\) are the zeros of \(\lvert X\rvert\) and \(\lvert H\rvert\) together.<span class="symnote">Symbols used here: x and h, the two sequences; y = x ∗ h; k, the summation index and n, the output index (samples); ω, frequency in rad/sample; X, H and Y, the DTFTs of x, h and y.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>In the by-hand pair at \(\omega/\pi = 0.5\), the readout multiplies \(X = -2 - 2j\) by \(H = 3 - j\) and gets \(-8 - 4j\), which equals \(Y\) computed straight from \(y = [2, 5, 7, 1, -3]\).</li>
+<li>Switch to "Real and imaginary": \(\mathrm{Re}\,Y\) is not \(\mathrm{Re}\,X \cdot \mathrm{Re}\,H\).</li>
+<li>In "Rect 6 ∗ rect 4" the flat top of the trapezoid is the range of \(n\) where the short rect is entirely inside the long one, and the zeros of \(\lvert Y\rvert\) are the zeros of \(\lvert X\rvert\) and \(\lvert H\rvert\) together.</li></ol><span class="symnote">Symbols used here: x and h, the two sequences; y = x ∗ h; k, the summation index and n, the output index (samples); ω, frequency in rad/sample; X, H and Y, the DTFTs of x, h and y.</span></div>
   </div>
 
   <div class="prose"><p>Each property below is a one-line substitution in the sum:</p></div>
@@ -402,7 +405,9 @@
         <div class="readout" id="m3-d4-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> the one-pole filter draws a spiral of shrinking arrows; its resultant is \(H\). The centered smoother always gives a horizontal resultant (real \(H\), zero phase); the centered difference always gives a vertical one (imaginary \(H\), ±90°). For "Delay by 3" the single arrow just turns: \(\lvert H\rvert = 1\) and \(\angle H = -3\omega\). Near \(\omega/\pi = 0.667\) the 3-point average has its three arrows closing into a triangle: \(\lvert H\rvert \to 0\), the null at exactly \(2\pi/3\).<span class="symnote">Symbols used here: h[k], the filter taps; ω, the input frequency in rad/sample; H = Σ h[k]e<sup>−jωk</sup>, the frequency response at ω; n, the sample index; y[n], the output.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>The one-pole filter draws a spiral of shrinking arrows; its resultant is \(H\). The centered smoother always gives a horizontal resultant (real \(H\), zero phase); the centered difference always gives a vertical one (imaginary \(H\), ±90°).</li>
+<li>For "Delay by 3" the single arrow just turns: \(\lvert H\rvert = 1\) and \(\angle H = -3\omega\).</li>
+<li>Near \(\omega/\pi = 0.667\) the 3-point average has its three arrows closing into a triangle: \(\lvert H\rvert \to 0\), the null at exactly \(2\pi/3\).</li></ol><span class="symnote">Symbols used here: h[k], the filter taps; ω, the input frequency in rad/sample; H = Σ h[k]e<sup>−jωk</sup>, the frequency response at ω; n, the sample index; y[n], the output.</span></div>
   </div>
   <div class="callout us"><span class="label">Ultrasound link: a delay is a phase ramp</span><p>A delay \(\tau\) is the LTI system \(h(t) = \delta(t - \tau)\) with \(H(f) = e^{-j2\pi f\tau}\): unit gain, phase \(-2\pi f\tau\). Applying a beamforming delay in the frequency domain is exactly this multiplication, and the narrowband shortcut of rotating IQ data by \(-2\pi f_0\tau\) keeps only the value at \(f_0\). Aberration correction estimates the same per-channel phase ramps.</p></div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>\(e^{j\omega n} \to H(e^{j\omega})\,e^{j\omega n}\) with \(H = \sum_k h[k]e^{-j\omega k}\): the only possible effects are a gain |H| and a rotation ∠H.</li><li>An LTI system never creates a frequency; new frequencies need a nonlinearity (squarer: 0 and 2ω₀) or time variation (TGC).</li><li>A real cosine leaves as \(\lvert H\rvert\cos(\omega n + \angle H)\): h = [½, ½] at ω = π/2 gives ×0.707 and −45°, half a sample of delay.</li></ul></div>
@@ -616,11 +621,13 @@
         <div class="ctrl"><label for="m3-d5-x">Input x[n]</label><select id="m3-d5-x"><option value="imp">Impulse δ[n]</option><option value="step" selected>Step u[n]</option><option value="cos">cos(πn/4)</option><option value="noisy">Noisy step (seeded)</option></select></div>
         <div class="ctrl"><label for="m3-d5-a">Pole a (one-pole only) <output id="m3-d5-a-o">0.80</output> <span class="hint">feedback weight on y[n−1]; |a| ≥ 1 is unstable</span></label><input type="range" id="m3-d5-a" min="-0.95" max="1.05" step="0.01" value="0.8"></div>
         <div class="ctrl"><label for="m3-d5-n">Computed up to n (samples) <output id="m3-d5-n-o">4</output> <span class="hint">steps the recursion one sample at a time</span></label><input type="range" id="m3-d5-n" min="0" max="39" step="1" value="4"></div>
-        <div class="btn-row"><button class="btn solid" id="m3-d5-step" type="button">Step</button><button class="btn" id="m3-d5-reset" type="button">Reset</button></div>
+        <div class="btn-row"><button class="btn solid" id="m3-d5-step" type="button">Step</button><button class="btn" id="m3-d5-reset" type="button">Back to n = 0</button></div>
         <div class="readout" id="m3-d5-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> step the one-pole filter from \(n = 0\) and check 0.2, 0.36, 0.488, 0.5904. Set \(a = 0.95\) and feed the noisy step: smoother output, slower rise; that is the noise-versus-lag trade of display persistence. Set \(a = 1.05\): the impulse response grows and the readout flags the system as unstable.<span class="symnote">Symbols used here: x[n], the input; y[n], the output; n, the sample index; a, the one-pole feedback weight; H(e<sup>jω</sup>), the frequency response; ω, frequency in rad/sample.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Step the one-pole filter from \(n = 0\) and check 0.2, 0.36, 0.488, 0.5904.</li>
+<li>Set \(a = 0.95\) and feed the noisy step: smoother output, slower rise; that is the noise-versus-lag trade of display persistence.</li>
+<li>Set \(a = 1.05\): the impulse response grows and the readout flags the system as unstable.</li></ol><span class="symnote">Symbols used here: x[n], the input; y[n], the output; n, the sample index; a, the one-pole feedback weight; H(e<sup>jω</sup>), the frequency response; ω, frequency in rad/sample.</span></div>
   </div>
 
   <div class="prose">
@@ -721,7 +728,10 @@
         <div class="readout" id="m3-d6-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> roots come in conjugate pairs so that \(h\) is real. With the pole pair at \(0.9\,e^{\pm j\pi/4}\), put \(\omega\) on the pole angle: the near pole vector is 0.10 long and \(\lvert H\rvert\) peaks. Push the pole radius to 1.00 and beyond: the peak becomes infinite and the impulse response stops decaying. Put a zero on the circle and watch \(\lvert H\rvert\) fall to −∞ dB as \(\omega\) crosses it.<span class="symnote">Symbols used here: z, the complex variable of the z-plane; θ<sub>z</sub> and θ<sub>p</sub>, the angles of the zero and pole pairs in rad; ω, frequency in rad/sample; H, the frequency response; h[n], the impulse response.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Roots come in conjugate pairs so that \(h\) is real.</li>
+<li>With the pole pair at \(0.9\,e^{\pm j\pi/4}\), put \(\omega\) on the pole angle: the near pole vector is 0.10 long and \(\lvert H\rvert\) peaks.</li>
+<li>Push the pole radius to 1.00 and beyond: the peak becomes infinite and the impulse response stops decaying.</li>
+<li>Put a zero on the circle and watch \(\lvert H\rvert\) fall to −∞ dB as \(\omega\) crosses it.</li></ol><span class="symnote">Symbols used here: z, the complex variable of the z-plane; θ<sub>z</sub> and θ<sub>p</sub>, the angles of the zero and pole pairs in rad; ω, frequency in rad/sample; H, the frequency response; h[n], the impulse response.</span></div>
   </div>
   <div class="callout us"><span class="label">Ultrasound link</span><p>Display persistence is a one-pole smoother across frames. For white frame-to-frame noise the output variance is \((1-a)/(1+a)\) of the input, so \(a = 0.8\) acts like averaging \((1+a)/(1-a) = 9\) frames, at the price of a time constant of 4.5 frames. At 30 frames/s, a = 0.8 means a time constant of 4.48 frames = 0.15 s and a lag (group delay at DC) of 4 frames = 0.13 s, visible as smearing when the probe moves. A Doppler wall filter is a high-pass with zeros at or near \(z = 1\) (DC in slow time); its design on short ensembles is Module 09.</p></div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>The recursion \(y[n] = \sum b_k x[n-k]\) \(- \sum a_k y[n-k]\) has \(H(z) = B(z)/A(z)\): without feedback FIR, with feedback IIR.</li><li>On the unit circle |H| = gain × (product of zero distances)/(product of pole distances): a dip near a zero, a peak near a pole.</li><li>Causal and rational: BIBO stable if and only if all poles are strictly inside |z| = 1 (pole at 1.05 doubles every 14.2 samples).</li><li>The one-pole smoother with a = 0.8 has a 4.48-sample time constant and, as frame persistence, averages like (1 + a)/(1 − a) = 9 frames for white noise.</li></ul></div>
@@ -799,7 +809,9 @@
         <div class="readout" id="m3-d7-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> in band-pass mode the gold dashed copies (\(h_{\mathrm{bp}} \ast p\) shifted to each reflector and scaled) add up to the noise-free output; the two reflectors 0.15 µs apart (0.115 mm, half the axial resolution) merge into one wavelet. Switch to deconvolution and lower \(\varepsilon\): the readout shows the effective pulse narrowing and the SNR falling; at \(10^{-7}\) the estimate drowns in amplified out-of-band noise. With noise 0.10 (20 dB peak SNR) no \(\varepsilon\) separates the close pair cleanly; set the noise to 0.01 and \(\varepsilon\) to \(10^{-4.5}\) and the pair splits into two opposite-sign wavelets. The best \(\varepsilon\) is set by the noise, not by the pulse.<span class="symnote">Symbols used here: ρ, the reflectivity; p, the transmitted pulse and P its spectrum; r, the RF line; σ, the noise standard deviation re pulse peak; H<sub>bp</sub>, the band-pass filter; G, the Wiener inverse filter; ε, its regularization constant.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>In band-pass mode the gold dashed copies (\(h_{\mathrm{bp}} \ast p\) shifted to each reflector and scaled) add up to the noise-free output; the two reflectors 0.15 µs apart (0.115 mm, half the axial resolution) merge into one wavelet.</li>
+<li>Switch to deconvolution and lower \(\varepsilon\): the readout shows the effective pulse narrowing and the SNR falling; at \(10^{-7}\) the estimate drowns in amplified out-of-band noise.</li>
+<li>With noise 0.10 (20 dB peak SNR) no \(\varepsilon\) separates the close pair cleanly; set the noise to 0.01 and \(\varepsilon\) to \(10^{-4.5}\) and the pair splits into two opposite-sign wavelets. The best \(\varepsilon\) is set by the noise, not by the pulse.</li></ol><span class="symnote">Symbols used here: ρ, the reflectivity; p, the transmitted pulse and P its spectrum; r, the RF line; σ, the noise standard deviation re pulse peak; H<sub>bp</sub>, the band-pass filter; G, the Wiener inverse filter; ε, its regularization constant.</span></div>
   </div>
   <div class="callout us"><span class="label">Ultrasound link</span><p>No filter recovers information at frequencies where \(P \approx 0\): deconvolution can at best flatten the band the transducer delivers, so axial resolution after deconvolution is still bounded by that band (Module 13 treats this as regularized inversion). ULM sidesteps the limit differently: it does not invert the PSF, it localizes isolated echoes, whose position can be estimated far more finely than the PSF width.</p></div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>Band-pass filtering keeps the pulse band and rejects out-of-band white noise: 3–7 MHz gives +7.3 dB SNR (pulse 26 % longer) for a 5 MHz, 60 % pulse at 40 MHz; 4–6 MHz gives +8.5 dB but lengthens the pulse by 68 %.</li><li>The naive inverse 1/P multiplies the noise by 1/|P|: 67 dB more noise gain at 10 MHz than at 5 MHz for this pulse.</li><li>Wiener \(G = P^*/(\lvert P\rvert^2 + \varepsilon)\) caps the gain at \(1/(2\sqrt{\varepsilon})\); each decade of ε shortens the pulse by 6–23 % and, past the band edges, costs about 8 dB of SNR. Nothing recovers frequencies where P ≈ 0.</li></ul></div>
@@ -1088,6 +1100,16 @@
 #m3 .m3-fig .mx-scroll text.r { fill: var(--sig2); font-weight: 600; }
 #m3 .m3-fig .mx-scroll text.g { fill: var(--sig4); font-weight: 600; }
 #m3 .m3-fig .mx-scroll text.a { fill: var(--sig3); font-weight: 600; }
+
+/* UX audit 2026-12-24: touch targets on phones and touch screens; animation buttons sit under the picture */
+@media (pointer: coarse), (max-width: 600px) {
+  #m3 .demo .btn, #m3 .demo .ctrl select, #m3 .demo .zbar button { min-height: 40px; }
+  #m3 .demo .zbar button { min-width: 40px; }
+  #m3 .demo .check { min-height: 40px; }
+  #m3 .demo input[type=checkbox], #m3 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m3 .demo .ctrl input[type=range] { min-height: 30px; }
+}
+#m3 .stagebar { justify-content: flex-start; align-items: center; } #m3 .stagebar > .ctrl { flex: 1 1 100%; }
 </style>
 <script>
 (function () {
@@ -1653,3 +1675,26 @@
 })();
 </script>
 
+<script>
+/* UX audit 2026-12-24: move the play / step buttons (or the one key slider) of a demo next to its picture, so on a phone
+   the control and what it changes are on one screen. The same element is moved, so its listeners stay attached.
+   An id written as '<id' goes above the first canvas, any other id directly below it. */
+(() => { ['m3-d3-play', 'm3-d2-prev', 'm3-d2-next', 'm3-d5-step', 'm3-d5-reset'].forEach(k => { const pre = k[0] === '<', id = pre ? k.slice(1) : k, el = document.getElementById(id); if (!el) return;
+  const d = el.closest('.demo'), st = d && d.querySelector('.stage'), cv = st && st.querySelector('canvas, svg'); if (!cv) return;
+  const node = el.type === 'range' ? el.closest('.ctrl') : el, cls = pre ? 'stagebar pre' : 'stagebar post';
+  let bar = st.querySelector('.' + cls.replace(' ', '.'));
+  if (!bar) { bar = document.createElement('div'); bar.className = 'btn-row ' + cls;
+    const host = cv.parentElement === st ? cv : cv.parentElement;
+    if (pre) (host === cv ? cv : host).before(bar); else if (host === cv) cv.after(bar); else host.appendChild(bar); }
+  const row = node.parentElement; bar.appendChild(node);
+  if (row && row.classList.contains('btn-row') && !row.children.length) { const c = row.parentElement; row.remove(); if (c && c.classList.contains('ctrl') && !c.children.length) c.remove(); } }); })();
+</script>
+<script>
+/* UX audit 2026-12-24 (gates): dim a control while the setting it depends on makes it inert (it stays usable; nothing is computed differently). */
+(() => { const G = [['m3-d1-a', 'm3-d1-test', (v, c) => v==='lin'], ['m3-d1-b', 'm3-d1-test', (v, c) => v==='lin'], ['m3-d1-k', 'm3-d1-test', (v, c) => v==='ti']];
+  const upd = () => G.forEach(([id, gid, f]) => { const el = document.getElementById(id), g = document.getElementById(gid); if (!el || !g) return;
+    const on = f(g.value, g.checked), box = el.type === 'range' ? el.closest('.ctrl') : (el.closest('label.check') || el);
+    if (box) { box.style.opacity = on ? '' : '0.45'; box.title = on ? '' : 'inactive with the current setting'; } });
+  [...new Set(G.map(x => x[1]))].forEach(gid => { const g = document.getElementById(gid); if (g) { g.addEventListener('input', upd); g.addEventListener('change', upd); } });
+  upd(); })();
+</script>

@@ -198,7 +198,7 @@
     </svg>
   </div>
 
-  <div class="demo">
+  <div class="demo" data-noreset>
     <div class="demo-head"><span class="tag">Demo 01.1</span><h3>Drag the arrows: add, multiply, mirror, divide</h3><span class="prov exact">Exact formula</span></div>
     <div class="demo-body">
       <div class="stage">
@@ -208,11 +208,15 @@
       <div class="controls">
         <div class="ctrl"><label for="m1-mul-op">Operation <span class="hint">which combination of z and w the result arrow shows</span></label>
           <select id="m1-mul-op"><option value="mul" selected>z · w (rotate and scale)</option><option value="add">z + w (tip to tail)</option><option value="conj">z* and z z* (mirror)</option><option value="div">z / w (unrotate)</option><option value="jz">j·z (quarter turn)</option></select></div>
-        <div class="btn-row"><button class="btn" id="m1-mul-wj" type="button">w = j</button><button class="btn" id="m1-mul-wn" type="button">w = −1</button><button class="btn" id="m1-mul-wh" type="button">w = 0.5</button><button class="btn solid" id="m1-mul-reset" type="button">Reset</button></div>
+        <div class="btn-row"><button class="btn" id="m1-mul-wj" type="button">w = j</button><button class="btn" id="m1-mul-wn" type="button">w = −1</button><button class="btn" id="m1-mul-wh" type="button">w = 0.5</button><button class="btn solid" id="m1-mul-reset" type="button">↺ Reset to defaults</button></div>
         <div class="readout" id="m1-mul-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> drag the tips (they snap to a 0.5 grid). In z · w, set w = j: the result is z turned 90°, same length. Set w = −1: a half turn. Drag w around the circle \(\lvert w\rvert = 1\) and watch the product swing around without changing length. In z / w, put w on top of z: the result is 1.<span class="symnote">Symbols used here: z = a + jb and w = c + jd, the two complex numbers you drag (no unit); j, the imaginary unit with j² = −1; |z|, the length of z; ∠z, its angle in degrees; z*, the conjugate (mirror image in the real axis).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Drag the tips (they snap to a 0.5 grid).</li>
+<li>In z · w, set w = j: the result is z turned 90°, same length.</li>
+<li>Set w = −1: a half turn.</li>
+<li>Drag w around the circle \(\lvert w\rvert = 1\) and watch the product swing around without changing length.</li>
+<li>In z / w, put w on top of z: the result is 1.</li></ol><span class="symnote">Symbols used here: z = a + jb and w = c + jd, the two complex numbers you drag (no unit); j, the imaginary unit with j² = −1; |z|, the length of z; ∠z, its angle in degrees; z*, the conjugate (mirror image in the real axis).</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>Every IQ sample is one of these arrows. A phase rotation in an IQ beamformer is a multiplication by \(e^{j\alpha}\) (Step 6 with \(\lvert w\rvert = 1\)). Power and B-mode intensity are \(z z^*\) (Step 7). The Kasai lag-one autocorrelation \(R(1) = \sum_n \mathrm{IQ}_{n+1}\,\mathrm{IQ}_n^*\) uses the conjugate to subtract angles: \(\angle(z_2 z_1^*) = \theta_2 - \theta_1\) is the phase advanced between two pulses (Module 11).</p></div>
@@ -289,7 +293,8 @@
         <div class="readout" id="m1-eu-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> Taylor at θ = 3.14: the first terms overshoot to −3.9 + 3.1j before spiraling in on −1; 13 terms bring the error below \(10^{-3}\). Switch to the limit at the same θ: n = 40 still misses by 0.13, because the error falls like \(\pi^2/(2n)\) instead of factorially. The ODE view shows why: each Euler step leaves the circle along the tangent.<span class="symnote">Symbols used here: θ, the angle in radians; e<sup>jθ</sup> = cos θ + j sin θ, the target unit arrow; N, the number of Taylor terms; n, the number of steps; f′ = j f, the velocity of the ODE route; k! = 1·2·…·k.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Taylor at θ = 3.14: the first terms overshoot to −3.9 + 3.1j before spiraling in on −1; 13 terms bring the error below \(10^{-3}\).</li>
+<li>Switch to the limit at the same θ: n = 40 still misses by 0.13, because the error falls like \(\pi^2/(2n)\) instead of factorially. The ODE view shows why: each Euler step leaves the circle along the tangent.</li></ol><span class="symnote">Symbols used here: θ, the angle in radians; e<sup>jθ</sup> = cos θ + j sin θ, the target unit arrow; N, the number of Taylor terms; n, the number of steps; f′ = j f, the velocity of the ODE route; k! = 1·2·…·k.</span></div>
   </div>
 
   <div class="callout pitfall"><span class="label">Pitfall</span><p>Euler's formula is in radians. \(e^{j\cdot 90}\) is a rotation by 90 rad (≈ 5157°, i.e. 116.6° after removing whole turns), not by 90°. In code, every phase term is \(2\pi f t\) or \(2\pi f\tau\) with f in Hz and t in s; a missing 2π is the most common phase bug, and a degree/radian mix-up is the second.</p></div>
@@ -356,7 +361,9 @@
         <div class="readout" id="m1-rot-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> press Play with φ = 0, then switch the direction: the blue cos trace does not change at all, the pink sin trace flips sign (with φ ≠ 0 the cos trace changes too, because \(\cos(-\omega t + \varphi) = \cos(\omega t - \varphi)\)). Set f = 5 MHz and scrub to t = 50 ns: the arrow points straight up (j). Change φ: both traces slide left or right together, because a phase is a time shift of \(\varphi/(2\pi f)\).<span class="symnote">Symbols used here: f, frequency in MHz (its sign sets the turn direction); t, time in ns; φ, starting phase in degrees; θ = 2πft + φ, the arrow angle; T = 1/|f|, the period; ω = 2πf, the angular frequency in rad/s.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Press Play with φ = 0, then switch the direction: the blue cos trace does not change at all, the pink sin trace flips sign (with φ ≠ 0 the cos trace changes too, because \(\cos(-\omega t + \varphi) = \cos(\omega t - \varphi)\)).</li>
+<li>Set f = 5 MHz and scrub to t = 50 ns: the arrow points straight up (j).</li>
+<li>Change φ: both traces slide left or right together, because a phase is a time shift of \(\varphi/(2\pi f)\).</li></ol><span class="symnote">Symbols used here: f, frequency in MHz (its sign sets the turn direction); t, time in ns; φ, starting phase in degrees; θ = 2πft + φ, the arrow angle; T = 1/|f|, the period; ω = 2πf, the angular frequency in rad/s.</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>\(A e^{j(2\pi f t + \varphi)}\) is a clock hand: length A, f turns per second (T = 200 ns at 5 MHz), starting angle φ.</li><li>The sign of f is the direction of turning: Re is identical for ±f (cos is even), only Im flips sign.</li><li>A real sinusoid is the shadow \(\operatorname{Re}\{\cdot\}\) of the arrow and loses the direction; a phase φ is a time shift \(\varphi/(2\pi f)\).</li></ul></div>
 
@@ -441,7 +448,9 @@
         <div class="readout" id="m1-cr-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> with A₋ = A₊ = 0.5 the tip of the sum slides along the real axis only: a real cosine of amplitude 1. Lower A₋: the path opens into an ellipse with semi-axes \(A_+ + A_-\) and \(A_+ - A_-\), and the imaginary trace (amber) appears. At A₋ = 0 the path is a circle: the analytic signal, one arrow, one frequency.<span class="symnote">Symbols used here: A₊ and A₋, the lengths of the counterclockwise and clockwise arrows (no unit); ω, angular frequency; t, time; ωt, rotation angle in degrees; φ, common phase in degrees.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>With A₋ = A₊ = 0.5 the tip of the sum slides along the real axis only: a real cosine of amplitude 1.</li>
+<li>Lower A₋: the path opens into an ellipse with semi-axes \(A_+ + A_-\) and \(A_+ - A_-\), and the imaginary trace (amber) appears.</li>
+<li>At A₋ = 0 the path is a circle: the analytic signal, one arrow, one frequency.</li></ol><span class="symnote">Symbols used here: A₊ and A₋, the lengths of the counterclockwise and clockwise arrows (no unit); ω, angular frequency; t, time; ωt, rotation angle in degrees; φ, common phase in degrees.</span></div>
   </div>
   <div class="callout us"><span class="label">Ultrasound link</span><p>Doppler direction needs Q. At 5 MHz and 1540 m/s, a scatterer moving toward the probe at 0.1 m/s shifts the echo by \(f_D = 2vf_0/c = +649\) Hz, and one moving away by −649 Hz. A real channel sees \(\cos(2\pi\cdot 649\cdot t)\) in both cases; only the turning direction of the IQ arrow tells them apart. So the spectral Doppler display cannot tell flow toward from flow away without the quadrature channel (Step 13). A gain or phase mismatch between the I and Q channels makes the \(A_+ \ne A_-\) situation in reverse: some of the \(+f_D\) arrow leaks into \(-f_D\) (a 1 % gain and 1° phase error leave a mirror image at −40 dB).</p></div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>\(\cos\theta = (e^{j\theta} + e^{-j\theta})/2\): a real cosine has half-height lines at ±f₀, and every real signal has \(X(-f) = X^*(f)\), so the negative half carries no new information.</li><li>\(A\cos(\omega t + \varphi) = I\cos\omega t + Q\cos(\omega t + 90^\circ)\) with \(I + jQ = A e^{j\varphi}\): two real weights, nothing imaginary.</li><li>For a narrowband signal \(Q = x(t_0 - T/4)\), the basis of quadrature sampling at \(f_s = 4f_0\).</li><li>Doppler direction needs Q; a 1 % gain and 1° phase I/Q mismatch leaves a mirror image near −40 dB.</li></ul></div>
@@ -571,7 +580,8 @@
         <div class="readout" id="m1-iq-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> sweep τ from 0 to 200 ns with \(f_d\) = 5 MHz: the RF shifts by one period and the IQ arrow makes exactly one clockwise turn while the envelope just slides. Move \(f_d\) off 5 MHz: the I and Q traces start to oscillate under the envelope and the trajectory bends into a loop, but \(\lvert\mathrm{IQ}\rvert\) does not change.<span class="symnote">Symbols used here: τ, extra echo delay in ns; f₀ = 5 MHz, the echo center frequency; f<sub>d</sub>, the demodulation (mixer) frequency in MHz; T<sub>e</sub> = 1.6 µs, the nominal echo arrival time; I and Q, the real and imaginary parts after mixing; σ, the Gaussian envelope width in ns; c = 1540 m/s, the speed of sound.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Sweep τ from 0 to 200 ns with \(f_d\) = 5 MHz: the RF shifts by one period and the IQ arrow makes exactly one clockwise turn while the envelope just slides.</li>
+<li>Move \(f_d\) off 5 MHz: the I and Q traces start to oscillate under the envelope and the trajectory bends into a loop, but \(\lvert\mathrm{IQ}\rvert\) does not change.</li></ol><span class="symnote">Symbols used here: τ, extra echo delay in ns; f₀ = 5 MHz, the echo center frequency; f<sub>d</sub>, the demodulation (mixer) frequency in MHz; T<sub>e</sub> = 1.6 µs, the nominal echo arrival time; I and Q, the real and imaginary parts after mixing; σ, the Gaussian envelope width in ns; c = 1540 m/s, the speed of sound.</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>Mixing with \(e^{-j2\pi f_0 t}\) moves the bands at ±f₀ to 0 and −2f₀ (−10 MHz at 5 MHz); low-pass and ×2 leave \(A e^{j\varphi}\).</li><li>At \(f_s = 4f_0\) the mixer is 1, −j, −1, j: four samples, sign flips, average, double.</li><li>A delay τ turns the IQ arrow by \(-2\pi f_0\tau\) (−23.4° for 13 ns at 5 MHz, 10 µm of depth); the envelope is unchanged and the phase knows τ only modulo one period (200 ns).</li><li>Demodulating at \(f_d \ne f_0\) adds a phase ramp at \(f_0 - f_d\) (0.5 MHz for 4.5 vs 5 MHz) but leaves \(\lvert\mathrm{IQ}\rvert\) untouched.</li></ul></div>
 
@@ -631,7 +641,8 @@
         <div class="readout" id="m1-wr-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> the true phase is \(\tfrac12 a n^2\), so the step between samples grows linearly. Unwrapping is exact until the step crosses π (amber line meets the dashed limit) and then drifts by −2π per sample. Add noise: with σ near 1 rad, single noisy steps exceed π long before the motion does, and unwrap fails early.<span class="symnote">Symbols used here: n, the sample index; a, the growth of the phase step per sample in rad; σ, the phase-noise standard deviation in rad; ½ a n², the true phase in rad.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>The true phase is \(\tfrac12 a n^2\), so the step between samples grows linearly. Unwrapping is exact until the step crosses π (amber line meets the dashed limit) and then drifts by −2π per sample.</li>
+<li>Add noise: with σ near 1 rad, single noisy steps exceed π long before the motion does, and unwrap fails early.</li></ol><span class="symnote">Symbols used here: n, the sample index; a, the growth of the phase step per sample in rad; σ, the phase-noise standard deviation in rad; ½ a n², the true phase in rad.</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>angle() and atan2 return values in (−π, π]; one phase value cannot count whole turns.</li><li>Unwrap adds the multiple of 2π that brings each neighbor difference back into (−π, π]: it assumes the true step is below π.</li><li>That is the sampling theorem for phase: λ/4 = 77 µm per sample at 5 MHz in echo tracking, \(v_{\text{alias}} = c\,\mathrm{PRF}/(4f_0)\) = 0.385 m/s at PRF 5 kHz in Kasai Doppler; noise steps above π break it earlier.</li></ul></div>
 
@@ -700,7 +711,9 @@
         <div class="readout" id="m1-bt-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> set Δf = 0 and turn φ₂: the sum is a single sinusoid whose amplitude is the length of the arrow sum (2 at 0°, 1.414 at 90°, 0 at 180°). Then raise Δf: phasor 2 circles the tip of phasor 1 and the envelope breathes with period 1/Δf. Lower A₂ to 0.5: the envelope no longer reaches zero; it swings between 1.5 and 0.5.<span class="symnote">Symbols used here: A₂, the amplitude of phasor 2 relative to phasor 1; f₁ = 5 MHz and f₂ = f₁ + Δf, the two frequencies; Δf, the offset in MHz; φ₂, the starting phase of phasor 2 in degrees; t, time in ns.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Set Δf = 0 and turn φ₂: the sum is a single sinusoid whose amplitude is the length of the arrow sum (2 at 0°, 1.414 at 90°, 0 at 180°).</li>
+<li>Then raise Δf: phasor 2 circles the tip of phasor 1 and the envelope breathes with period 1/Δf.</li>
+<li>Lower A₂ to 0.5: the envelope no longer reaches zero; it swings between 1.5 and 0.5.</li></ol><span class="symnote">Symbols used here: A₂, the amplitude of phasor 2 relative to phasor 1; f₁ = 5 MHz and f₂ = f₁ + Δf, the two frequencies; Δf, the offset in MHz; φ₂, the starting phase of phasor 2 in degrees; t, time in ns.</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>Equal-frequency sinusoids add as phasors: 1∠0° + 1∠90° = 1.414∠45°; amplitudes do not add.</li><li>Two equal scatterers Δz apart give \(2\lvert\cos(2\pi\Delta z/\lambda)\rvert\): zero at λ/4 (77 µm at 5 MHz), double at λ/2. Many such arrows are speckle.</li><li>Two frequencies beat at Δf: the envelope swings between \(A_1 + A_2\) and \(\lvert A_1 - A_2\rvert\) with period 1/Δf (2 µs for 5.0 + 5.5 MHz).</li></ul></div>
 
@@ -1019,6 +1032,16 @@
 #m1 mjx-assistive-mml { transform: scale(0.001); transform-origin: 0 0; }
 #m1 .litfig a { overflow-wrap: anywhere; word-break: break-word; }
 @media (max-width: 760px) { #m1 .stepbox { grid-template-columns: minmax(0, 1fr); } #m1 .stepbox .fig { margin-top: 4px; max-width: 420px; } }
+
+/* UX audit 2026-12-24: touch targets on phones and touch screens; animation buttons sit under the picture */
+@media (pointer: coarse), (max-width: 600px) {
+  #m1 .demo .btn, #m1 .demo .ctrl select, #m1 .demo .zbar button { min-height: 40px; }
+  #m1 .demo .zbar button { min-width: 40px; }
+  #m1 .demo .check { min-height: 40px; }
+  #m1 .demo input[type=checkbox], #m1 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m1 .demo .ctrl input[type=range] { min-height: 30px; }
+}
+#m1 .stagebar { justify-content: flex-start; align-items: center; } #m1 .stagebar > .ctrl { flex: 1 1 100%; }
 </style>
 <script>
 (function () {
@@ -1057,7 +1080,7 @@
       x.stroke(); }
     x.strokeStyle = c.rule; x.lineWidth = 1.2; x.beginPath();
     x.moveTo(bx, Y(0)); x.lineTo(bx + bw, Y(0)); x.moveTo(X(0), by + top); x.lineTo(X(0), by + bh); x.stroke();
-    x.fillStyle = c.mu; x.font = '10.5px ' + c.mono;
+    x.fillStyle = c.mu; x.font = '11px ' + c.mono;
     if (o.labels !== false) { x.textAlign = 'right'; x.textBaseline = 'bottom'; x.fillText('Re', bx + bw - 3, Y(0) - 2); x.textAlign = 'left'; x.textBaseline = 'top'; x.fillText('Im', X(0) + 4, by + top + 2); }
     if (o.ticks) { x.textAlign = 'center'; x.textBaseline = 'top'; o.ticks.forEach(v => { if (v) x.fillText(String(v).replace('-', '−'), X(v), Y(0) + 3); }); x.textAlign = 'right'; x.textBaseline = 'middle'; o.ticks.forEach(v => { if (v) x.fillText(String(v).replace('-', '−') + 'j', X(0) - 3, Y(v)); }); }
     x.restore();
@@ -1293,7 +1316,7 @@
   function drawMul() {
     const c = Lab.colors(), cv = $('m1-mul-cv'); const W = cv.clientWidth || 600; const g = Lab.canvas(cv, Math.round(Math.max(320, Math.min(460, W * 0.66)))); const x = g.ctx;
     const op = $('m1-mul-op').value; const z = mul.z, w = mul.w; const P = plane(x, g.w, g.h, [-12, 12, -12, 12], { step: 1, pad: 8 }); mul.P = P;
-    x.save(); x.fillStyle = c.muted; x.font = '10px ' + c.mono; x.textAlign = 'center'; x.textBaseline = 'top'; [-8, -4, 4, 8].forEach(v => { x.fillText(String(v).replace('-', '−'), P.X(v), P.Y(0) + 3); }); x.textAlign = 'right'; x.textBaseline = 'middle'; [-8, -4, 4, 8].forEach(v => x.fillText(String(v).replace('-', '−') + 'j', P.X(0) - 4, P.Y(v))); x.restore();
+    x.save(); x.fillStyle = c.muted; x.font = '11px ' + c.mono; x.textAlign = 'center'; x.textBaseline = 'top'; [-8, -4, 4, 8].forEach(v => { x.fillText(String(v).replace('-', '−'), P.X(v), P.Y(0) + 3); }); x.textAlign = 'right'; x.textBaseline = 'middle'; [-8, -4, 4, 8].forEach(v => x.fillText(String(v).replace('-', '−') + 'j', P.X(0) - 4, P.Y(v))); x.restore();
     circ(x, P, 1, c.muted, [2, 3]);
     let r = null, lines = [];
     const zs = 'z = ' + fz(z, 2) + ' = ' + fpol(z), ws = 'w = ' + fz(w, 2) + ' = ' + fpol(w);
@@ -1330,7 +1353,7 @@
     $('m1-mul-wj').addEventListener('click', () => { mul.w = C(0, 1); $('m1-mul-op').value = 'mul'; drawMul(); });
     $('m1-mul-wn').addEventListener('click', () => { mul.w = C(-1, 0); $('m1-mul-op').value = 'mul'; drawMul(); });
     $('m1-mul-wh').addEventListener('click', () => { mul.w = C(0.5, 0); $('m1-mul-op').value = 'mul'; drawMul(); });
-    $('m1-mul-reset').addEventListener('click', () => { mul.z = C(3, 4); mul.w = C(1, 2); drawMul(); });
+    $('m1-mul-reset').addEventListener('click', () => { mul.z = C(3, 4); mul.w = C(1, 2); const op = $('m1-mul-op'), o0 = [...op.options].find(o => o.defaultSelected) || op.options[0]; if (op.value !== o0.value) { op.value = o0.value; op.dispatchEvent(new Event('change', { bubbles: true })); } drawMul(); });   // UX shell 2026-12-24: also puts the operation menu back (this demo's own full reset)
   })();
 
   /* ======================= Demo 01.2: Euler three ways ======================= */
@@ -1392,7 +1415,7 @@
     // bottom panel: Re vs t (time downward)
     const by0 = cy + Rr + 26, by1 = g.h - 22; const TY = tt => by0 + (by1 - by0) * tt / T1;
     x.save(); x.strokeStyle = c.rule; x.lineWidth = 1; x.beginPath(); x.moveTo(rx0, cy); x.lineTo(rx1, cy); x.moveTo(rx0, cy - Rr); x.lineTo(rx0, cy + Rr); x.moveTo(cx, by0); x.lineTo(cx, by1); x.moveTo(cx - Rr, by0); x.lineTo(cx + Rr, by0); x.stroke();
-    x.fillStyle = c.muted; x.font = '10.5px ' + c.mono; x.textAlign = 'center'; x.textBaseline = 'top'; [0.25, 0.5, 0.75, 1].forEach(v => x.fillText(Lab.fmt(v) + (v === 1 ? ' µs' : ''), TX(v * T1), cy + Rr + 4));
+    x.fillStyle = c.muted; x.font = '11px ' + c.mono; x.textAlign = 'center'; x.textBaseline = 'top'; [0.25, 0.5, 0.75, 1].forEach(v => x.fillText(Lab.fmt(v) + (v === 1 ? ' µs' : ''), TX(v * T1), cy + Rr + 4));
     x.textAlign = 'left'; x.textBaseline = 'middle'; [0.25, 0.5, 0.75, 1].forEach(v => x.fillText(Lab.fmt(v) + (v === 1 ? ' µs' : ''), cx + Rr + 4, TY(v * T1)));
     x.textAlign = 'left'; x.textBaseline = 'bottom'; x.fillStyle = c.sig2; x.fillText('Im = sin(θ) vs t →', rx0 + 4, cy - Rr - 2); x.fillStyle = c.accent; x.textAlign = 'right'; x.fillText('Re = cos(θ), t ↓', cx + Rr, by0 - 3); x.restore();
     const n = 600; const drawTrace = (full) => { x.save(); x.lineWidth = full ? 1 : 2; x.globalAlpha = full ? 0.35 : 1;
@@ -1517,4 +1540,19 @@
   function drawAll() { drawStatic(); [drawMul, drawEu, drawRot, drawCr, drawIq, drawWr, drawBt].forEach(f => { try { f(); } catch (e) { console.error(e); } }); }
   Lab.enableZoom('m1', ["m1-eu-cv", "m1-cr-cv", "m1-iq-cv", "m1-bt-cv"]); Lab.onShow('m1', drawAll);
 })();
+</script>
+
+<script>
+/* UX audit 2026-12-24: move the play / step buttons (or the one key slider) of a demo next to its picture, so on a phone
+   the control and what it changes are on one screen. The same element is moved, so its listeners stay attached.
+   An id written as '<id' goes above the first canvas, any other id directly below it. */
+(() => { ['m1-rot-play', 'm1-cr-play', 'm1-bt-play'].forEach(k => { const pre = k[0] === '<', id = pre ? k.slice(1) : k, el = document.getElementById(id); if (!el) return;
+  const d = el.closest('.demo'), st = d && d.querySelector('.stage'), cv = st && st.querySelector('canvas, svg'); if (!cv) return;
+  const node = el.type === 'range' ? el.closest('.ctrl') : el, cls = pre ? 'stagebar pre' : 'stagebar post';
+  let bar = st.querySelector('.' + cls.replace(' ', '.'));
+  if (!bar) { bar = document.createElement('div'); bar.className = 'btn-row ' + cls;
+    const host = cv.parentElement === st ? cv : cv.parentElement;
+    if (pre) (host === cv ? cv : host).before(bar); else if (host === cv) cv.after(bar); else host.appendChild(bar); }
+  const row = node.parentElement; bar.appendChild(node);
+  if (row && row.classList.contains('btn-row') && !row.children.length) { const c = row.parentElement; row.remove(); if (c && c.classList.contains('ctrl') && !c.children.length) c.remove(); } }); })();
 </script>

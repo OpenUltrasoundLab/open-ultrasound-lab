@@ -97,7 +97,9 @@
         <div class="readout" id="m2-d1-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> with \(k = k_0 = 3\), sweep \(\varphi\): the cosine-only sum (\(\mathrm{Re}\,X\)) swings between ±8 and crosses 0 at \(\varphi = \pm 90°\), while \(\lvert X\rvert\) stays at \(AN/2 = 8\). Then set k = 4 with \(k_0 = 3\): the arrows curl into a closed polygon and X = 0. Set \(k_0 = 3.5\): the curl is only half closed (leakage, 02.7).<span class="symnote">Symbols used here: N = 16, the number of samples; n, the sample index; k₀, the tone frequency in bins (cycles per record); φ, the tone phase in degrees; k, the probe bin; X[k], the sum of the products (no unit).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>With \(k = k_0 = 3\), sweep \(\varphi\): the cosine-only sum (\(\mathrm{Re}\,X\)) swings between ±8 and crosses 0 at \(\varphi = \pm 90°\), while \(\lvert X\rvert\) stays at \(AN/2 = 8\).</li>
+<li>Then set k = 4 with \(k_0 = 3\): the arrows curl into a closed polygon and X = 0.</li>
+<li>Set \(k_0 = 3.5\): the curl is only half closed (leakage, 02.7).</li></ol><span class="symnote">Symbols used here: N = 16, the number of samples; n, the sample index; k₀, the tone frequency in bins (cycles per record); φ, the tone phase in degrees; k, the probe bin; X[k], the sum of the products (no unit).</span></div>
   </div>
   <div class="callout intuit"><span class="label">Spin the signal backwards</span><p>Multiplying by \(e^{-j2\pi kn/N}\) rotates sample n back by k turns per N samples. A component at frequency k stops rotating, so its arrows all point the same way and add up to \((AN/2)e^{j\varphi}\). Every other component keeps spinning and its arrows cancel. This is the I/Q demodulator of Module 08 (mix with \(e^{-j\omega_0 t}\), then low-pass), with the low-pass replaced by a plain sum over N samples.</p></div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>A cosine probe alone returns \((AN/2)\cos\varphi\), which cannot separate a small amplitude from a wrong phase; the sine probe supplies the missing half.</li><li>\(X[k] = \sum x[n]e^{-j2\pi kn/N}\): Re = cosine content, Im = minus the sine content, and a bin-centered tone gives \(X[k_0] = (AN/2)e^{j\varphi}\).</li><li>Multiplying by the probe spins the signal backwards: the matching component stops and adds coherently, every other one curls up and cancels.</li></ul></div>
@@ -196,11 +198,12 @@
         </select></div>
         <div class="ctrl"><label for="m2-d2-k">Bin k <output id="m2-d2-k-o">1</output> <span class="hint">DFT row: the probe turns k times over the 8 samples</span></label><input type="range" id="m2-d2-k" min="0" max="7" step="1" value="1"></div>
         <div class="ctrl"><label for="m2-d2-n">Rows filled (of 8) <output id="m2-d2-n-o">8</output> <span class="hint">products x[n]·e<sup>−j2πkn/8</sup> added so far</span></label><input type="range" id="m2-d2-n" min="0" max="8" step="1" value="8"></div>
-        <div class="btn-row"><button class="btn solid" id="m2-d2-next" type="button">Next row</button><button class="btn" id="m2-d2-reset" type="button">Reset</button></div>
+        <div class="btn-row"><button class="btn solid" id="m2-d2-next" type="button">Next row</button><button class="btn" id="m2-d2-reset" type="button">Back to row 0</button></div>
         <div class="readout" id="m2-d2-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> "sin(2πn/8)" at k = 1: the x·cos θ products sum to 0 and the −x·sin θ products to −4 (the last Σ Re and Σ Im entries, the columns phones show), so \(X[1] = -4j\) (pure imaginary means pure sine). At k = 7 you get \(+4j\), the conjugate. "impulse at n = 1": every bin has \(\lvert X\rvert = 1\) and the phase falls by 45° per bin, a pure delay.<span class="symnote">Symbols used here: x[n], the 8 input samples; n, the sample index; k, the bin (DFT row); e<sup>−j2πkn/8</sup>, the probe point; X[k], the sum over the filled rows.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>"sin(2πn/8)" at k = 1: the x·cos θ products sum to 0 and the −x·sin θ products to −4 (the last Σ Re and Σ Im entries, the columns phones show), so \(X[1] = -4j\) (pure imaginary means pure sine).</li>
+<li>At k = 7 you get \(+4j\), the conjugate. "impulse at n = 1": every bin has \(\lvert X\rvert = 1\) and the phase falls by 45° per bin, a pure delay.</li></ol><span class="symnote">Symbols used here: x[n], the 8 input samples; n, the sample index; k, the bin (DFT row); e<sup>−j2πkn/8</sup>, the probe point; X[k], the sum over the filled rows.</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>With \(W = e^{-j2\pi/N}\), \(\mathbf{X} = \mathbf{F}\mathbf{x}\) and \(F_{kn} = W^{kn}\); for N = 4 every entry is 1, −j, −1 or j, so no multiplies are needed.</li><li>x = [1, 2, 3, 4] gives X = [10, −2 + 2j, −2, −2 − 2j]: mean X[0]/N = 2.5, and X[3] = X[1]* adds no information.</li><li>The 4-sample pulse in N = 8 gives X[1] = 1 − 2.414j (∠ −67.5°: centered at n = 1.5) and X[2] = 0.</li></ul></div>
 
@@ -257,7 +260,9 @@
         <div class="readout" id="m2-d3-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> set \(\varphi = 0\) (pure cosine): only Re is non-zero. Set \(\varphi = -90°\) (pure sine, \(\cos(\theta - 90°) = \sin\theta\)): Re vanishes and \(\mathrm{Im}\,X[k_0] = -AN/2\). Move \(k_0\) to 8 (Nyquist): the bin is real and equals \(NA\cos\varphi\); at \(\varphi = 90°\) the tone disappears entirely.<span class="symnote">Symbols used here: N = 16, the number of samples; c, the DC level; A, the tone amplitude; k₀, the tone bin; φ, the tone phase in degrees; X, the DFT; ∠X, its phase in degrees.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Set \(\varphi = 0\) (pure cosine): only Re is non-zero.</li>
+<li>Set \(\varphi = -90°\) (pure sine, \(\cos(\theta - 90°) = \sin\theta\)): Re vanishes and \(\mathrm{Im}\,X[k_0] = -AN/2\).</li>
+<li>Move \(k_0\) to 8 (Nyquist): the bin is real and equals \(NA\cos\varphi\); at \(\varphi = 90°\) the tone disappears entirely.</li></ol><span class="symnote">Symbols used here: N = 16, the number of samples; c, the DC level; A, the tone amplitude; k₀, the tone bin; φ, the tone phase in degrees; X, the DFT; ∠X, its phase in degrees.</span></div>
   </div>
   <div class="callout pitfall"><span class="label">Pitfall: phase of an empty bin</span><p>\(\angle X\) of a bin that should be zero is atan2 of rounding noise (≈ \(10^{-15}\)) and is a random number between −180° and 180°. MATLAB plots it anyway. Mask phase wherever \(\lvert X\rvert\) is below a threshold relative to the peak, as the demo does.</p></div>
   <div class="callout us"><span class="label">Ultrasound link</span><p>An RF line of N = 1024 samples at \(f_s\) = 40 MHz has bins \(\Delta f = f_s/N\) = 39.06 kHz apart. A 5 MHz probe with a 3–7 MHz band occupies bins 77–179 and their mirror 845–947; the rest is noise. Complex I/Q data break the mirror symmetry: after demodulation (Module 08) the bins above N/2 are genuine negative frequencies, which is how Doppler separates flow toward and away from the probe.</p></div>
@@ -302,7 +307,8 @@
         <div class="readout" id="m2-d4-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> compare the two arrow sets. Both pass through every x[n] at integer t, because \(e^{j2\pi(k-N)n/N} = e^{j2\pi kn/N}\) at integer n. Between samples the "as stored" chain leaves the real axis (all arrows turn the same way), while the signed chain pairs each arrow with its counter-rotating conjugate and stays exactly real: that curve is the trigonometric interpolant of the samples. Reduce "arrows used" to see a partial Fourier sum.<span class="symnote">Symbols used here: N = 8, the number of samples; X[k], the DFT bins; t, continuous time in sample units; K, the number of arrows added; x[n], the samples the chain must pass through.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Compare the two arrow sets. Both pass through every x[n] at integer t, because \(e^{j2\pi(k-N)n/N} = e^{j2\pi kn/N}\) at integer n. Between samples the "as stored" chain leaves the real axis (all arrows turn the same way), while the signed chain pairs each arrow with its counter-rotating conjugate and stays exactly real: that curve is the trigonometric interpolant of the samples.</li>
+<li>Reduce "arrows used" to see a partial Fourier sum.</li></ol><span class="symnote">Symbols used here: N = 8, the number of samples; X[k], the DFT bins; t, continuous time in sample units; K, the number of arrows added; x[n], the samples the chain must pass through.</span></div>
   </div>
   <div class="callout intuit"><span class="label">What the imaginary part of the inverse means</span><p>If the rebuilt x[n] has an imaginary part larger than rounding error, the spectrum you fed in was not conjugate-symmetric: you edited a bin k without editing N − k. For a real signal every edit must be mirrored (or use <code>ifft(X,'symmetric')</code> in MATLAB, which assumes the mirror).</p></div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>\(\mathbf{x} = \frac{1}{N}\mathbf{F}^H\mathbf{X}\): because \(\mathbf{F}^H\mathbf{F} = N\mathbf{I}\), nothing has to be inverted.</li><li>Parseval: \(\sum\lvert x[n]\rvert^2 = \frac{1}{N}\sum\lvert X[k]\rvert^2\) (30 = 120/4 for [1, 2, 3, 4]).</li><li>Signed bins (Nyquist split) give the real trigonometric interpolant between samples; a visible imaginary part after ifft means a bin was edited without its mirror.</li></ul></div>
@@ -348,7 +354,11 @@
         <div class="readout" id="m2-d5-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> slide \(k_0\) from 6.0 to 7.0. At integer \(k_0\) the N bins sit on the peak and on the zeros of the kernel, so leakage is invisible; at 6.5 the two nearest bins are each about 3.9 dB down (3.92 dB for a complex tone in the large-N limit; the negative-frequency image of this real cosine moves them by a few tenths of a dB) and every other bin is lit. The faint copy in the top panel is the periodic extension the DFT implicitly assumes: an off-bin tone has a jump at the wrap. Switch to Hann and the jump disappears. Then switch back to rectangular and set \(k_0\) = 2.0 and P = 8: the padded peak reads 2.125 although the tone is on a bin, because the mirror image at \(-k_0\) leaks into it and moves the true peak to 2.07 bins. Near DC (\(k_0 \le 3\)) the padded peak of this real cosine sits up to 0.07 bin off the true frequency even with no window; switch to Hann and it returns to 2.000 (true peak 1.99). A complex (I/Q) tone or a Hann window removes most of the bias, so estimate low frequencies from I/Q data or with a window.<span class="symnote">Symbols used here: N = 32, the record length; k₀, the tone frequency in bins; δ, its offset from the nearest bin; P, the zero-padding factor; A, the tone amplitude (1 here); cg, the coherent gain of the window (1 rectangular, 0.5 Hann).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Slide \(k_0\) from 6.0 to 7.0.</li>
+<li>At integer \(k_0\) the N bins sit on the peak and on the zeros of the kernel, so leakage is invisible; at 6.5 the two nearest bins are each about 3.9 dB down (3.92 dB for a complex tone in the large-N limit; the negative-frequency image of this real cosine moves them by a few tenths of a dB) and every other bin is lit. The faint copy in the top panel is the periodic extension the DFT implicitly assumes: an off-bin tone has a jump at the wrap.</li>
+<li>Switch to Hann and the jump disappears.</li>
+<li>Then switch back to rectangular and set \(k_0\) = 2.0 and P = 8: the padded peak reads 2.125 although the tone is on a bin, because the mirror image at \(-k_0\) leaks into it and moves the true peak to 2.07 bins.</li>
+<li>Near DC (\(k_0 \le 3\)) the padded peak of this real cosine sits up to 0.07 bin off the true frequency even with no window; switch to Hann and it returns to 2.000 (true peak 1.99). A complex (I/Q) tone or a Hann window removes most of the bias, so estimate low frequencies from I/Q data or with a window.</li></ol><span class="symnote">Symbols used here: N = 32, the record length; k₀, the tone frequency in bins; δ, its offset from the nearest bin; P, the zero-padding factor; A, the tone amplitude (1 here); cg, the coherent gain of the window (1 rectangular, 0.5 Hann).</span></div>
   </div>
   <div class="callout us"><span class="label">Ultrasound link</span><p>Spectral QUS estimates (attenuation by spectral shift, backscatter coefficient) use short gates. A 2 µs gate at \(f_s\) = 40 MHz is N = 80 samples, so \(\Delta f = f_s/N\) = 500 kHz. Zero padding to 256 gives a 156 kHz grid, but the resolution is still ≈ 1/T = 500 kHz, and leakage from the strong in-band energy biases the centroid unless the gate is windowed (Module 27). In depth, a 2 µs gate is 1.54 mm of tissue (round trip at 1540 m/s), so a 500 kHz resolution cell is the price of a 1.5 mm gate. Halving the gate to 0.77 mm doubles the cell to 1 MHz, and no padding gets it back.</p></div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>A tone δ bins from bin k gives \(\lvert X\rvert = \lvert\sin(\pi\delta)/\sin(\pi\delta/N)\rvert\) \(\approx N\lvert\mathrm{sinc}\,\delta\rvert\): zero at non-zero integer δ, non-zero everywhere else (leakage).</li><li>Worst case δ = ½: scalloping loss 20 log₁₀(2/π) = −3.92 dB (rectangular); Hann cuts it to 1.42 dB and the first sidelobe from −13.3 to −31.5 dB, at twice the main-lobe width and 1.5 bins of noise bandwidth.</li><li>Zero padding samples the same DTFT on a finer grid; resolution stays ≈ 1/T (500 kHz for a 2 µs gate, whatever the padding).</li></ul></div>
@@ -422,7 +432,8 @@
         <div class="readout" id="m2-d6-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> step "Stages computed" from 0 to 3. Stage 1 is four 2-point DFTs (W = 1), stage 2 two 4-point DFTs (W = 1, −j), stage 3 one 8-point combination (\(W_8^{0\dots 3}\)). Inspect stage 3, butterfly 1: it combines E[1] and O[1] into X[1] and X[5]. Every output matches the direct DFT of Demo 02.2.<span class="symnote">Symbols used here: x[n], the 8 inputs; a and b, the two inputs of a butterfly; W = W₈<sup>m</sup> = e<sup>−j2πm/8</sup>, the twiddle factor; a + Wb and a − Wb, its two outputs.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Step "Stages computed" from 0 to 3. Stage 1 is four 2-point DFTs (W = 1), stage 2 two 4-point DFTs (W = 1, −j), stage 3 one 8-point combination (\(W_8^{0\dots 3}\)).</li>
+<li>Inspect stage 3, butterfly 1: it combines E[1] and O[1] into X[1] and X[5]. Every output matches the direct DFT of Demo 02.2.</li></ol><span class="symnote">Symbols used here: x[n], the 8 inputs; a and b, the two inputs of a butterfly; W = W₈<sup>m</sup> = e<sup>−j2πm/8</sup>, the twiddle factor; a + Wb and a − Wb, its two outputs.</span></div>
   </div>
   <div class="demo">
     <div class="demo-head"><span class="tag">Figure 02.8c</span><h3>The textbook N = 8 decimation-in-time flow graph</h3><span class="prov schem">Schematic</span></div>
@@ -715,6 +726,16 @@
 #m2 .eqn-math mjx-container[display="true"] > svg { max-width: 100%; height: auto; }
 #m2 .stage > svg text { font-family: var(--f-mono); }
 @media (max-width: 600px) { #m2 .eqn .eqn-math { font-size: 0.88rem; } }
+
+/* UX audit 2026-12-24: touch targets on phones and touch screens; animation buttons sit under the picture */
+@media (pointer: coarse), (max-width: 600px) {
+  #m2 .demo .btn, #m2 .demo .ctrl select, #m2 .demo .zbar button { min-height: 40px; }
+  #m2 .demo .zbar button { min-width: 40px; }
+  #m2 .demo .check { min-height: 40px; }
+  #m2 .demo input[type=checkbox], #m2 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m2 .demo .ctrl input[type=range] { min-height: 30px; }
+}
+#m2 .stagebar { justify-content: flex-start; align-items: center; } #m2 .stagebar > .ctrl { flex: 1 1 100%; }
 </style>
 <script>
 (function () {
@@ -741,7 +762,7 @@
     pts.forEach(([t, v]) => { if (!isFinite(v) || t < m.xr[0] - 1e-9 || t > m.xr[1] + 1e-9) return; const px = m.X(t), py = m.Y(Math.max(m.yr[0], Math.min(m.yr[1], v)));
       x.beginPath(); x.moveTo(px, m.y0); x.lineTo(px, py); if (o.dash) x.setLineDash(o.dash); x.stroke(); x.setLineDash([]); x.beginPath(); x.arc(px, py, o.r || 2.6, 0, TAU); if (o.hollow) x.stroke(); else x.fill(); });
     x.restore(); }
-  function txt(x, s, px, py, colr, al, bl, size, bold) { x.save(); x.fillStyle = colr; x.font = (bold ? '600 ' : '') + (size || 10.5) + 'px ' + col().mono; x.textAlign = al || 'left'; x.textBaseline = bl || 'middle'; x.fillText(s, px, py); x.restore(); }
+  function txt(x, s, px, py, colr, al, bl, size, bold) { x.save(); x.fillStyle = colr; x.font = (bold ? '600 ' : '') + Math.max(size || 11, 11) + 'px ' + col().mono; x.textAlign = al || 'left'; x.textBaseline = bl || 'middle'; x.fillText(s, px, py); x.restore(); }
   function seg(x, x0, y0, x1, y1, colr, w, dash, alpha) { x.save(); x.strokeStyle = colr; x.lineWidth = w || 1.2; if (dash) x.setLineDash(dash); if (alpha) x.globalAlpha = alpha; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke(); x.restore(); }
   function dot(x, px, py, colr, r, hollow) { x.save(); x.fillStyle = colr; x.strokeStyle = colr; x.lineWidth = 1.3; x.beginPath(); x.arc(px, py, r || 3, 0, TAU); if (hollow) x.stroke(); else x.fill(); x.restore(); }
   /* square complex plane centered in box b, data radius R */
@@ -752,7 +773,9 @@
     if (o.unit) { x.strokeStyle = c.grid; x.lineWidth = 1.2; x.beginPath(); x.arc(cx, cy, s * o.unit, 0, TAU); x.stroke(); }
     x.restore();
     txt(x, 'Re', cx + R * s - 2, cy + 8, c.mu, 'right'); txt(x, 'Im', cx + 5, cy - R * s + 7, c.mu);
-    if (o.lab) txt(x, o.lab, b.x + 2, b.y + 6, c.mu, 'left', 'middle', 10.5);
+    if (o.lab) { const pw = o.lab.length * 6.7, sp = o.lab.indexOf(' ');   /* narrow plane: split the label over two lines so it clears the Im axis label */
+      if (pw > b.w / 2 - 14 && sp > 0) { txt(x, o.lab.slice(0, sp), b.x + 2, b.y + 6, c.mu, 'left', 'middle', 10.5); txt(x, o.lab.slice(sp + 1), b.x + 2, b.y + 19, c.mu, 'left', 'middle', 10.5); }
+      else txt(x, o.lab, b.x + 2, b.y + 6, c.mu, 'left', 'middle', 10.5); }
     return P; }
   function chain(x, P, pts, colr, w, from) { for (let i = (from || 1); i < pts.length; i++) { const x0 = P.X(pts[i - 1][0]), y0 = P.Y(pts[i - 1][1]), x1 = P.X(pts[i][0]), y1 = P.Y(pts[i][1]);
       if (Math.hypot(x1 - x0, y1 - y0) < 1.2) continue; Lab.arrow(x, x0, y0, x1, y1, colr, w || 1.4); } }
@@ -973,15 +996,17 @@
     const L = F.L, padL = 30, padR = Math.min(118, Math.max(84, w * 0.16)), top = 38, bot = 26;
     const cx = s => padL + (w - padL - padR) * s / L, cy = i => top + i * (h - top - bot) / (N - 1);
     const narrow = (w - padL - padR) / L < 100, fsz = narrow ? 9 : 10.5, dd = d !== undefined ? d : (narrow ? 1 : 2);
-    for (let s = 0; s <= L; s++) txt(x, s === 0 ? 'x[rev n]' : s === L ? 'X[k]' : 'stage ' + s, cx(s), 10, c.mu, s === 0 ? 'left' : s === L ? 'left' : 'center', 'middle', 10, true);
+    for (let s = 0; s <= L; s++) txt(x, s === 0 ? (cx(1) - cx(0) < 90 ? 'x' : 'x[rev n]') : s === L ? 'X[k]' : 'stage ' + s, cx(s), 10, c.mu, s === 0 ? 'left' : s === L ? 'left' : 'center', 'middle', 10, true);
     for (let s = 1; s <= L; s++) F.B[s - 1].forEach((q, bi) => { const isSel = sel && sel.s === s && sel.b === bi, done = s <= shown, al = done ? 1 : 0.22;
       const x0 = cx(s - 1), x1 = cx(s), ya = cy(q.a), yb = cy(q.b), ca = isSel ? c.c : c.a, cb = isSel ? c.c : c.b, lw = isSel ? 2.6 : 1.2;
       seg(x, x0, ya, x1, ya, ca, lw, null, al); seg(x, x0, yb, x1, ya, ca, lw, null, al); seg(x, x0, ya, x1, yb, cb, lw, [6, 4], al); seg(x, x0, yb, x1, yb, cb, lw, [6, 4], al);
       if (q.m > 0) txt(x, 'W' + SUP[q.m], x0 + 6, yb + 9, isSel ? c.c : c.mu, 'left', 'middle', fsz, isSel); });
+    /* UX 2026-12-24: on a narrow canvas (phones) the values are written only at the four nodes of the selected butterfly; wider screens show them all */
+    const qs = narrow && sel && F.B[sel.s - 1] ? F.B[sel.s - 1][sel.b] : null, lab = (s, i) => !qs || ((s === sel.s - 1 || s === sel.s) && (i === qs.a || i === qs.b));
     for (let s = 0; s <= L; s++) for (let i = 0; i < N; i++) { const ok = s <= shown; dot(x, cx(s), cy(i), ok ? c.fg : c.mu, ok ? 3 : 2.6, !ok);
-      if (ok) { const v = cf(F.V[s][0][i], F.V[s][1][i], dd, false); txt(x, s === L ? 'X' + i + ' = ' + v : v, cx(s) + 5, cy(i) - 5, s === L ? c.a : c.fg, 'left', 'bottom', fsz, s === L); } }
+      if (ok && lab(s, i)) { const v = cf(F.V[s][0][i], F.V[s][1][i], dd, false); txt(x, s === L ? 'X' + i + ' = ' + v : v, cx(s) + 5, cy(i) - 5, s === L ? c.a : c.fg, 'left', 'bottom', fsz, s === L); } }
     for (let i = 0; i < N; i++) txt(x, 'x' + F.order[i], cx(0) - 6, cy(i), c.mu, 'right', 'middle', fsz);
-    txt(x, 'W = e^(−j2π/' + N + ')' + (N === 4 ? ' = −j' : '') + '; unlabeled crossings: W = 1', padL, h - 8, c.mu, 'left', 'middle', 9.5);
+    txt(x, qs ? 'values: selected butterfly · W = e^(−j2π/' + N + ')' : 'W = e^(−j2π/' + N + ')' + (N === 4 ? ' = −j' : '') + '; unlabeled crossings: W = 1', padL, h - 8, c.mu, 'left', 'middle', 9.5);
     return F; }
   function drawF8() { drawBfly($('m2-f8'), [1, 2, 3, 4], 2, null, 210, 0); }
   function drawD6() { const key = $('m2-d6-sig').value, st = +$('m2-d6-st').value, s = +$('m2-d6-s').value, b = +$('m2-d6-b').value;
@@ -1172,4 +1197,19 @@
     t.querySelectorAll('tbody tr').forEach(tr => Array.from(tr.children).forEach((td, i) => td.setAttribute('data-label', hd[i] || '')));
   });
 })();
+</script>
+
+<script>
+/* UX audit 2026-12-24: move the play / step buttons (or the one key slider) of a demo next to its picture, so on a phone
+   the control and what it changes are on one screen. The same element is moved, so its listeners stay attached.
+   An id written as '<id' goes above the first canvas, any other id directly below it. */
+(() => { ['m2-d1-play', 'm2-d4-play'].forEach(k => { const pre = k[0] === '<', id = pre ? k.slice(1) : k, el = document.getElementById(id); if (!el) return;
+  const d = el.closest('.demo'), st = d && d.querySelector('.stage'), cv = st && st.querySelector('canvas, svg'); if (!cv) return;
+  const node = el.type === 'range' ? el.closest('.ctrl') : el, cls = pre ? 'stagebar pre' : 'stagebar post';
+  let bar = st.querySelector('.' + cls.replace(' ', '.'));
+  if (!bar) { bar = document.createElement('div'); bar.className = 'btn-row ' + cls;
+    const host = cv.parentElement === st ? cv : cv.parentElement;
+    if (pre) (host === cv ? cv : host).before(bar); else if (host === cv) cv.after(bar); else host.appendChild(bar); }
+  const row = node.parentElement; bar.appendChild(node);
+  if (row && row.classList.contains('btn-row') && !row.children.length) { const c = row.parentElement; row.remove(); if (c && c.classList.contains('ctrl') && !c.children.length) c.remove(); } }); })();
 </script>

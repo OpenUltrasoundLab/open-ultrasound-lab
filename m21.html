@@ -183,7 +183,9 @@
         <div class="readout" id="m21-s-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> on axis the response is a flat plateau at \(h = c\) until the circle hits the nearer edge (2 mm), then it decays to zero at the corners. Move the point beyond the edge: no plateau, a much longer and lower response, and a pressure pulse that is far smaller than the point-source estimate. Push z to 50 mm: \(h\) shrinks to a short blip of area \(\approx A/(2\pi R)\), the two pressure curves coincide, and you are in the far field.<span class="symnote">Symbols used here: h(t), the spatial impulse response in m/s; c = 1540 m/s, the sound speed; (x, y, z), the field point in mm; a, b, half the element width and height in mm; A, the element area in mm²; R, the distance from the element center to the field point in mm; t₀ and t₁, the first and last arrival times in µs; ρ₀, the density; v′, the time derivative of the face velocity; f₀, the pulse center frequency in MHz; λ = c/f₀.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>On axis the response is a flat plateau at \(h = c\) until the circle hits the nearer edge (2 mm), then it decays to zero at the corners.</li>
+<li>Move the point beyond the edge: no plateau, a much longer and lower response, and a pressure pulse that is far smaller than the point-source estimate.</li>
+<li>Push z to 50 mm: \(h\) shrinks to a short blip of area \(\approx A/(2\pi R)\), the two pressure curves coincide, and you are in the far field.</li></ol><span class="symnote">Symbols used here: h(t), the spatial impulse response in m/s; c = 1540 m/s, the sound speed; (x, y, z), the field point in mm; a, b, half the element width and height in mm; A, the element area in mm²; R, the distance from the element center to the field point in mm; t₀ and t₁, the first and last arrival times in µs; ρ₀, the density; v′, the time derivative of the face velocity; f₀, the pulse center frequency in MHz; λ = c/f₀.</span></div>
   </div>
   <div class="rf-grid" id="m21-g2"></div>
   <div class="callout intuit"><span class="label">Intuition: the SIR is DAS geometry run in reverse</span><p>For a receive beamformer you ask "when does the echo from this pixel reach each element?" The SIR asks the same question for every patch of one element and histograms the answers. A field point that sees all patches at nearly the same delay (far field, on axis) gets a short, tall response; a point with a wide spread of delays (near the face, or far off axis) gets a long, low one that low-pass filters the pulse.</p></div>
@@ -221,7 +223,9 @@
         <div class="readout" id="m21-f-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> set one sub-element per side: the map becomes a point source and the near field disappears (errors above 20 dB). Refine to 8, 16, 24: the on-axis error falls below 0.5 dB once the sub-element is smaller than about \(\lambda/2\) to \(\lambda\). Switch to CW to see the full near-field interference, then back to pulsed to see it smooth out.<span class="symnote">Symbols used here: w and h<sub>y</sub>, the element width and height in mm; n, sub-elements per side; d, the sub-element side in mm; λ, the wavelength in mm at f₀ (c = 1540 m/s); a, half the larger element side in mm; z and x, depth and lateral position in mm; ΔA and R, a sub-element's area and its distance to the field point.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Set one sub-element per side: the map becomes a point source and the near field disappears (errors above 20 dB).</li>
+<li>Refine to 8, 16, 24: the on-axis error falls below 0.5 dB once the sub-element is smaller than about \(\lambda/2\) to \(\lambda\).</li>
+<li>Switch to CW to see the full near-field interference, then back to pulsed to see it smooth out.</li></ol><span class="symnote">Symbols used here: w and h<sub>y</sub>, the element width and height in mm; n, sub-elements per side; d, the sub-element side in mm; λ, the wavelength in mm at f₀ (c = 1540 m/s); a, half the larger element side in mm; z and x, depth and lateral position in mm; ΔA and R, a sub-element's area and its distance to the field point.</span></div>
   </div>
   <div class="rf-grid" id="m21-g3"></div>
 
@@ -263,7 +267,9 @@
         <div class="readout" id="m21-d-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at 8 PPW over 100 λ the FD2 carrier is 2.3 cycles late and the pulse envelope about 7 λ late (the group speed is 7.0 % low, three times the phase-speed error), with 0.42 of its amplitude and a ringing tail (high frequencies are slower). FD4 at the same grid is 0.06 cycle (≈ 20°) early in phase while its envelope is 0.2 to 0.3 λ late: its leapfrog time error slightly outweighs its spatial error in phase, but not in group delay. The leapfrog pseudospectral scheme errs the other way (fast) by an amount set by the CFL; the k-space correction removes it. The propagated pulses are computed from each scheme's exact discrete dispersion relation on a periodic grid.<span class="symnote">Symbols used here: PPW, grid points per wavelength at f₀ (λ/Δx); Δx and Δt, the grid spacing and time step; c, the sound speed and c<sub>num</sub> the scheme's phase speed; CFL = cΔt/Δx, the Courant number; L, the distance traveled in wavelengths; λ₀, the wavelength at f₀; FD2/FD4, second- and fourth-order finite differences; PSTD, pseudospectral time domain.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At 8 PPW over 100 λ the FD2 carrier is 2.3 cycles late and the pulse envelope about 7 λ late (the group speed is 7.0 % low, three times the phase-speed error), with 0.42 of its amplitude and a ringing tail (high frequencies are slower).</li>
+<li>FD4 at the same grid is 0.06 cycle (≈ 20°) early in phase while its envelope is 0.2 to 0.3 λ late: its leapfrog time error slightly outweighs its spatial error in phase, but not in group delay.</li>
+<li>The leapfrog pseudospectral scheme errs the other way (fast) by an amount set by the CFL; the k-space correction removes it. The propagated pulses are computed from each scheme's exact discrete dispersion relation on a periodic grid.</li></ol><span class="symnote">Symbols used here: PPW, grid points per wavelength at f₀ (λ/Δx); Δx and Δt, the grid spacing and time step; c, the sound speed and c<sub>num</sub> the scheme's phase speed; CFL = cΔt/Δx, the Courant number; L, the distance traveled in wavelengths; λ₀, the wavelength at f₀; FD2/FD4, second- and fourth-order finite differences; PSTD, pseudospectral time domain.</span></div>
   </div>
 
   <div class="prose">
@@ -284,7 +290,9 @@
         <div class="readout" id="m21-w-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> compare homogeneous FD4 with the linear model: same focus, widths within a few percent. Switch to FD2 on the same 0.1 mm grid (7.7 PPW at 2 MHz): the focus widens and moves, a pure numerical error. Then pick the wavy fat layer (from z = 2 mm down to between 2.5 and 8.5 mm, so 0.5–6.5 mm thick, 5 mm lateral period): the focus broadens by more than half, shifts sideways and loses about 6 dB, which no linear simulator with a single sound speed can produce.<span class="symnote">Symbols used here: x, lateral position in mm; z, depth in mm (focus near z = 16 mm); p(x, z), the acoustic pressure; √∫p²dt, its rms over the run, shown in dB; PPW, grid points per wavelength; FD2/FD4, second- and fourth-order finite differences in space.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Compare homogeneous FD4 with the linear model: same focus, widths within a few percent.</li>
+<li>Switch to FD2 on the same 0.1 mm grid (7.7 PPW at 2 MHz): the focus widens and moves, a pure numerical error.</li>
+<li>Then pick the wavy fat layer (from z = 2 mm down to between 2.5 and 8.5 mm, so 0.5–6.5 mm thick, 5 mm lateral period): the focus broadens by more than half, shifts sideways and loses about 6 dB, which no linear simulator with a single sound speed can produce.</li></ol><span class="symnote">Symbols used here: x, lateral position in mm; z, depth in mm (focus near z = 16 mm); p(x, z), the acoustic pressure; √∫p²dt, its rms over the run, shown in dB; PPW, grid points per wavelength; FD2/FD4, second- and fourth-order finite differences in space.</span></div>
   </div>
   <div class="rf-grid" id="m21-g4"></div>
   <div class="callout pitfall"><span class="label">Pitfall: numerical error that looks like physics</span><p>A focus that moves or widens in a simulation is exactly the signature of a sound-speed error or an aberration, so grid dispersion can masquerade as the effect you are studying. Before trusting any aberration or sound-speed result, rerun the homogeneous case on the same grid and confirm it matches a linear reference; then refine the grid until the quantity you report stops changing.</p></div>
@@ -346,7 +354,9 @@
         <div class="readout" id="m21-pe-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> lengthen the gate past the reverberation: the spectrum acquires ripple with period 1/(delay) and the −6 dB points jump. Shorten the gate into the echo itself: the spectrum broadens (the gate convolves it). Drop the SNR toward 10 dB and the −20 dB pulse length becomes unmeasurable. The excitation is 100 V<sub>pp</sub>, the reflector is steel at z = 30 mm, and the waveform is a causal gamma-tone echo (realistic fast rise, slow decay).<span class="symnote">Symbols used here: f₀, the transducer center frequency in MHz; f<sub>pk</sub>, the spectral peak; f<sub>l</sub> and f<sub>u</sub>, the −6 dB band edges; f<sub>c</sub>, their arithmetic mean (geometric: √(f<sub>l</sub>f<sub>u</sub>)); FBW = (f<sub>u</sub> − f<sub>l</sub>)/f<sub>c</sub>; τ₋₆, the −6 dB pulse length in µs; B₋₆ = f<sub>u</sub> − f<sub>l</sub> in MHz; V<sub>echo,pp</sub>, the gated echo's peak-to-peak voltage.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Lengthen the gate past the reverberation: the spectrum acquires ripple with period 1/(delay) and the −6 dB points jump.</li>
+<li>Shorten the gate into the echo itself: the spectrum broadens (the gate convolves it).</li>
+<li>Drop the SNR toward 10 dB and the −20 dB pulse length becomes unmeasurable. The excitation is 100 V<sub>pp</sub>, the reflector is steel at z = 30 mm, and the waveform is a causal gamma-tone echo (realistic fast rise, slow decay).</li></ol><span class="symnote">Symbols used here: f₀, the transducer center frequency in MHz; f<sub>pk</sub>, the spectral peak; f<sub>l</sub> and f<sub>u</sub>, the −6 dB band edges; f<sub>c</sub>, their arithmetic mean (geometric: √(f<sub>l</sub>f<sub>u</sub>)); FBW = (f<sub>u</sub> − f<sub>l</sub>)/f<sub>c</sub>; τ₋₆, the −6 dB pulse length in µs; B₋₆ = f<sub>u</sub> − f<sub>l</sub> in MHz; V<sub>echo,pp</sub>, the gated echo's peak-to-peak voltage.</span></div>
   </div>
   <div class="prose">
     <p><strong>Impedance analyzer.</strong> Measured in air and then in water, \(\lvert Z(f) \rvert\) and \(\angle Z(f)\) show the series resonance \(f_r\) (impedance minimum, conductance maximum) and the antiresonance \(f_a\) (impedance maximum). The IEEE Std 176 relation gives the thickness coupling \(k_t^2 = (\pi/2)(f_r/f_a) \tan[(\pi/2)(f_a - f_r)/f_a]\) (Module 16); the capacitance well above resonance (or the low-frequency capacitance times \(1 - k_t^2\)) gives the clamped permittivity \(\varepsilon^S\) (wide plate measured above its lateral resonances; for an array element use \(k_{33}'\), Module 16); the peak sharpness gives the loss. Per element, an open (broken lead) shows almost no capacitance and no resonance, a short shows a near-zero \(\lvert Z \rvert\), and a depoled element keeps its capacitance but loses the resonance.</p>
@@ -464,7 +474,8 @@
         <div class="readout" id="m21-hy-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> 5 MHz at F# 2 gives \(\lambda F_{\#} = 0.62\) mm; a 0.4 mm hydrophone under-reads the peak by about 0.6 dB (7 % in pressure, 13 % in intensity). Raise the frequency to 15 MHz with the same hydrophone: the loss is about 5 dB and the measured beam is visibly wider. Harmonics are narrower than the fundamental and suffer more.<span class="symnote">Symbols used here: f, the fundamental frequency in MHz; λ = c/f, the wavelength in mm (c = 1540 m/s); F#, the F-number; λF#, the focal beam scale in mm; b, the hydrophone radius in mm; p₁, the fundamental pressure.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>5 MHz at F# 2 gives \(\lambda F_{\#} = 0.62\) mm; a 0.4 mm hydrophone under-reads the peak by about 0.6 dB (7 % in pressure, 13 % in intensity).</li>
+<li>Raise the frequency to 15 MHz with the same hydrophone: the loss is about 5 dB and the measured beam is visibly wider. Harmonics are narrower than the fundamental and suffer more.</li></ol><span class="symnote">Symbols used here: f, the fundamental frequency in MHz; λ = c/f, the wavelength in mm (c = 1540 m/s); F#, the F-number; λF#, the focal beam scale in mm; b, the hydrophone radius in mm; p₁, the fundamental pressure.</span></div>
   </div>
   <div class="rf-grid" id="m21-g7"></div>
   <div class="callout us"><span class="label">Ultrasound link: from scan to 510(k) table</span><p>The acoustic output table in a submission is a chain of corrections: hydrophone calibration (with uncertainty), spatial-averaging and bandwidth corrections, derating at 0.3 dB/cm/MHz, the depth where the derated quantity peaks, and the worst-case operating mode found by a search over settings. Each step can move MI by tens of percent, which is why the uncertainty budget is part of the report.</p></div>
@@ -504,7 +515,9 @@
         <div class="readout" id="m21-qa-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> with Hann apodization the ideal far sidelobes are below −80 dB, so the error floor is exposed: add spread and dead elements and watch the floor rise to the predicted line. Steer to 30° and read the line "of which crosstalk": at the default 0.3 mm pitch (0.97 λ) it is −3.5 dB for −20 dB crosstalk, the worst angle for that pitch (it shrinks to −2.3 dB at 45° and −0.7 dB at 60°), and the steered pattern has a grating lobe (at −31.8° for 30° steering, only 0.35 dB below the main lobe), so this pitch is a linear array steered only to show the crosstalk factor. Switch to the λ/2 pitch (0.154 mm, a phased array): −20 dB then costs 1.6 dB at 30° and 2.7 dB at 45°, −15 dB costs 2.6 and 4.8 dB, and there is no grating lobe. 64 elements, element width 90 % of the pitch, 5 MHz.<span class="symnote">Symbols used here: σ (written σ<sub>a</sub> in the rule card), the rms element gain error in dB; κ, the crosstalk amplitude into each neighbor; p, the element pitch; θ<sub>s</sub>, the steering angle in degrees; w, the apodization weights; Σw²/(Σw)², the floor factor that sets the predicted error floor.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>With Hann apodization the ideal far sidelobes are below −80 dB, so the error floor is exposed: add spread and dead elements and watch the floor rise to the predicted line.</li>
+<li>Steer to 30° and read the line "of which crosstalk": at the default 0.3 mm pitch (0.97 λ) it is −3.5 dB for −20 dB crosstalk, the worst angle for that pitch (it shrinks to −2.3 dB at 45° and −0.7 dB at 60°), and the steered pattern has a grating lobe (at −31.8° for 30° steering, only 0.35 dB below the main lobe), so this pitch is a linear array steered only to show the crosstalk factor.</li>
+<li>Switch to the λ/2 pitch (0.154 mm, a phased array): −20 dB then costs 1.6 dB at 30° and 2.7 dB at 45°, −15 dB costs 2.6 and 4.8 dB, and there is no grating lobe. 64 elements, element width 90 % of the pitch, 5 MHz.</li></ol><span class="symnote">Symbols used here: σ (written σ<sub>a</sub> in the rule card), the rms element gain error in dB; κ, the crosstalk amplitude into each neighbor; p, the element pitch; θ<sub>s</sub>, the steering angle in degrees; w, the apodization weights; Σw²/(Σw)², the floor factor that sets the predicted error floor.</span></div>
   </div>
   <div class="prose">
     <p><strong>Closing the loop.</strong> Measurements become model parameters in a fixed order, each fit using only the data that constrain it:</p>
@@ -1179,7 +1192,7 @@ function linear2D(srcPts, x, z, f0, B, c, nf) { const g = gaussPulse(f0, B); let
       Lab.image(ctx, img, S.NX, S.NZ, { x: bx.x, y: bx.y, w: bx.w, h: bx.h, smooth: true }, -40, 0, 'heat');
       const ax = Lab.axes(ctx, bx, [S.Z0, S.Z1], [-S.X1, S.X1], { xlabel: 'depth z (mm)', ylabel: 'x (mm)', grid: false });
       ctx.save(); ctx.strokeStyle = '#fff'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(ax.X(zl), bx.y); ctx.lineTo(ax.X(zl), bx.y + bx.h); ctx.stroke(); ctx.restore();
-      ctx.save(); ctx.fillStyle = '#fff'; ctx.font = '11px ' + c.mono; ctx.fillText((S.mode === 'cw' ? 'CW' : 'pulsed rms') + ' |p|, dB (0 to −40), xz plane', bx.x + 6, bx.y + 14); ctx.restore(); }
+      ctx.save(); ctx.fillStyle = '#fff'; ctx.font = '11px ' + c.mono; ctx.fillText((S.mode === 'cw' ? 'CW' : 'pulsed rms') + ' |p|, dB (0 to −40)' + (W < 480 ? '' : ', xz plane'), bx.x + 6, bx.y + 14); ctx.restore(); }
     { const { ctx, w: W } = Lab.canvas($('m21-f-prof'), 226); const half = (W - 40) / 2 - 10, narrow = W < 560;
       const b1 = narrow ? { x: 50, y: 22, w: W - 66, h: 62 } : { x: 50, y: 24, w: half - 40, h: 150 }, b2 = narrow ? { x: 50, y: 140, w: W - 66, h: 52 } : { x: 50 + half + 30, y: 24, w: half - 40, h: 150 };
       const exm = Math.max(...S.ex.filter((v, i) => S.zs[i] >= 3));
@@ -1200,7 +1213,7 @@ function linear2D(srcPts, x, z, f0, B, c, nf) { const g = gaussPulse(f0, B); let
     $('m21-d-ppw-o').textContent = fmt(ppw, 1); $('m21-d-L-o').textContent = L + ' λ'; $('m21-d-cfl-o').textContent = fmt(cfl, 2);
     const SCH = [['fd2', c.sig2, 'FD2', [6, 4]], ['fd4', c.sig3, 'FD4', [2, 3]], ['pstd', c.accent, 'PSTD'], ['kspace', c.sig4, 'k-space', [10, 3, 2, 3]]];
     { const { ctx, w: W } = Lab.canvas($('m21-d-c'), 210); const ps = lin(2.5, 20, 160);
-      const ax = Lab.axes(ctx, { x: 50, y: 14, w: W - 66, h: 160 }, [2.5, 20], [-8, 3], { xlabel: 'points per wavelength PPW', ylabel: 'c_num/c − 1 (%)' });
+      const ax = Lab.axes(ctx, { x: 50, y: 14, w: W - 66, h: 160 }, [2.5, 20], [-8, 3], { xlabel: 'points per wavelength PPW', ylabel: 'cnum/c − 1 (%)' });
       SCH.forEach(([s, col, , ds]) => Lab.on('m21-d-leg', s) && Lab.line(ctx, ax, ps, ps.map(p => { const r = cRatio(s, p, cfl); return isFinite(r) ? Math.max(-8, Math.min(3, 100 * (r - 1))) : NaN; }), col, 2, ds));
       if (Lab.on('m21-d-leg', 'ppw')) { ctx.save(); ctx.strokeStyle = c.fg; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(ax.X(ppw), ax.box.y); ctx.lineTo(ax.X(ppw), ax.box.y + ax.box.h); ctx.stroke(); ctx.restore(); } }
     const key = [ppw, L, cfl].join(); if (key !== S3.key) { S3.key = key; S3.p = SCH.map(([s]) => propagatePulse(s, ppw, L, cfl)); }
@@ -1411,4 +1424,3 @@ function linear2D(srcPts, x, z, f0, B, c, nf) { const g = gaussPulse(f0, B); let
   root.querySelectorAll('.tbl-wrap table').forEach(t => { const hd = Array.from(t.querySelectorAll('thead th')).map(x => x.textContent.trim()); t.querySelectorAll('tbody tr').forEach(tr => Array.from(tr.children).forEach((td, i) => td.setAttribute('data-label', hd[i] || ''))); });
 })();
 </script>
-

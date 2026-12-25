@@ -147,7 +147,13 @@
         <div class="readout" id="m31-d1-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at the default (rat brain, 15 MHz, 200 bubbles per µL, 4 minutes) the slab holds 5 bubbles per mm², far below the optimum of 40, so 88 % are isolated: about 500 bubbles in a field of 1 cm² (the two rat studies report about 30 detected per frame in their own fields). A localization at 30 dB is good to 1.4 µm, and 2.2 µm of tissue pulsation makes it 2.1 µm. Yet a 5 µm capillary receives a kept bubble only every 48 minutes: after 4 minutes it is 8 % filled, a 20 µm vessel 93 %. Stretch the acquisition to 20 minutes: 34 %. Back at 4 minutes, raise the bubbles to 1000 per µL: 22 %; to 2000 per µL: 24 %, because only 29 % of the bubbles are still isolated. At 200 per µL lower the frequency to 5 MHz: the optimum falls to 4.5 per mm², 33 % are isolated and the capillary is 3 % filled. Choose the human liver (3.6 MHz, 8 s, 140 per µL as at the first pass of a clinical bolus): 7 bubbles per mm² against an optimum of 2.3, 5 % isolated, and 300 µm of motion blurs every position to 212 µm; with the motion corrected to 15 µm it is 12 µm. Lower the count to 20 per µL: 65 % are isolated, but in 8 s even a 100 µm vessel is only 15 % filled. Choose the human brain through the temple (2 MHz, 12 per µL after a bolus of 0.2 mL): 0.6 per mm² against an optimum of 0.7; at 141 per µL almost no bubble would be isolated.<span class="symnote">Symbols used here: λ, wavelength; A, exclusion area around a bubble; n, bubbles per mm² of image; η, share of crossing bubbles kept in tracks; σ, standard deviation of a position.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At the default (rat brain, 15 MHz, 200 bubbles per µL, 4 minutes) the slab holds 5 bubbles per mm², far below the optimum of 40, so 88 % are isolated: about 500 bubbles in a field of 1 cm² (the two rat studies report about 30 detected per frame in their own fields). A localization at 30 dB is good to 1.4 µm, and 2.2 µm of tissue pulsation makes it 2.1 µm. Yet a 5 µm capillary receives a kept bubble only every 48 minutes: after 4 minutes it is 8 % filled, a 20 µm vessel 93 %.</li>
+<li>Stretch the acquisition to 20 minutes: 34 %.</li>
+<li>Back at 4 minutes, raise the bubbles to 1000 per µL: 22 %; to 2000 per µL: 24 %, because only 29 % of the bubbles are still isolated.</li>
+<li>At 200 per µL lower the frequency to 5 MHz: the optimum falls to 4.5 per mm², 33 % are isolated and the capillary is 3 % filled.</li>
+<li>Choose the human liver (3.6 MHz, 8 s, 140 per µL as at the first pass of a clinical bolus): 7 bubbles per mm² against an optimum of 2.3, 5 % isolated, and 300 µm of motion blurs every position to 212 µm; with the motion corrected to 15 µm it is 12 µm.</li>
+<li>Lower the count to 20 per µL: 65 % are isolated, but in 8 s even a 100 µm vessel is only 15 % filled.</li>
+<li>Choose the human brain through the temple (2 MHz, 12 per µL after a bolus of 0.2 mL): 0.6 per mm² against an optimum of 0.7; at 141 per µL almost no bubble would be isolated.</li></ol><span class="symnote">Symbols used here: λ, wavelength; A, exclusion area around a bubble; n, bubbles per mm² of image; η, share of crossing bubbles kept in tracks; σ, standard deviation of a position.</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>ULM maps a tree whose smallest branches (capillaries of 3 to 10 µm, arterioles of 30 µm or less) are ten to a hundred times smaller than the wavelength, with blood speeds from about 1 mm/s in capillaries to tens of cm/s in large arteries.</li><li>One track is one bubble carried by the blood: its position lies in the lumen, its step per frame is the local speed, its direction is the direction of flow.</li><li>Published rat-brain maps used 15 MHz, 1000 frames per second, an infusion giving about 2×10⁵ bubbles per mL and 4 to 20 minutes; human organ maps used a clinical bolus and breath holds of under 10 s.</li><li>The blood sets the acquisition time: a capillary receives a bubble only every few minutes, and breathing moves a human organ by far more than the width of the vessels being mapped.</li><li>ULM is a research method, not a clinical exam. Human studies (brain, liver, kidney, breast, heart, lymph nodes) are feasibility studies in a few patients; acquisition time, motion, the two-dimensional slab, frame rate, data volume and missing validation stand in the way.</li></ul></div>
 
@@ -193,18 +199,22 @@
         <div class="ctrl"><label for="m31-d2-r">SVD cut-off r (components removed) <output id="m31-d2-r-out">3</output> <span class="hint">the r strongest singular components (tissue clutter) are set to zero</span></label><input type="range" id="m31-d2-r" min="0" max="16" step="1" value="3"></div>
         <div class="ctrl"><label for="m31-d2-pfa">Detector false-alarm rate P<sub>FA</sub> (per pixel) <output id="m31-d2-pfa-out">10⁻⁵</output> <span class="hint">sets the threshold; lower = stricter, fewer noise detections</span></label><input type="range" id="m31-d2-pfa" min="2" max="9" step="0.5" value="5"></div>
         <div class="ctrl"><label for="m31-d2-loc">Localizer <span class="hint">sub-pixel position estimate for each detection</span></label><select id="m31-d2-loc"><option value="wa">weighted average (5 × 5 px)</option><option value="gau" selected>Gaussian 3-point fit</option><option value="rs">radial symmetry (7 × 7 px)</option></select></div>
-        <div class="ctrl"><label for="m31-d2-trk">Tracker <span class="hint">how localizations in consecutive frames are paired</span></label><select id="m31-d2-trk"><option value="nn">nearest neighbor (one-to-one, in list order)</option><option value="hu" selected>Hungarian (optimal assignment)</option></select></div>
+        <div class="ctrl"><label for="m31-d2-trk">Tracker <span class="hint">how localizations in consecutive frames are paired; at this density the two agree (Demo 31.5 shows where they differ)</span></label><select id="m31-d2-trk"><option value="nn">nearest neighbor (one-to-one, in list order)</option><option value="hu" selected>Hungarian (optimal assignment)</option></select></div>
         <div class="ctrl"><label for="m31-d2-gate">Linking gate d<sub>link</sub> (λ) <output id="m31-d2-gate-out">0.25 λ</output> <span class="hint">largest jump between frames that may be linked</span></label><input type="range" id="m31-d2-gate" min="0.05" max="0.8" step="0.05" value="0.25"></div>
         <div class="ctrl"><label for="m31-d2-lmin">Minimum track length (frames) <output id="m31-d2-lmin-out">10 frames</output> <span class="hint">shorter tracks are rejected</span></label><input type="range" id="m31-d2-lmin" min="2" max="40" step="1" value="10"></div>
         <div class="ctrl"><label for="m31-d2-enr">Median bubble ENR (dB) <output id="m31-d2-enr-out">24 dB</output> <span class="hint">energy-to-noise ratio of the median bubble; restarts the acquisition</span></label><input type="range" id="m31-d2-enr" min="10" max="36" step="1" value="24"></div>
         <div class="ctrl"><label for="m31-d2-nb">Bubbles in the field (count) <output id="m31-d2-nb-out">20</output> <span class="hint">restarts the acquisition</span></label><input type="range" id="m31-d2-nb" min="4" max="80" step="2" value="20"></div>
         <div class="ctrl"><label for="m31-d2-fr">Frame shown (of the last 0.1 s block) <output id="m31-d2-fr-out">50</output> <span class="hint">used by panels 1 and 3</span></label><input type="range" id="m31-d2-fr" min="1" max="100" step="1" value="50"></div>
         <div class="ctrl"><label for="m31-d2-view">Render (panel 6)</label><select id="m31-d2-view"><option value="den">density (tracks per pixel)</option><option value="vel">velocity, signed by axial direction</option><option value="tru">true vessels</option></select></div>
-        <div class="btn-row"><button class="btn solid" type="button" id="m31-d2-acq">Acquire +0.1 s</button><button class="btn" type="button" id="m31-d2-reset">Reset</button></div>
+        <div class="btn-row"><button class="btn solid" type="button" id="m31-d2-acq">Acquire +0.1 s</button><button class="btn" type="button" id="m31-d2-reset">Restart acquisition</button></div>
         <div class="readout" id="m31-d2-read">Press a control to run.</div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> set the SVD cut-off to 0: the clutter is 30 dB above the bubbles, the median-based noise estimate becomes the clutter level and the detector finds nothing. At 3 the spectrum shows why: three tissue components near 0–5 Hz, then components whose mean Doppler is tens of hertz (bubbles). Push the cut-off to 12: recall halves, false alarms rise (removing bubble components leaves negative ghosts of slow bubbles) and the small branches vanish from the render. The localization error sits well above the CRLB of the median bubble: the 3-point fit on λ/4 pixels costs a factor 2–3 (Section 12.5, Demo 31.4), log-normal amplitudes make half the bubbles weaker than the median, and bubbles closer than a PSF along the same vessel bias each other. Raise the count to 60: recall falls and wrong links rise, but nearest neighbor and Hungarian agree here because each bubble moves at most λ/12 per frame; the wrong links come from overlapping bubbles, not from assignment (Demo 31.5 isolates the regime where assignment matters). Press Acquire: saturation grows, slowly for the small vessels.<span class="symnote">Symbols used here: r, the number of singular components removed; σₖ, the k-th singular value of the block (σ₁ the largest) and vₖ its temporal singular vector; P<sub>FA</sub>, the detector false-alarm probability per pixel; d<sub>link</sub>, the linking gate; λ = 308 µm, the wavelength; ENR, the energy-to-noise ratio of one bubble in one frame (dB); RMSE, root-mean-square error; CRLB, the Cramér–Rao lower bound on that error.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Set the SVD cut-off to 0: the clutter is 30 dB above the bubbles, the median-based noise estimate becomes the clutter level and the detector finds nothing.</li>
+<li>At 3 the spectrum shows why: three tissue components near 0–5 Hz, then components whose mean Doppler is tens of hertz (bubbles).</li>
+<li>Push the cut-off to 12: recall halves, false alarms rise (removing bubble components leaves negative ghosts of slow bubbles) and the small branches vanish from the render. The localization error sits well above the CRLB of the median bubble: the 3-point fit on λ/4 pixels costs a factor 2–3 (Section 12.5, Demo 31.4), log-normal amplitudes make half the bubbles weaker than the median, and bubbles closer than a PSF along the same vessel bias each other.</li>
+<li>Raise the count to 60: recall falls and wrong links rise, but nearest neighbor and Hungarian agree here because each bubble moves at most λ/12 per frame; the wrong links come from overlapping bubbles, not from assignment (Demo 31.5 isolates the regime where assignment matters).</li>
+<li>Press Acquire: saturation grows, slowly for the small vessels.</li></ol><span class="symnote">Symbols used here: r, the number of singular components removed; σₖ, the k-th singular value of the block (σ₁ the largest) and vₖ its temporal singular vector; P<sub>FA</sub>, the detector false-alarm probability per pixel; d<sub>link</sub>, the linking gate; λ = 308 µm, the wavelength; ENR, the energy-to-noise ratio of one bubble in one frame (dB); RMSE, root-mean-square error; CRLB, the Cramér–Rao lower bound on that error.</span></div>
   </div>
   <div class="rf-grid" id="m31-g2"></div>
 
@@ -259,7 +269,11 @@
         <div class="readout" id="m31-d3-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> with the defaults (150 µm at 30°) the uncorrected profile fills the gap between the two 40 µm vessels (valley 73 % of the peaks) and the 20 µm vessel spreads to 94 µm rms, as <span class="eqref">(31.4)</span> predicts (92 µm); after registration both return to the no-motion values. Set the direction to 90° (along the vessels): nothing is lost even without correction, because motion along a vessel only slides bubbles along it. Lower the tissue SNR to 0 dB: the registration error grows to about 7 µm and adds in quadrature (spread 10.1 instead of 9.1 µm). Raise σ<sub>loc</sub> to 30 µm with no motion: the pair starts to merge, since 80 µm is then only 2.7 σ<sub>loc</sub>. Raise f to 2 Hz: the shift is estimated only every 100 ms and interpolated in between, and a 10 Hz registration cannot follow a 2 Hz motion (residual about 12 µm across the vessels at 150 µm, 30°, spread 15 instead of 9 µm; about 26 µm at 300 µm, where the 40 µm pair merges again). This is why motion is estimated per block, and why fast cardiac motion needs shorter blocks or a motion model.<span class="symnote">Symbols used here: A, peak motion amplitude (µm); θ, motion direction from the across-vessel axis (°); f, motion frequency (Hz); σ<sub>loc</sub>, rms localization error (µm); σ<sub>m</sub>, rms motion displacement across the vessels (µm); σ<sub>eff</sub>, the combined rms spread across the vessels (µm).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>With the defaults (150 µm at 30°) the uncorrected profile fills the gap between the two 40 µm vessels (valley 73 % of the peaks) and the 20 µm vessel spreads to 94 µm rms, as <span class="eqref">(31.4)</span> predicts (92 µm); after registration both return to the no-motion values.</li>
+<li>Set the direction to 90° (along the vessels): nothing is lost even without correction, because motion along a vessel only slides bubbles along it.</li>
+<li>Lower the tissue SNR to 0 dB: the registration error grows to about 7 µm and adds in quadrature (spread 10.1 instead of 9.1 µm).</li>
+<li>Raise σ<sub>loc</sub> to 30 µm with no motion: the pair starts to merge, since 80 µm is then only 2.7 σ<sub>loc</sub>.</li>
+<li>Raise f to 2 Hz: the shift is estimated only every 100 ms and interpolated in between, and a 10 Hz registration cannot follow a 2 Hz motion (residual about 12 µm across the vessels at 150 µm, 30°, spread 15 instead of 9 µm; about 26 µm at 300 µm, where the 40 µm pair merges again). This is why motion is estimated per block, and why fast cardiac motion needs shorter blocks or a motion model.</li></ol><span class="symnote">Symbols used here: A, peak motion amplitude (µm); θ, motion direction from the across-vessel axis (°); f, motion frequency (Hz); σ<sub>loc</sub>, rms localization error (µm); σ<sub>m</sub>, rms motion displacement across the vessels (µm); σ<sub>eff</sub>, the combined rms spread across the vessels (µm).</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>Tissue components have a mean Doppler of a few hertz (0.2, 0.3, 3.7 Hz here), bubbles tens of hertz; at the clutter rank (r = 3) recall was 0.45 with 0.26 false alarms per frame, at r = 4 already 2.45.</li><li>With 0.1 s blocks the filter removes bubbles slower than about \(\lambda/(2T_b)\) = 1.5 mm/s axially and \(\mathrm{FWHM}_x/T_b\) = 3.1 mm/s laterally: capillary flow sits at the edge.</li><li>Uncorrected motion adds in quadrature, \(A/\sqrt2\) for a sinusoid: 100 µm of breathing makes a 40 µm vessel 170 µm wide; estimate it from the tissue signal and subtract it from the localizations.</li></ul></div>
@@ -312,7 +326,9 @@
         <div class="readout" id="m31-d4-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at λ/4 the ML curve lies on the bound from 20 dB while the Gaussian fit runs about 3× above it; switch to λ/2 and the Gaussian fit closes most of the gap; switch to λ/8 and it gets worse, not better. Look at the histogram at 42 dB: the weighted average piles its estimates toward the pixel center (pixel locking), the other estimators spread evenly. Below 14 dB every curve leaves the bound: noise peaks are now picked instead of the bubble (the threshold effect of Module 12).<span class="symnote">Symbols used here: ENR, energy-to-noise ratio of the bubble (dB); RMSE, root-mean-square lateral error (µm); CRLB, the Cramér–Rao lower bound on that error (µm); λ = 308 µm, the wavelength; WA, weighted average; RS, radial symmetry; ML, maximum likelihood.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At λ/4 the ML curve lies on the bound from 20 dB while the Gaussian fit runs about 3× above it; switch to λ/2 and the Gaussian fit closes most of the gap; switch to λ/8 and it gets worse, not better.</li>
+<li>Look at the histogram at 42 dB: the weighted average piles its estimates toward the pixel center (pixel locking), the other estimators spread evenly.</li>
+<li>Below 14 dB every curve leaves the bound: noise peaks are now picked instead of the bubble (the threshold effect of Module 12).</li></ol><span class="symnote">Symbols used here: ENR, energy-to-noise ratio of the bubble (dB); RMSE, root-mean-square lateral error (µm); CRLB, the Cramér–Rao lower bound on that error (µm); λ = 308 µm, the wavelength; WA, weighted average; RS, radial symmetry; ML, maximum likelihood.</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>\(\sigma_x \ge w_x/\sqrt{\mathrm{ENR}}\): 13.1 µm at 20 dB and 4.1 µm at 30 dB at 5 MHz; 10 µm laterally needs 22.3 dB, and below about 15 dB noise peaks break the bound.</li><li>At 25 dB on λ/4 pixels: ML 0.98×, radial symmetry 1.76×, weighted average 2.86×, Gaussian 3-point 3.39× the bound; finer pixels do not help a 3-sample estimator.</li><li>The weighted average pixel-locks (sub-pixel std 0.19 instead of 0.29 pixel) and floors at 11–15 µm; two bubbles 1 FWHM apart pull each estimate 44 µm toward the other.</li></ul></div>
@@ -353,7 +369,9 @@
         <div class="readout" id="m31-d5-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> nearest neighbor follows e<sup>−πρ</sup> closely; Hungarian lifts the curve, and the prediction moves it right by about a factor \(d^{2}/d_{\mathrm{eff}}^{2}\). Set the velocity change to 1.5 d: prediction loses its advantage (the bubble turns unpredictably). Set the noise to 0.5 d: every method degrades, prediction most, since its residual contains the noise of three localizations. In the scene, wrong links (red) appear first where two bubbles happen to cross.<span class="symnote">Symbols used here: d, bubble displacement between frames; n, bubbles per unit area per frame; ρ = n d², the crowding (dimensionless); σ<sub>loc</sub>, rms localization error; σ<sub>v</sub>, rms change of the per-frame displacement; d<sub>eff</sub>, the rms prediction residual from both; NN, nearest neighbor.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Nearest neighbor follows e<sup>−πρ</sup> closely; Hungarian lifts the curve, and the prediction moves it right by about a factor \(d^{2}/d_{\mathrm{eff}}^{2}\).</li>
+<li>Set the velocity change to 1.5 d: prediction loses its advantage (the bubble turns unpredictably).</li>
+<li>Set the noise to 0.5 d: every method degrades, prediction most, since its residual contains the noise of three localizations. In the scene, wrong links (red) appear first where two bubbles happen to cross.</li></ol><span class="symnote">Symbols used here: d, bubble displacement between frames; n, bubbles per unit area per frame; ρ = n d², the crowding (dimensionless); σ<sub>loc</sub>, rms localization error; σ<sub>v</sub>, rms change of the per-frame displacement; d<sub>eff</sub>, the rms prediction residual from both; NN, nearest neighbor.</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>Nearest neighbor is right with probability \(e^{-\pi\rho}\), \(\rho = n d^{2}\): 73 % at ρ = 0.1, where Hungarian reaches 85.6 % and Hungarian with prediction 97.5 %.</li><li>At 1 kHz, 5 localizations per mm² and 10 mm/s, ρ = 5×10⁻⁴ and every method links correctly more than 99.8 % of the time; wrong links come from merged, missed or false detections.</li><li>Track velocity error \(\sigma_{\hat v} = \sigma_{\mathrm{loc}}\mathrm{FR}\sqrt{12/(L(L^{2}-1))}\): 0.6 mm/s for 15 frames of 10 µm localizations at 1 kHz.</li></ul></div>
@@ -388,7 +406,10 @@
         <div class="readout" id="m31-d6-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> with the defaults a 50 µm vessel reaches 90 % in about 30 s and a 10 µm one in about 12 minutes. Halve the pixel size: big vessels slow down in proportion, capillaries (already one pixel wide) do not. Raise the concentration tenfold: every curve moves left tenfold, but Section 31.4 says the number of isolated bubbles per frame peaks at \(n = 1/A\), so in practice η falls. Tick 3D: the 50 µm vessel at 10 µm voxels slows by a factor 5.<span class="symnote">Symbols used here: C, bubble concentration (per µL); η, fraction of crossing bubbles kept in tracks; d, vessel diameter (µm); l, pixel or voxel size (µm); T, the saturation time constant (s); t₉₀ = 2.3 T, the time to 90 % of the lumen pixels.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>With the defaults a 50 µm vessel reaches 90 % in about 30 s and a 10 µm one in about 12 minutes.</li>
+<li>Halve the pixel size: big vessels slow down in proportion, capillaries (already one pixel wide) do not.</li>
+<li>Raise the concentration tenfold: every curve moves left tenfold, but Section 31.4 says the number of isolated bubbles per frame peaks at \(n = 1/A\), so in practice η falls.</li>
+<li>Tick 3D: the 50 µm vessel at 10 µm voxels slows by a factor 5.</li></ol><span class="symnote">Symbols used here: C, bubble concentration (per µL); η, fraction of crossing bubbles kept in tracks; d, vessel diameter (µm); l, pixel or voxel size (µm); T, the saturation time constant (s); t₉₀ = 2.3 T, the time to 90 % of the lumen pixels.</span></div>
   </div>
 
   <div class="prose">
@@ -415,7 +436,9 @@
         <div class="readout" id="m31-d7-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> start at 100 tracks: the track-split curve falls early (the halves contain different streamlines and many vessels are not sampled at all) while the localization split already looks sharp. Increase to 10,000 tracks: the two converge as sampling stops being the limit. Then raise σ to 25 µm at 10,000 tracks: both curves now fall at the same frequency, set by precision. The thresholds disagree most when counts are low; report which one you used.<span class="symnote">Symbols used here: FRC, the Fourier ring correlation between two half images (1 = identical at that spatial frequency); σ, rms localization error (µm); 2σ threshold, two standard deviations of the FRC of pure noise (a different σ); half-bit and 1/7, the other two cut-off criteria.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Start at 100 tracks: the track-split curve falls early (the halves contain different streamlines and many vessels are not sampled at all) while the localization split already looks sharp.</li>
+<li>Increase to 10,000 tracks: the two converge as sampling stops being the limit.</li>
+<li>Then raise σ to 25 µm at 10,000 tracks: both curves now fall at the same frequency, set by precision. The thresholds disagree most when counts are low; report which one you used.</li></ol><span class="symnote">Symbols used here: FRC, the Fourier ring correlation between two half images (1 = identical at that spatial frequency); σ, rms localization error (µm); 2σ threshold, two standard deviations of the FRC of pure noise (a different σ); half-bit and 1/7, the other two cut-off criteria.</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>\(T = \max(d,l)/(\eta C Q l)\) with C = 200 µL⁻¹ and η = 1: 0.6 s for 100 µm, 15.9 s for 20 µm on 5 µm pixels, 255 s for a 5 µm capillary; real η is far below 1.</li><li>90 % saturation takes 2.30 T; with \(v \propto d\), T scales as \(d^{-2}\) above the pixel size and \(d^{-3}\) below it, and 3D adds the factor max(d,l)/l.</li><li>Resolution is not precision: a track split gives 64 → 36 µm as tracks grow from 300 to 10,000, while a localization split reports 28–31 µm at every count.</li></ul></div>
@@ -1085,7 +1108,7 @@ function dB(fr, fi) { const o = new Float32Array(NP); let mx = 0; for (let p = 0
 function outlines(P, col, a) { const { ctx } = P; ctx.save(); ctx.globalAlpha = a || 0.5; ctx.strokeStyle = col; ctx.lineWidth = 1;
   VES.forEach(V => { [-1, 1].forEach(sg => { ctx.beginPath(); for (let i = 0; i < V.x.length; i += 4) { const x = P.X(V.x[i] + sg * Math.max(V.r, 0.02) * V.nx[i]), z = P.Z(V.z[i] + sg * Math.max(V.r, 0.02) * V.nz[i]); i ? ctx.lineTo(x, z) : ctx.moveTo(x, z); } ctx.stroke(); }); }); ctx.restore(); }
 
-let cache = null, busy = false, started = false;
+let cache = null, busy = false, started = false, pendReset = false; /* a restart asked for while blocks are computing runs as soon as they finish */
 function params() { return { r: +$('m31-d2-r').value, pfa: -(+$('m31-d2-pfa').value), loc: $('m31-d2-loc').value, trk: $('m31-d2-trk').value, gate: +$('m31-d2-gate').value, lmin: +$('m31-d2-lmin').value }; }
 function labels() { const P = params();
   $('m31-d2-r-out').textContent = P.r; const e = +$('m31-d2-pfa').value; const sup = t => String(t).split('').map(ch => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)] || (ch === '.' ? '·' : ch)).join(''); $('m31-d2-pfa-out').textContent = '10⁻' + sup(Lab.fmt(e, 1));
@@ -1157,7 +1180,7 @@ function draw() {
 function runBlocks(n, done) {
   if (busy) return; busy = true; $('m31-d2-acq').disabled = true; $('m31-d2-read').textContent = 'working…';
   const step = () => { if (n > 0 && S.blocks.length < MAXB) { acquireBlock(S); n--; setTimeout(step, 0); return; }
-    process(2); busy = false; $('m31-d2-acq').disabled = S.blocks.length >= MAXB; if (S.blocks.length >= MAXB) $('m31-d2-acq').textContent = 'Memory cap: 0.6 s'; if (done) done(); };
+    process(2); busy = false; if (pendReset) { pendReset = false; setTimeout(reset, 0); } $('m31-d2-acq').disabled = S.blocks.length >= MAXB; if (S.blocks.length >= MAXB) $('m31-d2-acq').textContent = 'Memory cap: 0.6 s'; if (done) done(); };
   setTimeout(step, 0);
 }
 function reset() { S = newState(); cache = null; $('m31-d2-acq').textContent = 'Acquire +0.1 s'; runBlocks(2); }
@@ -1166,12 +1189,12 @@ let tm = null; const later = (lvl) => { labels(); clearTimeout(tm); tm = setTime
 $('m31-d2-loc').addEventListener('change', () => later(2));
 ['m31-d2-gate', 'm31-d2-lmin'].forEach(id => $(id).addEventListener('input', () => later(1)));
 $('m31-d2-trk').addEventListener('change', () => later(1));
-['m31-d2-enr', 'm31-d2-nb'].forEach(id => $(id).addEventListener('change', () => { labels(); if (!busy) reset(); }));
+['m31-d2-enr', 'm31-d2-nb'].forEach(id => $(id).addEventListener('change', () => { labels(); if (!busy) reset(); else pendReset = true; }));
 ['m31-d2-enr', 'm31-d2-nb'].forEach(id => $(id).addEventListener('input', labels));
 $('m31-d2-fr').addEventListener('input', () => { if (!busy) draw(); });
 $('m31-d2-view').addEventListener('change', () => { if (!busy) draw(); });
 $('m31-d2-acq').addEventListener('click', () => runBlocks(1));
-$('m31-d2-reset').addEventListener('click', () => { if (!busy) reset(); });
+$('m31-d2-reset').addEventListener('click', () => { if (!busy) reset(); else pendReset = true; });
 Lab.legendToggle('m31-d2-leg', () => { if (!busy) draw(); });
 Lab.enableZoom('m31', ['m31-d1-c']); Lab.onShow('m31', () => { labels(); if (!started) { started = true; reset(); } else if (!busy) draw(); });
 })();
@@ -1378,7 +1401,7 @@ function draw() {
   { const { ctx, w, h } = Lab.canvas($('m31-d4-hi'), 170); const fr = res.frac[e0]; const nb = 20, hs = fr.map(a => { const H = new Array(nb).fill(0); a.forEach(v => { H[Math.min(nb - 1, Math.max(0, Math.floor((v + 0.5) * nb)))]++; }); return H; });
     const mx = Math.max(...hs[0], ...hs[3], 1) * 1.1; const ax = Lab.axes(ctx, { x: 52, y: 12, w: w - 64, h: h - 48 }, [-0.5, 0.5], [0, mx], { xlabel: 'sub-pixel part of the estimate (pixels)', ylabel: 'count (trials)', ny: 3 });
     [0, 3].forEach(m => { if (!on(KS[m])) return; const xs = [], ys = []; for (let b = 0; b < nb; b++) { xs.push(-0.5 + b / nb, -0.5 + (b + 1) / nb); ys.push(hs[m][b], hs[m][b]); } Lab.line(ctx, ax, xs, ys, cols[m], 1.8, dsh[m]); });
-    ctx.fillStyle = c.muted; ctx.font = '10.5px ' + c.mono; ctx.fillText('WA vs ML at ' + e0 + ' dB', ax.box.x + 6, ax.box.y + 12); }
+    ctx.fillStyle = c.muted; ctx.font = '11px ' + c.mono; ctx.fillText('WA vs ML at ' + e0 + ' dB', ax.box.x + 6, ax.box.y + 12); }
   const i = ENRS.indexOf(e0) >= 0 ? ENRS.indexOf(e0) : ENRS.findIndex(e => e >= e0), ii = i < 0 ? ENRS.length - 1 : i;
   const sdv = res.frac[e0].map(a => { let s = 0, s2 = 0; a.forEach(v => { s += v; s2 += v * v; }); return Math.sqrt(s2 / a.length - (s / a.length) ** 2); });
   $('m31-d4-read').innerHTML = 'at ENR ' + ENRS[ii] + ' dB: lateral CRLB <b>' + Lab.fmt(crlb[ii], 1) + '</b> µm; RMSE / CRLB: ' + names.map((n, m) => n + ' <b>' + Lab.fmt(res.rm[ii][m] / crlb[ii], 2) + '</b>').join(', ') +
@@ -1465,7 +1488,7 @@ function draw() {
     const on = k => Lab.on('m31-d6-leg', k);
     DS.forEach((d, i) => { if (!on('s' + d)) return; const Td = T(d, l, C, eta, kv, is3), xs = [], ys = []; for (let q = 0; q <= 200; q++) { const lt = -1 + q / 40; xs.push(lt); ys.push(1 - Math.exp(-Math.pow(10, lt) / Td)); } Lab.line(ctx, ax, xs, ys, cols[i], 1.9, dsh[i]); });
     if (on('guide')) { ax.clip(); ctx.strokeStyle = c.muted; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(ax.box.x, ax.Y(0.9)); ctx.lineTo(ax.box.x + ax.box.w, ax.Y(0.9)); ctx.stroke(); [60, 600].forEach(t => { ctx.beginPath(); ctx.moveTo(ax.X(L10(t)), ax.box.y); ctx.lineTo(ax.X(L10(t)), ax.box.y + ax.box.h); ctx.stroke(); }); ax.unclip();
-    ctx.fillStyle = c.muted; ctx.font = '10px ' + c.mono; ctx.fillText('1 min', ax.X(L10(60)) + 3, ax.box.y + 12); ctx.fillText('10 min', ax.X(L10(600)) + 3, ax.box.y + 12); ctx.fillText('90 %', ax.box.x + 4, ax.Y(0.9) - 4); } }
+    ctx.fillStyle = c.muted; ctx.font = '11px ' + c.mono; ctx.fillText('1 min', ax.X(L10(60)) + 3, ax.box.y + 12); ctx.fillText('10 min', ax.X(L10(600)) + 3, ax.box.y + 12); ctx.fillText('90 %', ax.box.x + 4, ax.Y(0.9) - 4); } }
   { const { ctx, w, h } = Lab.canvas($('m31-d6-t'), 220); const ax = Lab.axes(ctx, { x: 62, y: 12, w: w - 74, h: h - 50 }, [L10(2), L10(100)], [-1, 4], { xlabel: 'pixel size l (µm, log)', ylabel: 't₉₀ (s, log)', xticks: [L10(2), L10(5), 1, L10(20), L10(50), 2], xfmt: v => String(Math.round(Math.pow(10, v))), yticks: [-1, 0, 1, 2, 3, 4], yfmt: v => (v < 0 ? '0.1' : String(Math.pow(10, v))) });
     const on = k => Lab.on('m31-d6-leg', k); ax.clip(); DS.forEach((d, i) => { if (!on('s' + d)) return; const xs = [], ys = []; for (let q = 0; q <= 100; q++) { const ll = L10(2) + q / 100 * (2 - L10(2)); xs.push(ll); ys.push(L10(2.3026 * T(d, Math.pow(10, ll), C, eta, kv, is3))); } Lab.line(ctx, ax, xs, ys, cols[i], 1.7, dsh[i]); }); ax.unclip();
     if (on('hing')) HING.forEach(([lp, t]) => { ctx.fillStyle = c.fg; ctx.beginPath(); ctx.arc(ax.X(L10(lp)), ax.Y(L10(t)), 4, 0, 7); ctx.fill(); }); }
@@ -1712,3 +1735,14 @@ $('m31-d1-cc').addEventListener('input', () => { Cx = lg('m31-d1-cc'); draw(); }
 Lab.onShow('m31', draw);
 })();
 </script>
+
+<!-- ux-audit-2026-12 m28_36 -->
+<style>
+/* Demo usability audit (Dec 2026): phone touch targets of at least 40 px (the reset button and the phone layout are in shell.html) */
+@media (max-width: 860px), (pointer: coarse) {
+  #m31 .demo .ctrl select, #m31 .demo .btn, #m31 .demo .zbar button { min-height: 40px; flex-shrink: 0; }
+  #m31 .demo .ctrl input[type=range] { height: 40px; margin: -8px 0; flex-shrink: 0; }
+  #m31 .demo .ctrl label:has(> input[type=checkbox]), #m31 .demo .ctrl label:has(> input[type=radio]) { min-height: 40px; align-items: center; flex-shrink: 0; }
+  #m31 .demo .ctrl input[type=checkbox], #m31 .demo .ctrl input[type=radio] { width: 20px; height: 20px; }
+}
+</style>

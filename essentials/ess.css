@@ -155,3 +155,22 @@ span.loc{line-height:44px}@media(min-width:1180px){.rail .dbtn{display:none}}
 .demo details.made>summary{cursor:pointer;color:var(--muted);font-weight:600;min-height:24px}
 .chipset.inl{display:flex;flex-wrap:wrap;align-items:center}.chipset.inl>span{flex:1 1 auto;width:auto}
 .chipset.inl{flex-wrap:nowrap;gap:5px}.chipset.inl>span{flex:1 1 0}.chipset.inl button{padding:0 11px;min-width:38px;flex:0 0 auto}
+
+.gs{border:1.5px dashed var(--accent);border-radius:12px;padding:12px 14px;margin:18px 0}.gs .gl{display:block;font:700 .84rem/1.3 var(--fd);color:var(--accent);margin-bottom:4px}.box.talk{border-left-color:var(--accent)}.nxt{margin-top:6px!important}.nxt b{color:var(--sig4);font-family:var(--fd)}
+
+.hook{display:block;border:1.5px solid var(--accent);border-radius:12px;padding:12px 16px;margin:14px 0;color:var(--ink);text-decoration:none;font:400 1rem/1.45 var(--fd);background:var(--panel)}.hook b{display:block;font-weight:650}.hook span{color:var(--accent);font-weight:650;white-space:nowrap}.hook:hover{background:var(--wash)}
+.ways dl{margin:6px 0 0}.ways dt{font:650 .95rem/1.4 var(--fd);margin-top:8px}.ways dd{margin:2px 0 0;display:flex;flex-wrap:wrap;gap:6px}.ways dd a{display:grid;place-items:center;min-width:44px;height:40px;border:1px solid var(--rule);border-radius:20px;text-decoration:none;font:600 .95rem var(--fd)}
+#fr21 .chipset{display:none}
+
+.demo .chipset.dup{display:none}
+
+/* v19: play bar right under the picture, reset, touch targets of 40 px, chips wrap */
+.demo .pbar{display:flex;align-items:center;gap:10px;padding:7px 14px;border-bottom:1px solid var(--rule);font:400 .9rem/1.3 var(--fd);color:var(--muted)}.demo .pbar .play{margin:0;height:40px}
+.demo .rst,.demo .tap .rst{font:600 .9rem/1.2 var(--fd);color:var(--muted);background:none;border:1.5px dashed var(--rule);border-radius:9px;min-height:40px;padding:6px 11px;cursor:pointer}.demo .rst:not(:disabled),.demo .tap .rst:not(:disabled){color:var(--accent);border:1.5px solid var(--accent)}.demo .rst:disabled,.demo .tap .rst:disabled{opacity:.55;cursor:default}
+.demo .read .rst{margin-left:auto;align-self:center}.demo .ctl>.rst{justify-self:end;grid-column:1/-1}
+.ctl input[type=range]{height:40px;margin:-4px 0}
+.chipset.inl{flex-wrap:wrap}
+@media(max-width:560px){.ctl input[type=range]{height:40px;margin:-6px 0}.chipset button,.play,.demo .pbar .play{min-height:40px;height:auto}.chipset button{min-height:40px}}
+@media print{.pbar,.rst{display:none}}
+.chipset button,.chipset.inl button{min-width:40px}
+.demo .pbar .rst{margin-left:auto}

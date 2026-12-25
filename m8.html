@@ -59,7 +59,9 @@
         <div class="readout" id="m8-ph-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> in "real cos" mode, scrub \(t\) and watch the two dashed imaginary traces cancel. Set \(\varphi = +60°\) and \(-60°\) at \(t = 0\): the real value is identical, the phasor is not. Switch to "analytic": the spectrum loses its \(-f\) line and the amplitude of the \(+f\) line doubles from ½ to 1.<span class="symnote">Symbols used here: f, the frequency in MHz; φ, the phase offset in degrees; t, the time in ns; θ = 2πft + φ, the total phase; I and Q, the real and imaginary parts (in-phase and quadrature); e<sup>jθ</sup>, the unit phasor; z, the complex value shown.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>In "real cos" mode, scrub \(t\) and watch the two dashed imaginary traces cancel.</li>
+<li>Set \(\varphi = +60°\) and \(-60°\) at \(t = 0\): the real value is identical, the phasor is not.</li>
+<li>Switch to "analytic": the spectrum loses its \(-f\) line and the amplitude of the \(+f\) line doubles from ½ to 1.</li></ol><span class="symnote">Symbols used here: f, the frequency in MHz; φ, the phase offset in degrees; t, the time in ns; θ = 2πft + φ, the total phase; I and Q, the real and imaginary parts (in-phase and quadrature); e<sup>jθ</sup>, the unit phasor; z, the complex value shown.</span></div>
   </div>
 
   <div class="callout intuit"><span class="label">Intuition</span><p>Think of the real RF trace as the shadow of a rotating phasor on the real axis. The shadow alone does not reveal which way the phasor turns or where it is on the circle. The analytic signal recovers the phasor from its shadow; IQ demodulation then stops it from spinning at \(f_0\) so only the slow envelope and phase changes remain.</p></div>
@@ -124,11 +126,14 @@
         <div class="ctrl"><label for="m8-hb-bw"><span>Fractional bandwidth BW (−6 dB, %)</span> <output id="m8-hb-bw-out">60 %</output></label><input type="range" id="m8-hb-bw" min="10" max="150" step="5" value="60"></div>
         <div class="ctrl"><label for="m8-hb-noise"><span>Noise standard deviation σ (% of peak)</span> <output id="m8-hb-noise-out">0 % of peak</output></label><input type="range" id="m8-hb-noise" min="0" max="30" step="1" value="0"></div>
         <div class="ctrl"><label for="m8-hb-pos"><span>Pulse position (µs)<span class="hint">near either end the echo is truncated</span></span> <output id="m8-hb-pos-out">12.8 µs</output></label><input type="range" id="m8-hb-pos" min="0" max="25.6" step="0.05" value="12.8"></div>
-        <div class="ctrl"><label class="check"><input type="checkbox" id="m8-hb-zoom" checked> zoom to echo</label><div class="btn-row"><button class="btn" id="m8-hb-reseed" type="button">Reseed</button></div></div>
+        <div class="ctrl"><label class="check"><input type="checkbox" id="m8-hb-zoom" checked> zoom to echo</label><div class="btn-row"><button class="btn" id="m8-hb-reseed" type="button">Reseed</button></div><span class="hint">Reseed: new speckle line (speckle RF line type only)</span></div>
         <div class="readout" id="m8-hb-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> (1) default settings: the envelope sits on the true Gaussian (error ≈ 0 %). (2) \(f_0 = 2\) MHz, BW = 120 %: the Gaussian lobe crosses 0 Hz, the analytic spectrum is clipped at DC, and the envelope error grows (Bedrosian). (3) Drag the pulse to 0.3 µs with zoom off: the truncated echo rings, and the ringing appears at the far end of the record (circularity). (4) Add noise: the instantaneous frequency becomes erratic wherever the envelope is small. The \(A^2\)-weighted mean over the echo window (±3σ<sub>t</sub>) stays near \(f_0\) up to about 5 % noise (5.05 MHz) and drifts above it (5.24 MHz at 10 %). The whole-record centroid moves much more (6.74 MHz at 5 %), because white noise fills the 25.6 µs record and its centroid is 10 MHz, the middle of the 0–20 MHz analytic band. Identity (08.6) holds in continuous time over one and the same record; the windowed, discrete phase-difference mean only approximates it.<span class="symnote">Symbols used here: x(t), the real RF signal; ℋ{x}, its Hilbert transform; x<sub>a</sub> = x + jℋ{x}, the analytic signal and |x<sub>a</sub>| its envelope; X(f), X<sub>a</sub>(f), their spectra; f<sub>0</sub>, the center frequency in MHz; BW, the −6 dB fractional bandwidth in %; f<sub>i</sub>, the instantaneous frequency in MHz; f<sub>c</sub>, the mean (centroid) frequency; σ<sub>f</sub>, the Gaussian spectral width.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Default settings: the envelope sits on the true Gaussian (error ≈ 0 %).</li>
+<li>\(f_0 = 2\) MHz, BW = 120 %: the Gaussian lobe crosses 0 Hz, the analytic spectrum is clipped at DC, and the envelope error grows (Bedrosian).</li>
+<li>Drag the pulse to 0.3 µs with zoom off: the truncated echo rings, and the ringing appears at the far end of the record (circularity).</li>
+<li>Add noise: the instantaneous frequency becomes erratic wherever the envelope is small. The \(A^2\)-weighted mean over the echo window (±3σ<sub>t</sub>) stays near \(f_0\) up to about 5 % noise (5.05 MHz) and drifts above it (5.24 MHz at 10 %). The whole-record centroid moves much more (6.74 MHz at 5 %), because white noise fills the 25.6 µs record and its centroid is 10 MHz, the middle of the 0–20 MHz analytic band. Identity (08.6) holds in continuous time over one and the same record; the windowed, discrete phase-difference mean only approximates it.</li></ol><span class="symnote">Symbols used here: x(t), the real RF signal; ℋ{x}, its Hilbert transform; x<sub>a</sub> = x + jℋ{x}, the analytic signal and |x<sub>a</sub>| its envelope; X(f), X<sub>a</sub>(f), their spectra; f<sub>0</sub>, the center frequency in MHz; BW, the −6 dB fractional bandwidth in %; f<sub>i</sub>, the instantaneous frequency in MHz; f<sub>c</sub>, the mean (centroid) frequency; σ<sub>f</sub>, the Gaussian spectral width.</span></div>
   </div>
 
   <div class="callout pitfall"><span class="label">Pitfall</span><p>Instantaneous frequency is undefined at envelope nulls. In speckle, the phase jumps by up to π where \(\lvert x_a\rvert\) passes near zero, so \(f_i\) spikes far outside the transducer band (even negative). Never average \(f_i\) unweighted; weight by \(A^2\) (which gives the spectral centroid) or use the lag-one autocorrelation estimator of Section 08.6. The same applies to phase-based displacement: phase is unreliable where the echo is weak.</p></div>
@@ -222,7 +227,10 @@
         <div class="readout" id="m8-iq-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> (1) defaults: error &lt; 1 %. (2) Raise \(M\) to 8 (5 MHz): the LPF output extends beyond ±2.5 MHz, the replicas overlap, the alias flag trips and the reconstructed envelope ripples, yet the kept samples still match. (3) Set mismatch to +1 MHz: the band moves to −1 MHz, \(I\) oscillates at 1 MHz under a still-correct envelope; with \(f_c = 2\) MHz the shifted band is clipped and the envelope error rises. (4) Drop \(f_c\) to 1 MHz: the envelope is smoothed (axial resolution lost) with no aliasing at all.<span class="symnote">Symbols used here: f<sub>0</sub>, the echo center frequency; f<sub>d</sub>, the demodulation (mixing) frequency, so f<sub>d</sub> − f<sub>0</sub> is the mismatch; f<sub>c</sub>, the low-pass filter (LPF) cutoff; M, the decimation factor; f<sub>s,IQ</sub> = 40 MHz/M, the complex IQ sample rate; B<sub>−6dB</sub>, B<sub>−20dB</sub>, the signal bandwidths; all frequencies in MHz.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Defaults: error &lt; 1 %.</li>
+<li>Raise \(M\) to 8 (5 MHz): the LPF output extends beyond ±2.5 MHz, the replicas overlap, the alias flag trips and the reconstructed envelope ripples, yet the kept samples still match.</li>
+<li>Set mismatch to +1 MHz: the band moves to −1 MHz, \(I\) oscillates at 1 MHz under a still-correct envelope; with \(f_c = 2\) MHz the shifted band is clipped and the envelope error rises.</li>
+<li>Drop \(f_c\) to 1 MHz: the envelope is smoothed (axial resolution lost) with no aliasing at all.</li></ol><span class="symnote">Symbols used here: f<sub>0</sub>, the echo center frequency; f<sub>d</sub>, the demodulation (mixing) frequency, so f<sub>d</sub> − f<sub>0</sub> is the mismatch; f<sub>c</sub>, the low-pass filter (LPF) cutoff; M, the decimation factor; f<sub>s,IQ</sub> = 40 MHz/M, the complex IQ sample rate; B<sub>−6dB</sub>, B<sub>−20dB</sub>, the signal bandwidths; all frequencies in MHz.</span></div>
   </div>
 
   <div class="callout pitfall"><span class="label">Pitfall</span><p>Aliasing at decimation does not change the samples you keep. It corrupts everything you compute <em>between</em> them: fractional-delay interpolation in the beamformer, upsampling for display, axial phase-based delay estimation and any spectral estimate. A decimated IQ set can look fine in a sample-by-sample comparison and still beamform badly.</p></div>
@@ -275,7 +283,9 @@
         <div class="readout" id="m8-dl-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> sweep \(\tau\) through ±100 ns at 5 MHz and watch \(\hat{\tau}\) jump by \(1/f_0\) = 200 ns. Raise \(f_0\) to 10 MHz: twice the sensitivity, half the unambiguous range. Set the conversion error to +10 % (a downshifted echo converted with the nominal \(f_0\)): the slope of the sawtooth drops by 1/1.1.<span class="symnote">Symbols used here: τ, the true delay in ns; τ̂, the delay estimated from the phase; f<sub>0</sub>, the center frequency in MHz; Δφ, the phase difference between the two IQ signals in rad; c = 1540 m/s, the sound speed, so cτ̂/2 is the axial displacement in µm; the conversion frequency error is in % of f<sub>0</sub>.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Sweep \(\tau\) through ±100 ns at 5 MHz and watch \(\hat{\tau}\) jump by \(1/f_0\) = 200 ns.</li>
+<li>Raise \(f_0\) to 10 MHz: twice the sensitivity, half the unambiguous range.</li>
+<li>Set the conversion error to +10 % (a downshifted echo converted with the nominal \(f_0\)): the slope of the sawtooth drops by 1/1.1.</li></ol><span class="symnote">Symbols used here: τ, the true delay in ns; τ̂, the delay estimated from the phase; f<sub>0</sub>, the center frequency in MHz; Δφ, the phase difference between the two IQ signals in rad; c = 1540 m/s, the sound speed, so cτ̂/2 is the axial displacement in µm; the conversion frequency error is in % of f<sub>0</sub>.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p><strong>Module 11</strong> treats phase-based delay estimators properly: the lag-one autocorrelator of Kasai et al. (slow time, Doppler), its 2-D extension by Loupas et al. (which estimates the mean RF frequency from the fast-time lag and so removes the conversion bias above), and their variance versus cross-correlation. <strong>Sound-speed target:</strong> computed ultrasound tomography in echo mode (CUTE, Jaeger et al.) measures the phase shift between IQ images beamformed from different steering angles; a wrong assumed \(c\) produces angle-dependent echo delays, so the phase map \(\Delta\varphi(x,z) = -2\pi f_0\, \Delta\tau(x,z)\) is inverted for \(c(x,z)\). <strong>Aberration target:</strong> a phase screen is a per-element delay error, estimated as the phase of the correlation between neighboring channels' IQ signals and wrapped at \(\lambda/2\) of path difference.</p></div>
@@ -326,7 +336,9 @@
         <div class="readout" id="m8-bf-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> compare (b) with (a): the same PSF, 0.45 dB lower at 10 MHz IQ and 0.16 dB lower at 20 MHz, the cost of LPF droop and linear interpolation of the baseband. Then (c): the main lobe breaks up and the loss changes non-monotonically with depth. The on-target readout (c vs b) follows the narrowband sum to within 0.5 dB at 5 MHz with 10 or 20 MHz IQ (up to 1 dB at 7.5 MHz with 10 MHz IQ); the image maximum lies off target when the defocus is strong, so it reads higher (−12.4 dB against −13.3 dB on target at 20 mm). Drop the IQ rate to 5 MHz: (b) loses about 1.4 dB, because the 4 MHz LPF lets the band edges alias at 5 MHz and linear interpolation of the baseband is coarse. Plane-wave transmit at 0°, 0.3 mm pitch, \(c\) = 1540 m/s, no apodization.<span class="symnote">Symbols used here: z, the target depth in mm; N, the number of active elements; f<sub>0</sub> = f<sub>d</sub>, the center and demodulation frequency in MHz; M, the decimation factor; τ<sub>n</sub>, the focusing delay of element n; x<sub>max</sub>, the half-aperture; λ, the wavelength; ψ = πx<sub>max</sub>²/(λz), the Fresnel phase in rad; D, the aperture width in mm; F#, the f-number z/D.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Compare (b) with (a): the same PSF, 0.45 dB lower at 10 MHz IQ and 0.16 dB lower at 20 MHz, the cost of LPF droop and linear interpolation of the baseband.</li>
+<li>Then (c): the main lobe breaks up and the loss changes non-monotonically with depth. The on-target readout (c vs b) follows the narrowband sum to within 0.5 dB at 5 MHz with 10 or 20 MHz IQ (up to 1 dB at 7.5 MHz with 10 MHz IQ); the image maximum lies off target when the defocus is strong, so it reads higher (−12.4 dB against −13.3 dB on target at 20 mm).</li>
+<li>Drop the IQ rate to 5 MHz: (b) loses about 1.4 dB, because the 4 MHz LPF lets the band edges alias at 5 MHz and linear interpolation of the baseband is coarse. Plane-wave transmit at 0°, 0.3 mm pitch, \(c\) = 1540 m/s, no apodization.</li></ol><span class="symnote">Symbols used here: z, the target depth in mm; N, the number of active elements; f<sub>0</sub> = f<sub>d</sub>, the center and demodulation frequency in MHz; M, the decimation factor; τ<sub>n</sub>, the focusing delay of element n; x<sub>max</sub>, the half-aperture; λ, the wavelength; ψ = πx<sub>max</sub>²/(λz), the Fresnel phase in rad; D, the aperture width in mm; F#, the f-number z/D.</span></div>
   </div>
 
   <div class="callout pitfall"><span class="label">Pitfall</span><p>Rotating by \(e^{j2\pi f_0\tau}\) with the nominal transmit \(f_0\) when the data were demodulated at a different \(f_d\) leaves a residual \(e^{j2\pi(f_d - f_0)\tau_n}\) across the aperture. Use the demodulation frequency stored with the data. The same rule applies to any IQ re-delay: synthetic aperture, retrospective transmit focusing, coherent compounding of IQ frames with different steering delays, and motion compensation.</p></div>
@@ -384,7 +396,9 @@
         <div class="readout" id="m8-bm-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> turn TGC off: at 0.5 dB/cm/MHz and 5 MHz the round trip to 5 cm costs 25 dB at \(f_0\) (22.7 dB for the pulse, whose spectrum slides down to less attenuated frequencies), and the deep image falls below a 40 dB window. Double \(\alpha_0\) or the bandwidth and watch the slope of \(\hat{f}_c(z)\) follow \(-2\alpha_{\mathrm{Np}}\sigma_f^2\). Push both to the limit at low \(f_0\) (3 MHz, 100 %, 1 dB/cm/MHz): the shifted lobe reaches 0 Hz at shallow depth, where a real echo spectrum would be cut off, so the readout flags those depths and fits only above them. The pulse model builds in the downshift, so a match tests the estimator, not the physics. The histogram stays Rayleigh (mean/std ≈ 1.91) regardless of \(\alpha_0\).<span class="symnote">Symbols used here: α<sub>0</sub>, the attenuation slope in dB/cm/MHz; α<sub>Np</sub> = α<sub>0</sub>/8.686, the same slope in Np/cm/MHz (shown in the readout); f<sub>0</sub>, the center frequency in MHz; σ<sub>f</sub>, the Gaussian spectral width in MHz; z, the depth in cm; f̂<sub>c</sub>(z), the center frequency estimated from the IQ lag-one autocorrelation R(1); DR, the display dynamic range in dB; TGC, time-gain compensation.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Turn TGC off: at 0.5 dB/cm/MHz and 5 MHz the round trip to 5 cm costs 25 dB at \(f_0\) (22.7 dB for the pulse, whose spectrum slides down to less attenuated frequencies), and the deep image falls below a 40 dB window.</li>
+<li>Double \(\alpha_0\) or the bandwidth and watch the slope of \(\hat{f}_c(z)\) follow \(-2\alpha_{\mathrm{Np}}\sigma_f^2\).</li>
+<li>Push both to the limit at low \(f_0\) (3 MHz, 100 %, 1 dB/cm/MHz): the shifted lobe reaches 0 Hz at shallow depth, where a real echo spectrum would be cut off, so the readout flags those depths and fits only above them. The pulse model builds in the downshift, so a match tests the estimator, not the physics. The histogram stays Rayleigh (mean/std ≈ 1.91) regardless of \(\alpha_0\).</li></ol><span class="symnote">Symbols used here: α<sub>0</sub>, the attenuation slope in dB/cm/MHz; α<sub>Np</sub> = α<sub>0</sub>/8.686, the same slope in Np/cm/MHz (shown in the readout); f<sub>0</sub>, the center frequency in MHz; σ<sub>f</sub>, the Gaussian spectral width in MHz; z, the depth in cm; f̂<sub>c</sub>(z), the center frequency estimated from the IQ lag-one autocorrelation R(1); DR, the display dynamic range in dB; TGC, time-gain compensation.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>This is the spectral-shift branch of QUS attenuation imaging. In practice the measured shift is contaminated by diffraction (the focal gain is frequency dependent), by the depth-dependent \(f_d/f_0\) mismatch of the IQ export, and by non-Gaussian transducer spectra; reference-phantom methods divide these out. The same downshift biases phase-to-delay conversion (Section 08.4) and the \(f_d\) used for IQ beamforming phase, so deep phase-based sound-speed and displacement estimates should use a locally estimated \(\hat{f}_c\).</p></div>
@@ -433,7 +447,10 @@
       </div>
     </div>
     <div class="tbl-wrap" id="m8-qs-tbl"></div>
-    <div class="demo-foot"><strong>Try:</strong> \(f_0\) = 5 MHz, \(f_s\) = 20 MHz, Gaussian echo centered at 0.8 µs + \(\tau\). At \(\tau = 0\) every odd sample is zero (\(Q = 0\)) and both methods are exact. At \(\tau\) = 13 ns (23.4° of phase) compare the two formations: pairs give 11 % rms complex error at 60 % bandwidth, the centered LPF 2.7 %. Raise the bandwidth to 100 %: both errors grow, which is why broadband systems interpolate properly instead. The phase at the envelope peak converts to \(\hat{\tau} = -\angle\mathrm{IQ}/(2\pi f_0)\) and to axial displacement \(c\hat{\tau}/2\).<span class="symnote">Symbols used here: f<sub>0</sub> = 5 MHz, the center frequency; f<sub>s</sub> = 20 MHz, the sample rate; x[n], the n-th RF sample; I and Q, the in-phase and quadrature parts; τ, the echo delay in ns; τ̂, its estimate from the IQ phase ∠IQ; c = 1540 m/s, so cτ̂/2 is the displacement in µm; LPF, low-pass filter.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>\(f_0\) = 5 MHz, \(f_s\) = 20 MHz, Gaussian echo centered at 0.8 µs + \(\tau\).</li>
+<li>At \(\tau = 0\) every odd sample is zero (\(Q = 0\)) and both methods are exact.</li>
+<li>At \(\tau\) = 13 ns (23.4° of phase) compare the two formations: pairs give 11 % rms complex error at 60 % bandwidth, the centered LPF 2.7 %.</li>
+<li>Raise the bandwidth to 100 %: both errors grow, which is why broadband systems interpolate properly instead. The phase at the envelope peak converts to \(\hat{\tau} = -\angle\mathrm{IQ}/(2\pi f_0)\) and to axial displacement \(c\hat{\tau}/2\).</li></ol><span class="symnote">Symbols used here: f<sub>0</sub> = 5 MHz, the center frequency; f<sub>s</sub> = 20 MHz, the sample rate; x[n], the n-th RF sample; I and Q, the in-phase and quadrature parts; τ, the echo delay in ns; τ̂, its estimate from the IQ phase ∠IQ; c = 1540 m/s, so cτ̂/2 is the displacement in µm; LPF, low-pass filter.</span></div>
   </div>
 
   <div class="callout pitfall"><span class="label">Pitfall</span><p>IQ data from different systems differ in sign convention (\(e^{-j2\pi f_d t}\) versus \(e^{+j2\pi f_d t}\), i.e. \(I - jQ\) versus \(I + jQ\)), in the factor 2 after the LPF, and in whether \(f_d\) is stored at all. Before any phase-based processing, check with one synthetic echo: delay it by a known \(\tau\) and confirm the measured phase is \(-2\pi f_c \tau\) with your sign, and that the Doppler of a target moving toward the probe comes out positive.</p></div>
@@ -716,6 +733,16 @@
 #m8 .eqn-math mjx-container[display="true"] > svg { max-width: 100%; height: auto; }
 #m8 mjx-assistive-mml { font-size: 2px !important; } /* visually hidden MathML for screen readers: keep its layout box inside the column */
 #m8 .rule-fig .prov-note { margin-bottom: 4px; }
+
+/* UX audit 2026-12-24: touch targets on phones and touch screens; animation buttons sit under the picture */
+@media (pointer: coarse), (max-width: 600px) {
+  #m8 .demo .btn, #m8 .demo .ctrl select, #m8 .demo .zbar button { min-height: 40px; }
+  #m8 .demo .zbar button { min-width: 40px; }
+  #m8 .demo .check { min-height: 40px; }
+  #m8 .demo input[type=checkbox], #m8 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m8 .demo .ctrl input[type=range] { min-height: 30px; }
+}
+#m8 .stagebar { justify-content: flex-start; align-items: center; } #m8 .stagebar > .ctrl { flex: 1 1 100%; }
 </style>
 
 <script>
@@ -793,7 +820,7 @@
       ctx.save(); ctx.strokeStyle = c.muted; ctx.lineWidth = 1.2; const a0 = -th, dir = mode === 'ana' ? -1 : 1; ctx.beginPath(); ctx.arc(ox, oy, R * 1.12, mode === 'ana' ? a0 : -a0, (mode === 'ana' ? a0 : -a0) + dir * 0.6, dir < 0); ctx.stroke(); ctx.restore();
     }
     // time trace
-    const at = Lab.axes(ctx, T, [0, 1], [-1.25, 1.25], { nx: T.w < 320 ? 3 : 5, xlabel: 'time t (µs)', ylabel: 'amplitude (normalized)', yticks: [-1, 0, 1], title: mode === 'cos' ? 'cos = ½e^{+jθ} + ½e^{−jθ}: imaginary parts cancel' : 'Re (I) and Im (Q) of the phasor' });
+    const at = Lab.axes(ctx, T, [0, 1], [-1.25, 1.25], { nx: T.w < 320 ? 3 : 5, xlabel: 'time t (µs)', ylabel: T.h < 130 ? 'amplitude' : 'amplitude (normalized)', yticks: [-1, 0, 1], title: mode === 'cos' ? 'cos θ = ½e^(jθ) + ½e^(−jθ): Im parts cancel' : 'Re (I) and Im (Q) of the phasor' });
     const xs = [], yc = [], ys1 = [], ys2 = [];
     for (let i = 0; i <= 300; i++) { const tt = i / 300, a = TAU * f * tt + phi; xs.push(tt); yc.push(Math.cos(a)); ys1.push(Math.sin(a)); ys2.push(-Math.sin(a)); }
     at.clip();
@@ -815,7 +842,7 @@
     else if (mode === 'ana') stem(f, 1, c.accent); else stem(-f, 1, c.sig2);
     const thD = ((th * 180 / Math.PI) % 360 + 540) % 360 - 180;
     $('m8-ph-read').innerHTML = 'total phase θ = 2πft+φ = <b>' + fmt(thD, 0) + '°</b><br>' + (mode === 'cos'
-      ? '½e^{jθ} = ' + fmt(co / 2, 3) + (si >= 0 ? ' + j' : ' − j') + fmt(Math.abs(si / 2), 3) + '<br>½e^{−jθ} = ' + fmt(co / 2, 3) + (si >= 0 ? ' − j' : ' + j') + fmt(Math.abs(si / 2), 3) + '<br>sum = <b>' + fmt(co, 3) + '</b> + j0'
+      ? '½e^(jθ) = ' + fmt(co / 2, 3) + (si >= 0 ? ' + j' : ' − j') + fmt(Math.abs(si / 2), 3) + '<br>½e^(−jθ) = ' + fmt(co / 2, 3) + (si >= 0 ? ' − j' : ' + j') + fmt(Math.abs(si / 2), 3) + '<br>sum = <b>' + fmt(co, 3) + '</b> + j0'
       : 'Re = I = <b>' + fmt(co, 3) + '</b><br>Im = Q = <b>' + fmt(mode === 'ana' ? si : -si, 3) + '</b><br>|z| = 1, arg z = ' + (mode === 'ana' ? '' : '−') + 'θ');
     $('m8-ph-read').innerHTML += '<br>period = ' + fmt(1000 / f, 0) + ' ns';
   }
@@ -989,7 +1016,7 @@
     const bx = { x: 52, w: W - 64 };
     const panels = [
       { t: '1  RF x[n] (real, 40 MHz)', S: S1 },
-      { t: '2  after mixing by e^{−j2πf_d t}', S: S2 },
+      { t: '2  after mixing by exp(−j2πf_d·t)', S: S2 },
       { t: '3  after LPF (cutoff ' + fmt(R.fc, 2) + ' MHz)', S: S3 },
       { t: '4  after ↓' + R.M + ' (f_s,IQ = ' + fmt(fso, 2) + ' MHz)' + (aliased ? '  ALIASED' : ''), S: null }
     ];
@@ -1191,7 +1218,7 @@
       'peak level (b) vs (a) = <b>' + fmt(dB(pk[1]), 2) + ' dB</b><br>' +
       'peak level (c) vs (a), image maximum = <b>' + fmt(dB(pk[2]), 2) + ' dB</b><br>' +
       'on the target pixel, (c) vs (b) = <b>' + fmt(20 * Math.log10(R.onC / R.onB), 2) + ' dB</b><br>' +
-      'narrowband prediction (c):<br>&nbsp;|(1/N)Σe^{−j2πf₀τₙ}| = <b>' + fmt(R.pred, 2) + ' dB</b><br>' +
+      'narrowband prediction (c):<br>&nbsp;|(1/N)Σ exp(−j2πf₀τₙ)| = <b>' + fmt(R.pred, 2) + ' dB</b><br>' +
       'Fresnel ψ = πx²<sub>max</sub>/(λz) = ' + fmt(R.psi, 1) + ' rad<br>' +
       'aperture D = ' + fmt(R.D, 1) + ' mm, F# = ' + fmt(z0 / R.D, 2);
     const d = $('m8-bf-read').dataset; d.lossct = 20 * Math.log10(R.onC / R.onB); d.lossc = dB(pk[2]); d.lossb = dB(pk[1]); d.pred = R.pred;
@@ -1526,11 +1553,11 @@
   const $ = id => document.getElementById(id), PI = Math.PI, TAU = 2 * PI;
   const { sinc, tri, db, col, size, panel, curve, stems, text } = Lab.mini;
   /* layout: frame() wraps the legend row(s) and the label line(s) to the canvas width, then the plot box starts below them */
-  function frame(cv, h, items, lab) { const c = col(), w0 = Math.max(200, cv.clientWidth || 300), mc = document.createElement('canvas').getContext('2d'); mc.font = '10.5px ' + c.mono;
+  function frame(cv, h, items, lab) { const c = col(), w0 = Math.max(200, cv.clientWidth || 300), mc = document.createElement('canvas').getContext('2d'); mc.font = '11px ' + c.mono;
     const rows = []; let row = [], px = 6; (items || []).forEach(it => { const iw = (it[0] ? 18 : 0) + mc.measureText(it[1]).width; if (row.length && px + iw > w0 - 4) { rows.push(row); row = []; px = 6; } row.push([it, px]); px += iw + 12; }); if (row.length) rows.push(row);
     const ll = []; if (lab) { let cur = ''; lab.split(' ').forEach(wd => { const s = cur ? cur + ' ' + wd : wd; if (cur && mc.measureText(s).width > w0 - 8) { ll.push(cur); cur = wd; } else cur = s; }); if (cur) ll.push(cur); }
     const top = 8 + 12 * (rows.length + ll.length), s = size(cv, h + top - 32), x = s.x;
-    x.save(); x.font = '10.5px ' + c.mono; x.textBaseline = 'middle'; x.textAlign = 'left';
+    x.save(); x.font = '11px ' + c.mono; x.textBaseline = 'middle'; x.textAlign = 'left';
     rows.forEach((r, i) => r.forEach(([it, p]) => { const y = 7 + 12 * i; let q = p; if (it[0]) { x.strokeStyle = it[0]; x.lineWidth = 2; x.setLineDash(it[2] || []); x.beginPath(); x.moveTo(q, y); x.lineTo(q + 14, y); x.stroke(); x.setLineDash([]); q += 18; } x.fillStyle = it[0] ? c.mu : c.fg; x.fillText(it[1], q, y); }));
     x.fillStyle = c.mu; ll.forEach((t, j) => x.fillText(t, 4, 7 + 12 * (rows.length + j))); x.restore();
     s.top = top; s.B = { x: 4, y: top, w: s.w - 8, h: s.h - top - 20 }; return s; }
@@ -1651,4 +1678,28 @@
   function drawAll() { Object.keys(F).forEach(k => { const cv = $('m8-rf-' + k); if (cv) try { F[k](cv); } catch (e) { console.error(e); } }); }
   Lab.onShow('m8', drawAll);
 })();
+</script>
+
+<script>
+/* UX audit 2026-12-24: move the play / step buttons (or the one key slider) of a demo next to its picture, so on a phone
+   the control and what it changes are on one screen. The same element is moved, so its listeners stay attached.
+   An id written as '<id' goes above the first canvas, any other id directly below it. */
+(() => { ['m8-ph-play'].forEach(k => { const pre = k[0] === '<', id = pre ? k.slice(1) : k, el = document.getElementById(id); if (!el) return;
+  const d = el.closest('.demo'), st = d && d.querySelector('.stage'), cv = st && st.querySelector('canvas, svg'); if (!cv) return;
+  const node = el.type === 'range' ? el.closest('.ctrl') : el, cls = pre ? 'stagebar pre' : 'stagebar post';
+  let bar = st.querySelector('.' + cls.replace(' ', '.'));
+  if (!bar) { bar = document.createElement('div'); bar.className = 'btn-row ' + cls;
+    const host = cv.parentElement === st ? cv : cv.parentElement;
+    if (pre) (host === cv ? cv : host).before(bar); else if (host === cv) cv.after(bar); else host.appendChild(bar); }
+  const row = node.parentElement; bar.appendChild(node);
+  if (row && row.classList.contains('btn-row') && !row.children.length) { const c = row.parentElement; row.remove(); if (c && c.classList.contains('ctrl') && !c.children.length) c.remove(); } }); })();
+</script>
+<script>
+/* UX audit 2026-12-24 (gates): dim a control while the setting it depends on makes it inert (it stays usable; nothing is computed differently). */
+(() => { const G = [['m8-hb-reseed', 'm8-hb-type', (v, c) => v==='speckle']];
+  const upd = () => G.forEach(([id, gid, f]) => { const el = document.getElementById(id), g = document.getElementById(gid); if (!el || !g) return;
+    const on = f(g.value, g.checked), box = el.type === 'range' ? el.closest('.ctrl') : (el.closest('label.check') || el);
+    if (box) { box.style.opacity = on ? '' : '0.45'; box.title = on ? '' : 'inactive with the current setting'; } });
+  [...new Set(G.map(x => x[1]))].forEach(gid => { const g = document.getElementById(gid); if (g) { g.addEventListener('input', upd); g.addEventListener('change', upd); } });
+  upd(); })();
 </script>

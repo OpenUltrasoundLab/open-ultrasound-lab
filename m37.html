@@ -291,7 +291,11 @@
         <div class="readout m37-in-read" id="m37-in-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>What to see:</strong> the file is a flat list of tagged elements; the meta group (0002,xxxx) is always explicit VR little endian and names the transfer syntax that governs everything after it; the region sequence carries the calibration that makes the caliper work; the patient's name is in the header and also burned into the pixels. <strong>Try:</strong> switch to the implicit-VR sample and compare the bytes of the same element: the two VR letters are gone and the length field grows from 2 to 4 bytes. Open the Elements tab and tap Sequence of Ultrasound Regions to see the Item and delimiter tags of an undefined-length sequence. Pick the odd-preamble sample and read the warning: the preamble holds only the letters "MZ" here, but those letters are where a Windows executable header would start (Module 38 covers the risk). Load the spectral sample and press "Demo: 100 px caliper": the region has a negative Physical Delta Y and the caliper still reads 0.400 s. Tap "Demo: 100 px caliper": with Physical Delta 0.02 cm per pixel it reads 2.00 cm.</div>
+    <div class="demo-foot"><strong>What to see:</strong> the file is a flat list of tagged elements; the meta group (0002,xxxx) is always explicit VR little endian and names the transfer syntax that governs everything after it; the region sequence carries the calibration that makes the caliper work; the patient's name is in the header and also burned into the pixels. <strong>Try:</strong><ol class="try-steps"><li>Switch to the implicit-VR sample and compare the bytes of the same element: the two VR letters are gone and the length field grows from 2 to 4 bytes.</li>
+<li>Open the Elements tab and tap Sequence of Ultrasound Regions to see the Item and delimiter tags of an undefined-length sequence.</li>
+<li>Pick the odd-preamble sample and read the warning: the preamble holds only the letters "MZ" here, but those letters are where a Windows executable header would start (Module 38 covers the risk).</li>
+<li>Load the spectral sample and press "Demo: 100 px caliper": the region has a negative Physical Delta Y and the caliper still reads 0.400 s.</li>
+<li>Tap "Demo: 100 px caliper": with Physical Delta 0.02 cm per pixel it reads 2.00 cm.</li></ol></div>
   </div>
 
   <div class="prose">
@@ -623,7 +627,7 @@ FE FF DD E0 00 00 00 00               (FFFE,E0DD) sequence delimitation</code></
             <label class="m37-chk"><input type="checkbox" id="m37-hd-ae"> Wrong called AE title</label>
             <label class="m37-chk"><input type="checkbox" id="m37-hd-tls"> Wrap in TLS</label>
           </div>
-          <p class="m37-hint">"Archive accepts only implicit VR" applies to the store, fallback-cine and worklist scenarios, and "Wrong called AE title" to every scenario except DICOMweb; neither applies to DICOMweb, and the JPEG scenario fails whatever the syntax.</p>
+          <p class="m37-hint">"Archive accepts only implicit VR" applies to the store, fallback-cine and worklist scenarios, and "Wrong called AE title" to every scenario except DICOMweb; neither applies to DICOMweb, and the JPEG scenario fails whatever the syntax. An option changes the archive's answer, so after ticking one press Next ▶ (step 2, the archive's reply) or ▶ Play to see what it does.</p>
         </div>
         <div class="m37-hd-lanes" id="m37-hd-lanes" aria-label="Message timeline: scanner on the left, archive on the right"></div>
         <div class="btn-row m37-hd-nav">
@@ -638,7 +642,10 @@ FE FF DD E0 00 00 00 00               (FFFE,E0DD) sequence delimitation</code></
         <div class="readout" id="m37-hd-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>What to see:</strong> nothing is stored until both sides agree on a presentation context: an abstract syntax (what kind of object) and one transfer syntax (how its bytes are encoded). After that, every service is a command set followed, if needed, by a dataset, cut into P-DATA-TF fragments. <strong>Try:</strong> tick "Archive accepts only implicit VR" in the store scenario: the archive picks the other proposed syntax and the dataset is re-encoded, with the same pixels. Pick the JPEG cine: the association is accepted but its only context is refused with reason 4, so the scanner must transcode or fail the job. Tick "Wrong called AE title": the archive answers A-ASSOCIATE-RJ (permanent, source 1, reason 7) before anything else happens. Pick the fallback cine: context 1 (JPEG) is refused with result 4, context 3 is accepted and the cine is stored uncompressed in the same association. Steps per scenario without TLS: echo 6, store 7, JPEG cine 5, fallback cine 7, worklist 8, DICOMweb 5 (TLS always on); a wrong AE title ends after 2; TLS adds 1. An AE title is a routing label, not a password: authentication belongs to TLS and the network (Module 38).</div>
+    <div class="demo-foot"><strong>What to see:</strong> nothing is stored until both sides agree on a presentation context: an abstract syntax (what kind of object) and one transfer syntax (how its bytes are encoded). After that, every service is a command set followed, if needed, by a dataset, cut into P-DATA-TF fragments. <strong>Try:</strong><ol class="try-steps"><li>Tick "Archive accepts only implicit VR" in the store scenario: the archive picks the other proposed syntax and the dataset is re-encoded, with the same pixels.</li>
+<li>Pick the JPEG cine: the association is accepted but its only context is refused with reason 4, so the scanner must transcode or fail the job.</li>
+<li>Tick "Wrong called AE title": the archive answers A-ASSOCIATE-RJ (permanent, source 1, reason 7) before anything else happens.</li>
+<li>Pick the fallback cine: context 1 (JPEG) is refused with result 4, context 3 is accepted and the cine is stored uncompressed in the same association. Steps per scenario without TLS: echo 6, store 7, JPEG cine 5, fallback cine 7, worklist 8, DICOMweb 5 (TLS always on); a wrong AE title ends after 2; TLS adds 1. An AE title is a routing label, not a password: authentication belongs to TLS and the network (Module 38).</li></ol></div>
   </div>
 
   <div class="tbl-wrap"><table>
@@ -3440,4 +3447,20 @@ FFFEE0DD -- 1 Sequence Delimitation Item
     t.parentNode.classList.add('m37-stack');
   });
 })();
+</script>
+<style>
+/* UX audit 2026-12-24 (demo usability): touch targets on phones and touch screens (same rule set as Modules 1-9);
+   the reset button and the controls-under-the-first-plot layout are shared, in shell.html */
+@media (pointer: coarse), (max-width: 600px) {
+  #m37 .demo .btn, #m37 .demo .ctrl select, #m37 .demo .zbar button, #m37 .demo .m38-cv-met button { min-height: 40px; }
+  #m37 .demo .zbar button { min-width: 40px; }
+  #m37 .demo .m37-chk, #m37 .demo label:has(> input[type=checkbox]) { min-height: 40px; display: flex; align-items: center; gap: 8px; }
+  #m37 .demo input[type=checkbox], #m37 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m37 .demo .ctrl input[type=range] { min-height: 30px; }
+}
+</style>
+<script>
+/* UX audit 2026-12-24: the frame slider of Demo 37.1 is greyed out while the file has a single frame (max = 0), so it does not look broken */
+(() => { const f = document.getElementById('m37-in-frame'); if (!f) return; const upd = () => { f.disabled = +f.max <= +f.min; f.title = f.disabled ? 'single-frame file: pick the 4-frame cine sample to use this slider' : ''; };
+  upd(); new MutationObserver(upd).observe(f, { attributes: true, attributeFilter: ['max', 'min'] }); })();
 </script>

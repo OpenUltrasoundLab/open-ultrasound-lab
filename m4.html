@@ -169,7 +169,8 @@
         <div class="readout" id="m4-b-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at 5 MHz / 60 %, slide \(f_{s}\) from 6.4 to 7.1 MHz and watch the red overlap of the −6 dB intervals vanish inside [6.5, 7.0] MHz (the Gaussian tails beyond those edges are not drawn and would still alias). Then shrink the bandwidth to 30 %: the zones widen and multiply (n up to 3, and up to 5 at 20 %).<span class="symnote">Symbols used here: f<sub>0</sub>, the band center in MHz; B, the −6 dB bandwidth in MHz; f<sub>L</sub> and f<sub>H</sub>, the band edges; f<sub>s</sub>, the sampling rate in MHz; n, the zone index; m, the index of the zone edges m·f<sub>s</sub>/2.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At 5 MHz / 60 %, slide \(f_{s}\) from 6.4 to 7.1 MHz and watch the red overlap of the −6 dB intervals vanish inside [6.5, 7.0] MHz (the Gaussian tails beyond those edges are not drawn and would still alias).</li>
+<li>Then shrink the bandwidth to 30 %: the zones widen and multiply (n up to 3, and up to 5 at 20 %).</li></ol><span class="symnote">Symbols used here: f<sub>0</sub>, the band center in MHz; B, the −6 dB bandwidth in MHz; f<sub>L</sub> and f<sub>H</sub>, the band edges; f<sub>s</sub>, the sampling rate in MHz; n, the zone index; m, the index of the zone edges m·f<sub>s</sub>/2.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>Research scanners expose this choice: some offer a receive mode at 4 samples per wavelength (sampling at four times the center frequency) plus reduced-rate bandpass modes. Channel data used for sound-speed estimation and aberration correction is often stored at these rates. Before any delay-domain processing (Module 11), you must know which Nyquist zone the data sits in and whether the spectrum is inverted.</p></div>
@@ -230,7 +231,9 @@
         <div class="readout" id="m4-z-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at separation 0.6/T, raise P from 1 to 16. The samples trace the single-lobed DTFT more finely and never split it. Move the separation to about 1/T and the DTFT itself splits. The relative phase, set at the first sample \((n = 0)\), matters: at 180° two tones 1.2/T apart still form one lobe, and at 90° they split already at 0.6/T. "Resolution ≈ 1/T" is a phase-averaged rule of thumb. With \(P = 1\) you can still miss a real split, because the coarse bins may straddle the dip. The demo uses complex tones (IQ data, Module 08) so that negative frequencies do not interfere.<span class="symnote">Symbols used here: N, the record length in samples; f<sub>s</sub> = 40 MHz, the sampling rate; T = N/f<sub>s</sub>, the record duration in µs; P, the zero-pad factor; X(f), the DTFT of the record.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At separation 0.6/T, raise P from 1 to 16. The samples trace the single-lobed DTFT more finely and never split it.</li>
+<li>Move the separation to about 1/T and the DTFT itself splits. The relative phase, set at the first sample \((n = 0)\), matters: at 180° two tones 1.2/T apart still form one lobe, and at 90° they split already at 0.6/T. "Resolution ≈ 1/T" is a phase-averaged rule of thumb.</li>
+<li>With \(P = 1\) you can still miss a real split, because the coarse bins may straddle the dip. The demo uses complex tones (IQ data, Module 08) so that negative frequencies do not interfere.</li></ol><span class="symnote">Symbols used here: N, the record length in samples; f<sub>s</sub> = 40 MHz, the sampling rate; T = N/f<sub>s</sub>, the record duration in µs; P, the zero-pad factor; X(f), the DTFT of the record.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>A Doppler ensemble of 16 pulses at PRF 4 kHz has \(T = 4\) ms, so velocity-spectrum resolution is ≈ 250 Hz, or 3.9 cm/s at 5 MHz, no matter how much you pad. With a Hann window on the same 16 pulses the −3 dB resolution is 1.44/T = 360 Hz, or 5.5 cm/s at 5 MHz: the window that suppresses clutter leakage widens the −3 dB resolution by about 60 % (rectangular: 0.89/T = 222 Hz, 3.4 cm/s). In QUS spectral estimation, the gate length plays the role of T: a 3 mm gate at 1540 m/s is 3.9 µs, so spectral features narrower than ≈ 0.26 MHz cannot be resolved. That is the depth-resolution versus spectral-resolution tradeoff behind backscatter and attenuation estimates.</p></div>
@@ -279,7 +282,9 @@
         <div class="readout" id="m4-w-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> with tone 2 at −40 dB and 6.5 bins, rectangular masks it (its sidelobes near 6.5 bins peak at −26 dB), while Hann reveals it (\(\approx -58\) dB there, so the tone stands about 18 dB clear). Now set tone 2 to 0 dB and separation 2 bins: rectangular resolves, Blackman merges. Slide the tone-1 offset to 0.5 and set the pad to 1 to see the scalloping loss. Hamming at −40 dB, 6.5 bins is a borderline case: its PSL is lower than Hann's, but its far sidelobes decay at only −6 dB/octave and sit near −44 dB there, so the weak tone interferes with the leakage instead of standing clear of it.<span class="symnote">Symbols used here: N, the record length in samples; a bin = f<sub>s</sub>/N; β, the Kaiser shape parameter; ENBW, the equivalent noise bandwidth in bins; CG, the coherent gain (average window weight).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>With tone 2 at −40 dB and 6.5 bins (the defaults), switch the window to Rectangular: it masks the tone (its sidelobes near 6.5 bins peak at −26 dB), while Hann reveals it (\(\approx -58\) dB there, so the tone stands about 18 dB clear).</li>
+<li>Now set tone 2 to 0 dB and separation 2 bins: rectangular resolves, Blackman merges.</li>
+<li>Slide the tone-1 offset to 0.5 and set the pad to 1 to see the scalloping loss. Hamming at −40 dB, 6.5 bins is a borderline case: its PSL is lower than Hann's, but its far sidelobes decay at only −6 dB/octave and sit near −44 dB there, so the weak tone interferes with the leakage instead of standing clear of it.</li></ol><span class="symnote">Symbols used here: N, the record length in samples; a bin = f<sub>s</sub>/N; β, the Kaiser shape parameter; ENBW, the equivalent noise bandwidth in bins; CG, the coherent gain (average window weight).</span></div>
   </div>
 
   <div class="callout intuit"><span class="label">Intuition: this is apodization</span><p>The array factor of a linear array is the DTFT of the apodization weights, evaluated at \(u = (d/\lambda )(\sin \theta - \sin \theta _{0})\). A rectangular receive aperture is the rectangular window: −13.3 dB first sidelobes, narrowest mainlobe. Hann apodization lowers the sidelobes to −31.5 dB and widens the mainlobe by 1.44/0.89 ≈ 1.6×. That is the same tradeoff you already make between lateral resolution and off-axis clutter, with identical numbers. Sections 04.7 and 04.8 make the mapping explicit.</p></div>
@@ -332,11 +337,12 @@
         <div class="ctrl"><label for="m4-p-bw">Fractional bandwidth (−6 dB, %) <output id="m4-p-bw-out">60 %</output> <span class="hint">−6 dB band width ÷ f<sub>0</sub></span></label><input type="range" id="m4-p-bw" min="20" max="120" step="1" value="60"></div>
         <div class="ctrl"><label for="m4-p-mode">Reflectivity ρ</label><select id="m4-p-mode"><option value="two" selected>Two point reflectors</option><option value="speckle">Random speckle (seeded)</option></select></div>
         <div class="ctrl"><label for="m4-p-sp">Reflector spacing s (mm) <output id="m4-p-sp-out">0.30 mm</output> <span class="hint">depth gap between the two point reflectors</span></label><input type="range" id="m4-p-sp" min="0.05" max="2" step="0.01" value="0.3"></div>
-        <div class="btn-row"><button class="btn" id="m4-p-seed" type="button">Reseed speckle</button></div>
+        <div class="ctrl"><div class="btn-row"><button class="btn" id="m4-p-seed" type="button">Reseed speckle</button></div><span class="hint">acts in "Random speckle (seeded)" mode</span></div>
         <div class="readout" id="m4-p-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> set the spacing near the axial envelope FWHM and change \(f_{0}\) by \(\pm 0.2\) MHz: the envelope dip appears and disappears, because two coherent echoes interfere with relative phase \(4\pi f_{0}s/c\). The spectrum of two reflectors is a comb with notches every c/(2s), and the product |P·S| shows which of those notches the pulse can see. Simulation: \(f_{s} = 100\) MHz, 2048-point FFT convolution with enough zero padding (Section 04.6).<span class="symnote">Symbols used here: f<sub>0</sub>, the center frequency in MHz; B, the −6 dB bandwidth in MHz; p(t) and P(f), the pulse and its spectrum; ρ, the reflectivity and S(f) its spectrum; τ, the −6 dB pulse duration in µs; s, the reflector spacing in mm; z = ct/2, depth in mm; Δz = cτ/2, the axial envelope FWHM.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Set the spacing near the axial envelope FWHM and change \(f_{0}\) by \(\pm 0.2\) MHz: the envelope dip appears and disappears, because two coherent echoes interfere with relative phase \(4\pi f_{0}s/c\). The spectrum of two reflectors is a comb with notches every c/(2s), and the product |P·S| shows which of those notches the pulse can see.</li>
+<li>Simulation: \(f_{s} = 100\) MHz, 2048-point FFT convolution with enough zero padding (Section 04.6).</li></ol><span class="symnote">Symbols used here: f<sub>0</sub>, the center frequency in MHz; B, the −6 dB bandwidth in MHz; p(t) and P(f), the pulse and its spectrum; ρ, the reflectivity and S(f) its spectrum; τ, the −6 dB pulse duration in µs; s, the reflector spacing in mm; z = ct/2, depth in mm; Δz = cτ/2, the axial envelope FWHM.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>Frequency-dependent attenuation multiplies P(f) by \(e^{-2\alpha_{\mathrm{Np}} |f| z}\), with \(\alpha_{\mathrm{Np}} = \alpha_0/8.686\) and \(\alpha_0\) the attenuation slope in dB/cm/MHz (the |f| keeps the real-signal spectrum conjugate-symmetric). Completing the square in the Gaussian exponent of the positive-frequency lobe shifts the center frequency down by \(\Delta f = 2\alpha_{\mathrm{Np}} z \sigma_f^{2}\) (\(\sigma_f\) the amplitude-spectrum \(\sigma\)). For \(\alpha_0\) = 0.5 dB/cm/MHz (\(\alpha_{\mathrm{Np}}\) = 0.0576 Np/cm/MHz), \(\sigma_f = 3/2.355 = 1.27\) MHz and \(z = 4\) cm, the shift is 0.75 MHz. That shift is the basis of spectral-shift attenuation estimators in QUS. It also means the effective pulse, and so the delay-estimation and sound-speed algorithms of Module 11, changes with depth.</p></div>
@@ -503,7 +509,11 @@
         <div class="readout" id="m4-a-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> in the zoom panel, switch rectangular to Hann. The first sidelobe drops from −13.3 to −31.5 dB and the −6 dB width grows from 1.21 to \(2.00 \lambda /D\), the same numbers as Demo 04.5, because it is the same transform. Switch to two-way: −26.5 and −63 dB, and the width shrinks to \(0.89 \lambda /D\). Switch to the 60 % band: the rect two-way first null fills to −24 dB and the level at the old sidelobe position drops to −28.8 dB. Then set \(f_{0} = 5\) MHz, \(d = 0.31\) mm, \(\theta _{0}\) = 20° \((d \approx \lambda )\): the grating lobe sits at −40.7°, at full height until you tick the element factor (−4.3 dB one-way, −8.6 dB two-way). Now steer to 40° (the slider maximum) with \(d = 0.30\) mm, N = 16, two-way, element factor on: the replica near −23° is about 7 dB stronger than the intended beam, because it lies nearer broadside where the element responds best. The zoom axis is \(\sin \theta - \sin \theta _{0}\) in units of \(\lambda _{0}/D\), with D = N·d.<span class="symnote">Symbols used here: f<sub>0</sub>, the frequency in MHz; λ = c/f<sub>0</sub>, the wavelength in mm; d, the element pitch in mm; θ, the angle and θ<sub>0</sub> the steering angle in degrees; D, the aperture width in mm.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>In the zoom panel, switch rectangular to Hann. The first sidelobe drops from −13.3 to −31.5 dB and the −6 dB width grows from 1.21 to \(2.00 \lambda /D\), the same numbers as Demo 04.5, because it is the same transform.</li>
+<li>Switch to two-way: −26.5 and −63 dB, and the width shrinks to \(0.89 \lambda /D\).</li>
+<li>Switch to the 60 % band: the rect two-way first null fills to −24 dB and the level at the old sidelobe position drops to −28.8 dB.</li>
+<li>Then set \(f_{0} = 5\) MHz, \(d = 0.31\) mm, \(\theta _{0}\) = 20° \((d \approx \lambda )\): the grating lobe sits at −40.7°, at full height until you tick the element factor (−4.3 dB one-way, −8.6 dB two-way).</li>
+<li>Now steer to 40° (the slider maximum) with \(d = 0.30\) mm, N = 16, two-way, element factor on: the replica near −23° is about 7 dB stronger than the intended beam, because it lies nearer broadside where the element responds best. The zoom axis is \(\sin \theta - \sin \theta _{0}\) in units of \(\lambda _{0}/D\), with D = N·d.</li></ol><span class="symnote">Symbols used here: f<sub>0</sub>, the frequency in MHz; λ = c/f<sub>0</sub>, the wavelength in mm; d, the element pitch in mm; θ, the angle and θ<sub>0</sub> the steering angle in degrees; D, the aperture width in mm.</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
     <li>The array factor is the DTFT of the apodization; grating lobes sit at sin θ<sub>g</sub> = sin θ<sub>0</sub> ± mλ/d whenever |sin θ<sub>g</sub>| ≤ 1.</li>
@@ -904,6 +914,16 @@
   #m4 .m4-fig .m4-desk { display: none; }
   #m4 .m4-ph { display: block; }
 }
+
+/* UX audit 2026-12-24: touch targets on phones and touch screens; animation buttons sit under the picture */
+@media (pointer: coarse), (max-width: 600px) {
+  #m4 .demo .btn, #m4 .demo .ctrl select, #m4 .demo .zbar button { min-height: 40px; }
+  #m4 .demo .zbar button { min-width: 40px; }
+  #m4 .demo .check { min-height: 40px; }
+  #m4 .demo input[type=checkbox], #m4 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m4 .demo .ctrl input[type=range] { min-height: 30px; }
+}
+#m4 .stagebar { justify-content: flex-start; align-items: center; } #m4 .stagebar > .ctrl { flex: 1 1 100%; }
 </style>
 
 <script>
@@ -1725,4 +1745,13 @@
   function drawAll() { Object.keys(F).forEach(k => { const cv = $(k === 'dir' ? 'm4-th-dir' : 'm4-rf-' + k); if (cv) try { F[k](cv); } catch (e) { console.error(e); } }); }
   Lab.onShow('m4', drawAll);
 })();
+</script>
+<script>
+/* UX audit 2026-12-24 (gates): dim a control while the setting it depends on makes it inert (it stays usable; nothing is computed differently). */
+(() => { const G = [['m4-p-seed', 'm4-p-mode', (v, c) => v==='speckle']];
+  const upd = () => G.forEach(([id, gid, f]) => { const el = document.getElementById(id), g = document.getElementById(gid); if (!el || !g) return;
+    const on = f(g.value, g.checked), box = el.type === 'range' ? el.closest('.ctrl') : (el.closest('label.check') || el);
+    if (box) { box.style.opacity = on ? '' : '0.45'; box.title = on ? '' : 'inactive with the current setting'; } });
+  [...new Set(G.map(x => x[1]))].forEach(gid => { const g = document.getElementById(gid); if (g) { g.addEventListener('input', upd); g.addEventListener('change', upd); } });
+  upd(); })();
 </script>

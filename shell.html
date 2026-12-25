@@ -254,6 +254,26 @@ details.code pre code { font: inherit; }
   h2 { font-size: var(--step-2); }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* ---------- UX shell 2026-12-24: shared demo behaviour (one place for all 45 modules) ----------
+   a. one compact "Plot view" bar per demo: further plots of the same demo show only "zoomed · Reset view" while zoomed;
+   b. provenance notes clamp to two lines with a "more" toggle (added by script; without script the full note shows);
+   c. "Reset to defaults" row in every demo with controls; d. on the stacked layout the controls block can sit under the first plot. */
+.zbar { margin: 0 0 4px; gap: 2px 8px; }
+.zbar.zsec:not(.zoomed) { display: none; }
+.zbar .zh { flex-basis: 100%; }
+@media (hover: none), (pointer: coarse) { .zbar .zh-m { display: none; } .zbar .zh-t { display: inline; } }
+.prov-note.pn-clamp:not(.pn-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.prov-note.pn-clamp { cursor: pointer; }
+.pn-more { font: 600 0.74rem/1 var(--f-display); color: var(--accent); background: none; border: 0; padding: 4px 0; margin: -2px 0 0; cursor: pointer; flex-basis: 100%; text-align: left; }
+.pn-more:hover { text-decoration: underline; }
+@media (pointer: coarse) { .pn-more { min-height: 32px; } }
+.controls .ux-reset { display: flex; justify-content: flex-start; margin: 0; }
+.controls .ux-reset .btn { min-height: 36px; }
+@media (pointer: coarse), (max-width: 600px) { .controls .ux-reset .btn { min-height: 40px; } }
+.stage > .controls.ux-mv { margin: 2px -12px; border-left: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+/* Try steps 2026-12-24: numbered steps in the demo foot */
+.demo-foot ol.try-steps { margin: 4px 0 0; padding-left: 1.45em; } .demo-foot ol.try-steps li { margin: 3px 0 0; padding-left: 2px; max-width: none; line-height: 1.45; } .demo-foot ol.try-steps li::marker { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 </style>
 
 <div class="app">
@@ -347,17 +367,24 @@ details.code pre code { font: inherit; }
     if (all || pend.some((c, i) => (zrec(c).n || 0) === n0[i])) { if (Lab.current) fire(Lab.current); } }); };  /* fall back to a full redraw if the demo's own redraw did not repaint that plot */
   function zBar(cv) {
     const r = zrec(cv); if (r.bar) return; const bar = document.createElement('div'); bar.className = 'zbar'; r.bar = bar;
-    bar.innerHTML = '<span class="zl">Plot view</span>' +
-      '<button type="button" data-a="set" title="Type the axis limits">Set axes</button><button type="button" data-a="reset" title="Back to the default view">Reset</button>' +
-      '<span class="zst">zoomed</span>' + (cv.closest('.demo, figure, .litfig, .figure') && cv.closest('.demo, figure, .litfig, .figure').querySelector('.zbar') ? '' : '<span class="zh"><span class="zh-m">or drag a plot to move it · Ctrl/⌘ + scroll to zoom · Shift + drag to zoom into a box · double-click resets</span><span class="zh-t">or use two fingers on a plot: pinch to zoom, slide to move</span></span>') + '<div class="zform" hidden></div>';
+    /* UX shell 2026-12-24: one "Plot view" bar per demo or figure (after its first zoomable plot); Set axes and Reset view act on all of
+       its plots. Further plots of the same demo get a slim bar that shows only while that plot is zoomed. */
+    const host = cv.closest('.demo, figure, .litfig, .figure'), prim = host && host._zprim && host._zprim.isConnected ? host._zprim : null;
+    if (host) { if (!prim) host._zcvs = []; host._zcvs.push(cv); }
+    r.host = host;
+    if (prim) { bar.classList.add('zsec'); bar.innerHTML = '<span class="zst">zoomed</span><button type="button" data-a="reset" title="Back to the default view of this plot">Reset view</button>'; }
+    else { if (host) host._zprim = bar; bar.innerHTML = '<span class="zl">Plot view</span>' +
+      '<button type="button" data-a="set" title="Type the axis limits">Set axes</button><button type="button" data-a="reset" title="Back to the default view of the plots">Reset view</button>' +
+      '<span class="zst">zoomed</span><span class="zh"><span class="zh-m">drag a plot to move it · Ctrl/⌘ + scroll to zoom · Shift + drag: zoom into a box · double-click: reset view</span><span class="zh-t">two fingers on a plot: pinch to zoom, slide to move</span></span>' + '<div class="zform" hidden></div>'; }
     cv.insertAdjacentElement('afterend', bar);
     const all = f => { Object.keys(r.axes).forEach(k => { const a = r.axes[k]; const v = r.view[k] || { x: a.def[0].slice(), y: a.def[1].slice() }; f(v, a); r.view[k] = v; }); zRedraw(cv); };
     const sc = (rg, f) => { const m = (rg[0] + rg[1]) / 2, h = (rg[1] - rg[0]) / 2 * f; return [m - h, m + h]; };
+    const mine = () => (!bar.classList.contains('zsec') && host && host._zcvs) ? host._zcvs.filter(c => c.isConnected) : [cv];
     bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
-      if (a === 'reset') { r.view = {}; bar.querySelector('.zform').hidden = true; zRedraw(cv); return; }
-      if (a === 'set') { const f = bar.querySelector('.zform'); f.hidden = !f.hidden; if (!f.hidden) zForm(cv, f); return; }
+      if (a === 'reset') { mine().forEach(c => { const q = zrec(c); q.view = {}; zRedraw(c); }); const zf = bar.querySelector('.zform'); if (zf) zf.hidden = true; return; }
+      if (a === 'set') { const f = bar.querySelector('.zform'); f.hidden = !f.hidden; if (!f.hidden) zFormAll(mine(), f); return; }
       all(v => { if (a === 'xi') v.x = sc(v.x, 0.5); if (a === 'xo') v.x = sc(v.x, 2); if (a === 'yi') v.y = sc(v.y, 0.5); if (a === 'yo') v.y = [v.y[0] - (v.y[1] - v.y[0]), v.y[1]]; });
-      const f = bar.querySelector('.zform'); if (!f.hidden) zForm(cv, f); });
+      const f = bar.querySelector('.zform'); if (f && !f.hidden) zFormAll(mine(), f); });
     /* pointer interactions */
     const hit = (px, py) => { for (const k in r.axes) { const b = r.axes[k].box; if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) return k; } return null; };
     const inv = (k, px, py) => { const a = r.axes[k], v = r.view[k] || { x: a.def[0], y: a.def[1] }, b = a.box; return [v.x[0] + (px - b.x) / b.w * (v.x[1] - v.x[0]), v.y[0] + (b.y + b.h - py) / b.h * (v.y[1] - v.y[0])]; };
@@ -391,9 +418,15 @@ details.code pre code { font: inherit; }
       r.view[pin.k] = { x: [cx - fx1 * sx, cx + (1 - fx1) * sx], y: [cy - fy1 * sy, cy + (1 - fy1) * sy] }; zRedraw(cv); }, { passive: false });
     cv.addEventListener('touchend', () => { pin = null; });
   }
-  function zForm(cv, f) { const r = zrec(cv); const ks = Object.keys(r.axes); const n = v => String(+(+v).toPrecision(4));
+  function zFormAll(cvs, f) { f.innerHTML = ''; const tot = cvs.reduce((a, c) => a + Object.keys(zrec(c).axes).length, 0); let off = 0;
+    cvs.forEach(c => { const sub = document.createElement('div'); f.appendChild(sub); zForm(c, sub, off, tot); off += Object.keys(zrec(c).axes).length; }); }
+  /* the demo's bar says "zoomed" while any of its plots is zoomed */
+  const zMark = cv => { const r = zrec(cv); if (!r.bar) return; const z = Object.keys(r.view).length > 0; r.bar.classList.toggle('zoomed', z);
+    const h = r.host; if (h && h._zprim && h._zcvs) h._zprim.classList.toggle('zoomed', h._zcvs.some(c => Object.keys(zrec(c).view).length > 0)); };
+  Lab.resetViews = function (el) { el.querySelectorAll('canvas').forEach(c => { const r = ZV.get(c); if (r && Object.keys(r.view).length) { r.view = {}; zRedraw(c); } }); };
+  function zForm(cv, f, off, tot) { const r = zrec(cv); const ks = Object.keys(r.axes); const n = v => String(+(+v).toPrecision(4)); off = off || 0; tot = tot || ks.length;
     f.innerHTML = ks.map((k, i) => { const a = r.axes[k], v = r.view[k] || { x: a.def[0], y: a.def[1] }; const L = (t, id, val) => '<label>' + t + '<input type="number" step="any" inputmode="decimal" data-k="' + k + '" data-f="' + id + '" value="' + n(val) + '"></label>';
-      return '<div class="zrow2">' + (ks.length > 1 ? '<b>Plot ' + (i + 1) + '</b>' : '') + L((a.xl || 'x') + ' from', 'x0', v.x[0]) + L('to', 'x1', v.x[1]) + L((a.yl || 'y') + ' from', 'y0', v.y[0]) + L('to', 'y1', v.y[1]) + '</div>'; }).join('') + '<div class="zmsg2"></div>';
+      return '<div class="zrow2">' + (tot > 1 ? '<b>Plot ' + (off + i + 1) + '</b>' : '') + L((a.xl || 'x') + ' from', 'x0', v.x[0]) + L('to', 'x1', v.x[1]) + L((a.yl || 'y') + ' from', 'y0', v.y[0]) + L('to', 'y1', v.y[1]) + '</div>'; }).join('') + '<div class="zmsg2"></div>';
     f.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => { const k = inp.dataset.k, a = r.axes[k]; const g = id => parseFloat(f.querySelector('[data-k="' + k + '"][data-f="' + id + '"]').value);
       const x = [g('x0'), g('x1')], y = [g('y0'), g('y1')]; const ok = [...x, ...y].every(isFinite) && x[1] > x[0] && y[1] > y[0];
       f.querySelector('.zmsg2').textContent = ok ? '' : 'Each "to" must be a number above its "from"; the plot kept its last view.'; if (ok) { r.view[k] = { x, y }; zRedraw(cv); } })); }
@@ -405,7 +438,7 @@ details.code pre code { font: inherit; }
         const bad = (f, t) => f && /undefined|NaN/.test(String(f(t)));
         const tk = (rg, n, f, orig) => { let t = Lab.ticks(rg[0], rg[1], n); if (t.some(u => bad(f, u))) {
             t = []; for (let u = Math.ceil(rg[0]); u <= Math.floor(rg[1]); u++) if (!bad(f, u)) t.push(u); if (t.length > 8) { const st = Math.ceil(t.length / 6); t = t.filter((u, i) => i % st === 0); } } return t; };
-        opts.xticks = tk(xr, Math.max(2, Math.min(opts.nx || 6, Math.floor(box.w / 60))), opts.xfmt, opts.xticks); opts.yticks = tk(yr, opts.ny || 4, opts.yfmt, opts.yticks); } if (!opts.xticks) opts = Object.assign({}, opts, { nx: Math.max(2, Math.min(opts.nx || 6, Math.floor(box.w / 60))) }); zBar(zcv); r.bar.classList.toggle('zoomed', Object.keys(r.view).length > 0); }
+        opts.xticks = tk(xr, Math.max(2, Math.min(opts.nx || 6, Math.floor(box.w / 60))), opts.xfmt, opts.xticks); opts.yticks = tk(yr, opts.ny || 4, opts.yfmt, opts.yticks); } if (!opts.xticks) opts = Object.assign({}, opts, { nx: Math.max(2, Math.min(opts.nx || 6, Math.floor(box.w / 60))) }); zBar(zcv); zMark(zcv); }
     const X = x => box.x + (x - xr[0]) / (xr[1] - xr[0]) * box.w;
     const Y = y => box.y + box.h - (y - yr[0]) / (yr[1] - yr[0]) * box.h;
     ctx.save(); ctx.font = '11px ' + c.mono; ctx.lineWidth = 1;
@@ -768,3 +801,94 @@ window.Lab && (Lab.typeset = function (el) { try { if (window.MathJax && MathJax
 </script>
 <!--MATHJAX-->
 <!--MODULE-SCRIPTS-->
+<script>
+/* ============ UX shell 2026-12-24: shared demo behaviour for every module (owner decisions of 24 Dec 2026) ============
+   1. "↺ Reset to defaults" in every demo with controls: the values are recorded just before the first touch of the demo;
+      the button puts menus back first, then tick boxes, then sliders and number boxes (up to three passes, so presets and
+      dependent controls follow), firing the same input/change events a user would, and resets the plot views of the demo.
+      A demo opts out with data-noreset (its own button already restores everything, or its results come from an explicit Run).
+   2. Stacked layout (860 px or less): in a demo whose stage holds two or more plots one above the other and whose stage and
+      controls do not fit one screen, the controls block (sliders, buttons, readout) moves to sit right under the first plot;
+      the other plots follow. Side-by-side image sets stay together; a demo opts out with data-nomove. Play/step bars that sit
+      under an animation stay there (they are part of the first plot's block). The same elements move, so listeners stay.
+   3. Provenance notes (.prov-note) clamp to two lines with a "more" toggle; without script the full note shows.
+   A demo that keeps state outside its controls can listen for the 'lab:reset' event on its .demo element.
+   No model, number, default or text is changed by this script. */
+(function () {
+  if (!window.Lab) return;
+  const mq = matchMedia('(max-width: 860px)');
+  const isB = e => e.type === 'checkbox' || e.type === 'radio';
+  const rank = e => e.tagName === 'SELECT' ? 0 : isB(e) ? 1 : 2;
+  const ctlList = d => [...d.querySelectorAll('input, select')].filter(e => !e.closest('.zbar, .zform') && !/^(button|file|hidden|submit|reset|image|text|search|email|url|password|color)$/.test(e.type));
+  const tagOf = d => ((d.querySelector('.demo-head .tag') || {}).textContent || '').trim();
+  /* ---- 1. reset to defaults ---- */
+  function addReset(d) {
+    if (d._uxr || d.hasAttribute('data-noreset')) return; d._uxr = true;
+    if (!ctlList(d).length) return;
+    let snap = null;
+    const take = ev => { if (snap || (ev && ev.target && ev.target.closest && ev.target.closest('.ux-reset'))) return; snap = ctlList(d).map(e => [e, isB(e) ? e.checked : e.value]); };
+    ['pointerdown', 'touchstart', 'keydown', 'focusin'].forEach(k => d.addEventListener(k, take, { capture: true, passive: true }));
+    const row = document.createElement('div'); row.className = 'btn-row ux-reset';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = '\u21ba Reset to defaults';
+    b.title = 'Put every control of this demo back where it started'; row.appendChild(b);
+    const ct = d.querySelector('.controls');
+    if (ct) { const ro = [...ct.children].find(c => c.classList && c.classList.contains('readout'));
+      const last = [...ct.children].filter(c => c !== ro && (c.matches('.ctrl, .btn-row') || c.querySelector('input, select, button'))).pop();
+      if (ro && (!last || (last.compareDocumentPosition(ro) & Node.DOCUMENT_POSITION_FOLLOWING))) ct.insertBefore(row, ro); else if (last) last.after(row); else ct.appendChild(row); }
+    else { const els = ctlList(d), last = els[els.length - 1], host = last.closest('.ctrl, .btn-row') || last; host.after(row); }
+    b.addEventListener('click', () => {
+      if (snap) { const ord = snap.map((p, i) => i).sort((a, c) => rank(snap[a][0]) - rank(snap[c][0]) || a - c);
+        for (let pass = 0; pass < 3; pass++) { let n = 0;
+          ord.forEach(i => { const [e, v] = snap[i]; if (!e.isConnected) return; if (isB(e) ? e.checked === v : e.value === v) return; if (e.type === 'radio' && !v) return;
+            n++; if (isB(e)) e.checked = v; else e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); });
+          if (!n) break; }
+        /* a slider whose handler switches a preset menu to "custom" can leave the menu changed: put such menus back last */
+        ord.forEach(i => { const [e, v] = snap[i]; if (e.tagName === 'SELECT' && e.isConnected && e.value !== v) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); } }); }
+      if (Lab.resetViews) Lab.resetViews(d);
+      d.dispatchEvent(new CustomEvent('lab:reset'));   // a demo with state outside its controls (a sweep, a solver choice) listens for this
+    });
+  }
+  /* ---- 2. controls under the first plot on the stacked layout ---- */
+  const GR = 'canvas, svg, img', isG = g => !g.closest('mjx-container') && g.getBoundingClientRect().height > 40;   // MathJax glyphs are not pictures
+  const isPic = e => (e.matches(GR) && isG(e)) || [...e.querySelectorAll(GR)].some(isG);
+  const vis = e => e.getClientRects().length > 0;
+  function plan(d) {
+    if (d._uxm || d._uxno || d.hasAttribute('data-nomove')) return;   // once moved, a demo keeps its plan; otherwise it is measured again on the next run
+    const body = d.querySelector(':scope > .demo-body'), st = body && body.querySelector(':scope > .stage'), ct = body && body.querySelector(':scope > .controls');
+    if (!st || !ct) { d._uxno = true; return; }
+    const sh = st.getBoundingClientRect().height; if (!vis(st) || sh < 20) return;            // not laid out yet: decide later
+    const pics = [...st.children].filter(e => vis(e) && isPic(e) && e.getBoundingClientRect().height > 40);
+    /* the first plot block: the first row of pictures, extended by further rows while it is under 200 px tall (a small strip or key
+       above the main plot belongs with it); the controls go before the next picture below that block */
+    let anchor = null, rowBot = -1e9, top0 = null;
+    for (const p of pics) { const r = p.getBoundingClientRect(); if (top0 === null) top0 = r.top;
+      if (rowBot > -1e9 && r.top >= rowBot - 4 && rowBot - top0 >= 200) { anchor = p; break; } rowBot = Math.max(rowBot, r.bottom); }
+    const tot = sh + ct.getBoundingClientRect().height;
+    if (!anchor || tot <= window.innerHeight * 0.95 || sh + 80 <= window.innerHeight || st.getBoundingClientRect().bottom - anchor.getBoundingClientRect().top < 120) return;
+    d._uxm = { st, ct, body, next: ct.nextSibling, anchor };
+  }
+  function place(d) { const o = d._uxm; if (!o) return;
+    if (mq.matches) { if (o.ct.parentElement !== o.st && o.anchor.parentElement === o.st) { o.st.insertBefore(o.ct, o.anchor); o.ct.classList.add('ux-mv'); } }
+    else if (o.ct.parentElement !== o.body) { o.body.insertBefore(o.ct, o.next && o.next.parentElement === o.body ? o.next : null); o.ct.classList.remove('ux-mv'); } }
+  /* ---- 3. provenance notes: two lines and "more" ---- */
+  function prov(v) {
+    v.querySelectorAll('.prov-note').forEach(n => { if (!vis(n)) return;
+      if (!n._pn) { n._pn = true; n.classList.add('pn-clamp');
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'pn-more'; b.textContent = 'more \u25be'; b.setAttribute('aria-expanded', 'false'); b.hidden = true; n._pnb = b; n.after(b);
+        const tg = () => { const o = n.classList.toggle('pn-open'); b.textContent = o ? 'less \u25b4' : 'more \u25be'; b.setAttribute('aria-expanded', String(o)); };
+        b.addEventListener('click', tg); n.addEventListener('click', e => { if (!e.target.closest('a, button')) tg(); }); }
+      if (n.classList.contains('pn-open')) return;
+      const over = n.scrollHeight > n.clientHeight + 2; n._pnb.hidden = !over; n.classList.toggle('pn-fits', !over); });
+  }
+  /* ---- wiring ---- */
+  function run(v) { if (!v || v.hidden) return;
+    v.querySelectorAll('.demo').forEach(d => { addReset(d); if (mq.matches) plan(d); place(d); });
+    prov(v); }
+  const later = v => setTimeout(() => run(v), 80);
+  document.querySelectorAll('.view[id]').forEach(v => Lab.onShow(v.id, () => later(v)));
+  const all = () => document.querySelectorAll('.view[id]').forEach(v => run(v));
+  window.addEventListener('load', () => { setTimeout(all, 400); setTimeout(all, 1500);
+    const t = setInterval(() => { if (window.MathJax && MathJax.startup && MathJax.startup.promise) { clearInterval(t); MathJax.startup.promise.then(() => setTimeout(all, 50)); } }, 150); setTimeout(() => clearInterval(t), 10000); });
+  (mq.addEventListener ? mq.addEventListener('change', all) : mq.addListener(all));
+})();
+</script>

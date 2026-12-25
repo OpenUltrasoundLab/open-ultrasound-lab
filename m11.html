@@ -96,7 +96,9 @@
         <div class="readout" id="m11-1read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> \(f_s\) = 40 MHz, kernel 2 µs (80 samples). Set SNR to 0 dB and \(\rho\) to 0.6, then reseed a few times: the global maximum sometimes jumps to a neighboring peak one RF period (\(1/f_0\)) away. Narrow the bandwidth to 20 % and the side peaks rise toward the main peak, so these jumps get more frequent.<span class="symnote">Symbols used here: x(t), y(t), the reference and delayed RF records; D, the true shift in ns or samples; f<sub>0</sub>, center frequency in MHz; B<sub>f</sub>, fractional −6 dB bandwidth; ρ, speckle correlation between x and y (0–1); ρ̂(k), the normalized cross-correlation (NCC) at integer lag k; f<sub>s</sub> = 40 MHz, sampling rate; S, full-band SNR (linear).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>\(f_s\) = 40 MHz, kernel 2 µs (80 samples).</li>
+<li>Set SNR to 0 dB and \(\rho\) to 0.6, then reseed a few times: the global maximum sometimes jumps to a neighboring peak one RF period (\(1/f_0\)) away.</li>
+<li>Narrow the bandwidth to 20 % and the side peaks rise toward the main peak, so these jumps get more frequent.</li></ol><span class="symnote">Symbols used here: x(t), y(t), the reference and delayed RF records; D, the true shift in ns or samples; f<sub>0</sub>, center frequency in MHz; B<sub>f</sub>, fractional −6 dB bandwidth; ρ, speckle correlation between x and y (0–1); ρ̂(k), the normalized cross-correlation (NCC) at integer lag k; f<sub>s</sub> = 40 MHz, sampling rate; S, full-band SNR (linear).</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>Two-way geometry: \(\Delta z = cD/2\), so 1 ns of delay is 0.77 µm of axial displacement at \(c\) = 1540 m/s, and one sample at \(f_s\) = 40 MHz (25 ns) is 19.3 µm. ARFI displacements are 1–20 µm, which means 0.05–1 sample. Every practical tracker is therefore a <em>subsample</em> estimator, and its bias (Section 11.2) matters as much as its jitter (Section 11.3).</p></div>
@@ -154,7 +156,9 @@
         <div class="readout" id="m11-2read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> drop \(f_s\) to 20 MHz at \(f_0\) = 5 MHz: the parabolic bias grows from 0.012 to 0.052 sample (4.4×, about \((f_0/f_s)^2\)), 2.6 ns. Raise \(f_0\) to 7.5 MHz at 20 MHz (\(f_s/f_0\) = 2.7) and the integer maximum lands on the wrong RF lobe for part of the \(d\) range: every interpolator then fails by whole periods, which the readout flags. Then set the \(f_0\) error to +10 % (the assumed frequency is 10 % above the echo's center frequency, as after an attenuation downshift): the phase estimator, unbiased until now, picks up a bias \((k_0 - d)\,e/(1+e)\) proportional to the distance from the integer lag, up to 0.045 sample, and its curve jumps at \(d = \tfrac{1}{2}\) instead of crossing zero.<span class="symnote">Symbols used here: d, true fractional shift in samples (0–1); bias, mean estimate minus d, in samples (left axis) or ns (right axis); f<sub>0</sub>, center frequency in MHz; B<sub>f</sub>, fractional bandwidth; f<sub>s</sub>, sampling rate in MHz.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Drop \(f_s\) to 20 MHz at \(f_0\) = 5 MHz: the parabolic bias grows from 0.012 to 0.052 sample (4.4×, about \((f_0/f_s)^2\)), 2.6 ns.</li>
+<li>Raise \(f_0\) to 7.5 MHz at 20 MHz (\(f_s/f_0\) = 2.7) and the integer maximum lands on the wrong RF lobe for part of the \(d\) range: every interpolator then fails by whole periods, which the readout flags.</li>
+<li>Then set the \(f_0\) error to +10 % (the assumed frequency is 10 % above the echo's center frequency, as after an attenuation downshift): the phase estimator, unbiased until now, picks up a bias \((k_0 - d)\,e/(1+e)\) proportional to the distance from the integer lag, up to 0.045 sample, and its curve jumps at \(d = \tfrac{1}{2}\) instead of crossing zero.</li></ol><span class="symnote">Symbols used here: d, true fractional shift in samples (0–1); bias, mean estimate minus d, in samples (left axis) or ns (right axis); f<sub>0</sub>, center frequency in MHz; B<sub>f</sub>, fractional bandwidth; f<sub>s</sub>, sampling rate in MHz.</span></div>
   </div>
 
   <div class="callout intuit"><span class="label">Intuition</span><p>An RF correlation peak looks like a cosine under a Gaussian envelope. A parabola fitted through three points of a cosine is too flat at the top, so it pulls the estimate toward the center sample. The cosine fit has the right shape and is nearly exact; residual bias comes only from the envelope. The phase estimator skips the shape question: it reads the delay from the angle of the complex correlation, which is linear in \(\tau\).</p></div>
@@ -211,7 +215,13 @@
         <div class="readout" id="m11-3read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> \(f_0\) = 5 MHz, \(f_s\) = 40 MHz, true shift uniform in [0, 1) sample per trial, SNR from −10 to 40 dB in 5 dB steps. From 15 to 30 dB both estimators follow the bound to within about 25 %. At 10 dB about 5 % of trials hop and \(\sigma\) is roughly 18× the CRLB; at 5 dB more than a third hop. That knee is the threshold. Shorten \(T\) to 0.5 µs (2.5 periods): hops reach about a quarter of trials at 15 dB and 1–3 % remain even at 40 dB, because a window that short looks almost sinusoidal and neighboring RF cycles match it nearly as well. Narrow the bandwidth to 20 % (side peaks at 0.93) and about 9 % of trials still hop at 30 dB. Set \(\rho\) = 0.99 and both curves flatten into the decorrelation floor (the Carter bound includes \(\rho\), so the ratio stays near 1.1–1.5). At very high SNR with \(\rho\) = 1 the simulation sits above the bound: parabolic bias and window-edge decorrelation (the kernels overlap only on \(W - \lvert D\rvert\) samples) add a floor of about 0.3 ns. The Walker–Trahey closed form assumes a rectangular band: for this Gaussian spectrum it matches the Carter integral at \(\rho\) = 1 and is about 20 % higher at \(\rho\) = 0.99.<span class="symnote">Symbols used here: σ, standard deviation of the delay error in ns; CRLB, the Cramér–Rao lower bound on σ; T, kernel length in µs; B<sub>f</sub>, fractional bandwidth; ρ, speckle correlation between the records (0–1); f<sub>0</sub> = 5 MHz; f<sub>s</sub> = 40 MHz.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>\(f_0\) = 5 MHz, \(f_s\) = 40 MHz, true shift uniform in [0, 1) sample per trial, SNR from −10 to 40 dB in 5 dB steps.</li>
+<li>From 15 to 30 dB both estimators follow the bound to within about 25 %.</li>
+<li>At 10 dB about 5 % of trials hop and \(\sigma\) is roughly 18× the CRLB; at 5 dB more than a third hop. That knee is the threshold.</li>
+<li>Shorten \(T\) to 0.5 µs (2.5 periods): hops reach about a quarter of trials at 15 dB and 1–3 % remain even at 40 dB, because a window that short looks almost sinusoidal and neighboring RF cycles match it nearly as well.</li>
+<li>Narrow the bandwidth to 20 % (side peaks at 0.93) and about 9 % of trials still hop at 30 dB.</li>
+<li>Set \(\rho\) = 0.99 and both curves flatten into the decorrelation floor (the Carter bound includes \(\rho\), so the ratio stays near 1.1–1.5).</li>
+<li>At very high SNR with \(\rho\) = 1 the simulation sits above the bound: parabolic bias and window-edge decorrelation (the kernels overlap only on \(W - \lvert D\rvert\) samples) add a floor of about 0.3 ns. The Walker–Trahey closed form assumes a rectangular band: for this Gaussian spectrum it matches the Carter integral at \(\rho\) = 1 and is about 20 % higher at \(\rho\) = 0.99.</li></ol><span class="symnote">Symbols used here: σ, standard deviation of the delay error in ns; CRLB, the Cramér–Rao lower bound on σ; T, kernel length in µs; B<sub>f</sub>, fractional bandwidth; ρ, speckle correlation between the records (0–1); f<sub>0</sub> = 5 MHz; f<sub>s</sub> = 40 MHz.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>The bound covers all three targets. Phase-screen estimation uses neighboring elements with \(\rho\) set by the van Cittert–Zernike coherence (Module 07). For diffuse scatter at the transmit focus, adjacent elements have \(\rho = 1 - 1/N\) for a uniform \(N\)-element transmit (0.984 for \(N\) = 64), lower away from focus or through an aberrator, so \(\rho \approx\) 0.9–0.98 and the floor term dominates. Sound-speed methods average many such delays. ULM localizes isolated bubbles with high SNR and \(\rho \approx 1\), which is why it can beat \(\lambda\) by a factor of 10.</p></div>
@@ -276,7 +286,10 @@
         <div class="readout" id="m11-4read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> \(f_0\) = 5 MHz, 8 axial gates. Push \(v\) past \(v_{\mathrm{Nyq}}\): in the lower plot the phasor step exceeds 180°, so the estimator reads it as a smaller step the other way, and the estimate jumps to the opposite sign. Lower the PRF to 2 kHz and \(v_{\mathrm{Nyq}}\) falls to 0.15 m/s. Lower the SNR to 0 dB with \(M\) = 3 and the scatter grows near \(\pm v_{\mathrm{Nyq}}\), where wrap errors flip the sign.<span class="symnote">Symbols used here: v, axial velocity in m/s; v̂, its Kasai estimate; PRF, pulse repetition frequency in kHz; v<sub>Nyq</sub> = c·PRF/(4f<sub>0</sub>), the Nyquist velocity (c = 1540 m/s, f<sub>0</sub> = 5 MHz); M, pulses per ensemble; z[m], the IQ sample of pulse m; R(1), the lag-one slow-time autocorrelation; Δφ, phase step per pulse in degrees.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>\(f_0\) = 5 MHz, 8 axial gates.</li>
+<li>Push \(v\) past \(v_{\mathrm{Nyq}}\): in the lower plot the phasor step exceeds 180°, so the estimator reads it as a smaller step the other way, and the estimate jumps to the opposite sign.</li>
+<li>Lower the PRF to 2 kHz and \(v_{\mathrm{Nyq}}\) falls to 0.15 m/s.</li>
+<li>Lower the SNR to 0 dB with \(M\) = 3 and the scatter grows near \(\pm v_{\mathrm{Nyq}}\), where wrap errors flip the sign.</li></ol><span class="symnote">Symbols used here: v, axial velocity in m/s; v̂, its Kasai estimate; PRF, pulse repetition frequency in kHz; v<sub>Nyq</sub> = c·PRF/(4f<sub>0</sub>), the Nyquist velocity (c = 1540 m/s, f<sub>0</sub> = 5 MHz); M, pulses per ensemble; z[m], the IQ sample of pulse m; R(1), the lag-one slow-time autocorrelation; Δφ, phase step per pulse in degrees.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>In ULM, bubbles are separated from tissue by SVD clutter filtering (Module 06), then localized frame by frame. Phase-based velocity is rarely used for the bubbles themselves, because each bubble is a point target, not stationary speckle. Tissue motion accumulated over a ULM acquisition (breathing, pulsation, seconds of data) spans many wavelengths, far beyond the \(\pm\lambda/4\) wrap, so motion correction usually registers images (NCC or phase correlation of B-mode blocks) rather than tracking phase.</p></div>
@@ -319,7 +332,9 @@
         <div class="readout" id="m11-5read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at \(\varepsilon\) = 1 % and 20 dB SNR the optimum is about 1.5 µs (\(\sigma \approx\) 2.1 ns). At 3 % it shrinks to about 0.5 µs (\(\sigma \approx\) 3.6 ns). Raise the SNR to 40 dB and the optimum shortens further, because the noise term no longer needs a long window to average down. The bound ignores the threshold effect, so kernels shorter than about two RF periods (shaded) are not usable in practice. This is why large-strain elastography uses companding (pre-stretching one record) or multi-step tracking.<span class="symnote">Symbols used here: T, kernel length in µs; ε, axial strain in %; σ, delay jitter bound in ns; ρ(ε, T), speckle correlation of the two windows under strain (0–1); f<sub>0</sub>, center frequency in MHz; B<sub>f</sub>, fractional bandwidth; c = 1540 m/s.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At \(\varepsilon\) = 1 % and 20 dB SNR the optimum is about 1.5 µs (\(\sigma \approx\) 2.1 ns).</li>
+<li>At 3 % it shrinks to about 0.5 µs (\(\sigma \approx\) 3.6 ns).</li>
+<li>Raise the SNR to 40 dB and the optimum shortens further, because the noise term no longer needs a long window to average down. The bound ignores the threshold effect, so kernels shorter than about two RF periods (shaded) are not usable in practice. This is why large-strain elastography uses companding (pre-stretching one record) or multi-step tracking.</li></ol><span class="symnote">Symbols used here: T, kernel length in µs; ε, axial strain in %; σ, delay jitter bound in ns; ρ(ε, T), speckle correlation of the two windows under strain (0–1); f<sub>0</sub>, center frequency in MHz; B<sub>f</sub>, fractional bandwidth; c = 1540 m/s.</span></div>
   </div>
 
   <div class="callout intuit"><span class="label">Intuition</span><p>Under strain, a long kernel compares an accordion with a stretched accordion: the centers line up while the ends drift apart by \(\varepsilon T/2\). The bound balances two terms in its bracket: the noise term \(1/\mathrm{SNR}_p\) and the decorrelation term \(1 - \rho^2\), which grows as \((\varepsilon T f_0)^2\). The optimum sits where they are comparable, so it lies well before the ends drift by a full period. At 20 dB SNR it falls near \(\varepsilon T \approx 0.075/f_0\) (end drift ≈ 4 % of a period); at 30 dB, near \(0.025/f_0\).</p></div>
@@ -384,7 +399,9 @@
         <div class="readout" id="m11-6read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> \(f_0\) = 5 MHz, \(B_{\mathrm{f}}\) = 60 %, \(f_s\) = 40 MHz, 2 µs kernel, pitch 0.3 mm. The error curve wanders like a random walk inside the \(\pm\sqrt{n}\) envelope. Lower the SNR to 0 dB or \(\rho\) to 0.7: some adjacent estimates hop a full period (200 ns), and every later element inherits the step. Raise the screen rms with a short correlation length and adjacent delays approach the \(\pm K\) search limit.<span class="symnote">Symbols used here: n, element index (0–63, pitch 0.3 mm); τ<sub>n</sub>, true screen delay at element n in ns; τ̂<sub>n</sub>, its estimate from summed adjacent NCC delays; ρ, speckle correlation between adjacent elements (0–1); σ<sub>Δ</sub>, the CRLB on one adjacent delay in ns; K, the NCC search half-range in samples.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>\(f_0\) = 5 MHz, \(B_{\mathrm{f}}\) = 60 %, \(f_s\) = 40 MHz, 2 µs kernel, pitch 0.3 mm. The error curve wanders like a random walk inside the \(\pm\sqrt{n}\) envelope.</li>
+<li>Lower the SNR to 0 dB or \(\rho\) to 0.7: some adjacent estimates hop a full period (200 ns), and every later element inherits the step.</li>
+<li>Raise the screen rms with a short correlation length and adjacent delays approach the \(\pm K\) search limit.</li></ol><span class="symnote">Symbols used here: n, element index (0–63, pitch 0.3 mm); τ<sub>n</sub>, true screen delay at element n in ns; τ̂<sub>n</sub>, its estimate from summed adjacent NCC delays; ρ, speckle correlation between adjacent elements (0–1); σ<sub>Δ</sub>, the CRLB on one adjacent delay in ns; K, the NCC search half-range in samples.</span></div>
   </div>
 
   <div class="prose">
@@ -665,6 +682,15 @@
 #m11 .m11-dia .es { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 3; }
 #m11 .litfig .cite { display: block; margin-top: 4px; }
 #m11 .rule-fig .prov-note { margin-bottom: 4px; }
+
+/* UX audit 2026-12-24: touch targets on phones and touch screens (same rule as m1–m9) */
+@media (pointer: coarse), (max-width: 600px) {
+  #m11 .demo .btn, #m11 .demo .ctrl select, #m11 .demo .zbar button { min-height: 40px; }
+  #m11 .demo .zbar button { min-width: 40px; }
+  #m11 .demo .check { min-height: 40px; }
+  #m11 .demo input[type=checkbox], #m11 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m11 .demo .ctrl input[type=range] { min-height: 30px; }
+}
 </style>
 
 <script>
@@ -824,7 +850,7 @@
     // NCC: full + zoom
     { const { ctx, w } = Lab.canvas($('m11-c1b'), 330);
       const Ts = 1e9 / FS, lags = [], vals = []; for (let k = -K; k <= K; k++) { lags.push(k * Ts); vals.push(R[k + K]); }
-      const ax = Lab.axes(ctx, { x: 50, y: 20, w: w - 62, h: 120 }, [-K * Ts, K * Ts], [-1, 1], { xlabel: 'lag (ns)', ylabel: 'NCC ρ̂', title: 'NCC over the search range ±' + K + ' samples' });
+      const ax = Lab.axes(ctx, { x: 58, y: 20, w: w - 70, h: 120 }, [-K * Ts, K * Ts], [-1, 1], { xlabel: 'lag (ns)', ylabel: 'NCC ρ̂', title: 'NCC over the search range ±' + K + ' samples' });
       const LB = 'm11-1legb'; if (Lab.on(LB, 'ncc')) { Lab.line(ctx, ax, lags, vals, c.accent, 1.2); Lab.dots(ctx, ax, lags, vals, c.accent, 2); }
       if (Lab.on(LB, 'tru')) vline(ctx, ax, Dns, c.sig3, 1.5, [4, 3]); if (Lab.on(LB, 'est')) vline(ctx, ax, q.par * Ts, c.sig2, 1.5);
       // zoom +-2 samples around integer peak
@@ -832,7 +858,7 @@
       for (let k = k0 - 2; k <= k0 + 2; k++) if (k >= -K && k <= K) { zl.push(k * Ts); zv.push(R[k + K]); }
       const lo = Math.min(...zv), hi = Math.max(...zv, q.peak);
       const pad = (hi - lo) * 0.12 + 1e-3;
-      const az = Lab.axes(ctx, { x: 50, y: 196, w: w - 62, h: 92 }, [(k0 - 2) * Ts, (k0 + 2) * Ts], [lo - pad, hi + pad], { xlabel: 'lag (ns), zoom around peak', ylabel: 'NCC ρ̂', title: 'Zoom: integer samples and parabolic fit', ny: 3 });
+      const az = Lab.axes(ctx, { x: 58, y: 196, w: w - 70, h: 92 }, [(k0 - 2) * Ts, (k0 + 2) * Ts], [lo - pad, hi + pad], { xlabel: 'lag (ns), zoom around peak', ylabel: 'NCC ρ̂', title: 'Zoom: integer samples and parabolic fit', ny: 3 });
       az.clip();
       // parabola through k0-1,k0,k0+1
       const Rm = R[k0 - 1 + K], R0 = R[k0 + K], Rp = R[k0 + 1 + K];
@@ -878,7 +904,7 @@
     m *= 1.12;
     const { ctx, w } = Lab.canvas($('m11-c2'), 320);
     const Ts = 1e9 / bc.fs;
-    const ax = Lab.axes(ctx, { x: 58, y: 22, w: w - 124, h: 320 - 64 }, [0, 1], [-m, m], { xlabel: 'true fractional shift d (samples)', ylabel: 'bias (samples)', yfmt: v => (+v).toPrecision(2).replace(/\.?0+$/, ''), title: 'bias = estimate − true' });
+    const ax = Lab.axes(ctx, { x: 66, y: 22, w: w - 132, h: 320 - 64 }, [0, 1], [-m, m], { xlabel: 'true fractional shift d (samples)', ylabel: 'bias (samples)', yfmt: v => (+v).toPrecision(2).replace(/\.?0+$/, ''), title: 'bias = estimate − true' });
     // right axis in ns
     { const yt = Lab.ticks(-m * Ts, m * Ts, 4); ctx.save(); ctx.fillStyle = c.muted; ctx.font = '11px ' + c.mono; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       yt.forEach(v => ctx.fillText((+v).toPrecision(2).replace(/\.?0+$/, ''), ax.box.x + ax.box.w + 6, ax.Y(v / Ts)));

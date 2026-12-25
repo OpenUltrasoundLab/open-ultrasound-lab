@@ -145,7 +145,11 @@ A_{\text{Bayes}} &amp;= \Phi\!\left(\frac{\Delta}{2\sigma}\right)
         <div class="readout" id="m45-d1-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at the default (200 patients, 10 identical frames each, Δ = 1.5) the frame split scores 1.000, because every test frame has a twin in training; the patient split scores 0.700 on 40 new patients, with an interval of 0.546 to 0.819 because only 40 patients were tested. The closed forms are 1.000 and 0.690; no model can beat 0.773 on new patients here. Set F = 2: P<sub>seen</sub> = 0.802 and the closed form (45.4) gives 0.939; this data set scores 0.950. Set F = 1: the two splits are the same thing (0.700). Back at F = 10, raise σₑ one step at a time: at 0.01 the frame split falls to 0.823 and at 0.1 to 0.715, because in one dimension other patients' frames are soon closer than the patient's own; with many dimensions the leak is expected to survive far larger changes (the argument and one measured case under (45.4)). Set N = 1000: the patient split reads 0.685 on 200 test patients, interval 0.618–0.745, close to the limit 0.690.<span class="symnote">Symbols: Δ, distance between the class means of the score; σₑ, standard deviation of the frame-to-frame change in units of the between-patient standard deviation; P<sub>seen</sub>, (45.3).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At the default (200 patients, 10 identical frames each, Δ = 1.5) the frame split scores 1.000, because every test frame has a twin in training; the patient split scores 0.700 on 40 new patients, with an interval of 0.546 to 0.819 because only 40 patients were tested. The closed forms are 1.000 and 0.690; no model can beat 0.773 on new patients here.</li>
+<li>Set F = 2: P<sub>seen</sub> = 0.802 and the closed form (45.4) gives 0.939; this data set scores 0.950.</li>
+<li>Set F = 1: the two splits are the same thing (0.700).</li>
+<li>Back at F = 10, raise σₑ one step at a time: at 0.01 the frame split falls to 0.823 and at 0.1 to 0.715, because in one dimension other patients' frames are soon closer than the patient's own; with many dimensions the leak is expected to survive far larger changes (the argument and one measured case under (45.4)).</li>
+<li>Set N = 1000: the patient split reads 0.685 on 200 test patients, interval 0.618–0.745, close to the limit 0.690.</li></ol><span class="symnote">Symbols: Δ, distance between the class means of the score; σₑ, standard deviation of the frame-to-frame change in units of the between-patient standard deviation; P<sub>seen</sub>, (45.3).</span></div>
   </div>
   <div class="prose">
     <p><span class="prov-note">Lab <code>m45_leakage_and_shift.m</code>, Part 1, 200 data sets per row: frame split 0.683, 0.933, 0.990, 1.000 for 1, 2, 3, 10 frames per patient against the closed forms 0.690, 0.939, 0.988, 1.000; the patient split stays between 0.678 and 0.698.</span></p>
@@ -233,7 +237,10 @@ A_{\text{Bayes}} &amp;= \Phi\!\left(\frac{\Delta}{2\sigma}\right)
         <div class="readout" id="m45-d2-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at the default (R = 15 mm, shifted 2 mm) Dice is 0.915 and IoU 0.844, Hausdorff 2.00 mm, and the area and volume are exactly right. Set the shift to 0 and the scale to 1.05: Dice rises to 0.951, Hausdorff falls to 0.75 mm, and the area is 10.25 % too large (volume +15.8 %): the better overlap score hides the worse clinical number. Scale 0.95 gives Dice 0.949 and area −9.75 %. Set the scale back to 1 and the ragged edge to 0.1: Dice 0.936, Hausdorff 1.50 mm, area only +0.50 %. Now R = 3 mm with a 1 mm shift: Dice 0.789; R = 30 mm with the same shift: 0.979.<span class="symnote">Symbols: R, reference radius; δ, shift; s, scale of the radius; a, relative amplitude of the 12-lobed ragged edge; HD, Hausdorff distance (45.9).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At the default (R = 15 mm, shifted 2 mm) Dice is 0.915 and IoU 0.844, Hausdorff 2.00 mm, and the area and volume are exactly right.</li>
+<li>Set the shift to 0 and the scale to 1.05: Dice rises to 0.951, Hausdorff falls to 0.75 mm, and the area is 10.25 % too large (volume +15.8 %): the better overlap score hides the worse clinical number. Scale 0.95 gives Dice 0.949 and area −9.75 %.</li>
+<li>Set the scale back to 1 and the ragged edge to 0.1: Dice 0.936, Hausdorff 1.50 mm, area only +0.50 %.</li>
+<li>Now R = 3 mm with a 1 mm shift: Dice 0.789; R = 30 mm with the same shift: 0.979.</li></ol><span class="symnote">Symbols: R, reference radius; δ, shift; s, scale of the radius; a, relative amplitude of the 12-lobed ragged edge; HD, Hausdorff distance (45.9).</span></div>
   </div>
   <div class="prose">
     <p><span class="prov-note">Ragged edge, exact: \(\lvert A\cap B\rvert = R^2(\pi - 2a + \pi a^2/4)\) and \(\lvert B\rvert = \pi R^2(1 + a^2/2)\), so Dice = \(2(\pi - 2a + \pi a^2/4)/(\pi(2 + a^2/2))\) and HD = \(aR\). The area error is second order in \(a\) while Dice falls in first order.</span></p>
@@ -295,7 +302,10 @@ NPV &amp;= \frac{Sp(1 - \pi)}{Sp(1 - \pi) + (1 - Se)\,\pi}
         <div class="readout" id="m45-d3-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at the default (sensitivity 0.90, specificity 0.95, prevalence 10 %) there are 90 true and 45 false positives per 1000, so PPV = 0.667 and NPV = 0.988. Move the prevalence to 1 % (a screening population): 9 true and 49.5 false positives, PPV 0.154. At 30 % (a referral clinic): PPV 0.885. Back at 1 %, raise the specificity to 0.99: PPV 0.476; raising the sensitivity to 0.95 instead barely moves it (0.161). In a low-prevalence setting the false positives come from the many healthy patients, so specificity decides the PPV.<span class="symnote">Symbols: PPV, NPV, positive and negative predictive value (45.13); prevalence, fraction of patients with the condition.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At the default (sensitivity 0.90, specificity 0.95, prevalence 10 %) there are 90 true and 45 false positives per 1000, so PPV = 0.667 and NPV = 0.988.</li>
+<li>Move the prevalence to 1 % (a screening population): 9 true and 49.5 false positives, PPV 0.154.</li>
+<li>At 30 % (a referral clinic): PPV 0.885.</li>
+<li>Back at 1 %, raise the specificity to 0.99: PPV 0.476; raising the sensitivity to 0.95 instead barely moves it (0.161). In a low-prevalence setting the false positives come from the many healthy patients, so specificity decides the PPV.</li></ol><span class="symnote">Symbols: PPV, NPV, positive and negative predictive value (45.13); prevalence, fraction of patients with the condition.</span></div>
   </div>
   <div class="prose">
     <p><strong>ROC and AUC.</strong> Sweeping the threshold traces the receiver operating characteristic: sensitivity against 1 − specificity. Its area has a meaning that needs no curve. It is the probability that a randomly chosen positive case gets a higher score than a randomly chosen negative one, and it equals the normalized Mann–Whitney (Wilcoxon) statistic (Hanley and McNeil 1982):</p>
@@ -380,7 +390,11 @@ n &amp;= \frac{(w_0 + w_1)^2}{(p_1 - p_0)^2} \\
         <div class="readout" id="m45-d4-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at the default (p = 0.90, d = 0.05, 95 %, 3 readings per patient, ρ = 0.3) the design needs 139 independent positives, DE = 1.6, so 222 readings from 74 patients; showing p &gt; 0.80 with 80 % power needs 108 independent positives (58 patients). The example result 200/222 has Wilson interval 0.855–0.934 and exact interval 0.854–0.937. In 2000 simulated studies these intervals cover the true 0.90 only 86–88 % of the time, because they count readings as independent; Wilson with N/DE covers 94–95 %. Switch the design to "as if independent": 47 patients, and the naive Wilson interval covers 87 %. Set m = 1 and ρ = 0: Wald covers about 93 %, Wilson 95 %, exact 97 %. Set m = 5, ρ = 0.6: DE = 3.4 and naive coverage falls to about 73 %.<span class="symnote">Symbols: d, half-width; m, readings per patient; ρ, intraclass correlation of readings within a patient; DE = 1 + (m − 1)ρ; N, total readings.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At the default (p = 0.90, d = 0.05, 95 %, 3 readings per patient, ρ = 0.3) the design needs 139 independent positives, DE = 1.6, so 222 readings from 74 patients; showing p &gt; 0.80 with 80 % power needs 108 independent positives (58 patients). The example result 200/222 has Wilson interval 0.855–0.934 and exact interval 0.854–0.937.</li>
+<li>In 2000 simulated studies these intervals cover the true 0.90 only 86–88 % of the time, because they count readings as independent; Wilson with N/DE covers 94–95 %.</li>
+<li>Switch the design to "as if independent": 47 patients, and the naive Wilson interval covers 87 %.</li>
+<li>Set m = 1 and ρ = 0: Wald covers about 93 %, Wilson 95 %, exact 97 %.</li>
+<li>Set m = 5, ρ = 0.6: DE = 3.4 and naive coverage falls to about 73 %.</li></ol><span class="symnote">Symbols: d, half-width; m, readings per patient; ρ, intraclass correlation of readings within a patient; DE = 1 + (m − 1)ρ; N, total readings.</span></div>
   </div>
   <div class="prose">
     <p><strong>Bootstrap over patients.</strong> When the formula's assumptions are unclear, resample the patients (all readings of a drawn patient together) with replacement, recompute the metric each time, and take the 2.5th and 97.5th percentiles. Lab <code>m45_metrics_with_ci.m</code>, Part 1: 233 of 303 positive images detected (0.769); Wilson 0.718–0.813 and exact 0.717–0.815 if the images were independent; the patient bootstrap gives 0.705–0.829 (width 0.125 against 0.095), a design effect of 1.74, and Wilson with \(n\)/DE = 174 gives 0.701–0.825.</p>
@@ -511,7 +525,11 @@ n &amp;= \frac{(z_{1-\alpha/2} + z_{1-\beta})^2}{\delta^2} \\
         <div class="readout" id="m45-d5-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at the default (400 positives, 10 % in the subgroup, 0.92 outside it, true gap 0.10) the expected overall sensitivity is 0.910. This particular study found 330/360 (0.917) outside and 38/40 (0.950) inside: the subgroup looks better, and the gap's interval, −0.082 to 0.084, is consistent with no gap and with the true one. Over all possible studies the interval excludes zero 53.5 % of the time (the normal formula says 36 %); the normal formula (45.26) asks for 1223 positives for 80 %; exact enumeration reaches 80 % at about 850 (set 800: 78.1 %). Step through the studies to see the spread. Set the share to 25 %: 77.3 %. Set 1200 positives at 10 %: 90.7 %. Set the gap to 0: the lower limit is above zero in 3.6 % of studies, a false alarm (2.5 % would be nominal; the upper limit is below zero in another 0.8 %).<span class="symnote">Symbols: f, share of positives in the subgroup; gap, true sensitivity outside minus inside the subgroup.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At the default (400 positives, 10 % in the subgroup, 0.92 outside it, true gap 0.10) the expected overall sensitivity is 0.910. This particular study found 330/360 (0.917) outside and 38/40 (0.950) inside: the subgroup looks better, and the gap's interval, −0.082 to 0.084, is consistent with no gap and with the true one. Over all possible studies the interval excludes zero 53.5 % of the time (the normal formula says 36 %); the normal formula (45.26) asks for 1223 positives for 80 %; exact enumeration reaches 80 % at about 850 (set 800: 78.1 %).</li>
+<li>Step through the studies to see the spread.</li>
+<li>Set the share to 25 %: 77.3 %.</li>
+<li>Set 1200 positives at 10 %: 90.7 %.</li>
+<li>Set the gap to 0: the lower limit is above zero in 3.6 % of studies, a false alarm (2.5 % would be nominal; the upper limit is below zero in another 0.8 %).</li></ol><span class="symnote">Symbols: f, share of positives in the subgroup; gap, true sensitivity outside minus inside the subgroup.</span></div>
   </div>
   <div class="prose">
     <p><span class="prov-note">Lab <code>m45_leakage_and_shift.m</code>, Part 3: 2000 simulated studies per row reproduce the exact detection probabilities (0.036, 0.230, 0.535, 0.337, 0.778 simulated against 0.036, 0.226, 0.535, 0.332, 0.773 exact).</span></p>
@@ -1103,3 +1121,14 @@ function drawAll() { const T = fn => { try { fn(); } catch (e) { console.error(e
 Lab.enableZoom('m45', ['m45-d1-c', 'm45-d1-c2', 'm45-d2-c', 'm45-d2-c2', 'm45-d3-c', 'm45-d4-c', 'm45-d4-c2', 'm45-d5-c']); Lab.onShow('m45', drawAll);
 })();
 </script>
+<style>
+/* UX audit 2026-12-24 (demo usability): touch targets on phones and touch screens (same rule set as Modules 1-9);
+   the reset button and the controls-under-the-first-plot layout are shared, in shell.html */
+@media (pointer: coarse), (max-width: 600px) {
+  #m45 .demo .btn, #m45 .demo .ctrl select, #m45 .demo .zbar button, #m45 .demo .m38-cv-met button { min-height: 40px; }
+  #m45 .demo .zbar button { min-width: 40px; }
+  #m45 .demo .m37-chk, #m45 .demo label:has(> input[type=checkbox]) { min-height: 40px; display: flex; align-items: center; gap: 8px; }
+  #m45 .demo input[type=checkbox], #m45 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m45 .demo .ctrl input[type=range] { min-height: 30px; }
+}
+</style>

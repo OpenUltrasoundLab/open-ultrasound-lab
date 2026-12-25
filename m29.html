@@ -136,7 +136,13 @@
         <div class="readout" id="m29-d1-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at the default (common carotid artery, 5 MHz, 60°, gate at 20 mm) the shift is 2.69 kHz. The depth allows a PRF of 38.5 kHz, so nothing aliases below 5.93 m/s: in the neck, depth is not the limit, and 5.4 kHz is enough for this peak. A cursor 5° too steep reads 98 cm/s (+18.3 %); 5° too shallow reads 72 cm/s (−12.8 %). Choose the 70 % criterion: 7.47 kHz, and the same cursor error turns 230 cm/s into 272 or 200 cm/s. Lower the angle to 45°: the error falls to +10 % and −7.7 %, and the shift rises to 10.56 kHz. Choose the middle cerebral artery: the beam runs along the flow, the shift is 1.61 kHz at 2 MHz, and a 5° error costs 0.4 %. Choose the aortic jet: 10.39 kHz, but at 100 mm the PRF can be at most 7.7 kHz, which shows 1.48 m/s, or 2.96 m/s with the baseline shifted; the jet aliases. Lower the frequency to 1 MHz: the 4 m/s jet now fits, but only with the baseline shifted. Return to the common carotid artery and watch the lower plot: at 20 mm the model puts the strongest blood echo at 8.7 MHz; move the gate to 40 mm and it falls to 4.3 MHz. The Reynolds number at the peak is 730 to 1461 in the common carotid artery and 6313 to 12626 in the jet.<span class="symnote">Symbols used here: θ, the angle between the beam and the flow; PRF, the pulse repetition frequency; \(v\), the peak velocity along the vessel; \(D\), the lumen diameter; \(\nu\), the kinematic viscosity of blood.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At the default (common carotid artery, 5 MHz, 60°, gate at 20 mm) the shift is 2.69 kHz. The depth allows a PRF of 38.5 kHz, so nothing aliases below 5.93 m/s: in the neck, depth is not the limit, and 5.4 kHz is enough for this peak. A cursor 5° too steep reads 98 cm/s (+18.3 %); 5° too shallow reads 72 cm/s (−12.8 %).</li>
+<li>Choose the 70 % criterion: 7.47 kHz, and the same cursor error turns 230 cm/s into 272 or 200 cm/s.</li>
+<li>Lower the angle to 45°: the error falls to +10 % and −7.7 %, and the shift rises to 10.56 kHz.</li>
+<li>Choose the middle cerebral artery: the beam runs along the flow, the shift is 1.61 kHz at 2 MHz, and a 5° error costs 0.4 %.</li>
+<li>Choose the aortic jet: 10.39 kHz, but at 100 mm the PRF can be at most 7.7 kHz, which shows 1.48 m/s, or 2.96 m/s with the baseline shifted; the jet aliases.</li>
+<li>Lower the frequency to 1 MHz: the 4 m/s jet now fits, but only with the baseline shifted.</li>
+<li>Return to the common carotid artery and watch the lower plot: at 20 mm the model puts the strongest blood echo at 8.7 MHz; move the gate to 40 mm and it falls to 4.3 MHz. The Reynolds number at the peak is 730 to 1461 in the common carotid artery and 6313 to 12626 in the jet.</li></ol><span class="symnote">Symbols used here: θ, the angle between the beam and the flow; PRF, the pulse repetition frequency; \(v\), the peak velocity along the vessel; \(D\), the lumen diameter; \(\nu\), the kinematic viscosity of blood.</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>The common carotid artery is 6.1 to 6.5 mm wide and its peak velocity is about 83 cm/s; it runs along the skin, so the beam must be steered and the angle kept at or below 60°. The internal carotid artery is graded at 125 and 230 cm/s.</li><li>Red cells are about 5.5 µm across against a wavelength of 308 µm at 5 MHz: blood echoes are weak, 20 to 40 dB below the moving wall, and rise as \(f^{4}\). Depth and attenuation then set the frequency.</li><li>Seen along the flow, as from the apex of the heart, the angle error vanishes; a 4 m/s jet at 10 cm then exceeds the pulsed limit and is measured with continuous-wave Doppler.</li><li>Each clinical use reads a different feature of the spectrum: a peak velocity (carotid, renal, valve), a ratio (carotid, leg arteries, Lindegaard), an index or a waveform shape (liver, kidney, umbilical artery), the direction (portal and hepatic veins) or the presence of flow (torsion). Criteria belong to a document, a year and a method; the table is representative, not exhaustive.</li></ul></div>
 
@@ -252,7 +258,9 @@
         <div class="readout" id="m29-d2-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at the defaults the systolic peak (3.25 kHz) exceeds PRF/2 = 2 kHz and wraps to the bottom. Shift the baseline to +0.35 and the same PRF shows it. Then set the gate to 20 cm: the PRF can be at most 3.85 kHz, and the readout tells you the largest velocity that depth allows.<span class="symnote">Symbols used here: f<sub>0</sub>, the transmit frequency (MHz); θ, the beam-to-flow angle; PRF, the pulse repetition frequency (kHz); f<sub>D</sub>, the Doppler shift (kHz); v<sub>Nyq</sub>, the largest velocity shown without aliasing (m/s); z, the gate depth and z<sub>max</sub> = c/(2 PRF), the deepest unambiguous gate (cm); c, the sound speed (m/s).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At the defaults the systolic peak (3.25 kHz) exceeds PRF/2 = 2 kHz and wraps to the bottom.</li>
+<li>Shift the baseline to +0.35 and the same PRF shows it.</li>
+<li>Then set the gate to 20 cm: the PRF can be at most 3.85 kHz, and the readout tells you the largest velocity that depth allows.</li></ol><span class="symnote">Symbols used here: f<sub>0</sub>, the transmit frequency (MHz); θ, the beam-to-flow angle; PRF, the pulse repetition frequency (kHz); f<sub>D</sub>, the Doppler shift (kHz); v<sub>Nyq</sub>, the largest velocity shown without aliasing (m/s); z, the gate depth and z<sub>max</sub> = c/(2 PRF), the deepest unambiguous gate (cm); c, the sound speed (m/s).</span></div>
   </div>
   <div class="rf-grid" id="m29-g2"></div>
 
@@ -271,7 +279,10 @@
         <div class="readout" id="m29-d8-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at 6 kHz (conventional, one sample volume) the 1.3 m/s jet aliases to −0.55 m/s. At the default 10 kHz it is shown correctly with sample volumes at 4.3, 12.0 and 19.7 cm. Now move the second vessel to 4.3 cm: its line appears about 19 dB above the jet, because the shallow volume is less attenuated. Change the PRF to 9 kHz and it moves out of every volume.<span class="symnote">Symbols used here: PRF, the pulse repetition frequency (kHz); τ, the delay of the sampling instant after the latest transmit (µs); v<sub>Nyq</sub>, the largest velocity shown without aliasing (m/s); f<sub>0</sub>, the transmit frequency (MHz); c, the sound speed (m/s).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At 6 kHz (conventional, one sample volume) the 1.3 m/s jet aliases to −0.55 m/s.</li>
+<li>At the default 10 kHz it is shown correctly with sample volumes at 4.3, 12.0 and 19.7 cm.</li>
+<li>Now move the second vessel to 4.3 cm: its line appears about 19 dB above the jet, because the shallow volume is less attenuated.</li>
+<li>Change the PRF to 9 kHz and it moves out of every volume.</li></ol><span class="symnote">Symbols used here: PRF, the pulse repetition frequency (kHz); τ, the delay of the sampling instant after the latest transmit (µs); v<sub>Nyq</sub>, the largest velocity shown without aliasing (m/s); f<sub>0</sub>, the transmit frequency (MHz); c, the sound speed (m/s).</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -323,7 +334,9 @@
         <div class="readout" id="m29-d3-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> parabolic, whole lumen: flat spectrum (mean 0.5). Shrink the gate to 30 % with a thin beam: a narrow peak near \(f_{D,\max}\). Then go to θ = 75° at F# 1: the broadened edge reaches 2.56 \(f_{D,\max}\) while the mean barely moves.<span class="symnote">Symbols used here: θ, the beam-to-flow angle; α = arctan(1/2F#), the half-angle of the aperture seen from the gate; F#, the F-number (focal depth over aperture width); f<sub>D,max</sub>, the Doppler shift of the fastest flow without broadening (Hz); v<sub>max</sub>, the peak velocity (m/s).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Parabolic, whole lumen: flat spectrum (mean 0.5).</li>
+<li>Shrink the gate to 30 % with a thin beam: a narrow peak near \(f_{D,\max}\).</li>
+<li>Then go to θ = 75° at F# 1: the broadened edge reaches 2.56 \(f_{D,\max}\) while the mean barely moves.</li></ol><span class="symnote">Symbols used here: θ, the beam-to-flow angle; α = arctan(1/2F#), the half-angle of the aperture seen from the gate; F#, the F-number (focal depth over aperture width); f<sub>D,max</sub>, the Doppler shift of the fastest flow without broadening (Hz); v<sub>max</sub>, the peak velocity (m/s).</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
     <li>The spectrum is the beam- and gate-weighted histogram of Doppler frequencies: Poiseuille flow over the whole lumen is flat from 0 to f<sub>D,max</sub> (mean ½), a blunted profile or one diameter gives mean ⅔.</li>
@@ -427,7 +440,11 @@
         <div class="readout" id="m29-d9-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> N<sub>w</sub> = 512 (51 ms): fine velocity lines but the systolic upstroke is smeared over tens of milliseconds. N<sub>w</sub> = 16: sharp in time, a blur in velocity. Near 64 samples the two smears balance. Switch the taper to rectangular and look at the dark region above the systolic peak on the slice: leakage. Then choose 8 Welch segments: the speckle calms (noise std/mean from about 1 to about 0.36) and the velocity resolution coarsens. Overlap only changes how many columns are drawn.<span class="symnote">Symbols used here: N<sub>w</sub>, the window length in slow-time samples; PRF, the pulse repetition frequency; Δt = N<sub>w</sub>/PRF, the window duration (ms); K, the number of Welch segments averaged per column; v<sub>max</sub>(t), the true peak velocity (m/s).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>N<sub>w</sub> = 512 (51 ms): fine velocity lines but the systolic upstroke is smeared over tens of milliseconds.</li>
+<li>N<sub>w</sub> = 16: sharp in time, a blur in velocity.</li>
+<li>Near 64 samples the two smears balance.</li>
+<li>Switch the taper to rectangular and look at the dark region above the systolic peak on the slice: leakage.</li>
+<li>Then choose 8 Welch segments: the speckle calms (noise std/mean from about 1 to about 0.36) and the velocity resolution coarsens. Overlap only changes how many columns are drawn.</li></ol><span class="symnote">Symbols used here: N<sub>w</sub>, the window length in slow-time samples; PRF, the pulse repetition frequency; Δt = N<sub>w</sub>/PRF, the window duration (ms); K, the number of Welch segments averaged per column; v<sub>max</sub>(t), the true peak velocity (m/s).</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -493,7 +510,11 @@
         <div class="readout" id="m29-d10-read"></div>
       </div>
     </div>
-    <div class="demo-foot" id="m29-d10-foot"><strong>Try:</strong> at the defaults the threshold trace sits above the true envelope in diastole (EDV and TAMAX high, RI low) while the 95th percentile sits slightly below in systole. Lower the SNR to 10 dB: the same 10 dB threshold now reads closer to the truth. Drop the threshold to 3 dB at 10 dB SNR: the trace climbs into the noise. Add F# 2: PSV jumps, RI barely moves. Raise the wall filter above about 750 Hz: the diastolic signal disappears, EDV falls to zero and RI to 1. The percentile tracer and the spectral mean are undefined in columns with too little power above the noise; the readout counts those columns and sets them to 0. The spectral mean also rises with the wall filter (Q 314 mL/min at 300 Hz), because the slow part of each spectrum is removed.<span class="symnote">Symbols used here: PSV, peak systolic velocity; EDV, end-diastolic velocity; TAMAX, time-averaged maximum velocity (m/s); PI = (PSV − EDV)/TAMAX, the pulsatility index; RI = (PSV − EDV)/PSV, the resistive index; S/D = PSV/EDV; VTI, velocity-time integral (cm); Q, volume flow (mL/min); SNR, signal-to-noise ratio (dB).</span></div>
+    <div class="demo-foot" id="m29-d10-foot"><strong>Try:</strong><ol class="try-steps"><li>At the defaults the threshold trace sits above the true envelope in diastole (EDV and TAMAX high, RI low) while the 95th percentile sits slightly below in systole.</li>
+<li>Lower the SNR to 10 dB: the same 10 dB threshold now reads closer to the truth.</li>
+<li>Drop the threshold to 3 dB at 10 dB SNR: the trace climbs into the noise.</li>
+<li>Add F# 2: PSV jumps, RI barely moves.</li>
+<li>Raise the wall filter above about 750 Hz: the diastolic signal disappears, EDV falls to zero and RI to 1. The percentile tracer and the spectral mean are undefined in columns with too little power above the noise; the readout counts those columns and sets them to 0. The spectral mean also rises with the wall filter (Q 314 mL/min at 300 Hz), because the slow part of each spectrum is removed.</li></ol><span class="symnote">Symbols used here: PSV, peak systolic velocity; EDV, end-diastolic velocity; TAMAX, time-averaged maximum velocity (m/s); PI = (PSV − EDV)/TAMAX, the pulsatility index; RI = (PSV − EDV)/PSV, the resistive index; S/D = PSV/EDV; VTI, velocity-time integral (cm); Q, volume flow (mL/min); SNR, signal-to-noise ratio (dB).</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -615,7 +636,12 @@
         <div class="readout" id="m29-d11-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> carotid at the defaults: 200 cm/s and a ratio of 2.86 read 50–69 % on every parameter. Raise β to 16 %: the PSV crosses 230 cm/s while the ratio, which cancels β, stays at 2.86. Reset β and set the angle error to +5°: 237 cm/s, and this time the ratio moves too (3.38), because the common carotid was measured at the correct angle. Valve at the defaults: 64 mmHg peak, 40.7 mmHg mean, AVA 0.69 cm², severe on all four criteria. Set q = 1 (sinusoidal envelope): the peak is unchanged but the mean falls to 32 mmHg. Return to q = 0.5 and misalign by 20°: 36.0 mmHg mean, the area rises to 0.73 cm².<span class="symnote">Symbols used here: PSV and EDV, peak systolic and end-diastolic velocity (cm/s); β, a proportional bias of the traced envelope (%); δ, a constant offset added to the trace (cm/s); v, the jet velocity (m/s) and 4v², the simplified Bernoulli pressure gradient (mmHg); q, the envelope shape exponent; LVOT, left ventricular outflow tract; VTI, velocity-time integral (cm); AVA, aortic valve area (cm²).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Carotid at the defaults: 200 cm/s and a ratio of 2.86 read 50–69 % on every parameter.</li>
+<li>Raise β to 16 %: the PSV crosses 230 cm/s while the ratio, which cancels β, stays at 2.86.</li>
+<li>Reset β and set the angle error to +5°: 237 cm/s, and this time the ratio moves too (3.38), because the common carotid was measured at the correct angle.</li>
+<li>Valve at the defaults: 64 mmHg peak, 40.7 mmHg mean, AVA 0.69 cm², severe on all four criteria.</li>
+<li>Set q = 1 (sinusoidal envelope): the peak is unchanged but the mean falls to 32 mmHg.</li>
+<li>Return to q = 0.5 and misalign by 20°: 36.0 mmHg mean, the area rises to 0.73 cm².</li></ol><span class="symnote">Symbols used here: PSV and EDV, peak systolic and end-diastolic velocity (cm/s); β, a proportional bias of the traced envelope (%); δ, a constant offset added to the trace (cm/s); v, the jet velocity (m/s) and 4v², the simplified Bernoulli pressure gradient (mmHg); q, the envelope shape exponent; LVOT, left ventricular outflow tract; VTI, velocity-time integral (cm); AVA, aortic valve area (cm²).</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -668,7 +694,10 @@
         <div class="readout" id="m29-d4-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> N = 2 at 0 dB: the cloud of \(\hat R(1)\) fills the circle and the histogram is nearly flat. Raise N to 32: the cloud tightens around the true angle. Push v past 0.308 m/s: the estimates jump to the other side (aliasing). Raise σ<sub>v</sub> or lower the SNR and watch the variance estimate rise.<span class="symnote">Symbols used here: v, the true axial velocity and v̂, its Kasai estimate (m/s); N, the ensemble length (pulses); σ<sub>v</sub>, the velocity spread in the sample volume (m/s) and σ<sub>f</sub>, the matching spectral width (Hz); f<sub>D</sub>, the Doppler shift (Hz); R̂(0) and R̂(1), the lag-0 and lag-1 autocorrelation estimates; v<sub>Nyq</sub>, the Nyquist velocity (m/s).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>N = 2 at 0 dB: the cloud of \(\hat R(1)\) fills the circle and the histogram is nearly flat.</li>
+<li>Raise N to 32: the cloud tightens around the true angle.</li>
+<li>Push v past 0.308 m/s: the estimates jump to the other side (aliasing).</li>
+<li>Raise σ<sub>v</sub> or lower the SNR and watch the variance estimate rise.</li></ol><span class="symnote">Symbols used here: v, the true axial velocity and v̂, its Kasai estimate (m/s); N, the ensemble length (pulses); σ<sub>v</sub>, the velocity spread in the sample volume (m/s) and σ<sub>f</sub>, the matching spectral width (Hz); f<sub>D</sub>, the Doppler shift (Hz); R̂(0) and R̂(1), the lag-0 and lag-1 autocorrelation estimates; v<sub>Nyq</sub>, the Nyquist velocity (m/s).</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -705,7 +734,9 @@
         <div class="readout" id="m29-d5-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> p = 0: tissue at 3 mm/s (19.5 Hz) leaks through, color fills the whole frame. p = 1: still a flash. p = 2: the lumen velocities are right (mean error 6 mm/s) but about a quarter of the background still flashes; p = 3 clears it (2 %) and starts to darken the slow edges; p = 4 darkens them clearly. Set v<sub>t</sub> = 0: p = 1 is now enough, while p = 0 still flashes because the tissue spectrum has a 3 Hz width that mean removal barely touches. Set v<sub>t</sub> = 8 mm/s and even p = 2 flashes (p = 4 is needed).<span class="symnote">Symbols used here: p, the polynomial order of the regression wall filter; N, the ensemble length; v<sub>t</sub>, the tissue velocity (mm/s); |H(f)|², the filter power response (dB); R(0) and R(1), the lag-0 and lag-1 autocorrelations; v<sub>Nyq</sub>, the Nyquist velocity (m/s).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>p = 0: tissue at 3 mm/s (19.5 Hz) leaks through, color fills the whole frame. p = 1: still a flash. p = 2: the lumen velocities are right (mean error 6 mm/s) but about a quarter of the background still flashes; p = 3 clears it (2 %) and starts to darken the slow edges; p = 4 darkens them clearly.</li>
+<li>Set v<sub>t</sub> = 0: p = 1 is now enough, while p = 0 still flashes because the tissue spectrum has a 3 Hz width that mean removal barely touches.</li>
+<li>Set v<sub>t</sub> = 8 mm/s and even p = 2 flashes (p = 4 is needed).</li></ol><span class="symnote">Symbols used here: p, the polynomial order of the regression wall filter; N, the ensemble length; v<sub>t</sub>, the tissue velocity (mm/s); |H(f)|², the filter power response (dB); R(0) and R(1), the lag-0 and lag-1 autocorrelations; v<sub>Nyq</sub>, the Nyquist velocity (m/s).</span></div>
   </div>
   <div class="prose">
     <p>Ensemble length and clutter filtering for functional imaging of the brain are treated in <a href="{{PART7_URL}}#m42-s42-4" target="_blank" rel="noopener">Module 42, §42.4</a>.</p>
@@ -751,7 +782,11 @@
         <div class="readout" id="m29-d6-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> K = 0: tissue swamps everything. K = 4: four vessels appear at every N. Try K = 2 at N = 32 (enough) and at N = 256 (the map floods): the rank of the same tissue motion grows with the ensemble length, because a longer ensemble sees more of the non-rigid motion cycle. Push K to 10: the background barely changes, but at N = 32 the slow vessels fade (their energy shares the first components). Switch to the high-pass: the motion is not periodic in the ensemble, so its spectrum leaks through the rectangular window and the map is flooded.<span class="symnote">Symbols used here: N, the ensemble length (frames); K, the number of singular components removed; σ<sub>k</sub>², the k-th singular power; PD, power Doppler; P<sub>b</sub>/P<sub>n</sub>, the blood-to-noise power ratio; CNR, the vessel contrast-to-noise ratio (linear).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>K = 0: tissue swamps everything.</li>
+<li>K = 4: four vessels appear at every N.</li>
+<li>Try K = 2 at N = 32 (enough) and at N = 256 (the map floods): the rank of the same tissue motion grows with the ensemble length, because a longer ensemble sees more of the non-rigid motion cycle.</li>
+<li>Push K to 10: the background barely changes, but at N = 32 the slow vessels fade (their energy shares the first components).</li>
+<li>Switch to the high-pass: the motion is not periodic in the ensemble, so its spectrum leaks through the rectangular window and the map is flooded.</li></ol><span class="symnote">Symbols used here: N, the ensemble length (frames); K, the number of singular components removed; σ<sub>k</sub>², the k-th singular power; PD, power Doppler; P<sub>b</sub>/P<sub>n</sub>, the blood-to-noise power ratio; CNR, the vessel contrast-to-noise ratio (linear).</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -804,7 +839,10 @@
         <div class="readout" id="m29-d7-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> K = 2, ±10°, receive steered: the cloud is a long ellipse along \(v_x\), ratio 5.7. Open to ±30°: ratio 1.7. Switch receive to 0°: the ratio doubles (\(\cot(\gamma/2)\)). Turn the flow to −90° (straight toward the probe): the precision does not change, because the covariance does not depend on \(\mathbf{v}\).<span class="symnote">Symbols used here: γ, the half-span of the steering angles; K, the number of angles; α and β, the transmit and receive steering angles; φ, the flow direction from +x; v<sub>x</sub> and v<sub>z</sub>, the lateral and axial velocity components (m/s); σ<sub>vx</sub>, σ<sub>vz</sub>, their standard deviations (mm/s); MC, Monte Carlo.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>K = 2, ±10°, receive steered: the cloud is a long ellipse along \(v_x\), ratio 5.7.</li>
+<li>Open to ±30°: ratio 1.7.</li>
+<li>Switch receive to 0°: the ratio doubles (\(\cot(\gamma/2)\)).</li>
+<li>Turn the flow to −90° (straight toward the probe): the precision does not change, because the covariance does not depend on \(\mathbf{v}\).</li></ol><span class="symnote">Symbols used here: γ, the half-span of the steering angles; K, the number of angles; α and β, the transmit and receive steering angles; φ, the flow direction from +x; v<sub>x</sub> and v<sub>z</sub>, the lateral and axial velocity components (m/s); σ<sub>vx</sub>, σ<sub>vz</sub>, their standard deviations (mm/s); MC, Monte Carlo.</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -1538,7 +1576,7 @@ function draw4() {
   const axm = Lab.axes(ctx, { x: rx, y: ry, w: rw, h: rh }, [0, o.nx * o.dx * 1e3], [o.nz * o.dx * 1e3, 0], { xlabel: 'lateral x (mm)', ylabel: 'depth z (mm)', grid: false, ny: 3 });
   /* color bar */
   const cbx = rx + rw + 8, cbw = 10; for (let k = 0; k < 100; k++) { const t = 1 - k / 99; const rgb = mode === 'v' ? cmapDiv(t) : cmapHeat(t); ctx.fillStyle = 'rgb(' + rgb.join(',') + ')'; ctx.fillRect(cbx, ry + k * rh / 100, cbw, rh / 100 + 1); }
-  ctx.fillStyle = c.muted; ctx.font = '10px ' + c.mono; ctx.textAlign = 'left';
+  ctx.fillStyle = c.muted; ctx.font = '11px ' + c.mono; ctx.textAlign = 'left';
   const lab = mode === 'v' ? ['+' + fmt(vN, 3), '−' + fmt(vN, 3)] : mode === 'p' ? ['+47 dB', '−3 dB'] : ['1', '0'];
   ctx.save(); ctx.translate(cbx + cbw + 3, ry + 8); ctx.fillText(lab[0], 0, 0); ctx.restore(); ctx.save(); ctx.translate(cbx + cbw + 3, ry + rh - 2); ctx.fillText(lab[1], 0, 0); ctx.restore();
   /* response */
@@ -1642,7 +1680,7 @@ function draw5() {
   const th = []; for (let i = 0; i <= 40; i++) { const lg = L10(25) + (L10(300) - L10(25)) * i / 40; th.push([lg, Math.pow(10, o.BNR / 10) * Math.sqrt(Math.max(10 ** lg - (filt === 'svd' ? K : 0), 0))]); }
   const LG = 'm29-d6-leg'; if (Lab.on(LG, 'th')) Lab.line(ctx, ax3, th.map(q => q[0]), th.map(q => q[1]), c.muted, 1.6, [5, 4]);
   const cc = [c.sig4, c.sig3, c.sig2, c.accent], cd = [[2, 3], [6, 4], [8, 3, 2, 3], null]; curves.forEach((cv, k) => { if (!Lab.on(LG, 'c' + k)) return; Lab.line(ctx, ax3, Ns.map(L10), cv, cc[k], 1.6, cd[k]); Lab.dots(ctx, ax3, Ns.map(L10), cv, cc[k], 2.6); });
-  ctx.font = '10px ' + c.mono; ['1', '3', '10', '30 mm/s'].forEach((s, k) => { ctx.fillStyle = cc[k]; ctx.fillText(s, cB.x + 4 + k * 22, cB.y + 12); });
+  ctx.font = '11px ' + c.mono; ['1', '3', '10', '30 mm/s'].forEach((s, k) => { ctx.fillStyle = cc[k]; ctx.fillText(s, cB.x + 4 + k * 22, cB.y + 12); });
   const rk = filt === 'svd' ? K : 0;
   $('m29-d6-read').innerHTML = 'vessel Doppler: <b>19.5, 58, 195, 584 Hz</b> (Nyquist 500 Hz)<br>background power Doppler = <b>' + fmt(M.mb / Pn, 2) + ' × noise</b>' + (M.mb / Pn > 2 ? ' <b style="color:var(--bad)">clutter residue</b>' : '') +
     '<br>contrast-to-noise ratio CNR at N = ' + N + ' (1, 3, 10, 30 mm/s): <b>' + M.cnr.map(v => fmt(v, 2)).join(', ') + '</b><br>theory (P<sub>b</sub>/P<sub>n</sub>)√(N − K) = <b>' + fmt(Math.pow(10, o.BNR / 10) * Math.sqrt(N - rk), 2) + '</b> · σ₁²/mean(rest) = <b>' + fmt(10 * L10(l0 / rest), 1) + ' dB</b>';
@@ -2139,3 +2177,14 @@ function draw() {
 Lab.onShow('m29', draw);
 })();
 </script>
+
+<!-- ux-audit-2026-12 m28_36 -->
+<style>
+/* Demo usability audit (Dec 2026): phone touch targets of at least 40 px (the reset button and the phone layout are in shell.html) */
+@media (max-width: 860px), (pointer: coarse) {
+  #m29 .demo .ctrl select, #m29 .demo .btn, #m29 .demo .zbar button { min-height: 40px; flex-shrink: 0; }
+  #m29 .demo .ctrl input[type=range] { height: 40px; margin: -8px 0; flex-shrink: 0; }
+  #m29 .demo .ctrl label:has(> input[type=checkbox]), #m29 .demo .ctrl label:has(> input[type=radio]) { min-height: 40px; align-items: center; flex-shrink: 0; }
+  #m29 .demo .ctrl input[type=checkbox], #m29 .demo .ctrl input[type=radio] { width: 20px; height: 20px; }
+}
+</style>

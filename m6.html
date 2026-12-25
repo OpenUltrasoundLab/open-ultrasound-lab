@@ -73,7 +73,9 @@ e\lambda_2\)</dd><dt>\(\lambda_1,\ \lambda_2\)</dt><dd>distinct real eigenvalues
         <div class="readout" id="m6-eig-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> drag the probe until \(\mathbf{Av}\) lines up with \(\mathbf{v}\); you have found an eigen-direction. Set c = b (symmetric) and the two eigen-directions lock at 90°. Pull c away from b: they become oblique, merge at Δ = 0 (defective) and vanish when Δ &lt; 0 (rotation): every probe direction then turns.<span class="symnote">Symbols used here: a, b, c, d, the entries of the 2×2 matrix A (dimensionless); v, the unit probe vector; λ, an eigenvalue (Av = λv); τ = a + d, the trace; δ = ad − bc, the determinant; Δ = τ² − 4δ, the discriminant (Δ &lt; 0 means complex λ); σ₁ ≥ σ₂, the singular values (longest and shortest semi-axes of the ellipse).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Drag the probe until \(\mathbf{Av}\) lines up with \(\mathbf{v}\); you have found an eigen-direction.</li>
+<li>Set c = b (symmetric) and the two eigen-directions lock at 90°.</li>
+<li>Pull c away from b: they become oblique, merge at Δ = 0 (defective) and vanish when Δ &lt; 0 (rotation): every probe direction then turns.</li></ol><span class="symnote">Symbols used here: a, b, c, d, the entries of the 2×2 matrix A (dimensionless); v, the unit probe vector; λ, an eigenvalue (Av = λv); τ = a + d, the trace; δ = ad − bc, the determinant; Δ = τ² − 4δ, the discriminant (Δ &lt; 0 means complex λ); σ₁ ≥ σ₂, the singular values (longest and shortest semi-axes of the ellipse).</span></div>
   </div>
 
   <div class="prose">
@@ -102,7 +104,8 @@ vert\ge\dots\)) and eigenvectors, as in <span class="eqref">(06.5)</span></dd><d
         <div class="readout" id="m6-pow-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> r = 0.99 needs about 3400 iterations for \(10^{-15}\); r = 0.1 needs 15. For r up to about 0.8 the measured slopes match \(\log_{10}r\) and \(2\cdot \log_{10}r\); closer to 1 the 60 plotted iterations are too few and the fit is still biased by the third eigenvalue. A negative \(\lambda_{2}\) gives the same rate (only |r| matters) but the iterate sign alternates.<span class="symnote">Symbols used here: λ₁ = 1 and λ₂, the two largest eigenvalues; r = |λ₂/λ₁|, their ratio; k, the iteration number; x<sub>k</sub>, the iterate; q₁, the dominant eigenvector; tan∠(x<sub>k</sub>, q₁), the eigenvector error; the Rayleigh quotient x<sub>k</sub>ᴴAx<sub>k</sub>, the eigenvalue estimate.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>r = 0.99 needs about 3400 iterations for \(10^{-15}\); r = 0.1 needs 15.</li>
+<li>For r up to about 0.8 the measured slopes match \(\log_{10}r\) and \(2\cdot \log_{10}r\); closer to 1 the 60 plotted iterations are too few and the fit is still biased by the third eigenvalue. A negative \(\lambda_{2}\) gives the same rate (only |r| matters) but the iterate sign alternates.</li></ol><span class="symnote">Symbols used here: λ₁ = 1 and λ₂, the two largest eigenvalues; r = |λ₂/λ₁|, their ratio; k, the iteration number; x<sub>k</sub>, the iterate; q₁, the dominant eigenvector; tan∠(x<sub>k</sub>, q₁), the eigenvector error; the Rayleigh quotient x<sub>k</sub>ᴴAx<sub>k</sub>, the eigenvalue estimate.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>The eigenvectors of the channel covariance matrix \(\mathbf{R} = E[\mathbf{x} \mathbf{x}^{H}]\) (Hermitian, Module 07) split the aperture data into a coherent signal subspace and an incoherent noise subspace. Eigenspace-based beamformers project the minimum-variance weights onto the dominant eigenvectors, and the fraction \(\lambda_{1}/\sum \lambda_{i}\) is a coherence measure (the eigenvalue analog of the coherence factor). Because \(\mathbf{R}\) is Hermitian, those eigenvalues are real powers and the eigenvectors are orthogonal aperture patterns.</p></div>
@@ -150,7 +153,9 @@ vert\ge\dots\)) and eigenvectors, as in <span class="eqref">(06.5)</span></dd><d
         <div class="readout" id="m6-svd-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> step the stage slider through 1 and 2: the first rotation puts \(\mathbf{v}_{1}, \mathbf{v}_{2}\) on the axes, the stretch scales them by \(\sigma_{1}, \sigma_{2}\), the last rotation sends them to \(\sigma_{i}\mathbf{u}_{i}\). Make \(\det \mathbf{A} &lt; 0\) and the stretch flips one axis through zero (a reflection, shown as a signed \(\sigma_{2}\); the true \(\sigma_{2}\) stays positive and the sign moves into \(\mathbf{U}\)). Make the rows proportional (e.g. a = 1, b = 1, c = 0.5, d = 0.5): \(\sigma_{2} = 0\), the ellipse collapses to a segment, rank 1.<span class="symnote">Symbols used here: a, b, c, d, the entries of A (dimensionless); A = UΣVᴴ, its SVD with rotations U and Vᴴ and stretch Σ = diag(σ₁, σ₂); v<sub>i</sub>, u<sub>i</sub>, the input and output singular directions; κ = σ₁/σ₂, the condition number; ‖A‖₂ and ‖A‖<sub>F</sub>, the spectral and Frobenius norms.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Step the stage slider through 1 and 2: the first rotation puts \(\mathbf{v}_{1}, \mathbf{v}_{2}\) on the axes, the stretch scales them by \(\sigma_{1}, \sigma_{2}\), the last rotation sends them to \(\sigma_{i}\mathbf{u}_{i}\).</li>
+<li>Make \(\det \mathbf{A} &lt; 0\) and the stretch flips one axis through zero (a reflection, shown as a signed \(\sigma_{2}\); the true \(\sigma_{2}\) stays positive and the sign moves into \(\mathbf{U}\)).</li>
+<li>Make the rows proportional (e.g. a = 1, b = 1, c = 0.5, d = 0.5): \(\sigma_{2} = 0\), the ellipse collapses to a segment, rank 1.</li></ol><span class="symnote">Symbols used here: a, b, c, d, the entries of A (dimensionless); A = UΣVᴴ, its SVD with rotations U and Vᴴ and stretch Σ = diag(σ₁, σ₂); v<sub>i</sub>, u<sub>i</sub>, the input and output singular directions; κ = σ₁/σ₂, the condition number; ‖A‖₂ and ‖A‖<sub>F</sub>, the spectral and Frobenius norms.</span></div>
   </div>
 
   <div class="prose">
@@ -208,7 +213,8 @@ vert\ge\dots\)) and eigenvectors, as in <span class="eqref">(06.5)</span></dd><d
         <div class="readout" id="m6-lr-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> turn speckle off: the layered phantom is captured to 99 % energy within a few ranks because horizontal layers are nearly rank 1 (a depth profile times a constant lateral profile); only the cyst and point targets need more. With speckle on, the tail is long and flat: speckle is a random, full-rank matrix, so low rank removes it along with detail. The readout compares the measured \(\lVert \mathbf{A}-\mathbf{A}_{k}\rVert_{F}^{2}\) with \(\sum_{i&gt;k}\sigma_{i}^{2}\).<span class="symnote">Symbols used here: A, the 96×96 image (m = n = 96 pixels); σ<sub>i</sub>, its i-th singular value; k, the rank kept; A<sub>k</sub>, the rank-k approximation; ‖·‖<sub>F</sub>, the Frobenius norm (root of the sum of squared pixels); energy captured, the fraction of Σσ<sub>i</sub>² in the first k terms.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Turn speckle off: the layered phantom is captured to 99 % energy within a few ranks because horizontal layers are nearly rank 1 (a depth profile times a constant lateral profile); only the cyst and point targets need more.</li>
+<li>With speckle on, the tail is long and flat: speckle is a random, full-rank matrix, so low rank removes it along with detail. The readout compares the measured \(\lVert \mathbf{A}-\mathbf{A}_{k}\rVert_{F}^{2}\) with \(\sum_{i&gt;k}\sigma_{i}^{2}\).</li></ol><span class="symnote">Symbols used here: A, the 96×96 image (m = n = 96 pixels); σ<sub>i</sub>, its i-th singular value; k, the rank kept; A<sub>k</sub>, the rank-k approximation; ‖·‖<sub>F</sub>, the Frobenius norm (root of the sum of squared pixels); energy captured, the fraction of Σσ<sub>i</sub>² in the first k terms.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>A rank-1 term is a separable pattern: spatial map × temporal course, or depth profile × lateral profile. Rigidly moving tissue is close to separable over a short ensemble, and that single observation underlies the SVD clutter filter in 06.5. But “rank” is basis-dependent: a slanted layer or a lateral translation spreads energy over many ranks, which is the failure mode you will see when tissue moves fast.</p></div>
@@ -261,7 +267,8 @@ vert\ge\dots\)) and eigenvectors, as in <span class="eqref">(06.5)</span></dd><d
         <div class="readout" id="m6-ts-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> slide k to 64 (the plain pseudo-inverse): the estimate explodes because \(\sigma_{64} \approx 1.8\times 10^{-13}\sigma_{1} (\kappa \approx 5.7\times 10^{12})\). The best k sits where \(\lvert \mathbf{u}_{i}^{H}\mathbf{b}\rvert\) (pink) meets its noise floor. Lower the noise by 20 dB: the floor drops and the optimum k moves right, but only by a few terms, because \(\sigma_{i}\) of a Gaussian blur decays super-exponentially.<span class="symnote">Symbols used here: x, the true reflectivity (64 depth samples); A, the Gaussian blur matrix; b = Ax + noise, the data; σ<sub>i</sub>, u<sub>i</sub>, the singular values and left singular vectors of A; u<sub>i</sub>ᴴb, the data coefficient on u<sub>i</sub>; k, the number of terms kept; x<sub>k</sub>, the TSVD (truncated SVD) estimate; κ = σ₁/σ<sub>n</sub>, the condition number.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Slide k to 64 (the plain pseudo-inverse): the estimate explodes because \(\sigma_{64} \approx 1.8\times 10^{-13}\sigma_{1} (\kappa \approx 5.7\times 10^{12})\). The best k sits where \(\lvert \mathbf{u}_{i}^{H}\mathbf{b}\rvert\) (pink) meets its noise floor.</li>
+<li>Lower the noise by 20 dB: the floor drops and the optimum k moves right, but only by a few terms, because \(\sigma_{i}\) of a Gaussian blur decays super-exponentially.</li></ol><span class="symnote">Symbols used here: x, the true reflectivity (64 depth samples); A, the Gaussian blur matrix; b = Ax + noise, the data; σ<sub>i</sub>, u<sub>i</sub>, the singular values and left singular vectors of A; u<sub>i</sub>ᴴb, the data coefficient on u<sub>i</sub>; k, the number of terms kept; x<sub>k</sub>, the TSVD (truncated SVD) estimate; κ = σ₁/σ<sub>n</sub>, the condition number.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>Model-based sound-speed tomography and aberration estimation solve \(\mathbf{b} = \mathbf{Ax}\) with an \(\mathbf{A}\) whose singular values decay fast (limited angular aperture, smooth slowness kernels). Truncated SVD and Tikhonov are the baseline regularizers; their spectral-filter form is how you reason about which slowness patterns a given aperture can and cannot recover.</p></div>
@@ -365,7 +372,10 @@ vert\ge\dots\)) and eigenvectors, as in <span class="eqref">(06.5)</span></dd><d
         <div class="readout" id="m6-cf-read">computing…</div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Setup:</strong> 40×40 pixels (4×4 mm, 0.1 mm grid), \(f_{0} = 5\) MHz, PRF = 1 kHz, Gaussian PSF (\(\sigma_{x}\) 0.17 mm, \(\sigma_{z}\) 0.10 mm) with IQ phase \(e^{-j4\pi z/\lambda}\). Tissue: 2600 scatterers with a 4 Hz sinusoidal bulk motion (axial, plus 35 % lateral). Three vessels (radius 0.15–0.22 mm, parabolic flow, peak 12–25 mm/s at 80°, 35° and 5° to the lateral axis) ride on the tissue motion. Images are PD in dB, each normalized to its own maximum, 35 dB range. Contrast = mean PD in vessel cores / mean PD in background (&gt; 2.5 radii from any vessel); \(\mathrm{CNR}_{\mathrm{bg}} = (\mathrm{mean} - \mathrm{mean}_{\mathrm{bg}})/\mathrm{std}_{\mathrm{bg}}\) on the dB image (background-noise variant, written CNR below; Module 26 uses \(\lvert\mu_{in}-\mu_{out}\rvert/\sqrt{\sigma_{in}^2+\sigma_{out}^2}\)). “Best-contrast band” searches all bands at least n/4 ranks wide using the ground-truth masks, an oracle you do not have in vivo. <strong>Try:</strong> set velocity to 0: both filters work. Raise it to 12 mm/s: the high-pass image fills with tissue at any cutoff that still passes the slow vessel, while the SVD keeps contrast after you raise \(k_{\mathrm{lo}}\) by a few ranks. With the default seed at 12 mm/s the best high-pass reaches only 2.1 dB (cutoff 200 Hz), while the SVD gives 10.3 dB at \(k_{\mathrm{lo}}\) = 6 and 12.5 dB at \(k_{\mathrm{lo}}\) = 9; the oracle band 8–27 gives 14.0 dB. Drag \(k_{\mathrm{lo}}\) to 1 to see the raw (B-mode-like) PD inside the band panel.<span class="symnote">Symbols used here: k, the singular value index (1 = most energy); σ<sub>k</sub>, in dB re σ₁; k<sub>lo</sub>, k<sub>hi</sub>, the first and last kept index; v<sub>k</sub>, the k-th temporal singular vector; v<sub>t</sub>, the tissue peak axial velocity in mm/s; λ = 0.308 mm, the wavelength at 5 MHz; PD, power Doppler; CNR, contrast-to-noise ratio (CNR<sub>bg</sub>, background-noise variant: (mean − mean<sub>bg</sub>)/std<sub>bg</sub>).</span></div>
+    <div class="demo-foot"><strong>Setup:</strong> 40×40 pixels (4×4 mm, 0.1 mm grid), \(f_{0} = 5\) MHz, PRF = 1 kHz, Gaussian PSF (\(\sigma_{x}\) 0.17 mm, \(\sigma_{z}\) 0.10 mm) with IQ phase \(e^{-j4\pi z/\lambda}\). Tissue: 2600 scatterers with a 4 Hz sinusoidal bulk motion (axial, plus 35 % lateral). Three vessels (radius 0.15–0.22 mm, parabolic flow, peak 12–25 mm/s at 80°, 35° and 5° to the lateral axis) ride on the tissue motion. Images are PD in dB, each normalized to its own maximum, 35 dB range. Contrast = mean PD in vessel cores / mean PD in background (&gt; 2.5 radii from any vessel); \(\mathrm{CNR}_{\mathrm{bg}} = (\mathrm{mean} - \mathrm{mean}_{\mathrm{bg}})/\mathrm{std}_{\mathrm{bg}}\) on the dB image (background-noise variant, written CNR below; Module 26 uses \(\lvert\mu_{in}-\mu_{out}\rvert/\sqrt{\sigma_{in}^2+\sigma_{out}^2}\)). “Best-contrast band” searches all bands at least n/4 ranks wide using the ground-truth masks, an oracle you do not have in vivo. <strong>Try:</strong><ol class="try-steps"><li>Set velocity to 0: both filters work.</li>
+<li>Raise it to 12 mm/s: the high-pass image fills with tissue at any cutoff that still passes the slow vessel, while the SVD keeps contrast after you raise \(k_{\mathrm{lo}}\) by a few ranks.</li>
+<li>With the default seed at 12 mm/s the best high-pass reaches only 2.1 dB (cutoff 200 Hz), while the SVD gives 10.3 dB at \(k_{\mathrm{lo}}\) = 6 and 12.5 dB at \(k_{\mathrm{lo}}\) = 9; the oracle band 8–27 gives 14.0 dB.</li>
+<li>Drag \(k_{\mathrm{lo}}\) to 1 to see the raw (B-mode-like) PD inside the band panel.</li></ol><span class="symnote">Symbols used here: k, the singular value index (1 = most energy); σ<sub>k</sub>, in dB re σ₁; k<sub>lo</sub>, k<sub>hi</sub>, the first and last kept index; v<sub>k</sub>, the k-th temporal singular vector; v<sub>t</sub>, the tissue peak axial velocity in mm/s; λ = 0.308 mm, the wavelength at 5 MHz; PD, power Doppler; CNR, contrast-to-noise ratio (CNR<sub>bg</sub>, background-noise variant: (mean − mean<sub>bg</sub>)/std<sub>bg</sub>).</span></div>
   </div>
 
   <div class="callout pitfall"><span class="label">Pitfall: choosing the cutoffs</span><p>The singular value curve rarely shows a clean knee. Failure modes: \((1) k_{\mathrm{lo}}\) too low leaves tissue residue that looks like flow, worst near bright, moving interfaces; \((2) k_{\mathrm{lo}}\) too high removes slow flow and large vessels, whose spatial singular vectors are themselves coherent; (3) tissue motion that is non-rigid (cardiac, breathing over a long ensemble) spreads tissue over many ranks so no single \(k_{\mathrm{lo}}\) works, which is why practice uses short ensembles, blockwise (local) SVD, or motion correction first; \((4) k_{\mathrm{hi}}\) too high adds noise, which also inflates PD at depth where noise dominates. Data-driven rules exist: the knee of the curve, the temporal singular vectors' Doppler content (as in this demo), or the similarity of the spatial singular vectors (Baranger et al. 2018), which groups ranks whose \(\lvert \mathbf{u}_{k}\rvert\) maps look alike. To estimate σ<sub>noise</sub> without a no-transmit acquisition, use the median singular value of the noise ranks: for a 2304 × 128 complex noise matrix it is 47.5 σ<sub>noise</sub>, against an edge of 59.3 σ<sub>noise</sub>.</p></div>
@@ -722,6 +732,16 @@ vert\ge\dots\)) and eigenvectors, as in <span class="eqref">(06.5)</span></dd><d
 #m6 .svgfig .grid { stroke: var(--rule); stroke-width: 1; }
 #m6 .svgfig .col { fill: var(--accent-wash); stroke: var(--accent); }
 #m6 .svgfig .blob { fill: var(--accent); opacity: 0.35; }
+
+/* UX audit 2026-12-24: touch targets on phones and touch screens; animation buttons sit under the picture */
+@media (pointer: coarse), (max-width: 600px) {
+  #m6 .demo .btn, #m6 .demo .ctrl select, #m6 .demo .zbar button { min-height: 40px; }
+  #m6 .demo .zbar button { min-width: 40px; }
+  #m6 .demo .check { min-height: 40px; }
+  #m6 .demo input[type=checkbox], #m6 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m6 .demo .ctrl input[type=range] { min-height: 30px; }
+}
+#m6 .stagebar { justify-content: flex-start; align-items: center; } #m6 .stagebar > .ctrl { flex: 1 1 100%; }
 </style>
 
 <script>
@@ -1051,7 +1071,7 @@ vert\ge\dots\)) and eigenvectors, as in <span class="eqref">(06.5)</span></dd><d
     [0, 50, 90, 100].forEach(p => g.fillText(p + '%', ax.box.x + ax.box.w + 6, ax.Y(lmin + (lmax - lmin) * p / 100)));
     g.translate(cs.w - 8, ax.box.y + ax.box.h / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillStyle = c.fg; g.fillText('energy captured (%)', 0, 0); g.restore();
     const kk = D.s.findIndex((s, i) => { let cc2 = 0; for (let q = 0; q <= i; q++) cc2 += D.s[q] ** 2; return cc2 / all >= 0.99; });
-    $('m6-lr-read').innerHTML = 'squared error, measured ‖A−Aₖ‖F² = <b>' + err.toExponential(6) + '</b>\npredicted Σ_{i>k} σᵢ²  = <b>' + tail.toExponential(6) + '</b>\n' + (tail > 1e-20 * all ? 'relative difference = ' + (Math.abs(err - tail) / tail).toExponential(1) : 'both ≈ 0 (round-off)') +
+    $('m6-lr-read').innerHTML = 'squared error, measured ‖A−Aₖ‖F² = <b>' + err.toExponential(6) + '</b>\npredicted Σ(i>k) σᵢ²  = <b>' + tail.toExponential(6) + '</b>\n' + (tail > 1e-20 * all ? 'relative difference = ' + (Math.abs(err - tail) / tail).toExponential(1) : 'both ≈ 0 (round-off)') +
       '\nenergy captured = <b>' + fmt(100 * (1 - tail / all), 2) + ' %</b>\n‖A‖₂ = σ₁ = ' + fmt(D.s[0], 2) + '\nσₖ₊₁ = ' + (k < n ? D.s[k].toExponential(3) : '0') + ' (= ‖A−Aₖ‖₂)\nranks for 99 % energy: <b>' + (kk + 1) + '</b>' +
       '\nnumbers stored k(m+n+1) = ' + k * (2 * n + 1) + ' vs mn = ' + n * n;
   }
@@ -1700,4 +1720,19 @@ vert\ge\dots\)) and eigenvectors, as in <span class="eqref">(06.5)</span></dd><d
   Lab.cardGrid('m6', 'm6-pc', PC);
 
 })();
+</script>
+
+<script>
+/* UX audit 2026-12-24: move the play / step buttons (or the one key slider) of a demo next to its picture, so on a phone
+   the control and what it changes are on one screen. The same element is moved, so its listeners stay attached.
+   An id written as '<id' goes above the first canvas, any other id directly below it. */
+(() => { ['m6-st-play', '<m6-lr-k'].forEach(k => { const pre = k[0] === '<', id = pre ? k.slice(1) : k, el = document.getElementById(id); if (!el) return;
+  const d = el.closest('.demo'), st = d && d.querySelector('.stage'), cv = st && st.querySelector('canvas, svg'); if (!cv) return;
+  const node = el.type === 'range' ? el.closest('.ctrl') : el, cls = pre ? 'stagebar pre' : 'stagebar post';
+  let bar = st.querySelector('.' + cls.replace(' ', '.'));
+  if (!bar) { bar = document.createElement('div'); bar.className = 'btn-row ' + cls;
+    const host = cv.parentElement === st ? cv : cv.parentElement;
+    if (pre) (host === cv ? cv : host).before(bar); else if (host === cv) cv.after(bar); else host.appendChild(bar); }
+  const row = node.parentElement; bar.appendChild(node);
+  if (row && row.classList.contains('btn-row') && !row.children.length) { const c = row.parentElement; row.remove(); if (c && c.classList.contains('ctrl') && !c.children.length) c.remove(); } }); })();
 </script>

@@ -113,7 +113,10 @@
       </div>
     </div>
     <div class="tbl-wrap"><table id="m17-sp-tbl"></table></div>
-    <div class="demo-foot"><strong>Try:</strong> on the running case the unsliced 275 µm element on the 397 µm plate would sit at w/t = 0.69, so the worksheet sub-dices it into two 127 µm halves (w/t = 0.32). Steer to 10°: a grating lobe enters at −58.5° (the readout rounds to −59°), which the element directivity must suppress. Switch to the phased preset: the pitch halves, the grating lobe leaves the visible region at every steering angle, and the capacitance per element drops. Push the elevation focus beyond \(H^2/(4\lambda)\) and the worksheet warns that the focus is weak.<br><span class="sym-note">Symbols used here: f<sub>0</sub>, center frequency; λ = c/f<sub>0</sub>, wavelength in tissue (c = 1540 m/s); p, element pitch; θ<sub>0</sub>, steering angle; θ<sub>g</sub>, grating-lobe direction; m, grating-lobe order; N, number of elements; w, element width; t, plate thickness; H, elevation aperture; F, elevation focal depth; FBW, fractional bandwidth.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>On the running case the unsliced 275 µm element on the 397 µm plate would sit at w/t = 0.69, so the worksheet sub-dices it into two 127 µm halves (w/t = 0.32).</li>
+<li>Steer to 10°: a grating lobe enters at −58.5° (the readout rounds to −59°), which the element directivity must suppress.</li>
+<li>Switch to the phased preset: the pitch halves, the grating lobe leaves the visible region at every steering angle, and the capacitance per element drops.</li>
+<li>Push the elevation focus beyond \(H^2/(4\lambda)\) and the worksheet warns that the focus is weak.</li></ol><br><span class="sym-note">Symbols used here: f<sub>0</sub>, center frequency; λ = c/f<sub>0</sub>, wavelength in tissue (c = 1540 m/s); p, element pitch; θ<sub>0</sub>, steering angle; θ<sub>g</sub>, grating-lobe direction; m, grating-lobe order; N, number of elements; w, element width; t, plate thickness; H, elevation aperture; F, elevation focal depth; FBW, fractional bandwidth.</span></div>
   </div>
 
   <div class="callout us runcase"><span class="label">Running case</span><p>The worksheet turns the team's assumptions into a first stack (illustrative): λ = 308 µm, pitch 300 µm, footprint 57.6 mm; element 275 µm wide, sub-diced into two 127 µm halves with a 20 µm sub-kerf on a 397 µm plate (thinner than the 456 µm λ/2 value because slender halves resonate lower), w/t = 0.32; \(C_0\) = 58.6 pF and \(\lvert Z_C\rvert\) = 544 Ω at 5 MHz; two Desilets layers, 8.95 and 2.34 MRayl, 125 µm each; lens R = 16.2 mm, sag 0.383 mm, center 0.683 mm, 4.1 dB two-way at its center; slice thickness 1.17 mm at 30 mm, inside the 39.8 mm near field. With a 0.97 λ pitch the array is grating-lobe free only to ±1.5° of steering, a known and accepted property of linear arrays.</p></div>
@@ -203,7 +206,9 @@
         <div class="readout" id="m17-qw-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at \(f/f_0 = 1\) the pink and green arrows point in opposite directions; with \(\sqrt{Z_p Z_L }\) they have equal length and \(\Gamma = 0\). Set Desilets (4.25 MRayl): the arrows no longer cancel at \(f_0\) (77 % transmission), and in this semi-infinite-plate model the half-power band also narrows (0.75–1.25 \(f_0\) against 0.71–1.29 \(f_0\)). The Desilets advantage needs the resonant plate, which this demo omits; Demo 17.3 shows it. Lower \(Z_p\) to 15 MRayl (a 1-3 composite) and the bare-plate loss and the needed \(Z_1\) both fall.<br><span class="sym-note">Symbols used here: Z<sub>p</sub>, plate impedance; Z<sub>1</sub>, layer impedance; Z<sub>L</sub> = 1.5 MRayl, tissue; f<sub>0</sub>, design frequency; λ<sub>1</sub>, wavelength in the layer; θ, phase delay through the layer; Γ, reflection coefficient at the face; T = 1 − |Γ|², power transmission; r<sub>1</sub>, r<sub>2</sub>, the two face echoes.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At \(f/f_0 = 1\) the pink and green arrows point in opposite directions; with \(\sqrt{Z_p Z_L }\) they have equal length and \(\Gamma = 0\).</li>
+<li>Set Desilets (4.25 MRayl): the arrows no longer cancel at \(f_0\) (77 % transmission), and in this semi-infinite-plate model the half-power band also narrows (0.75–1.25 \(f_0\) against 0.71–1.29 \(f_0\)). The Desilets advantage needs the resonant plate, which this demo omits; Demo 17.3 shows it.</li>
+<li>Lower \(Z_p\) to 15 MRayl (a 1-3 composite) and the bare-plate loss and the needed \(Z_1\) both fall.</li></ol><br><span class="sym-note">Symbols used here: Z<sub>p</sub>, plate impedance; Z<sub>1</sub>, layer impedance; Z<sub>L</sub> = 1.5 MRayl, tissue; f<sub>0</sub>, design frequency; λ<sub>1</sub>, wavelength in the layer; θ, phase delay through the layer; Γ, reflection coefficient at the face; T = 1 − |Γ|², power transmission; r<sub>1</sub>, r<sub>2</sub>, the two face echoes.</span></div>
   </div>
 
   <div class="callout pitfall"><span class="label">Pitfall</span><p>"Quarter wave" means a quarter of the wavelength <em>in the layer</em>, \(\lambda_1 = c_1 /f_0\), not in the plate or in tissue. A 2500 m/s epoxy layer at 5 MHz is 125 µm thick; at 15 MHz it is 41.7 µm, and a ±5 µm lapping tolerance becomes ±12 % of the thickness.</p></div>
@@ -324,7 +329,9 @@
         <div class="readout" id="m17-ds-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> step through the rules. Binomial-2 has the widest two-layer −6 dB band (79 %) but its pulse rings longer than Desilets-2, because its passband ripples; a ripple is a pair of echoes in time. Add 1 dB/mm/MHz of layer loss: the band barely changes, the two-way loss grows by 2.6 dB. Then set the backing to 0 (air): with two Desilets layers the band stays above 60 % with only 2 dB two-way loss. That was the point of the 1978 paper: broadband without throwing energy into the backing.<br><span class="sym-note">Symbols used here: Z<sub>1</sub>, Z<sub>2</sub>, Z<sub>3</sub>, layer impedances counted from the plate; Z<sub>B</sub>, backing impedance; λ/4, quarter wavelength in the layer at f<sub>0</sub> = 5 MHz; η(f), one-way power gain of the stack (the two-way loss is quoted as 20 log<sub>10</sub> η = 10 log<sub>10</sub> η², the round-trip power gain; a V<sub>rx</sub>/V<sub>s</sub> bench ratio is 6 dB lower); f<sub>c</sub>, center frequency of the −6 dB band; FBW, fractional bandwidth; KLM, the one-dimensional plate model.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Step through the rules. Binomial-2 has the widest two-layer −6 dB band (79 %) but its pulse rings longer than Desilets-2, because its passband ripples; a ripple is a pair of echoes in time.</li>
+<li>Add 1 dB/mm/MHz of layer loss: the band barely changes, the two-way loss grows by 2.6 dB.</li>
+<li>Then set the backing to 0 (air): with two Desilets layers the band stays above 60 % with only 2 dB two-way loss. That was the point of the 1978 paper: broadband without throwing energy into the backing.</li></ol><br><span class="sym-note">Symbols used here: Z<sub>1</sub>, Z<sub>2</sub>, Z<sub>3</sub>, layer impedances counted from the plate; Z<sub>B</sub>, backing impedance; λ/4, quarter wavelength in the layer at f<sub>0</sub> = 5 MHz; η(f), one-way power gain of the stack (the two-way loss is quoted as 20 log<sub>10</sub> η = 10 log<sub>10</sub> η², the round-trip power gain; a V<sub>rx</sub>/V<sub>s</sub> bench ratio is 6 dB lower); f<sub>c</sub>, center frequency of the −6 dB band; FBW, fractional bandwidth; KLM, the one-dimensional plate model.</span></div>
   </div>
 
   <div class="tbl-wrap"><table>
@@ -429,7 +436,10 @@
         <div class="readout" id="m17-bk-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> start at air backing and read the bounce line: r = 0.916, −0.76 dB per cycle, 26 cycles to −20 dB; at 5 MRayl it is 0.682, −3.3 dB and 6 cycles. With no matching layer, slide the backing up and watch the pink loss curve fall as the blue bandwidth rises. Switch to two Desilets layers: the blue curve starts high already and the loss curve is much flatter. Then shorten the backing to 3 mm at 3 dB/mm: the back echo comes back only 18 dB down.<br><span class="sym-note">Symbols used here: Z<sub>B</sub>, backing impedance; Z<sub>p</sub> = 34.2 MRayl, plate; Z<sub>L</sub> = 1.5 MRayl, tissue; r, round-trip reflection product inside the bare plate; Q, quality factor (ringing); FBW, −6 dB fractional bandwidth; c<sub>b</sub>, sound speed in the backing.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Start at air backing and read the bounce line: r = 0.916, −0.76 dB per cycle, 26 cycles to −20 dB; at 5 MRayl it is 0.682, −3.3 dB and 6 cycles.</li>
+<li>With no matching layer, slide the backing up and watch the pink loss curve fall as the blue bandwidth rises.</li>
+<li>Switch to two Desilets layers: the blue curve starts high already and the loss curve is much flatter.</li>
+<li>Then shorten the backing to 3 mm at 3 dB/mm: the back echo comes back only 18 dB down.</li></ol><br><span class="sym-note">Symbols used here: Z<sub>B</sub>, backing impedance; Z<sub>p</sub> = 34.2 MRayl, plate; Z<sub>L</sub> = 1.5 MRayl, tissue; r, round-trip reflection product inside the bare plate; Q, quality factor (ringing); FBW, −6 dB fractional bandwidth; c<sub>b</sub>, sound speed in the backing.</span></div>
   </div>
 
   <div class="callout us runcase"><span class="label">Running case</span><p>The team keeps a 5 MRayl, 10 mm, 3 dB/mm backing: with two layers the band is 66 % at −5.8 dB, and the rear-face echo, attenuated 60 dB in its round trip, returns after 10 µs, at 7.7 mm image depth. If the displayed dynamic range at that depth exceeds the attenuation plus the transmission losses, the rear face is roughened or angled.</p></div>
@@ -529,7 +539,8 @@
         <div class="readout" id="m17-ln-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> change \(c_t\) from 1540 to 1450 m/s and watch the focus slide from 40 to 48 mm. Open the aperture to 12 mm: the sag roughly quadruples (it scales as \(H^2\): 0.21 → 0.85 mm), the marginal-ray aberration grows, and at 10 MHz the center-to-edge loss difference exceeds 10 dB two-way: strong inverse apodization.<br><span class="sym-note">Symbols used here: R, lens radius of curvature; c<sub>l</sub>, c<sub>t</sub>, sound speed in lens and tissue; F, focal depth; F#, F-number = F/H; H, elevation aperture; y, elevation position; T(y), lens thickness, T<sub>c</sub> at the center; α, lens loss (dB/mm) ∝ f<sup>n</sup>; f<sub>0</sub>, center frequency.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Change \(c_t\) from 1540 to 1450 m/s and watch the focus slide from 40 to 48 mm.</li>
+<li>Open the aperture to 12 mm: the sag roughly quadruples (it scales as \(H^2\): 0.21 → 0.85 mm), the marginal-ray aberration grows, and at 10 MHz the center-to-edge loss difference exceeds 10 dB two-way: strong inverse apodization.</li></ol><br><span class="sym-note">Symbols used here: R, lens radius of curvature; c<sub>l</sub>, c<sub>t</sub>, sound speed in lens and tissue; F, focal depth; F#, F-number = F/H; H, elevation aperture; y, elevation position; T(y), lens thickness, T<sub>c</sub> at the center; α, lens loss (dB/mm) ∝ f<sup>n</sup>; f<sub>0</sub>, center frequency.</span></div>
   </div>
 
   <div class="callout pitfall"><span class="label">Pitfall</span><p>A measured spectrum through the lens is already downshifted. When you compare a probe's measured center frequency with a KLM prediction of the bare stack, include the lens (as one more lossy ABCD layer) or you will "find" a center-frequency error (0.19 MHz in the example above) that is pure lens loss. The same applies to QUS calibration: the reference phantom spectrum carries the lens filter, which cancels only if the probe and settings are unchanged.</p></div>
@@ -579,7 +590,10 @@
         <div class="readout" id="m17-fd-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> \(w/t = 0.5\) gives one clean peak at 4.3 MHz (for a 0.456 mm, 4560 m/s bar). Move to 1.0: the peak splits into 3.65, 4.35 and 5.6 MHz. At 1.5 the strongest peak is the width mode at 2.75 MHz, far outside the design band. Select each peak and look at the shape: the width mode bulges sideways, the thickness mode pumps the face.<br><span class="sym-note">Symbols used here: w, element width; t, thickness (0.456 mm here); c<sub>L</sub>, longitudinal sound speed (4560 m/s); f t/c<sub>L</sub>, normalized frequency (0.5 = half-wave plate); v̄<sub>z</sub>, mean normal velocity of the face; m, width-mode order; KLM, one-dimensional plate model; FDTD, finite-difference time-domain simulation.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>\(w/t = 0.5\) gives one clean peak at 4.3 MHz (for a 0.456 mm, 4560 m/s bar).</li>
+<li>Move to 1.0: the peak splits into 3.65, 4.35 and 5.6 MHz.</li>
+<li>At 1.5 the strongest peak is the width mode at 2.75 MHz, far outside the design band.</li>
+<li>Select each peak and look at the shape: the width mode bulges sideways, the thickness mode pumps the face.</li></ol><br><span class="sym-note">Symbols used here: w, element width; t, thickness (0.456 mm here); c<sub>L</sub>, longitudinal sound speed (4560 m/s); f t/c<sub>L</sub>, normalized frequency (0.5 = half-wave plate); v̄<sub>z</sub>, mean normal velocity of the face; m, width-mode order; KLM, one-dimensional plate model; FDTD, finite-difference time-domain simulation.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>Lateral modes show up in channel data as a ringing tail or a second spectral peak on some elements, and in the beam as unexpected sidelobes at the lateral-mode frequency. When a measured pulse-echo spectrum of an array element shows a notch or a double peak that the KLM model of the stack does not predict, the first suspect is a lateral mode, the second a bondline.</p></div>
@@ -659,7 +673,9 @@
         <div class="readout" id="m17-mc-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> press "Perfect build": all 240 builds collapse onto the design line. Restore the defaults and note that the built mean sits 0.08 MHz (1.7 %) below the design center frequency even though every Gaussian parameter is centered: the bond lines, which cannot be negative, pull the band down. Raise the bond-line mean to 6 µm and watch the window yield fall; raise σ layer impedance to 10 % and compare which bar of the tornado grows. Sliders recompute when released (240 builds take about 0.3 s).<br><span class="sym-note">Symbols used here: σ, one standard deviation of a build parameter; λ/4, design thickness of each matching layer; f<sub>c</sub>, center frequency; FBW, −6 dB fractional bandwidth; bond line, glue layer between plate and layers.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Press "Perfect build": all 240 builds collapse onto the design line.</li>
+<li>Restore the defaults and note that the built mean sits 0.08 MHz (1.7 %) below the design center frequency even though every Gaussian parameter is centered: the bond lines, which cannot be negative, pull the band down.</li>
+<li>Raise the bond-line mean to 6 µm and watch the window yield fall; raise σ layer impedance to 10 % and compare which bar of the tornado grows. Sliders recompute when released (240 builds take about 0.3 s).</li></ol><br><span class="sym-note">Symbols used here: σ, one standard deviation of a build parameter; λ/4, design thickness of each matching layer; f<sub>c</sub>, center frequency; FBW, −6 dB fractional bandwidth; bond line, glue layer between plate and layers.</span></div>
   </div>
 
   <div class="callout pitfall"><span class="label">Pitfall</span><p>A design centered on a perfect stack is off-center in production. If bond lines of a few micrometers are certain, put their mean thickness into the nominal KLM model and re-center the layer thicknesses, then set the test windows from the Monte Carlo spread. The alternative, discovering a systematic shift on the first pilot lot, costs a full build cycle.</p></div>
@@ -773,7 +789,9 @@
         <div class="readout" id="m17-yd-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> with the defaults (Hann, 64 elements, 1 dB, 5°, 0.2 % dead, ±3 dB, one failure allowed) the yield is 77 % and the worst accepted probe's error background sits near −31 dB one way, close to the designed Hann sidelobes. Set "failures allowed" to 0: yield drops to 41 % for a 2.5 dB better background, a modest gain for a large yield loss. Halve the aperture to 32 elements: the background rises by 3 dB without a dead element (the 1/N law of (17.14)) and by about 5 dB with one, because that element is now a larger fraction of the aperture. With uniform weighting the designed sidelobes (−13 dB) dwarf the error background, which is why element errors matter most for apodized, low-sidelobe imaging.<br><span class="sym-note">Symbols used here: N<sub>a</sub>, active elements; σ, standard deviation of element sensitivity (dB) or phase (deg); ±L, accept window for each element; k, failed elements allowed per 192-element probe; yield, fraction of probes that pass.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>With the defaults (Hann, 64 elements, 1 dB, 5°, 0.2 % dead, ±3 dB, one failure allowed) the yield is 77 % and the worst accepted probe's error background sits near −31 dB one way, close to the designed Hann sidelobes.</li>
+<li>Set "failures allowed" to 0: yield drops to 41 % for a 2.5 dB better background, a modest gain for a large yield loss.</li>
+<li>Halve the aperture to 32 elements: the background rises by 3 dB without a dead element (the 1/N law of (17.14)) and by about 5 dB with one, because that element is now a larger fraction of the aperture. With uniform weighting the designed sidelobes (−13 dB) dwarf the error background, which is why element errors matter most for apodized, low-sidelobe imaging.</li></ol><br><span class="sym-note">Symbols used here: N<sub>a</sub>, active elements; σ, standard deviation of element sensitivity (dB) or phase (deg); ±L, accept window for each element; k, failed elements allowed per 192-element probe; yield, fraction of probes that pass.</span></div>
   </div>
 
   <div class="callout us runcase"><span class="label">Running case</span><p>The team sets the starting rule from Demos 17.7 and 17.8 (illustrative): sensitivity within ±3 dB of the array median, center frequency within the ±5 % window of §17.10, at most one dead or out-of-window element per probe and none adjacent, crosstalk to the nearest neighbor below the design target. With an assumed 0.2 % dead rate and a 1 dB spread that rule predicts 77 % yield; the worst accepted probe keeps its one-way error background near −31 dB with a 64-element Hann aperture.</p></div>
@@ -828,7 +846,10 @@
         <div class="readout" id="m17-th-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> B-mode heats the face by 1.0 °C on tissue and 2.9 °C in still air, where the head heat rises from 0.054 to 0.128 W because nothing leaves as sound. Switch to PW Doppler: the drive duty rises about sevenfold and the face warms by 12.3 °C in still air. Now raise the face-to-housing resistance from 15 to 60 K/W, as if the backing were a poor conductor with no spreader: the still-air rise more than doubles, to about 30 °C. Add 0.5 W of electronics in the head (a small in-probe beamformer) and see that it alone can exceed a few-degree budget. The allowed-rise line is your input: set it from the limits and starting temperature of the IEC 60601-2-37 edition you test to (Module 22, §22.7).<br><span class="sym-note">Symbols used here: V<sub>0</sub>, peak drive voltage; tan δ, dielectric loss factor of the piezo; ΔT, face temperature rise; P<sub>in</sub>, electrical power into one element during a burst; C<sub>0</sub>, element capacitance; R<sub>t</sub>, R<sub>air</sub>, thermal resistance from face to tissue or to still air; drive duty, element-seconds of drive per second.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>B-mode heats the face by 1.0 °C on tissue and 2.9 °C in still air, where the head heat rises from 0.054 to 0.128 W because nothing leaves as sound.</li>
+<li>Switch to PW Doppler: the drive duty rises about sevenfold and the face warms by 12.3 °C in still air.</li>
+<li>Now raise the face-to-housing resistance from 15 to 60 K/W, as if the backing were a poor conductor with no spreader: the still-air rise more than doubles, to about 30 °C.</li>
+<li>Add 0.5 W of electronics in the head (a small in-probe beamformer) and see that it alone can exceed a few-degree budget. The allowed-rise line is your input: set it from the limits and starting temperature of the IEC 60601-2-37 edition you test to (Module 22, §22.7).</li></ol><br><span class="sym-note">Symbols used here: V<sub>0</sub>, peak drive voltage; tan δ, dielectric loss factor of the piezo; ΔT, face temperature rise; P<sub>in</sub>, electrical power into one element during a burst; C<sub>0</sub>, element capacitance; R<sub>t</sub>, R<sub>air</sub>, thermal resistance from face to tissue or to still air; drive duty, element-seconds of drive per second.</span></div>
   </div>
 
   <div class="callout us runcase"><span class="label">Running case</span><p>Per element, the KLM chain gives 709 mW of electrical input at 50 V during the burst, of which 74 % leaves the face. In the B-mode preset the head dissipates 0.054 W and the face settles 1.0 °C above its baseline on tissue; the PW Doppler preset raises that to 4.3 °C on tissue and 12.3 °C in still air, where all 0.542 W of drive becomes heat (illustrative, assumed thermal resistances, constant-voltage drive). The team therefore sizes the heat spreader for the Doppler and shear-wave modes and asks the system team for a per-mode voltage limit table and an auto-freeze timer.</p></div>
@@ -1296,6 +1317,15 @@
 #m17 .callout.runcase .label::after { content: " · illustrative"; font-weight: 400; text-transform: none; letter-spacing: 0; }
 #m17 #m17-sp-tbl td:first-child { white-space: nowrap; }
 #m17 .proc-fig svg { min-width: 760px; } #m17 .mx-fig svg { min-width: 640px; }
+
+/* UX audit 2026-12-24: touch targets on phones and touch screens (same rule as m1–m9) */
+@media (pointer: coarse), (max-width: 600px) {
+  #m17 .demo .btn, #m17 .demo .ctrl select, #m17 .demo .zbar button { min-height: 40px; }
+  #m17 .demo .zbar button { min-width: 40px; }
+  #m17 .demo .check { min-height: 40px; }
+  #m17 .demo input[type=checkbox], #m17 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m17 .demo .ctrl input[type=range] { min-height: 30px; }
+}
 </style>
 
 <script>
@@ -1369,9 +1399,9 @@
   function drawQW() {
     const c = Lab.colors(); const z1 = zmap(+$('m17-qw-z1').value), s = +$('m17-qw-s').value, zp = +$('m17-qw-zp').value, fr = +$('m17-qw-f').value, zl = ZLT;
     $('m17-qw-z1-o').textContent = z1.toFixed(2); $('m17-qw-s-o').textContent = s.toFixed(2); $('m17-qw-zp-o').textContent = zp.toFixed(1); $('m17-qw-f-o').textContent = fr.toFixed(2);
-    const cv = $('m17-qw-cv'); const wide = cv.clientWidth >= 600; const H = wide ? 300 : 560; const { ctx, w } = Lab.canvas(cv, H);
+    const cv = $('m17-qw-cv'); const wide = cv.clientWidth >= 600; const H = wide ? 300 : 600; const { ctx, w } = Lab.canvas(cv, H);
     const b1 = wide ? { x: 50, y: 20, w: w * 0.56 - 60, h: H - 64 } : { x: 50, y: 20, w: w - 62, h: 220 };
-    const ax = Lab.axes(ctx, b1, [0, 2.5], [0, 1.05], { xlabel: 'frequency f / f₀', ylabel: 'power transmission T', yticks: [0, 0.25, 0.5, 0.75, 1] }); const o1 = q => Lab.on('m17-qw-leg1', q), o2 = q => Lab.on('m17-qw-leg2', q);
+    const ax = Lab.axes(ctx, b1, [0, 2.5], [0, 1.05], { xlabel: 'frequency f / f₀', ylabel: 'power transmission T', yticks: [0, 0.25, 0.5, 0.75, 1], xticks: wide ? [0, 0.5, 1, 1.5, 2] : [0, 0.5, 1, 1.5, 2, 2.5] }); const o1 = q => Lab.on('m17-qw-leg1', q), o2 = q => Lab.on('m17-qw-leg2', q);
     const T0 = 4 * zp * zl / (zp + zl) ** 2; if (o1('T0')) Lab.line(ctx, ax, [0, 2.5], [T0, T0], c.muted, 1.4, [5, 3]);
     const xs = [], ys = []; let band = [null, null], bandOpen = false;
     for (let i = 0; i <= 750; i++) { const f = 0.002 + i * (2.498 / 750); const T = 1 - cab(gam(zp, zl, z1, s, f).G) ** 2; xs.push(f); ys.push(T);
@@ -1438,12 +1468,12 @@
     $('m17-bk-zb-o').textContent = zb.toFixed(1); $('m17-bk-ab-o').textContent = ab.toFixed(1); $('m17-bk-db-o').textContent = dbk;
     const S = bkSweep(k), A = analyze(mkP(zrule(k, ZP, ZLT), { ZB: zb }));
     const cv = $('m17-bk-cv'); const wide = cv.clientWidth >= 600; const H = wide ? 330 : 600; const { ctx, w } = Lab.canvas(cv, H);
-    const lw = wide ? w * 0.5 - 50 : w - 62, ph = wide ? (H - 50 - 2 * 26) / 3 : 92;
+    const lw = wide ? w * 0.5 - 50 : w - 62, ph = wide ? (H - 64 - 2 * 26) / 3 : 92;
     const rows = [['−6 dB FBW (%)', 1, [0, 140], c.accent, [0, 50, 100]], ['two-way loss (dB)', 2, [-35, 0], c.sig2, [-30, -20, -10, 0], [6, 4]], ['−20 dB pulse (µs)', 3, [0, 2.5], c.sig4, [0, 1, 2], [2, 3]]];
     rows.forEach((r, i) => { const b = { x: 50, y: 24 + i * (ph + 26), w: lw, h: ph }; const ax = Lab.axes(ctx, b, [0, 34], r[2], { yticks: r[4], xlabel: i === 2 ? 'backing Z_B (MRayl)' : '', ylabel: ['FBW (%)', 'loss (dB)', 'pulse (µs)'][i], noXLabels: i !== 2, title: r[0] });
       Lab.line(ctx, ax, S.map(p => p[0]), S.map(p => Math.min(r[2][1], Math.max(r[2][0], p[r[1]]))), r[3], 2, r[5]);
       const v = r[1] === 1 ? A.fbw * 100 : r[1] === 2 ? A.IL : A.L20 * 1e6; ctx.save(); ctx.fillStyle = r[3]; ctx.beginPath(); ctx.arc(ax.X(zb), ax.Y(Math.min(r[2][1], Math.max(r[2][0], v))), 4.5, 0, 7); ctx.fill(); ctx.restore(); });
-    const b2 = wide ? { x: w * 0.5 + 34, y: 30, w: w * 0.5 - 44, h: H - 74 } : { x: 50, y: 3 * (92 + 26) + 30, w: w - 62, h: H - (3 * (92 + 26) + 30) - 44 };
+    const b2 = wide ? { x: w * 0.5 + 34, y: 30, w: w * 0.5 - 44, h: H - 74 } : { x: 50, y: 3 * (92 + 26) + 48, w: w - 62, h: H - (3 * (92 + 26) + 48) - 44 };
     const ax2 = Lab.axes(ctx, b2, [-0.3, 3], [-1.1, 1.1], { xlabel: 'time (µs)', ylabel: 'normalized amplitude', yticks: [-1, 0, 1], title: 'pulse-echo impulse response at Z_B' }); ax2.clip();
     const t0 = Math.round((TAU0 - 0.3e-6) * FS); let m = 0; for (let i = 0; i < 330; i++) m = Math.max(m, Math.abs(A.rf[t0 + i]));
     const tx = [], ya = []; for (let i = 0; i < 330; i++) { tx.push((t0 + i) / FS * 1e6 - TAU0 * 1e6); ya.push(A.rf[t0 + i] / m); } Lab.line(ctx, ax2, tx, ya, c.sig3, 1.8); ax2.unclip();
@@ -1539,8 +1569,8 @@
   function drawFD() {
     const c = Lab.colors(); const wt = +$('m17-fd-wt').value; $('m17-fd-wt-o').textContent = wt.toFixed(2); runFD(); const R = FD.res;
     const cv = $('m17-fd-cv'); const wide = cv.clientWidth >= 600; const H = wide ? 270 : 520; const { ctx, w } = Lab.canvas(cv, H);
-    const b1 = wide ? { x: 46, y: 22, w: w / 2 - 60, h: H - 66 } : { x: 46, y: 22, w: w - 58, h: 200 };
-    const b2 = wide ? { x: w / 2 + 40, y: 22, w: w / 2 - 50, h: H - 66 } : { x: 46, y: 290, w: w - 58, h: H - 290 - 44 };
+    const b1 = wide ? { x: 46, y: 22, w: w / 2 - 60, h: H - 66 } : { x: 54, y: 22, w: w - 66, h: 200 };
+    const b2 = wide ? { x: w / 2 + 40, y: 22, w: w / 2 - 50, h: H - 66 } : { x: 54, y: 290, w: w - 66, h: H - 290 - 44 };
     const ax = Lab.axes(ctx, b1, [0, 10], [0, 1.08], { xlabel: 'frequency (MHz) for t = 0.456 mm', ylabel: 'normalized |v̄_z|', yticks: [0, 0.5, 1], title: 'face-velocity spectrum, w/t = ' + wt.toFixed(2) });
     const on = q => Lab.on('m17-fd-leg', q); if (on('klm')) vline(ctx, ax, 5, c.sig2, [5, 3]); if (on('bar')) vline(ctx, ax, 4.41, c.sig4, [2, 3]); if (on('sp')) Lab.line(ctx, ax, FR.map(f => 10 * f), R.spn, c.accent, 2);
     const ax2 = Lab.axes(ctx, b2, [0, 3.1], [0, 1.0], { xlabel: 'w / t', ylabel: 'f t / c_L', yticks: [0, 0.25, 0.5, 0.75, 1], title: 'mode chart (precomputed FDTD)' }); ax2.clip();
@@ -1558,13 +1588,13 @@
       const vzc = C((S.Uz[0][id(i, j - 1)] + S.Uz[0][id(i - 1, j - 1)]) / 2, (S.Uz[1][id(i, j - 1)] + S.Uz[1][id(i - 1, j - 1)]) / 2);
       pts.push([i - S.pad, j - S.pad, vxc, vzc]); a = add(a, add(mul(vxc, vxc), mul(vzc, vzc))); }
     const phs = -Math.atan2(a.im, a.re) / 2, rot = C(Math.cos(phs), Math.sin(phs)); let umax = 1e-30; pts.forEach(p => { p[4] = mul(p[2], rot).re; p[5] = mul(p[3], rot).re; umax = Math.max(umax, Math.hypot(p[4], p[5])); });
-    const scl = Math.min((w2 - 40) / (S.nxb * 1.35), 150 / (S.nzb * 1.35)), ox = (w2 - S.nxb * scl) / 2, oy = 25, amp = 0.16 * S.nzb / umax;
+    const scl = Math.min((w2 - 40) / (S.nxb * 1.35), 150 / (S.nzb * 1.35)), ox = (w2 - S.nxb * scl) / 2, oy = w2 < 480 ? 44 : 25, amp = 0.16 * S.nzb / umax;
     const P = (p, def) => [ox + (p[0] + (def ? amp * p[4] : 0)) * scl, oy + (S.nzb - p[1] - (def ? amp * p[5] : 0)) * scl];
     g2.save(); g2.strokeStyle = c.muted; g2.setLineDash([3, 3]); g2.strokeRect(ox, oy, S.nxb * scl, S.nzb * scl); g2.setLineDash([]);
     const row = S.nxb + 1; g2.strokeStyle = c.accent; g2.lineWidth = 1;
     for (let j = 0; j <= S.nzb; j += 2) { g2.beginPath(); for (let i = 0; i <= S.nxb; i++) { const q = P(pts[j * row + i], true); i ? g2.lineTo(q[0], q[1]) : g2.moveTo(q[0], q[1]); } g2.stroke(); }
     for (let i = 0; i <= S.nxb; i += 2) { g2.beginPath(); for (let j = 0; j <= S.nzb; j++) { const q = P(pts[j * row + i], true); j ? g2.lineTo(q[0], q[1]) : g2.moveTo(q[0], q[1]); } g2.stroke(); }
-    g2.fillStyle = c.muted; g2.font = '10.5px ' + c.mono; g2.textBaseline = 'top'; g2.fillText('mode shape at f t/c_L = ' + fsel.toFixed(3) + ' (exaggerated; top = radiating face, dashed = rest)', 8, 4); g2.restore();
+    g2.fillStyle = c.muted; g2.font = '10.5px ' + c.mono; g2.textBaseline = 'top'; if (w2 < 480) { g2.fillText('mode shape at f t/c_L = ' + fsel.toFixed(3), 8, 4); g2.fillText('(exaggerated; top = radiating face, dashed = rest)', 8, 17); } else g2.fillText('mode shape at f t/c_L = ' + fsel.toFixed(3) + ' (exaggerated; top = radiating face, dashed = rest)', 8, 4); g2.restore();
     let strongest = R.pk.reduce((q, p) => p[1] > q[1] ? p : q, [0, 0]);
     $('m17-fd-read').innerHTML = 'w/t = <b>' + wt.toFixed(2) + '</b> (' + R.nxb + ' × ' + R.nzb + ' grid cells)<br>spectrum peaks: <b>' + R.pk.map(p => (10 * p[0]).toFixed(2)).join(', ') + '</b> MHz<br>strongest <b>' + (10 * strongest[0]).toFixed(2) + ' MHz</b> · KLM plate <b>5.00</b> · thin bar <b>4.41</b><br>first width mode ≈ 0.441/(w/t) → <b>' + (4.41 / wt).toFixed(2) + ' MHz</b>';
   }

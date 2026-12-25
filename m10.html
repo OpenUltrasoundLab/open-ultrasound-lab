@@ -80,7 +80,10 @@
         <div class="readout" id="m10-mf-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at \(r\) = 1 and \(\Delta f\) = 0 the filter is matched and the output peak reaches \(\sqrt{2E/N_0}\) noise standard deviations. Halve or double the bandwidth (\(r\) = 0.5 or 2): the cost is about 1 dB. Push \(\Delta f\) to 2 MHz (\(1.6\sigma\)) and the loss exceeds 5 dB. At 10 dB the echo barely stands out of the record (its best single sample is only 3.5 dB above the noise, because the energy is spread over many samples), yet the output peak sits at 3.2 noise standard deviations.<span class="symnote">Symbols used here: E, the echo energy; N₀/2, the noise power spectral density (σ² per sample, σ = 1 here); s, the echo samples, so 2E/N₀ = Σs²/σ²; r, filter bandwidth divided by echo bandwidth (Gaussian spectral widths); Δf, filter center offset in MHz; η, filter efficiency, output SNR divided by the matched-filter value.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At \(r\) = 1 and \(\Delta f\) = 0 the filter is matched and the output peak reaches \(\sqrt{2E/N_0}\) noise standard deviations.</li>
+<li>Halve or double the bandwidth (\(r\) = 0.5 or 2): the cost is about 1 dB.</li>
+<li>Push \(\Delta f\) to 2 MHz (\(1.6\sigma\)) and the loss exceeds 5 dB.</li>
+<li>At 10 dB the echo barely stands out of the record (its best single sample is only 3.5 dB above the noise, because the energy is spread over many samples), yet the output peak sits at 3.2 noise standard deviations.</li></ol><span class="symnote">Symbols used here: E, the echo energy; N₀/2, the noise power spectral density (σ² per sample, σ = 1 here); s, the echo samples, so 2E/N₀ = Σs²/σ²; r, filter bandwidth divided by echo bandwidth (Gaussian spectral widths); Δf, filter center offset in MHz; η, filter efficiency, output SNR divided by the matched-filter value.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>You already use matched filters. DAS is the spatial matched filter of a point target (Module 05: the adjoint, not the inverse). Correlation-based delay estimation is matched filtering against a reference A-line (Module 11), and its peak is the maximum-likelihood delay in white noise. The receive band-pass filter on any scanner approximates a matched filter to the transducer's two-way response; the result above says that getting it within a factor 2 in bandwidth is good enough for SNR. TGC multiplies signal and noise alike and changes no SNR.</p></div>
@@ -170,7 +173,9 @@
         <div class="readout" id="m10-ch-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> set the taper to rect and sweep \(T\) at fixed \(B\): the mainlobe stays at \(1.2/B\) while the sidelobes stay near −13 dB and stretch over \(\pm T\). Then compare Hamming on receive with Hamming on transmit: transmit reaches about −50 dB but costs 4 dB of energy at the same peak pressure. Reduce \(TB\) below 20 and watch the Fresnel ripple raise every tapered sidelobe floor.<span class="symnote">Symbols used here: T, chirp duration in µs; B, swept bandwidth in MHz; TB, their product (dimensionless); c = 1540 m/s, the sound speed, so an axial width in mm is c × (time width)/2.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Set the taper to rect and sweep \(T\) at fixed \(B\): the mainlobe stays at \(1.2/B\) while the sidelobes stay near −13 dB and stretch over \(\pm T\).</li>
+<li>Then compare Hamming on receive with Hamming on transmit: transmit reaches about −50 dB but costs 4 dB of energy at the same peak pressure.</li>
+<li>Reduce \(TB\) below 20 and watch the Fresnel ripple raise every tapered sidelobe floor.</li></ol><span class="symnote">Symbols used here: T, chirp duration in µs; B, swept bandwidth in MHz; TB, their product (dimensionless); c = 1540 m/s, the sound speed, so an axial width in mm is c × (time width)/2.</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -349,7 +354,9 @@
         <div class="readout" id="m10-pc-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> with the Golay pair at \(d\) = 0 every sidelobe vanishes (drawn at the −80 dB floor). Move \(d\) to 5 µm (25 mm/s at 5 kHz PRF): the residual is the single-code sidelobe pattern scaled by \(\tan(\varphi/2)\). For Barker, slide \(L\) from 13 to 79 and watch the PSL fall while the SNR loss stays near 0.2 dB.<span class="symnote">Symbols used here: k, lag in chips; R(k), the autocorrelation of a code (R<sub>A</sub>, R<sub>B</sub> for Golay codes A and B); N, Golay length in chips; L, LS filter length in taps; PSL, peak sidelobe level in dB; d, axial motion between firings in µm; φ = 4πf₀d/c, the phase shift it causes, in rad (f₀ = 5 MHz, c = 1540 m/s).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>With the Golay pair at \(d\) = 0 every sidelobe vanishes (drawn at the −80 dB floor).</li>
+<li>Move \(d\) to 5 µm (25 mm/s at 5 kHz PRF): the residual is the single-code sidelobe pattern scaled by \(\tan(\varphi/2)\).</li>
+<li>For Barker, slide \(L\) from 13 to 79 and watch the PSL fall while the SNR loss stays near 0.2 dB.</li></ol><span class="symnote">Symbols used here: k, lag in chips; R(k), the autocorrelation of a code (R<sub>A</sub>, R<sub>B</sub> for Golay codes A and B); N, Golay length in chips; L, LS filter length in taps; PSL, peak sidelobe level in dB; d, axial motion between firings in µm; φ = 4πf₀d/c, the phase shift it causes, in rad (f₀ = 5 MHz, c = 1540 m/s).</span></div>
   </div>
   <div class="callout us"><span class="label">Ultrasound link</span><p>Golay pairs suit slow targets. Combined with multi-pulse contrast schemes (pulse inversion, amplitude modulation) they multiply the number of firings, and every term that differs between firings (motion, or a nonlinear bubble response) appears as residual sidelobes. For plane-wave and ULM acquisitions the second firing halves the effective frame rate. A chirp compresses in one firing.</p></div>
 
@@ -388,7 +395,8 @@
         <div class="readout" id="m10-af-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> on the LFM map the ultrasound band is a hairline around \(\nu = 0\) even at 5 m/s, because the map has to span \(\pm B\) to show the ridge. Switch to the unmodulated burst: its Doppler resolution is \(1/T\), but its range response is the full 10 µs triangle, which is why nobody images with it. Barker-13 concentrates the volume in a narrow spike plus a sidelobe floor.<span class="symnote">Symbols used here: χ(τ, ν), the ambiguity function (matched-filter output for an echo delayed by τ and Doppler-shifted by ν); τ, delay; ν, Doppler frequency shift in Hz; T = 10 µs, waveform duration; v, scatterer axial speed in m/s; ν<sub>D</sub> = 2vf₀/c, its Doppler shift (f₀ = 5 MHz, c = 1540 m/s); B, swept bandwidth in MHz.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>On the LFM map the ultrasound band is a hairline around \(\nu = 0\) even at 5 m/s, because the map has to span \(\pm B\) to show the ridge.</li>
+<li>Switch to the unmodulated burst: its Doppler resolution is \(1/T\), but its range response is the full 10 µs triangle, which is why nobody images with it. Barker-13 concentrates the volume in a narrow spike plus a sidelobe floor.</li></ol><span class="symnote">Symbols used here: χ(τ, ν), the ambiguity function (matched-filter output for an echo delayed by τ and Doppler-shifted by ν); τ, delay; ν, Doppler frequency shift in Hz; T = 10 µs, waveform duration; v, scatterer axial speed in m/s; ν<sub>D</sub> = 2vf₀/c, its Doppler shift (f₀ = 5 MHz, c = 1540 m/s); B, swept bandwidth in MHz.</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -430,7 +438,7 @@
     <div class="demo-body">
       <div class="stage">
         <canvas id="m10-at-cv" aria-label="Attenuated chirp spectra and compressed envelopes"></canvas>
-        <div class="legend" id="m10-at-leg"><span data-s="e0"><i style="background:var(--muted)"></i>spectrum at z = 0</span><span data-s="ez"><i style="background:var(--accent)"></i>spectrum at depth z</span><span data-s="fix"><i style="background:var(--accent)"></i>fixed filter output</span><span data-s="adapt"><i class="dash" style="color:var(--sig2)"></i>depth-adapted filter</span><span data-s="eq"><i class="dot" style="color:var(--sig4)"></i>equalizer</span></div>
+        <div class="legend" id="m10-at-leg"><span data-s="e0"><i style="background:var(--muted)"></i>spectrum at z = 0 (top)</span><span data-s="ez"><i style="background:var(--accent)"></i>spectrum at depth z (top)</span><span data-s="fix"><i style="background:var(--accent)"></i>fixed filter output (bottom)</span><span data-s="adapt"><i class="dash" style="color:var(--sig2)"></i>depth-adapted filter</span><span data-s="eq"><i class="dot" style="color:var(--sig4)"></i>equalizer</span></div>
       </div>
       <div class="controls">
         <div class="ctrl"><label for="m10-at-a">Attenuation α <output id="m10-at-a-o">0.50 dB/cm/MHz</output> <span class="hint">one-way loss slope; the echo loses 2αfz dB at frequency f</span></label><input type="range" id="m10-at-a" min="0" max="1" step="0.05" value="0.5"></div>
@@ -439,7 +447,8 @@
         <div class="readout" id="m10-at-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at \(\alpha\) = 0 all three filters coincide. Raise \(z\): the fixed filter's mainlobe widens and its loss grows roughly quadratically at first; the adapted filter's loss stays at 0 by definition while its −20 dB width explodes; the equalizer holds the width and pays in SNR. The compressed peak never moves; the raw echo centroid does.<span class="symnote">Symbols used here: f, frequency in MHz; E(f; z), the echo spectrum from depth z in cm; α, attenuation slope in dB/cm/MHz; f₀ = 5 MHz, the chirp center; f<sub>c</sub>, the echo's spectral centroid; T and B, chirp duration and swept bandwidth.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At \(\alpha\) = 0 all three filters coincide.</li>
+<li>Raise \(z\): the fixed filter's mainlobe widens and its loss grows roughly quadratically at first; the adapted filter's loss stays at 0 by definition while its −20 dB width explodes; the equalizer holds the width and pays in SNR. The compressed peak never moves; the raw echo centroid does.</li></ol><span class="symnote">Symbols used here: f, frequency in MHz; E(f; z), the echo spectrum from depth z in cm; α, attenuation slope in dB/cm/MHz; f₀ = 5 MHz, the chirp center; f<sub>c</sub>, the echo's spectral centroid; T and B, chirp duration and swept bandwidth.</span></div>
   </div>
   <div class="callout pitfall"><span class="label">Pitfall</span><p>A PSL number alone can flatter a filter. The depth-adapted filter at 6 cm shows −35.8 dB PSL because its broad mainlobe skirt has no null for the sidelobe search to start from. Always report the −20 dB (or −40 dB) width or an integrated sidelobe level next to the PSL.</p></div>
 
@@ -489,7 +498,9 @@
         <div class="readout" id="m10-bu-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at the defaults the coded mode reaches 3.8 cm deeper (narrowband rule) but exceeds the \(I_{\mathrm{SPTA.3}}\) limit by 2.8×. Lower the MI until the coded bar clears 720 and note how much gain is left. Raise the pulse rate toward ultrafast values (several kHz at the same point): even the short pulse approaches the limit, and coding must run at low MI.<span class="symnote">Symbols used here: f₀, center frequency in MHz; α, attenuation slope in dB/cm/MHz; T and B = 0.6 f₀, chirp duration and swept bandwidth; TB, their product; G, compression gain in dB; f<sub>c</sub>, echo centroid frequency; MI, mechanical index; p<sub>r.3</sub>, derated peak rarefactional pressure in MPa; I<sub>SPTA.3</sub>, derated spatial-peak temporal-average intensity in mW/cm² (limit 720, non-ophthalmic).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At the defaults the coded mode reaches 3.8 cm deeper (narrowband rule) but exceeds the \(I_{\mathrm{SPTA.3}}\) limit by 2.8×.</li>
+<li>Lower the MI until the coded bar clears 720 and note how much gain is left.</li>
+<li>Raise the pulse rate toward ultrafast values (several kHz at the same point): even the short pulse approaches the limit, and coding must run at low MI.</li></ol><span class="symnote">Symbols used here: f₀, center frequency in MHz; α, attenuation slope in dB/cm/MHz; T and B = 0.6 f₀, chirp duration and swept bandwidth; TB, their product; G, compression gain in dB; f<sub>c</sub>, echo centroid frequency; MI, mechanical index; p<sub>r.3</sub>, derated peak rarefactional pressure in MPa; I<sub>SPTA.3</sub>, derated spatial-peak temporal-average intensity in mW/cm² (limit 720, non-ophthalmic).</span></div>
   </div>
   <div class="callout us"><span class="label">510(k) angle</span><p>For a new coded mode, the acoustic-output section is measured in that mode at its worst-case settings (longest code, highest pulse rate, maximum drive, every focal setting), not inferred from the short-pulse mode. MI may be unchanged at the same \(p_r\), but \(I_{\mathrm{SPTA.3}}\) and the thermal indices scale with energy, so expect TI to become the displayed index that moves. Two details need a stated method: the acoustic working frequency of a swept waveform (the zero-crossing and −3 dB spectral definitions can disagree for a chirp, and MI scales as \(1/\sqrt{f_{\mathrm{awf}}}\)), and nonlinear propagation at high drive, which changes both \(p_r\) and the spectrum in water. The applicable standards are IEC 60601-2-37 and IEC 62359 (index determination), with the FDA diagnostic-ultrasound guidance defining the Track 3 limits.</p></div>
 
@@ -749,6 +760,15 @@
 }
 #m10 .m10-rt td:first-child, #m10 .m10-rt th:first-child { white-space: normal; }
 #m10 .m10-rt td, #m10 .m10-rt th { padding-right: 3px; font-size: 0.92em; }
+
+/* UX audit 2026-12-24: touch targets on phones and touch screens (same rule as m1–m9) */
+@media (pointer: coarse), (max-width: 600px) {
+  #m10 .demo .btn, #m10 .demo .ctrl select, #m10 .demo .zbar button { min-height: 40px; }
+  #m10 .demo .zbar button { min-width: 40px; }
+  #m10 .demo .check { min-height: 40px; }
+  #m10 .demo input[type=checkbox], #m10 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m10 .demo .ctrl input[type=range] { min-height: 30px; }
+}
 </style>
 
 <script>
@@ -855,7 +875,7 @@
     const c = Lab.colors(); const wide = (($('m10-ch-cv').clientWidth) || 600) >= 620; const H = wide ? 400 : 560;
     const { ctx, w } = Lab.canvas($('m10-ch-cv'), H);
     /* RF waveform */
-    const f0 = 5e6, T2 = T / 2; const ax1 = Lab.axes(ctx, { x: 50, y: 20, w: w - 66, h: 96 }, [-T2 * 1.08e6, T2 * 1.08e6], [-1.15, 1.15], { ylabel: 'amplitude (norm.)', title: 'Transmitted RF, ' + fx((f0 - B / 2) / 1e6, 2) + '–' + fx((f0 + B / 2) / 1e6, 2) + ' MHz', xlabel: 'time (µs)', nx: 5 });
+    const f0 = 5e6, T2 = T / 2; const ax1 = Lab.axes(ctx, { x: 58, y: 20, w: w - 74, h: 86 }, [-T2 * 1.08e6, T2 * 1.08e6], [-1.15, 1.15], { ylabel: 'norm. amplitude', title: 'Transmitted RF, ' + fx((f0 - B / 2) / 1e6, 2) + '–' + fx((f0 + B / 2) / 1e6, 2) + ' MHz', xlabel: 'time (µs)', nx: 5 });
     const np = Math.min(6000, Math.max(800, Math.round(T * (f0 + B / 2) * 12))); const xs = [], ys = [], ex = [], ey = [];
     for (let i = 0; i <= np; i++) { const t = -T2 * 1.08 + 2.16 * T2 * i / np; let v = 0, e = 0; if (Math.abs(t) <= T2) { e = wts(wi, where, (t + T2) / T)[0]; v = e * Math.cos(TAU * (f0 * t + B / (2 * T) * t * t)); } xs.push(t * 1e6); ys.push(v); ex.push(t * 1e6); ey.push(e); }
     Lab.line(ctx, ax1, xs, ys, c.accent, 0.8); Lab.line(ctx, ax1, ex, ey, c.muted, 1, [4, 3]);
@@ -959,13 +979,13 @@
     const M = afMap(wv), c = Lab.colors(); const { ctx, w } = Lab.canvas($('m10-af-cv'), 470);
     const box = { x: 54, y: 22, w: w - 70, h: 250 };
     Lab.image(ctx, M.data, M.rows, M.cols, box, -30, 0, 'heat');
-    const ax = Lab.axes(ctx, box, [-1, 1], [-M.nm, M.nm], { grid: false, xlabel: 'delay τ / T', ylabel: 'Doppler shift ν·T (unitless)', title: '|χ(τ, ν)| (dB)', nx: 5 });
+    const ax = Lab.axes(ctx, box, [-1, 1], [-M.nm, M.nm], { grid: false, xlabel: 'delay τ / T', ylabel: 'Doppler shift ν·T (unitless)', title: '|χ(τ, ν)| (dB)', nx: 5, xticks: box.w < 420 ? [-1, -0.5, 0, 0.5, 1] : undefined });
     const nuD = 2 * v * AFf0 / C, nT = nuD * AFT;
     ctx.save(); ctx.strokeStyle = c.fg; ctx.lineWidth = 1.2; ctx.setLineDash([5, 3]); (Lab.on('m10-af-leg', 'nud') ? [nT, -nT] : []).forEach(y => { ctx.beginPath(); ctx.moveTo(box.x, ax.Y(y)); ctx.lineTo(box.x + box.w, ax.Y(y)); ctx.stroke(); }); ctx.restore();
     /* cuts at nu = 0 and nu = nuD */
     const nc = 241, xs = [], c0 = [], cD = [];
     for (let i = 0; i < nc; i++) { const tau = (-1 + 2 * i / (nc - 1)) * AFT; xs.push(tau / AFT); c0.push(Math.max(-40, dB(chi(wv, tau, 0)))); cD.push(Math.max(-40, dB(chi(wv, tau, nuD)))); }
-    const ax2 = Lab.axes(ctx, { x: 54, y: 332, w: w - 70, h: 100 }, [-1, 1], [-40, 2], { xlabel: 'delay τ / T', ylabel: '|χ| (dB)', title: 'Output at ν = 0 (gray) and νD (blue)', yticks: [-40, -20, 0], nx: 5 });
+    const ax2 = Lab.axes(ctx, { x: 54, y: 332, w: w - 70, h: 100 }, [-1, 1], [-40, 2], { xlabel: 'delay τ / T', ylabel: '|χ| (dB)', title: 'Output at ν = 0 (gray) and νD (blue)', yticks: [-40, -20, 0], nx: 5, xticks: w < 490 ? [-1, -0.5, 0, 0.5, 1] : undefined });
     if (Lab.on('m10-af-leg', 'c0')) Lab.line(ctx, ax2, xs, c0, c.muted, 2.2); if (Lab.on('m10-af-leg', 'cd')) Lab.line(ctx, ax2, xs, cD, c.accent, 1.4, [6, 4]);
     /* fine peak search at nu = nuD */
     /* peak location: closed form for LFM, |chi| = (1-|tau|/T)|sinc((nu + k tau)(T-|tau|))|, golden-section search; tau = 0 for the burst and Barker (corner of the chip triangle) */

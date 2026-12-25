@@ -115,7 +115,8 @@
           <div class="btn-row"><button class="btn" id="m5-wb-prev" type="button">Previous</button><button class="btn solid" id="m5-wb-next" type="button">Next step</button></div></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Highlights:</strong> blue = entries used in the current step, pink = the operand they meet (or entries already summed). Complex entries use \(j = \sqrt{-1}\); MATLAB prints i. <strong>Try:</strong> step through A·x in both pictures and check that row 2 and the running column sum both give 3. In "A·B versus B·A" every entry of AB − BA is shown. In "Tiny DAS", pixel 2 receives 0.75 of pixel 1's echo: that leakage is the PSF tail, the off-diagonal of \(BB^{T}\).</div>
+    <div class="demo-foot"><strong>Highlights:</strong> blue = entries used in the current step, pink = the operand they meet (or entries already summed). Complex entries use \(j = \sqrt{-1}\); MATLAB prints i. <strong>Try:</strong><ol class="try-steps"><li>Step through A·x in both pictures and check that row 2 and the running column sum both give 3. In "A·B versus B·A" every entry of AB − BA is shown.</li>
+<li>In "Tiny DAS", pixel 2 receives 0.75 of pixel 1's echo: that leakage is the PSF tail, the off-diagonal of \(BB^{T}\).</li></ol></div>
   </div>
 
   <div class="tbl-wrap"><table>
@@ -215,7 +216,8 @@
         <div class="readout" id="m5-tf-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> pick "Near-singular" and drag \(a_{2}\) onto the line of \(a_{1}\): the ellipse flattens to a segment, \(\det \to 0, \sigma_{2} \to 0\), rank drops to 1. Apply \(R_{90}\cdot A\) then undo with three more presses, versus \(A\cdot R_{90}\): the parallelogram is the same set but the columns are permuted, so the two products differ. Reflection gives det = −1 (orientation flip), projection gives det = 0 with eigenvalues exactly 1 and 0.<span class="symnote">Symbols used here: A = [a b; c d], the 2×2 matrix; a₁ = Ae₁ and a₂ = Ae₂, its columns; x = (x₁, x₂), an input vector; λ, the eigenvalues; σ₁ ≥ σ₂, the singular values with directions u₁, u₂; κ = σ₁/σ₂, the condition number.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Pick "Near-singular" and drag \(a_{2}\) onto the line of \(a_{1}\): the ellipse flattens to a segment, \(\det \to 0, \sigma_{2} \to 0\), rank drops to 1.</li>
+<li>Apply \(R_{90}\cdot A\) then undo with three more presses, versus \(A\cdot R_{90}\): the parallelogram is the same set but the columns are permuted, so the two products differ. Reflection gives det = −1 (orientation flip), projection gives det = 0 with eigenvalues exactly 1 and 0.</li></ol><span class="symnote">Symbols used here: A = [a b; c d], the 2×2 matrix; a₁ = Ae₁ and a₂ = Ae₂, its columns; x = (x₁, x₂), an input vector; λ, the eigenvalues; σ₁ ≥ σ₂, the singular values with directions u₁, u₂; κ = σ₁/σ₂, the condition number.</span></div>
   </div>
 
   <div class="callout intuit"><span class="label">Intuition</span><p>Read a matrix by its columns first: if you know where \(e_{1}\) and \(e_{2}\) land, you know where everything lands, because every other point is a weighted sum of those two. Turn on "show x → Ax" to see \(A\mathbf{x}\) built tip-to-tail as \(x_{1}\mathbf{a}_{1} + x_{2}\mathbf{a}_{2}\).</p></div>
@@ -274,7 +276,10 @@
         <div class="readout" id="m5-fs-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> with \(\sigma_{2} = 0\), drag b onto the column-space line (it snaps): a whole line of exact solutions appears, parallel to N(A), and \(x^{+}\) is the point on it nearest the origin. Pull b off the line: no exact solution, the residual is along \(N(A^{T})\). Now set \(\sigma_{2} = 0.03\): the solution becomes unique but \(\lVert x\rVert\) explodes (off the panel). Tick "truncate" to get the well-behaved rank-1 answer back. That last step is regularization in miniature (§05.6).<span class="symnote">Symbols used here: v₁ and u₁, the first right and left singular vectors; σ₁ and σ₂, the singular values; r, the rank; C(A) and N(A), column space and null space (Aᵀ for the row side); b, the data vector; x⁺, the minimum-norm (pseudo-inverse) solution.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>With \(\sigma_{2} = 0\), drag b onto the column-space line (it snaps): a whole line of exact solutions appears, parallel to N(A), and \(x^{+}\) is the point on it nearest the origin.</li>
+<li>Pull b off the line: no exact solution, the residual is along \(N(A^{T})\).</li>
+<li>Now set \(\sigma_{2} = 0.03\): the solution becomes unique but \(\lVert x\rVert\) explodes (off the panel).</li>
+<li>Tick "truncate" to get the well-behaved rank-1 answer back. That last step is regularization in miniature (§05.6).</li></ol><span class="symnote">Symbols used here: v₁ and u₁, the first right and left singular vectors; σ₁ and σ₂, the singular values; r, the rank; C(A) and N(A), column space and null space (Aᵀ for the row side); b, the data vector; x⁺, the minimum-norm (pseudo-inverse) solution.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>Pulse-echo sound-speed tomography (\(A\mathbf{s} = \Delta \mathbf{t}\), 05.8) has an effectively nonempty null space. With a linear array the usable ray paths are all within a few tens of degrees of vertical, so slowness patterns that vary along depth and integrate to nearly zero along every steep path are (almost) invisible: their component lies in N(A). No amount of data from the same geometry recovers them; a regularizer or prior (<a href="{{PART2_URL}}#m13" target="_blank" rel="noopener">Module 13</a>, Inverse problems) chooses that component for you. Knowing N(A) tells you which artifacts in a SoS map are geometry, not tissue.</p></div>
@@ -324,7 +329,9 @@
         <div class="readout" id="m5-ls-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Model:</strong> 25 frequencies from 2 to 8 MHz, y = 2 − 1.0·f dB (\(\alpha_{0} = 0.5\) dB/cm/MHz over Δz = 1 cm, round trip), columns \(t^{k}\) with t = (f − 5)/3, solved by QR (modified Gram–Schmidt). <strong>Try:</strong> nudge the coefficient and watch \(\lVert r\rVert^{2}\) grow by exactly \(\delta^{2}\lVert a_{1}\rVert^{2}\) while \(A^{T}r\) leaves zero. Raise the order to 8: the residual shrinks (more columns, bigger C(A)) but the curve chases noise and κ(A) climbs. Add the outlier: the slope moves by about +0.20 dB/MHz, three times its noise standard error.<span class="symnote">Symbols used here: f, frequency in MHz; y, the log-spectral ratio in dB; A, the polynomial design matrix; x̂, the least-squares coefficients; r = y − A x̂, the residual; σ, the noise standard deviation in dB; κ(A), the condition number; α₀, the attenuation coefficient in dB/cm/MHz.</span></div>
+    <div class="demo-foot"><strong>Model:</strong> 25 frequencies from 2 to 8 MHz, y = 2 − 1.0·f dB (\(\alpha_{0} = 0.5\) dB/cm/MHz over Δz = 1 cm, round trip), columns \(t^{k}\) with t = (f − 5)/3, solved by QR (modified Gram–Schmidt). <strong>Try:</strong><ol class="try-steps"><li>Nudge the coefficient and watch \(\lVert r\rVert^{2}\) grow by exactly \(\delta^{2}\lVert a_{1}\rVert^{2}\) while \(A^{T}r\) leaves zero.</li>
+<li>Raise the order to 8: the residual shrinks (more columns, bigger C(A)) but the curve chases noise and κ(A) climbs.</li>
+<li>Add the outlier: the slope moves by about +0.20 dB/MHz, three times its noise standard error.</li></ol><span class="symnote">Symbols used here: f, frequency in MHz; y, the log-spectral ratio in dB; A, the polynomial design matrix; x̂, the least-squares coefficients; r = y − A x̂, the residual; σ, the noise standard deviation in dB; κ(A), the condition number; α₀, the attenuation coefficient in dB/cm/MHz.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>QUS spectral fits are least squares on log spectra. The spectral-difference attenuation estimate fits the log-ratio of power spectra from two depths against frequency; for \(\alpha (f) = \alpha_{0}f\) the slope is \(-2\alpha_{0}\Delta z\) (dB/MHz), here −1 dB/MHz. Backscatter coefficient and effective scatterer size fits have the same structure with different columns. In ULM, a Gaussian PSF becomes a quadratic in the log domain, so a fast sub-pixel localizer is a 6-column least-squares fit of log-intensity around the peak.</p></div>
@@ -379,7 +386,7 @@
       <div class="controls">
         <div class="ctrl"><label for="m5-cn-phi">Column angle φ (deg) <output id="m5-cn-phi-o"></output> <span class="hint">angle between the columns a₁ and a₂ of A</span></label><input type="range" id="m5-cn-phi" min="2" max="90" step="1" value="20"></div>
         <div class="ctrl"><label for="m5-cn-sig">Noise σ on b <output id="m5-cn-sig-o"></output> <span class="hint">standard deviation of each component of δb</span></label><input type="range" id="m5-cn-sig" min="0.01" max="0.2" step="0.005" value="0.05"></div>
-        <div class="ctrl"><label for="m5-cn-lam">Tikhonov λ <output id="m5-cn-lam-o"></output> <span class="hint">regularization weight; 0 = plain inverse A⁻¹</span></label><input type="range" id="m5-cn-lam" min="0" max="100" step="1" value="0"></div>
+        <div class="ctrl"><label for="m5-cn-lam">Tikhonov λ <output id="m5-cn-lam-o"></output> <span class="hint">regularization weight, log scale 10⁻³ to 1; 0 = plain inverse A⁻¹</span></label><input type="range" id="m5-cn-lam" min="0" max="100" step="1" value="0"></div>
         <div class="btn-row"><button class="btn" id="m5-cn-rs" type="button">Reseed (600 draws)</button></div>
         <div class="readout" id="m5-cn-read"></div>
       </div>
@@ -483,12 +490,14 @@
         <div class="ctrl"><label for="m5-ft-f0">Frequency f (MHz) <output id="m5-ft-f0-o"></output> <span class="hint">sets the wavelength λ = c/f</span></label><input type="range" id="m5-ft-f0" min="2" max="8" step="0.1" value="5"></div>
         <div class="ctrl"><label for="m5-ft-th">Angle θ (deg) <output id="m5-ft-th-o"></output> <span class="hint">arrival angle of the plane wave, or direction of the point source</span></label><input type="range" id="m5-ft-th" min="-45" max="45" step="0.5" value="10"></div>
         <div class="ctrl"><label for="m5-ft-ab">Phase-screen rms (rad) <output id="m5-ft-ab-o"></output> <span class="hint">rms of the phase error φₙ added across the elements</span></label><input type="range" id="m5-ft-ab" min="0" max="2" step="0.05" value="0"></div>
-        <label class="check"><input type="checkbox" id="m5-ft-co"> apply correction Dᴴ</label>
+        <div class="ctrl"><label class="check"><input type="checkbox" id="m5-ft-co"> apply correction Dᴴ</label><span class="hint">correction and reseed act once the phase-screen rms is above 0</span></div>
         <div class="btn-row"><button class="btn" id="m5-ft-rs" type="button">Reseed screen</button></div>
         <div class="readout" id="m5-ft-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at 5 MHz sweep θ: the energy sits in one or two bins (leakage when k_θ is not an integer), and past ±30.9° it wraps to the other side of the spectrum. Drop to 3 MHz and the wrap moves out. Add a phase screen: \(\lVert x\rVert^{2} = \lVert Fx\rVert^{2}\) never changes (unitary), but the energy spreads across many plane-wave bins; \(D^{H}\) undoes it exactly because the screen is a diagonal unitary matrix. A point source is not sparse in this basis at all.<span class="symnote">Symbols used here: N = 128, the element count; n, the element index; p = 0.3 mm, the pitch; f, the frequency in MHz; λ, the wavelength in mm; θ, the arrival angle in degrees; xₙ, the complex element signal; φₙ, the phase screen in rad; F, the unitary DFT; k, the bin; D, the phase-correction matrix.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At 5 MHz sweep θ: the energy sits in one or two bins (leakage when k_θ is not an integer), and past ±30.9° it wraps to the other side of the spectrum.</li>
+<li>Drop to 3 MHz and the wrap moves out.</li>
+<li>Add a phase screen: \(\lVert x\rVert^{2} = \lVert Fx\rVert^{2}\) never changes (unitary), but the energy spreads across many plane-wave bins; \(D^{H}\) undoes it exactly because the screen is a diagonal unitary matrix. A point source is not sparse in this basis at all.</li></ol><span class="symnote">Symbols used here: N = 128, the element count; n, the element index; p = 0.3 mm, the pitch; f, the frequency in MHz; λ, the wavelength in mm; θ, the arrival angle in degrees; xₙ, the complex element signal; φₙ, the phase screen in rad; F, the unitary DFT; k, the bin; D, the phase-correction matrix.</span></div>
   </div>
 
   <div class="callout intuit"><span class="label">Intuition</span><p>A change of basis does not change the signal, only which coordinates are large. A basis is useful when the thing you care about is sparse in it: a plane wave is one DFT coefficient, a near-field point echo is spread over many, tissue clutter is a few vectors of the SVD basis (Module 06). Choosing the basis is half of every algorithm in the ULM, sound-speed and aberration-correction literature.</p></div>
@@ -609,7 +618,9 @@
         <div class="readout" id="m5-im-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Model:</strong> \(f_{0} = 5\) MHz, Gaussian pulse with −6 dB bandwidth 3 MHz (60%), pitch 0.3 mm, c = 1540 m/s, 0° plane-wave transmit; image = \(H^{H} W H \gamma\) evaluated analytically through the pulse autocorrelation. <strong>Try:</strong> double the elements and the lateral width halves (λz/D; this holds while the aperture is smaller than the depth: at 128 elements, F-number 0.5, the paraxial formula underestimates the width by about 20 %). Switch to Hann: sidelobes drop, width grows about 1.65×. Add a second scatterer: the image is the complex sum of two columns; below about one PSF width the dip between them disappears.<span class="symnote">Symbols used here: H, the forward model matrix (pixels to channel data); e_j, the unit vector selecting pixel j; W, the receive apodization; Hᴴ, the conjugate transpose (delay-and-sum); D, the aperture width; λ, the wavelength; z, depth and x, lateral position in mm.</span></div>
+    <div class="demo-foot"><strong>Model:</strong> \(f_{0} = 5\) MHz, Gaussian pulse with −6 dB bandwidth 3 MHz (60%), pitch 0.3 mm, c = 1540 m/s, 0° plane-wave transmit; image = \(H^{H} W H \gamma\) evaluated analytically through the pulse autocorrelation. <strong>Try:</strong><ol class="try-steps"><li>Double the elements and the lateral width halves (λz/D; this holds while the aperture is smaller than the depth: at 128 elements, F-number 0.5, the paraxial formula underestimates the width by about 20 %).</li>
+<li>Switch to Hann: sidelobes drop, width grows about 1.65×.</li>
+<li>Add a second scatterer: the image is the complex sum of two columns; below about one PSF width the dip between them disappears.</li></ol><span class="symnote">Symbols used here: H, the forward model matrix (pixels to channel data); e_j, the unit vector selecting pixel j; W, the receive apodization; Hᴴ, the conjugate transpose (delay-and-sum); D, the aperture width; λ, the wavelength; z, depth and x, lateral position in mm.</span></div>
   </div>
 
   <div class="prose">
@@ -942,6 +953,16 @@
 #m5 .svgfig .grid { stroke: var(--rule); stroke-width: 1; }
 #m5 .svgfig .col { fill: var(--accent-wash); stroke: var(--accent); }
 #m5 .svgfig .blob { fill: var(--accent); opacity: 0.35; }
+
+/* UX audit 2026-12-24: touch targets on phones and touch screens; animation buttons sit under the picture */
+@media (pointer: coarse), (max-width: 600px) {
+  #m5 .demo .btn, #m5 .demo .ctrl select, #m5 .demo .zbar button { min-height: 40px; }
+  #m5 .demo .zbar button { min-width: 40px; }
+  #m5 .demo .check { min-height: 40px; }
+  #m5 .demo input[type=checkbox], #m5 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m5 .demo .ctrl input[type=range] { min-height: 30px; }
+}
+#m5 .stagebar { justify-content: flex-start; align-items: center; } #m5 .stagebar > .ctrl { flex: 1 1 100%; }
 </style>
 
 <script>
@@ -2164,4 +2185,28 @@
   Lab.cardGrid('m5', 'm5-op', OP);
 
 })();
+</script>
+
+<script>
+/* UX audit 2026-12-24: move the play / step buttons (or the one key slider) of a demo next to its picture, so on a phone
+   the control and what it changes are on one screen. The same element is moved, so its listeners stay attached.
+   An id written as '<id' goes above the first canvas, any other id directly below it. */
+(() => { ['m5-tf-ra', 'm5-tf-ar'].forEach(k => { const pre = k[0] === '<', id = pre ? k.slice(1) : k, el = document.getElementById(id); if (!el) return;
+  const d = el.closest('.demo'), st = d && d.querySelector('.stage'), cv = st && st.querySelector('canvas, svg'); if (!cv) return;
+  const node = el.type === 'range' ? el.closest('.ctrl') : el, cls = pre ? 'stagebar pre' : 'stagebar post';
+  let bar = st.querySelector('.' + cls.replace(' ', '.'));
+  if (!bar) { bar = document.createElement('div'); bar.className = 'btn-row ' + cls;
+    const host = cv.parentElement === st ? cv : cv.parentElement;
+    if (pre) (host === cv ? cv : host).before(bar); else if (host === cv) cv.after(bar); else host.appendChild(bar); }
+  const row = node.parentElement; bar.appendChild(node);
+  if (row && row.classList.contains('btn-row') && !row.children.length) { const c = row.parentElement; row.remove(); if (c && c.classList.contains('ctrl') && !c.children.length) c.remove(); } }); })();
+</script>
+<script>
+/* UX audit 2026-12-24 (gates): dim a control while the setting it depends on makes it inert (it stays usable; nothing is computed differently). */
+(() => { const G = [['m5-tf-x1', 'm5-tf-sx', (v, c) => c], ['m5-tf-x2', 'm5-tf-sx', (v, c) => c], ['m5-im-dx', 'm5-im-two', (v, c) => c], ['m5-ft-co', 'm5-ft-ab', (v, c) => +v>0], ['m5-ft-rs', 'm5-ft-ab', (v, c) => +v>0]];
+  const upd = () => G.forEach(([id, gid, f]) => { const el = document.getElementById(id), g = document.getElementById(gid); if (!el || !g) return;
+    const on = f(g.value, g.checked), box = el.type === 'range' ? el.closest('.ctrl') : (el.closest('label.check') || el);
+    if (box) { box.style.opacity = on ? '' : '0.45'; box.title = on ? '' : 'inactive with the current setting'; } });
+  [...new Set(G.map(x => x[1]))].forEach(gid => { const g = document.getElementById(gid); if (g) { g.addEventListener('input', upd); g.addEventListener('change', upd); } });
+  upd(); })();
 </script>

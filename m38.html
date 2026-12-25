@@ -354,7 +354,9 @@ Sign-off: [security lead]  [regulatory lead]  [date]</code></pre>
           <div class="btn-row"><button class="btn" type="button" id="m38-tm-case">Running case</button><button class="btn" type="button" id="m38-tm-all">All controls</button><button class="btn" type="button" id="m38-tm-none">No controls</button><button class="btn" type="button" id="m38-tm-copy">Copy threats as text</button></div></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>What to see:</strong> with every interface on, the diagram yields 20 threats: 0 Low, 5 Medium and 15 High before controls; the running-case control set leaves 14 Low, 6 Medium and none High (all 14 controls: 16, 4, 0), the same numbers the Octave script prints. In this model severity never moves; only exploitability does. <strong>Model limits:</strong> the Wi-Fi toggle removes the radio link only (T17); upload, DICOM, service and update traffic have their own toggles or are assumed to arrive by any route, including media, so T08 stays live with every interface off. <strong>Try:</strong> turn off Remote service: exactly three threats disappear (T10, T11, T12), which no control could achieve. Turn off every interface: 9 threats remain (physical access, boot and update tampering, ransomware), and C5, C9 and C11 are flagged as tracing to no live threat. Press "No controls" and open Summary to see the before matrix return. The tampered fleet update (T08, severity 5) never falls below Medium: signed updates (C2) bring it from High to Medium, and nothing brings it lower; only design removes it.</div>
+    <div class="demo-foot"><strong>What to see:</strong> with every interface on, the diagram yields 20 threats: 0 Low, 5 Medium and 15 High before controls; the running-case control set leaves 14 Low, 6 Medium and none High (all 14 controls: 16, 4, 0), the same numbers the Octave script prints. In this model severity never moves; only exploitability does. <strong>Model limits:</strong> the Wi-Fi toggle removes the radio link only (T17); upload, DICOM, service and update traffic have their own toggles or are assumed to arrive by any route, including media, so T08 stays live with every interface off. <strong>Try:</strong><ol class="try-steps"><li>Turn off Remote service: exactly three threats disappear (T10, T11, T12), which no control could achieve.</li>
+<li>Turn off every interface: 9 threats remain (physical access, boot and update tampering, ransomware), and C5, C9 and C11 are flagged as tracing to no live threat.</li>
+<li>Press "No controls" and open Summary to see the before matrix return. The tampered fleet update (T08, severity 5) never falls below Medium: signed updates (C2) bring it from High to Medium, and nothing brings it lower; only design removes it.</li></ol></div>
   </div>
 
   <div class="prose">
@@ -477,7 +479,8 @@ Sign-off: [security lead]  [regulatory lead]  [date]</code></pre>
       </div>
       <div class="controls"><div class="readout m38-cv-out" id="m38-cv-out"></div></div>
     </div>
-    <div class="demo-foot"><strong>What to see:</strong> the base score is the impact part (what the attacker gets: C, I, A and scope) plus the exploitability part (what it takes: AV, AC, PR, UI), multiplied by 1.08 when scope is changed, capped at 10 and rounded up to one decimal; it is 0 when there is no impact. <strong>Try:</strong> keep C, I and A High and walk the attack vector from Network to Physical: 9.8, 8.8, 8.4, 6.8 (with no user interaction). The default vector, a local file a user opens with full impact, scores 7.8 High: the score of the DICOM preamble polyglot advisory CVE-2019-11687. Set C, I and A to None: the score is 0 whatever the attack vector.</div>
+    <div class="demo-foot"><strong>What to see:</strong> the base score is the impact part (what the attacker gets: C, I, A and scope) plus the exploitability part (what it takes: AV, AC, PR, UI), multiplied by 1.08 when scope is changed, capped at 10 and rounded up to one decimal; it is 0 when there is no impact. <strong>Try:</strong><ol class="try-steps"><li>Keep C, I and A High and walk the attack vector from Network to Physical: 9.8, 8.8, 8.4, 6.8 (with no user interaction). The default vector, a local file a user opens with full impact, scores 7.8 High: the score of the DICOM preamble polyglot advisory CVE-2019-11687.</li>
+<li>Set C, I and A to None: the score is 0 whatever the attack vector.</li></ol></div>
   </div>
 
   <div class="prose">
@@ -1852,3 +1855,14 @@ Consistency check: every item matches the threat model, MDS2 and conformance sta
   });
 })();
 </script>
+<style>
+/* UX audit 2026-12-24 (demo usability): touch targets on phones and touch screens (same rule set as Modules 1-9);
+   the reset button and the controls-under-the-first-plot layout are shared, in shell.html */
+@media (pointer: coarse), (max-width: 600px) {
+  #m38 .demo .btn, #m38 .demo .ctrl select, #m38 .demo .zbar button, #m38 .demo .m38-cv-met button { min-height: 40px; }
+  #m38 .demo .zbar button { min-width: 40px; }
+  #m38 .demo .m37-chk, #m38 .demo label:has(> input[type=checkbox]) { min-height: 40px; display: flex; align-items: center; gap: 8px; }
+  #m38 .demo input[type=checkbox], #m38 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m38 .demo .ctrl input[type=range] { min-height: 30px; }
+}
+</style>

@@ -92,7 +92,11 @@
         <div class="readout" id="m32-d1-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> with the defaults the CF peaks within about a meter per second of V<sub>rms</sub>, 33 m/s below the liver it is meant to measure. Set the fat to 0: the peak moves onto the liver speed. Push the target to 90 mm: the average approaches the liver but never reaches it, and the peak broadens (the aperture is capped at 38.4 mm, so F grows). Raise the F-number to 3: the peak widens as F² predicts <span class="eqref">(32.1)</span>. In the phase panel, move ĉ off the optimum: the residual is a parabola; at the optimum only a small quartic term remains, the non-hyperbolic moveout of the layered medium.<span class="symnote">Symbols used here: ĉ, the sound speed assumed by the beamformer (m/s), and ĉ*, the one that maximizes CF; CF, the coherence factor (1 = all elements aligned); z, target depth (mm); T, one-way vertical travel time; V<sub>h</sub> = z/T, the harmonic average speed; V<sub>rms</sub>, the time-weighted rms speed; F, receive F-number (depth over aperture width).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>With the defaults the CF peaks within about a meter per second of V<sub>rms</sub>, 33 m/s below the liver it is meant to measure.</li>
+<li>Set the fat to 0: the peak moves onto the liver speed.</li>
+<li>Push the target to 90 mm: the average approaches the liver but never reaches it, and the peak broadens (the aperture is capped at 38.4 mm, so F grows).</li>
+<li>Raise the F-number to 3: the peak widens as F² predicts <span class="eqref">(32.1)</span>.</li>
+<li>In the phase panel, move ĉ off the optimum: the residual is a parabola; at the optimum only a small quartic term remains, the non-hyperbolic moveout of the layered medium.</li></ol><span class="symnote">Symbols used here: ĉ, the sound speed assumed by the beamformer (m/s), and ĉ*, the one that maximizes CF; CF, the coherence factor (1 = all elements aligned); z, target depth (mm); T, one-way vertical travel time; V<sub>h</sub> = z/T, the harmonic average speed; V<sub>rms</sub>, the time-weighted rms speed; F, receive F-number (depth over aperture width).</span></div>
   </div>
   <div class="rf-grid" id="m32-g2"></div>
 
@@ -145,7 +149,9 @@
         <div class="readout" id="m32-d2-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> the gray naive curve swings by ±100 m/s at depth even though every average is within 2 m/s: that is the z/Δz factor of <span class="eqref">(32.5)</span>. Untick the discrepancy box and slide λ: small λ follows the noise, large λ flattens the fat–muscle step and drags the liver toward the average. The layer fit is the best of the three whenever the interfaces are right; pick the lesion case and it misses the lesion entirely, because the prior has no layer there, and the liver value absorbs it (about 1564 instead of 1580 m/s with an error bar of ±0.7), while Tikhonov shows a blurred dip. Widen the spacing to 4 mm: the naive noise drops fourfold, the resolution with it.<span class="symnote">Symbols used here: σ, noise std of each average speed (m/s); Δz, depth spacing of the averages (mm); λ, the Tikhonov smoothness weight; χ²/m, the noise-weighted data misfit per measurement (m measurements), which the discrepancy principle sets to 1; RMSE, root-mean-square error of the profile against the truth (m/s).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>The gray naive curve swings by ±100 m/s at depth even though every average is within 2 m/s: that is the z/Δz factor of <span class="eqref">(32.5)</span>.</li>
+<li>Untick the discrepancy box and slide λ: small λ follows the noise, large λ flattens the fat–muscle step and drags the liver toward the average. The layer fit is the best of the three whenever the interfaces are right; pick the lesion case and it misses the lesion entirely, because the prior has no layer there, and the liver value absorbs it (about 1564 instead of 1580 m/s with an error bar of ±0.7), while Tikhonov shows a blurred dip.</li>
+<li>Widen the spacing to 4 mm: the naive noise drops fourfold, the resolution with it.</li></ol><span class="symnote">Symbols used here: σ, noise std of each average speed (m/s); Δz, depth spacing of the averages (mm); λ, the Tikhonov smoothness weight; χ²/m, the noise-weighted data misfit per measurement (m measurements), which the discrepancy principle sets to 1; RMSE, root-mean-square error of the profile against the truth (m/s).</span></div>
   </div>
   <div class="rf-grid" id="m32-g3"></div>
 
@@ -239,7 +245,11 @@
         <div class="readout" id="m32-d3-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at 15° the shift below the inclusion reaches the full chord delay, about 170 ns: switch to wrapped phase and count the wraps. Choose the 2° step: no wrap, and this is why CUTE differences small steps and accumulates. Set the inclusion contrast to 0: what is left is the fat layer, a few ns even though the layer delays every echo by 161 ns. Common mid-angle doubles both the inclusion and the layer signal. Raise f₀ to 8 MHz: more phase per ns, more wraps, and smaller σ<sub>τ</sub> at the same ρ. Drop ρ to 0.6 with the jitter on and watch the layer signal disappear.<span class="symnote">Symbols used here: θ, transmit steering angle; Δc, inclusion speed minus 1540 m/s; Δs, the matching slowness deviation (ns/mm); S, vertical one-way delay of the fat layer (ns); f₀, center frequency (MHz); ρ, correlation of the speckle between the two images; N, samples per phase estimate; σ<sub>φ</sub> and σ<sub>τ</sub>, the resulting phase (rad) and delay (ns) jitter.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At 15° the shift below the inclusion reaches the full chord delay, about 170 ns: switch to wrapped phase and count the wraps.</li>
+<li>Choose the 2° step: no wrap, and this is why CUTE differences small steps and accumulates.</li>
+<li>Set the inclusion contrast to 0: what is left is the fat layer, a few ns even though the layer delays every echo by 161 ns. Common mid-angle doubles both the inclusion and the layer signal.</li>
+<li>Raise f₀ to 8 MHz: more phase per ns, more wraps, and smaller σ<sub>τ</sub> at the same ρ.</li>
+<li>Drop ρ to 0.6 with the jitter on and watch the layer signal disappear.</li></ol><span class="symnote">Symbols used here: θ, transmit steering angle; Δc, inclusion speed minus 1540 m/s; Δs, the matching slowness deviation (ns/mm); S, vertical one-way delay of the fat layer (ns); f₀, center frequency (MHz); ρ, correlation of the speckle between the two images; N, samples per phase estimate; σ<sub>φ</sub> and σ<sub>τ</sub>, the resulting phase (rad) and delay (ns) jitter.</span></div>
   </div>
   <div class="rf-grid" id="m32-g4"></div>
 
@@ -279,7 +289,10 @@
         <div class="readout" id="m32-d4-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> click a cell in either panel to see its resolution kernel (a row of R): narrow laterally, long axially, and longer with depth. Shrink θ<sub>max</sub> to 10°: the kernels become vertical streaks, the missing cone made visible. Choose the layered phantom: with the default cell-consistent data both designs recover the 5 mm fat layer and the liver mean. Switch the data to fine-ray and press the oracle button for each design: now neither recovers the fat layer and the mean level drifts, so the blind spot is the forward model, not the geometry alone; the error comes from the model, not the 2 ns noise (set the noise to 0 and it barely changes).<span class="symnote">Symbols used here: θ<sub>max</sub>, widest steering angle; K, number of angles; λ, regularization weight; R, the resolution matrix (each row is the blur that maps the true map onto one reconstructed cell); FWHM, full width at half maximum of that blur (mm); RMSE, rms error of the map (m/s).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Click a cell in either panel to see its resolution kernel (a row of R): narrow laterally, long axially, and longer with depth.</li>
+<li>Shrink θ<sub>max</sub> to 10°: the kernels become vertical streaks, the missing cone made visible.</li>
+<li>Choose the layered phantom: with the default cell-consistent data both designs recover the 5 mm fat layer and the liver mean.</li>
+<li>Switch the data to fine-ray and press the oracle button for each design: now neither recovers the fat layer and the mean level drifts, so the blind spot is the forward model, not the geometry alone; the error comes from the model, not the 2 ns noise (set the noise to 0 and it barely changes).</li></ol><span class="symnote">Symbols used here: θ<sub>max</sub>, widest steering angle; K, number of angles; λ, regularization weight; R, the resolution matrix (each row is the blur that maps the true map onto one reconstructed cell); FWHM, full width at half maximum of that blur (mm); RMSE, rms error of the map (m/s).</span></div>
   </div>
   <div class="rf-grid" id="m32-g5"></div>
 
@@ -328,7 +341,10 @@
         <div class="readout" id="m32-d5-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> with the CF loss the valley is long and tilted: fat and liver speed trade against each other (a slower fat and a faster liver give nearly the same average), which is the layer ambiguity of Sections 32.3–32.5 seen as an optimization landscape. Thin the fat to 4 mm: the descent stops partway along the valley at almost zero loss, flagged as a flat valley rather than a wrong minimum. Switch to the phase loss: at lag 8 and 5 MHz it still converges from every corner. Raise the lag to 16, or the frequency to 10 MHz, and click near the lower-left corner: the descent stalls on a wrapped plateau, the cycle skipping of Module 14. Lag 1 is smooth but shallow. The grid minimum sits about 2 m/s from the true fat speed: the straight-ray model ignores refraction, a bias no optimizer removes.<span class="symnote">Symbols used here: ĉ₁ and ĉ₂, the assumed fat and liver speeds being optimized (m/s); c₁ and c₂, the true ones; CF, coherence factor (1 = all elements aligned); ℓ, element lag of the phase loss; f₀, center frequency (MHz).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>With the CF loss the valley is long and tilted: fat and liver speed trade against each other (a slower fat and a faster liver give nearly the same average), which is the layer ambiguity of Sections 32.3–32.5 seen as an optimization landscape.</li>
+<li>Thin the fat to 4 mm: the descent stops partway along the valley at almost zero loss, flagged as a flat valley rather than a wrong minimum.</li>
+<li>Switch to the phase loss: at lag 8 and 5 MHz it still converges from every corner.</li>
+<li>Raise the lag to 16, or the frequency to 10 MHz, and click near the lower-left corner: the descent stalls on a wrapped plateau, the cycle skipping of Module 14. Lag 1 is smooth but shallow. The grid minimum sits about 2 m/s from the true fat speed: the straight-ray model ignores refraction, a bias no optimizer removes.</li></ol><span class="symnote">Symbols used here: ĉ₁ and ĉ₂, the assumed fat and liver speeds being optimized (m/s); c₁ and c₂, the true ones; CF, coherence factor (1 = all elements aligned); ℓ, element lag of the phase loss; f₀, center frequency (MHz).</span></div>
   </div>
   <div class="rf-grid" id="m32-g6"></div>
 
@@ -376,7 +392,9 @@
         <div class="readout" id="m32-d6-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> with the defaults the average is dominated by the layer bias (−37 m/s), more than twice the gap between the healthy and steatotic cut-offs. Switch to the local estimate: the layer bias disappears, but differencing over 10 mm at 40 mm multiplies the random term by 5 <span class="eqref">(32.5)</span>; average more kernels or widen Δz to win it back. Then raise the calibration error: a 10 ns lens-delay error costs several m/s at any M. The lesson of the capstone in one panel: precision is cheap, locality and calibration are not.<span class="symnote">Symbols used here: z, ROI depth (mm); N, receive elements; σ<sub>t</sub>, per-element delay jitter (ns); M, independent kernels averaged; Δz, span of the two averages that are differenced (mm); δ, edge calibration error (ns); V<sub>rms</sub>, the time-weighted rms speed above the ROI; CRLB, Cramér–Rao lower bound on the random error; ⊕, sum in quadrature.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>With the defaults the average is dominated by the layer bias (−37 m/s), more than twice the gap between the healthy and steatotic cut-offs.</li>
+<li>Switch to the local estimate: the layer bias disappears, but differencing over 10 mm at 40 mm multiplies the random term by 5 <span class="eqref">(32.5)</span>; average more kernels or widen Δz to win it back.</li>
+<li>Then raise the calibration error: a 10 ns lens-delay error costs several m/s at any M. The lesson of the capstone in one panel: precision is cheap, locality and calibration are not.</li></ol><span class="symnote">Symbols used here: z, ROI depth (mm); N, receive elements; σ<sub>t</sub>, per-element delay jitter (ns); M, independent kernels averaged; Δz, span of the two averages that are differenced (mm); δ, edge calibration error (ns); V<sub>rms</sub>, the time-weighted rms speed above the ROI; CRLB, Cramér–Rao lower bound on the random error; ⊕, sum in quadrature.</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>Curvature CRLB \(\sigma_c \ge (4c^{2}F^{2}\sigma_t/z)\sqrt{45/(4N)}\): 1.69 m/s for 64 elements at 30 mm with 5 ns jitter, falling about as \(N^{-2.5}\) at fixed pitch.</li><li>A 1 ns edge calibration error biases the speed by −0.83 m/s, comparable to the CRLB, and never averages out.</li><li>Budget in decreasing order: layer bias (17–45 m/s for an average), model error (tens of m/s), calibration (about 1 m/s per ns), random error; targets are 14 m/s and about 40 m/s.</li><li>Phantom references in the cited studies are quoted at ±5 m/s, so those studies cannot resolve smaller errors; the bound is set by each reference's certified uncertainty.</li></ul></div>
@@ -791,7 +809,7 @@ function cholSolve(M, n, rhsList) { /* M: Float64Array n*n SPD (copied); rhsList
     const rmax = Math.max(...rms.map(L10)), rmin = Math.min(...rms.map(L10)); const map = v => yl[0] + (L10(v) - rmin) / (rmax - rmin + 1e-9) * (yl[1] - yl[0]);
     if (o2('rms')) Lab.line(g.ctx, ax, lams, rms.map(map), c.sig2, 1.5, [5, 3]);
     g.ctx.save(); g.ctx.strokeStyle = c.muted; g.ctx.setLineDash([2, 3]); g.ctx.beginPath(); if (o2('ref')) { g.ctx.moveTo(ax.box.x, ax.Y(0)); g.ctx.lineTo(ax.box.x + ax.box.w, ax.Y(0)); g.ctx.moveTo(ax.X(le), ax.box.y); g.ctx.lineTo(ax.X(le), ax.box.y + ax.box.h); g.ctx.stroke(); } g.ctx.restore(); ax.unclip();
-    g.ctx.save(); g.ctx.font = '11px ' + c.mono; g.ctx.fillStyle = c.accent; g.ctx.fillText('χ²/m (solid); χ² = m dotted', ax.box.x + 6, ax.box.y + 14); g.ctx.fillStyle = c.sig2; g.ctx.fillText('profile RMSE (dashed, log, rescaled): min ' + fmt(Math.min(...rms)) + ' m/s', ax.box.x + 6, ax.box.y + 28); g.ctx.restore();
+    g.ctx.save(); g.ctx.font = '11px ' + c.mono; g.ctx.fillStyle = c.accent; g.ctx.fillText('χ²/m (solid); χ² = m dotted', ax.box.x + 6, ax.box.y + 14); g.ctx.fillStyle = c.sig2; g.ctx.fillText((ax.box.w < 420 ? 'RMSE (dashed, log, rescaled): min ' : 'profile RMSE (dashed, log, rescaled): min ') + fmt(Math.min(...rms)) + ' m/s', ax.box.x + 6, ax.box.y + 28); g.ctx.restore();
     /* readouts */
     const liv = []; for (let j = 0; j < n; j++) if (zc[j] > 20 && !(ci === 2 && zc[j] > 32 && zc[j] < 42)) liv.push(j);
     const mean = liv.reduce((a, j) => a + cT[j], 0) / liv.length, rm = Math.sqrt(liv.reduce((a, j) => a + (cT[j] - ct[j]) ** 2, 0) / liv.length);
@@ -1041,7 +1059,7 @@ Lab.cardGrid('m32', 'm32-g5', G5);
   function draw() {
     const c = Lab.colors();
     const kind = +$('m32-d5-loss').value, lag = +$('m32-d5-lag').value, f0 = +$('m32-d5-f0').value * 1e6, df = +$('m32-d5-df').value * 1e-3, c1 = +$('m32-d5-c1').value, c2 = +$('m32-d5-c2').value, eta = +$('m32-d5-eta').value;
-    $('m32-d5-lag-out').textContent = lag; $('m32-d5-f0-out').textContent = fmt(f0 / 1e6) + ' MHz'; $('m32-d5-df-out').textContent = fmt(df * 1e3) + ' mm'; $('m32-d5-c1-out').textContent = c1 + ' m/s'; $('m32-d5-c2-out').textContent = c2 + ' m/s'; $('m32-d5-eta-out').textContent = eta + ' m/s';
+    $('m32-d5-lag-out').textContent = lag; $('m32-d5-lag').disabled = kind !== 1; $('m32-d5-f0-out').textContent = fmt(f0 / 1e6) + ' MHz'; $('m32-d5-df-out').textContent = fmt(df * 1e3) + ' mm'; $('m32-d5-c1-out').textContent = c1 + ' m/s'; $('m32-d5-c2-out').textContent = c2 + ' m/s'; $('m32-d5-eta-out').textContent = eta + ' m/s';
     scenario(df, c1, c2);
     const lk = [kind, lag, f0].join();
     if (!land || land.key !== lk) { const v = new Float64Array(NG * NG); let mn = 1e9, mi = 0;
@@ -1091,7 +1109,7 @@ Lab.cardGrid('m32', 'm32-g6', G6);
   function draw() {
     const c = Lab.colors();
     const est = +$('m32-d6-est').value, z = +$('m32-d6-z').value * 1e-3, N = +$('m32-d6-N').value, stt = +$('m32-d6-st').value * 1e-9, M = +$('m32-d6-M').value, dz = +$('m32-d6-dz').value * 1e-3, del = +$('m32-d6-cal').value * 1e-9, fat = +$('m32-d6-fat').value * 1e-3, bm = +$('m32-d6-mod').value;
-    $('m32-d6-z-out').textContent = fmt(z * 1e3) + ' mm'; $('m32-d6-N-out').textContent = N; $('m32-d6-st-out').textContent = fmt(stt * 1e9) + ' ns'; $('m32-d6-M-out').textContent = M; $('m32-d6-dz-out').textContent = fmt(dz * 1e3) + ' mm'; $('m32-d6-cal-out').textContent = fmt(del * 1e9) + ' ns'; $('m32-d6-fat-out').textContent = fmt(fat * 1e3) + ' mm'; $('m32-d6-mod-out').textContent = bm + ' m/s';
+    $('m32-d6-z-out').textContent = fmt(z * 1e3) + ' mm'; $('m32-d6-N-out').textContent = N; $('m32-d6-st-out').textContent = fmt(stt * 1e9) + ' ns'; $('m32-d6-M-out').textContent = M; $('m32-d6-dz-out').textContent = fmt(dz * 1e3) + ' mm'; $('m32-d6-dz').disabled = est !== 1; $('m32-d6-cal-out').textContent = fmt(del * 1e9) + ' ns'; $('m32-d6-fat-out').textContent = fmt(fat * 1e3) + ' mm'; $('m32-d6-mod-out').textContent = bm + ' m/s';
     const cl = 1570, A = avgSpeeds(z, fat, 1450, cl), cs = A.Vr;
     let s2 = 0, s4 = 0; const xs = []; for (let i = 0; i < N; i++) { const x = (i - (N - 1) / 2) * PITCH; xs.push(x); s2 += x * x; s4 += x ** 4; } const X = Math.max(...xs);
     const sdx2 = Math.sqrt(s4 / N - (s2 / N) ** 2);
@@ -1245,3 +1263,14 @@ Object.keys(RFL).forEach(k => { const cv = $('m32-rf-' + k); if (cv) cv.insertAd
 /*@@JS-END*/
 })();
 </script>
+
+<!-- ux-audit-2026-12 m28_36 -->
+<style>
+/* Demo usability audit (Dec 2026): phone touch targets of at least 40 px (the reset button and the phone layout are in shell.html) */
+@media (max-width: 860px), (pointer: coarse) {
+  #m32 .demo .ctrl select, #m32 .demo .btn, #m32 .demo .zbar button { min-height: 40px; flex-shrink: 0; }
+  #m32 .demo .ctrl input[type=range] { height: 40px; margin: -8px 0; flex-shrink: 0; }
+  #m32 .demo .ctrl label:has(> input[type=checkbox]), #m32 .demo .ctrl label:has(> input[type=radio]) { min-height: 40px; align-items: center; flex-shrink: 0; }
+  #m32 .demo .ctrl input[type=checkbox], #m32 .demo .ctrl input[type=radio] { width: 20px; height: 20px; }
+}
+</style>

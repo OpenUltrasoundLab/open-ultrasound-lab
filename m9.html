@@ -93,7 +93,9 @@
         <div class="readout" id="m9-pz-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> drag a pole of the resonator toward the circle: the peak narrows as \(2(1 - r)\) and the group delay at the peak grows as \(r/(1 - r)\). Drag it outside: the readout flags instability and the impulse response grows. Move the probe slider: |H| is exactly the product of the gold distances to zeros divided by those to poles. Roots within 0.03 of the real axis snap to a single real root. Gain is normalized to a 0 dB peak (on the 512-point plot grid).<span class="symnote">Symbols used here: z, the complex frequency variable; p and r = |p|, a pole and its radius; ω, the frequency in rad/sample (ω/π = 1 is the Nyquist frequency); e<sup>jω</sup>, the probe point on the unit circle; d<sub>z</sub>, d<sub>p</sub>, its distances to the zeros and poles; g, the gain; H, the frequency response; τ<sub>g</sub>, the group delay in samples; h[n], the impulse response.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Drag a pole of the resonator toward the circle: the peak narrows as \(2(1 - r)\) and the group delay at the peak grows as \(r/(1 - r)\).</li>
+<li>Drag it outside: the readout flags instability and the impulse response grows.</li>
+<li>Move the probe slider: |H| is exactly the product of the gold distances to zeros divided by those to poles. Roots within 0.03 of the real axis snap to a single real root. Gain is normalized to a 0 dB peak (on the 512-point plot grid).</li></ol><span class="symnote">Symbols used here: z, the complex frequency variable; p and r = |p|, a pole and its radius; ω, the frequency in rad/sample (ω/π = 1 is the Nyquist frequency); e<sup>jω</sup>, the probe point on the unit circle; d<sub>z</sub>, d<sub>p</sub>, its distances to the zeros and poles; g, the gain; H, the frequency response; τ<sub>g</sub>, the group delay in samples; h[n], the impulse response.</span></div>
   </div>
   <div class="callout us"><span class="label">Ultrasound link</span><p>Slow-time filters run at the PRF, so pole radii translate into pulses. At PRF = 4 kHz a pole at r = 0.95 rings for about 20 pulses (5 ms), longer than an 8–16-pulse color-flow ensemble. This one number explains why IIR wall filters never reach steady state in color flow (Section 09.7), while the same filter on a 4000-sample RF line at 40 MHz settles in 0.5 µs. In depth, the order-10 elliptic band-pass of Demo 09.4 delays its 3 MHz edge by 86 samples = 2.16 µs = 1.66 mm, and its 5 MHz center by only 0.17 mm; the equiripple FIR delays everything by 0.69 mm.</p></div>
 
@@ -190,7 +192,9 @@
         <div class="readout" id="m9-fir-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> press "Set M from estimate" for each method: the Kaiser window lands within about 0.5 dB, the equiripple estimate a few percent short. Switch \(\delta_p = 10\,\delta_s\): equiripple and least squares get cheaper, the window does not (it cannot exploit a loose passband). Halve the transition width: the order doubles. Least squares has the smallest ripple away from the edges but the worst ripple at the edges.<span class="symnote">Symbols used here: f<sub>s</sub> = 40 MHz, the sample rate; A<sub>s</sub>, the stopband attenuation in dB; δ<sub>p</sub>, δ<sub>s</sub>, the passband and stopband ripple (linear); M, the filter order (M + 1 taps, delay M/2 samples); h[n], the taps; β, the Kaiser window shape parameter; W<sub>s</sub>/W<sub>p</sub>, the stopband-to-passband error weight.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Press "Set M from estimate" for each method: the Kaiser window lands within about 0.5 dB, the equiripple estimate a few percent short.</li>
+<li>Switch \(\delta_p = 10\,\delta_s\): equiripple and least squares get cheaper, the window does not (it cannot exploit a loose passband).</li>
+<li>Halve the transition width: the order doubles. Least squares has the smallest ripple away from the edges but the worst ripple at the edges.</li></ol><span class="symnote">Symbols used here: f<sub>s</sub> = 40 MHz, the sample rate; A<sub>s</sub>, the stopband attenuation in dB; δ<sub>p</sub>, δ<sub>s</sub>, the passband and stopband ripple (linear); M, the filter order (M + 1 taps, delay M/2 samples); h[n], the taps; β, the Kaiser window shape parameter; W<sub>s</sub>/W<sub>p</sub>, the stopband-to-passband error weight.</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -276,7 +280,9 @@
         <div class="readout" id="m9-iir-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> all four filters share the passband edge, 8 MHz at \(-A_p\) dB with \(f_s\) = 40 MHz, prewarped. Read the "A<sub>s</sub> reached at" column: at N = 5 and \(A_p\) = 0.5 dB the elliptic filter reaches 60 dB 3.6 MHz past the edge, Chebyshev 6.4 MHz, Butterworth 8.5 MHz. Then look at the group delay: the sharper the family, the taller the delay peak at the edge. Chebyshev I and II have identical selectivity; they only move the ripple.<span class="symnote">Symbols used here: N, the filter order; A<sub>p</sub>, the passband ripple in dB; A<sub>s</sub>, the stopband attenuation in dB; f<sub>s</sub> = 40 MHz; τ<sub>g</sub>, the group delay in samples; biquad, a second-order section (5 multiplies per output).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>All four filters share the passband edge, 8 MHz at \(-A_p\) dB with \(f_s\) = 40 MHz, prewarped.</li>
+<li>Read the "A<sub>s</sub> reached at" column: at N = 5 and \(A_p\) = 0.5 dB the elliptic filter reaches 60 dB 3.6 MHz past the edge, Chebyshev 6.4 MHz, Butterworth 8.5 MHz.</li>
+<li>Then look at the group delay: the sharper the family, the taller the delay peak at the edge. Chebyshev I and II have identical selectivity; they only move the ripple.</li></ol><span class="symnote">Symbols used here: N, the filter order; A<sub>p</sub>, the passband ripple in dB; A<sub>s</sub>, the stopband attenuation in dB; f<sub>s</sub> = 40 MHz; τ<sub>g</sub>, the group delay in samples; biquad, a second-order section (5 multiplies per output).</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -306,7 +312,8 @@
         <div class="readout" id="m9-cmp-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Spec:</strong> pass 3–7 MHz (\(A_p\) = 0.5 dB), stop ≤ 2 and ≥ 8 MHz (\(A_s\) = 40 dB), \(f_s\) = 40 MHz. Minimum orders: equiripple FIR 72 (the low-pass estimate says 61), elliptic 10, Chebyshev I 16, Butterworth 34. <strong>Try:</strong> slide \(f_0\) toward 3 MHz: the IIR group delay climbs steeply and the output tail grows, while the FIR only attenuates. The correlation ρ is computed after the best integer alignment; "ρ, magnitude only" applies \(\lvert H\rvert\) with zero phase, so the gap between the two is the damage done by the phase alone. Tick forward–backward to remove it (offline only).<span class="symnote">Symbols used here: f<sub>0</sub>, the pulse center frequency in MHz; f<sub>s</sub> = 40 MHz; A<sub>p</sub>, A<sub>s</sub>, the passband ripple and stopband attenuation in dB; τ<sub>g</sub>, the group delay in samples; ρ, the correlation between input and output after the best integer alignment.</span></div>
+    <div class="demo-foot"><strong>Spec:</strong> pass 3–7 MHz (\(A_p\) = 0.5 dB), stop ≤ 2 and ≥ 8 MHz (\(A_s\) = 40 dB), \(f_s\) = 40 MHz. Minimum orders: equiripple FIR 72 (the low-pass estimate says 61), elliptic 10, Chebyshev I 16, Butterworth 34. <strong>Try:</strong><ol class="try-steps"><li>Slide \(f_0\) toward 3 MHz: the IIR group delay climbs steeply and the output tail grows, while the FIR only attenuates. The correlation ρ is computed after the best integer alignment; "ρ, magnitude only" applies \(\lvert H\rvert\) with zero phase, so the gap between the two is the damage done by the phase alone.</li>
+<li>Tick forward–backward to remove it (offline only).</li></ol><span class="symnote">Symbols used here: f<sub>0</sub>, the pulse center frequency in MHz; f<sub>s</sub> = 40 MHz; A<sub>p</sub>, A<sub>s</sub>, the passband ripple and stopband attenuation in dB; τ<sub>g</sub>, the group delay in samples; ρ, the correlation between input and output after the best integer alignment.</span></div>
   </div>
   <div class="prose">
     <p><strong>Zero-phase filtering.</strong> Filter forward, reverse the result, filter again, reverse back. For real taps h (real or complex data x) the overall response is \(H(e^{j\omega})H^*(e^{j\omega}) = \lvert H\rvert^2\): no phase, no delay, magnitude squared.</p>
@@ -331,7 +338,9 @@
         <div class="readout" id="m9-zp-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Signal:</strong> three 5 MHz echoes (the first only 0.4 µs from the start) on an ADC offset with slow drift, filtered by a 3–7 MHz Butterworth band-pass at 40 MHz. <strong>Try:</strong> the causal output is late by the group delay and its envelopes are skewed; forward–backward is aligned and symmetric. Switch edge handling to "None": the offset step at n = 0 rings through the first echo. Raise the order: delay, skew and edge ringing all grow.<span class="symnote">Symbols used here: N, the Butterworth prototype order (the band-pass has order 2N); f<sub>s</sub> = 40 MHz, so one sample is 25 ns; the DC offset and drift are in units of the echo amplitude (1); RMS error in dB re echo amplitude 1.</span></div>
+    <div class="demo-foot"><strong>Signal:</strong> three 5 MHz echoes (the first only 0.4 µs from the start) on an ADC offset with slow drift, filtered by a 3–7 MHz Butterworth band-pass at 40 MHz. <strong>Try:</strong><ol class="try-steps"><li>The causal output is late by the group delay and its envelopes are skewed; forward–backward is aligned and symmetric.</li>
+<li>Switch edge handling to "None": the offset step at n = 0 rings through the first echo.</li>
+<li>Raise the order: delay, skew and edge ringing all grow.</li></ol><span class="symnote">Symbols used here: N, the Butterworth prototype order (the band-pass has order 2N); f<sub>s</sub> = 40 MHz, so one sample is 25 ns; the DC offset and drift are in units of the echo amplitude (1); RMS error in dB re echo amplitude 1.</span></div>
   </div>
   <div class="callout us"><span class="label">Ultrasound link</span><p>Real-time RF and IQ chains use linear-phase FIRs and subtract the known delay M/2, identically on every channel; a channel-dependent filter delay is an aberration you introduced yourself. Zero-phase IIR filtering is fine offline: stored RF for QUS spectra, slow-time signals in shear-wave elastography post-processing, displacement maps. Never mix a zero-phase reference with a causal measurement in a delay or phase comparison.</p></div>
 
@@ -413,7 +422,10 @@
         <div class="readout" id="m9-wf-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Ensemble:</strong> clutter of amplitude 100 (40 dB) at \(f_t\) plus blood of amplitude 1 at 0.25 PRF. The lower panel shows \(\lvert y[n]\rvert\) for each filter on a log scale; blood alone would sit at 1 (0 dB). <strong>Try:</strong> select zero-state initialization: the IIR output starts at clutter level and decays over the whole ensemble. Projection fixes it at no cost in \(N_{\text{out}}\). Raise K: the FIR sharpens but loses outputs. Raise p: regression widens its stopband by about 0.4 PRF/N per degree. Lengthen N: everything gets sharper, which is why slow flow needs long ensembles (or the SVD filters of Module 06).<span class="symnote">Symbols used here: N, the ensemble length (slow-time samples); PRF, the pulse repetition frequency; f, the Doppler frequency and f/PRF its normalized value; f<sub>c</sub>, the cutoff; f<sub>t</sub>, the tissue Doppler; K, the FIR order; p, the regression polynomial degree; N<sub>out</sub>, the usable output samples; CBR, clutter-to-blood power ratio in dB.</span></div>
+    <div class="demo-foot"><strong>Ensemble:</strong> clutter of amplitude 100 (40 dB) at \(f_t\) plus blood of amplitude 1 at 0.25 PRF. The lower panel shows \(\lvert y[n]\rvert\) for each filter on a log scale; blood alone would sit at 1 (0 dB). <strong>Try:</strong><ol class="try-steps"><li>Select zero-state initialization: the IIR output starts at clutter level and decays over the whole ensemble. Projection fixes it at no cost in \(N_{\text{out}}\).</li>
+<li>Raise K: the FIR sharpens but loses outputs.</li>
+<li>Raise p: regression widens its stopband by about 0.4 PRF/N per degree.</li>
+<li>Lengthen N: everything gets sharper, which is why slow flow needs long ensembles (or the SVD filters of Module 06).</li></ol><span class="symnote">Symbols used here: N, the ensemble length (slow-time samples); PRF, the pulse repetition frequency; f, the Doppler frequency and f/PRF its normalized value; f<sub>c</sub>, the cutoff; f<sub>t</sub>, the tissue Doppler; K, the FIR order; p, the regression polynomial degree; N<sub>out</sub>, the usable output samples; CBR, clutter-to-blood power ratio in dB.</span></div>
   </div>
   <div class="callout us"><span class="label">Ultrasound link</span><p>Convert the stopband to velocity with \(v = c f/(2 f_0\cos\theta)\). At \(f_0\) = 5 MHz, PRF = 4 kHz and N = 10, a degree-2 regression filter is −3 dB at 1.27 PRF/N = 507 Hz, i.e. 7.8 cm/s at θ = 0: slower flow is gone. At a 60° beam-to-flow angle the same 507 Hz cutoff is 15.6 cm/s, twice as high, because v scales as 1/cos θ. The levers are a longer ensemble (frame rate), a lower PRF (aliasing), or a filter that separates tissue by something other than Doppler frequency, such as the spatial coherence that the SVD filters of Module 06 exploit on the hundreds of frames of ultrafast Doppler and ULM.</p></div>
 
@@ -690,6 +702,16 @@
   #m9 .tbl-wrap td { padding: 2px 0; border: 0; text-align: left; }
   #m9 .tbl-wrap td::before { content: attr(data-label) ": "; color: var(--muted); font-size: 0.78rem; font-weight: 600; }
 }
+
+/* UX audit 2026-12-24: touch targets on phones and touch screens; animation buttons sit under the picture */
+@media (pointer: coarse), (max-width: 600px) {
+  #m9 .demo .btn, #m9 .demo .ctrl select, #m9 .demo .zbar button { min-height: 40px; }
+  #m9 .demo .zbar button { min-width: 40px; }
+  #m9 .demo .check { min-height: 40px; }
+  #m9 .demo input[type=checkbox], #m9 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m9 .demo .ctrl input[type=range] { min-height: 30px; }
+}
+#m9 .stagebar { justify-content: flex-start; align-items: center; } #m9 .stagebar > .ctrl { flex: 1 1 100%; }
 </style>
 
 <script>
@@ -1003,7 +1025,7 @@
     /* inset z-plane */
     const ib = wide ? { x: w - inS - 8, y: 14, w: inS, h: inS } : { x: Math.round((w - inS) / 2), y: gy + 160, w: inS, h: inS };
     const zm = zAxes(ctx, ib, 1.25, c); const d = F.dig[sel]; d.z.forEach(q => markO(ctx, zm.X(q[0]), zm.Y(q[1]), c.accent, 4, 1.6)); d.p.forEach(q => markX(ctx, zm.X(q[0]), zm.Y(q[1]), c.sig2, 4, 1.8));
-    ctx.save(); ctx.fillStyle = c.muted; ctx.font = '10.5px ' + c.mono; ctx.fillText(['Butterworth', 'Chebyshev I', 'Chebyshev II', 'elliptic'][sel], ib.x + 4, ib.y + 12); ctx.restore();
+    ctx.save(); ctx.fillStyle = c.muted; ctx.font = '11px ' + c.mono; ctx.fillText(['Butterworth', 'Chebyshev I', 'Chebyshev II', 'elliptic'][sel], ib.x + 4, ib.y + 12); ctx.restore();
     const names = ['Butter', 'Cheb I', 'Cheb II', 'ellip']; let s = 'A<sub>s</sub> reached at (MHz) · τ<sub>g</sub> at 0 Hz · peak τ<sub>g</sub>';
     F.dig.forEach((dd, j) => { let gm = 0; resp[j].forEach((v, i) => { if (fs_[i] <= 12) gm = Math.max(gm, v[1]); }); const sf = F.stopF[j];
       s += '<br>' + names[j] + ': <b>' + (sf > 19.95 ? '&gt;20' : sf.toFixed(2)) + ' MHz</b> · ' + resp[j][0][1].toFixed(1) + ' · ' + gm.toFixed(1); });
@@ -1253,4 +1275,19 @@
   Lab.cardGrid('m9', 'm9-vis', VIS);
   Lab.enableZoom('m9', ["m9-pz-cv", "m9-iir-cv"]); Lab.onShow('m9', () => { drawPZ(); drawFIR(); drawIIR(); drawCMP(); drawZP(); drawWF(); drawRules(); drawLit(); });
 })();
+</script>
+
+<script>
+/* UX audit 2026-12-24: move the play / step buttons (or the one key slider) of a demo next to its picture, so on a phone
+   the control and what it changes are on one screen. The same element is moved, so its listeners stay attached.
+   An id written as '<id' goes above the first canvas, any other id directly below it. */
+(() => { ['<m9-pz-ap', '<m9-pz-az', '<m9-pz-del', 'm9-fir-est'].forEach(k => { const pre = k[0] === '<', id = pre ? k.slice(1) : k, el = document.getElementById(id); if (!el) return;
+  const d = el.closest('.demo'), st = d && d.querySelector('.stage'), cv = st && st.querySelector('canvas, svg'); if (!cv) return;
+  const node = el.type === 'range' ? el.closest('.ctrl') : el, cls = pre ? 'stagebar pre' : 'stagebar post';
+  let bar = st.querySelector('.' + cls.replace(' ', '.'));
+  if (!bar) { bar = document.createElement('div'); bar.className = 'btn-row ' + cls;
+    const host = cv.parentElement === st ? cv : cv.parentElement;
+    if (pre) (host === cv ? cv : host).before(bar); else if (host === cv) cv.after(bar); else host.appendChild(bar); }
+  const row = node.parentElement; bar.appendChild(node);
+  if (row && row.classList.contains('btn-row') && !row.children.length) { const c = row.parentElement; row.remove(); if (c && c.classList.contains('ctrl') && !c.children.length) c.remove(); } }); })();
 </script>

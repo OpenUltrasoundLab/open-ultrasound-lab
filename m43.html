@@ -134,7 +134,12 @@
         <div class="readout" id="m43-d1-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at the default (category c, a breast 120 mm wide, 1.5 MHz, a malignant lesion of 10 mm) the center ray is 2.99 µs late against the water shot, a waveform inversion started from water must begin below 167 kHz, and the lesion arrives 468 ns earlier than the same ray without it, 0.7 of a period. Choose category a: 4.03 µs late, start below 124 kHz, lesion 557 ns. Choose category d: 2.05 µs, start below 243 kHz, lesion 388 ns, and 239 ns if it is benign; a fast lesion stands out less in a dense breast, where the tissue around it is fast too. Back in category c, shrink the lesion to 5 mm: 234 ns, near the ray limit of 4.2 mm; at 3 mm it is below the limit and a ray method shows less than half of its delay. Raise the frequency to 3 MHz: the Fresnel width falls from 14.1 to 10 mm, but the attenuation through the center rises from 9.7 to 19.3 dB and a wave method needs about 1590 elements where the ring has 256. Make the breast 160 mm wide in category a: 5.44 µs late, and the inversion must start below 92 kHz.<span class="symnote">Symbols used here: λ, wavelength in water; L, the diameter of the ring.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At the default (category c, a breast 120 mm wide, 1.5 MHz, a malignant lesion of 10 mm) the center ray is 2.99 µs late against the water shot, a waveform inversion started from water must begin below 167 kHz, and the lesion arrives 468 ns earlier than the same ray without it, 0.7 of a period.</li>
+<li>Choose category a: 4.03 µs late, start below 124 kHz, lesion 557 ns.</li>
+<li>Choose category d: 2.05 µs, start below 243 kHz, lesion 388 ns, and 239 ns if it is benign; a fast lesion stands out less in a dense breast, where the tissue around it is fast too.</li>
+<li>Back in category c, shrink the lesion to 5 mm: 234 ns, near the ray limit of 4.2 mm; at 3 mm it is below the limit and a ray method shows less than half of its delay.</li>
+<li>Raise the frequency to 3 MHz: the Fresnel width falls from 14.1 to 10 mm, but the attenuation through the center rises from 9.7 to 19.3 dB and a wave method needs about 1590 elements where the ring has 256.</li>
+<li>Make the breast 160 mm wide in category a: 5.44 µs late, and the inversion must start below 92 kHz.</li></ol><span class="symnote">Symbols used here: λ, wavelength in water; L, the diameter of the ring.</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>The patient lies prone and the breast hangs in warm water inside a ring (20 cm, 256 elements, 1.5 MHz in the system cited); a scan takes one to ten minutes and nothing compresses the breast.</li><li>Fat is about 80 m/s slower than water, glandular tissue and lesions are at the speed of water or above: a ray through the breast arrives microseconds late, and a lesion a few hundred nanoseconds early.</li><li>Breasts are 11 to 14 cm wide at the chest wall and differ greatly in their share of glandular tissue; 43 % of women aged 40 to 74 have dense breasts. Ducts and ligaments are millimeters wide, below the limit of ray methods.</li></ul></div>
 
@@ -236,7 +241,12 @@
         <div class="readout" id="m43-d2-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at the default (ring, +40 m/s, 8 mm radius at (10, −5) mm, λ = 0.020 m, no noise) the center reads 1530.5 m/s with an rms error of 3.47 m/s. Switch to the opposed arrays: 1524.6 m/s, with the disc stretched along y, the direction of the rays. Switch to one array: 1516.3 m/s and a vertical smear, the depth blur of Module 13. The singular-value plot shows why: the echo-like curve lies far below the ring's and ends at 292 only because this set has 352 rays; choose the 41-angle option (1312 rays) and the rank is full, yet the curve stays low and the center reads 1517.8 m/s, so more rays in the same fan do not help. Back on the ring, add 20 ns of noise: at λ = 0.020 m little changes (1530.8 m/s, 3.46 m/s rms, one noise realization), because 496 rays average it. Lower λ to 0.003 m: the center rises to 1545.7 m/s but noise appears and the rms error grows to 3.67 m/s; raise λ to 0.050 m and the disc blurs (1515.3 m/s, 4.77 m/s). With no noise, move the inclusion to x = 30 mm: the ring still gives 1531.1 m/s (3.68 m/s rms), the opposed arrays 1515.5 (5.90), one array 1513.9 (6.10).<span class="symnote">Symbols used here: Δc, speed contrast of the inclusion; λ, weight of the gradient penalty (m, because the matrix entries are lengths); rank, the number of nonzero singular values.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At the default (ring, +40 m/s, 8 mm radius at (10, −5) mm, λ = 0.020 m, no noise) the center reads 1530.5 m/s with an rms error of 3.47 m/s.</li>
+<li>Switch to the opposed arrays: 1524.6 m/s, with the disc stretched along y, the direction of the rays.</li>
+<li>Switch to one array: 1516.3 m/s and a vertical smear, the depth blur of Module 13. The singular-value plot shows why: the echo-like curve lies far below the ring's and ends at 292 only because this set has 352 rays; choose the 41-angle option (1312 rays) and the rank is full, yet the curve stays low and the center reads 1517.8 m/s, so more rays in the same fan do not help.</li>
+<li>Back on the ring, add 20 ns of noise: at λ = 0.020 m little changes (1530.8 m/s, 3.46 m/s rms, one noise realization), because 496 rays average it.</li>
+<li>Lower λ to 0.003 m: the center rises to 1545.7 m/s but noise appears and the rms error grows to 3.67 m/s; raise λ to 0.050 m and the disc blurs (1515.3 m/s, 4.77 m/s).</li>
+<li>With no noise, move the inclusion to x = 30 mm: the ring still gives 1531.1 m/s (3.68 m/s rms), the opposed arrays 1515.5 (5.90), one array 1513.9 (6.10).</li></ol><span class="symnote">Symbols used here: Δc, speed contrast of the inclusion; λ, weight of the gradient penalty (m, because the matrix entries are lengths); rank, the number of nonzero singular values.</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>Each projection fills one line of k-space (43.4); 180° of projections fill the plane, and FBP (43.5) inverts them.</li><li>Views needed: about \(\pi/2\) times the detector samples (43.6); fewer views give streaks.</li><li>For rings, bent rays and regularizers, solve \(\mathbf d = \mathbf A\,\Delta\mathbf s\) iteratively; the ring's singular values decay slowly, the echo-like ones fall fast whatever the number of rays.</li></ul></div>
 
@@ -303,7 +313,11 @@
         <div class="readout" id="m43-d3-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at the default (1 MHz, 100 mm, σ = 2 mm) the Fresnel width is 12.2 mm and the wave sees 0.66 of the ray delay. Halve σ to 1 mm: 0.31. Raise the frequency to 3 MHz: the Fresnel width falls to 7.1 mm and the same 1 mm anomaly gives 0.57. Lengthen the path to 200 mm at 1 MHz: 17.3 mm and 0.21. Set the bandwidth to 0 to see the single-frequency kernel with its negative side lobes; widen it to 100 % and the side lobes average out while the hollow on the ray remains.<span class="symnote">Symbols used here: λ, wavelength at the center frequency in water; L, source–receiver distance; σ, standard deviation of the Gaussian anomaly; K, travel-time sensitivity per unit area (43.10).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At the default (1 MHz, 100 mm, σ = 2 mm) the Fresnel width is 12.2 mm and the wave sees 0.66 of the ray delay.</li>
+<li>Halve σ to 1 mm: 0.31.</li>
+<li>Raise the frequency to 3 MHz: the Fresnel width falls to 7.1 mm and the same 1 mm anomaly gives 0.57.</li>
+<li>Lengthen the path to 200 mm at 1 MHz: 17.3 mm and 0.21.</li>
+<li>Set the bandwidth to 0 to see the single-frequency kernel with its negative side lobes; widen it to 100 % and the side lobes average out while the hollow on the ray remains.</li></ol><span class="symnote">Symbols used here: λ, wavelength at the center frequency in water; L, source–receiver distance; σ, standard deviation of the Gaussian anomaly; K, travel-time sensitivity per unit area (43.10).</span></div>
   </div>
 
   <div class="demo" id="m43-d4">
@@ -324,7 +338,11 @@
         <div class="readout" id="m43-d4-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> the default (+50 m/s, 10 mm, center (8, −5) mm, λ = 0.020 m) gives 1541.7 m/s with straight rays and 1551.3 m/s with bent rays at the disc center; the straight result is lower and wider. Set +100 m/s: about 1580 against 1602 m/s; the traced rays crowd into the fast disc. Set −60 m/s (a slow disc, like fat in water): rays bend around it, and the bent-ray result keeps the edge while the straight one spreads it. Note the residuals: the straight-ray residual is the lower one, but the true disc itself misfits these data by the floor printed in the readout (16 ns at the default), so a residual cannot rank the two maps. Lower λ to 0.003 m: with noise-free data both fit closely (residuals 2 and 6 ns) and their errors converge (3.8 and 3.6 m/s), the bent result now overshooting to 1558 m/s; raise λ to 0.1 m and both blur to about 1515 m/s.<span class="symnote">Symbols used here: Δc, disc speed minus water; λ, gradient-penalty weight (m); rms residual, root-mean-square difference between measured and modeled delays over the 496 pairs.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>The default (+50 m/s, 10 mm, center (8, −5) mm, λ = 0.020 m) gives 1541.7 m/s with straight rays and 1551.3 m/s with bent rays at the disc center; the straight result is lower and wider.</li>
+<li>Set +100 m/s: about 1580 against 1602 m/s; the traced rays crowd into the fast disc.</li>
+<li>Set −60 m/s (a slow disc, like fat in water): rays bend around it, and the bent-ray result keeps the edge while the straight one spreads it.</li>
+<li>Note the residuals: the straight-ray residual is the lower one, but the true disc itself misfits these data by the floor printed in the readout (16 ns at the default), so a residual cannot rank the two maps.</li>
+<li>Lower λ to 0.003 m: with noise-free data both fit closely (residuals 2 and 6 ns) and their errors converge (3.8 and 3.6 m/s), the bent result now overshooting to 1558 m/s; raise λ to 0.1 m and both blur to about 1515 m/s.</li></ol><span class="symnote">Symbols used here: Δc, disc speed minus water; λ, gradient-penalty weight (m); rms residual, root-mean-square difference between measured and modeled delays over the 496 pairs.</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>First arrivals obey the eikonal equation (43.8); rays follow \(-\nabla T\), curve toward slower tissue (Snell) and, over the whole path, go through fast tissue and around slow tissue (Fermat).</li><li>Bent-ray Gauss–Newton (43.9) recovers contrasts that straight rays underestimate; residuals cannot rank the two: on this 2 mm grid even the true disc misfits the data by 16 ns, so a residual near or below that is fitting solver error.</li><li>Ray methods lose half the delay of a feature of full width \(0.3\sqrt{\lambda L}\) (wavefront healing; kernel (43.10)); waves resolve about λ/2.</li></ul></div>
 
@@ -419,7 +437,10 @@
         <div class="readout" id="m43-d5-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> the default (4 λ, −2 %) has \(\delta n D/\lambda\) = 0.08; the Born error is 0.23 and the Rytov error 0.09, and the phase curves almost coincide. Make the cylinder 16 λ: Born's phase saturates and its amplitude swings wildly (error 0.96), Rytov still follows (0.11). Now set −8 %: at 16 λ even Rytov fails (1.06). Go small, 0.5 λ at −8 %: both are fine (0.13), and both are far below the straight-ray phase, which ignores diffraction around an object smaller than the Fresnel zone.<span class="symnote">Symbols used here: λ, wavelength in water; D, cylinder diameter; Δc/c, relative speed contrast; δn = c_w/c − 1, refractive-index change; error, relative L2 error of the scattered field against the exact series.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>The default (4 λ, −2 %) has \(\delta n D/\lambda\) = 0.08; the Born error is 0.23 and the Rytov error 0.09, and the phase curves almost coincide.</li>
+<li>Make the cylinder 16 λ: Born's phase saturates and its amplitude swings wildly (error 0.96), Rytov still follows (0.11).</li>
+<li>Now set −8 %: at 16 λ even Rytov fails (1.06).</li>
+<li>Go small, 0.5 λ at −8 %: both are fine (0.13), and both are far below the straight-ray phase, which ignores diffraction around an object smaller than the Fresnel zone.</li></ol><span class="symnote">Symbols used here: λ, wavelength in water; D, cylinder diameter; Δc/c, relative speed contrast; δn = c_w/c − 1, refractive-index change; error, relative L2 error of the scattered field against the exact series.</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>Born is linear in the field and its images fail near \(\delta n D/\lambda \approx 0.35\), where the field error reaches 100 %; Rytov is linear in the phase and holds for large objects of a few percent contrast.</li><li>One illumination fills one arc of k-space (43.16); transmission fills a disc of radius \(\sqrt2 k\), reflection extends it to \(2k\).</li><li>Breasts are outside both approximations, so practical wave tomography is iterative.</li></ul></div>
 
@@ -489,7 +510,10 @@
         <div class="readout" id="m43-d6-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> at the default (disc of 50 mm at 1422 m/s, start 1500 m/s, 300 kHz) the longest delay error is 1.83 µs, above T/2 = 1.67 µs, so the bound (273 kHz) is already broken; the descent still converges, because the ring average succeeds up to about 310 kHz. Raise the frequency to 400 kHz: the descent stops at 1542.3 m/s, a wrong minimum on the far side; at 500 kHz, 1516.6 m/s. Make the disc 100 mm at 300 kHz: stuck at 1500.7 m/s; lower the frequency to 150 kHz and it converges (bound 137 kHz, ring 158 kHz). Start from 1450 m/s, as a travel-time model would: the bound rises to 736 kHz and 700 kHz converges. The dashed curve at half the frequency shows the basin widening.<span class="symnote">Symbols used here: c_m, trial speed of the disc; f, center frequency of the pulse; T = 1/f, period; D, disc diameter; the bound is (43.21) with the longest chord, D.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>At the default (disc of 50 mm at 1422 m/s, start 1500 m/s, 300 kHz) the longest delay error is 1.83 µs, above T/2 = 1.67 µs, so the bound (273 kHz) is already broken; the descent still converges, because the ring average succeeds up to about 310 kHz.</li>
+<li>Raise the frequency to 400 kHz: the descent stops at 1542.3 m/s, a wrong minimum on the far side; at 500 kHz, 1516.6 m/s.</li>
+<li>Make the disc 100 mm at 300 kHz: stuck at 1500.7 m/s; lower the frequency to 150 kHz and it converges (bound 137 kHz, ring 158 kHz).</li>
+<li>Start from 1450 m/s, as a travel-time model would: the bound rises to 736 kHz and 700 kHz converges. The dashed curve at half the frequency shows the basin widening.</li></ol><span class="symnote">Symbols used here: c_m, trial speed of the disc; f, center frequency of the pulse; T = 1/f, period; D, disc diameter; the bound is (43.21) with the longest chord, D.</span></div>
   </div>
 
   <div class="prose">
@@ -512,7 +536,9 @@
         <div class="readout" id="m43-d7-read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> the default (water start, low to high frequency) brings the rms error from 63.4 to 12.0 m/s in the 100 kHz band and to 6.6 m/s after 250 kHz; the 1550 m/s inclusion of 4 mm radius reads 1545 m/s. Choose the water start at 250 kHz only: it converges too, more slowly at first (19.2 m/s after 6 iterations, 7.1 m/s after 36). The largest delay error over the ring pairs, 2.5 µs, is above T/2 = 2 µs, but only 11 % of the pairs are beyond T/2, and an inversion with thousands of unknowns can correct the model along the short paths first. The one-unknown model of Demo 43.6 would fail here (its limit for a 70 mm fat disc in this ring is about 220 kHz), so treat this success as specific to this phantom. Now choose the 1540 m/s start at 250 kHz only: the error grows from 98.5 to 159 m/s and the map fills with stripes and speeds above the color range, because 56 % of the pairs are now beyond T/2 (up to 3.9 µs, about one period). The same start with frequency continuation ends at 6.6 m/s, as from water: at 100 kHz half a period is 5 µs, more than the 3.9 µs error.<span class="symnote">Symbols used here: rms error, root-mean-square speed error inside the ring against the true phantom on the inversion grid.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>The default (water start, low to high frequency) brings the rms error from 63.4 to 12.0 m/s in the 100 kHz band and to 6.6 m/s after 250 kHz; the 1550 m/s inclusion of 4 mm radius reads 1545 m/s.</li>
+<li>Choose the water start at 250 kHz only: it converges too, more slowly at first (19.2 m/s after 6 iterations, 7.1 m/s after 36). The largest delay error over the ring pairs, 2.5 µs, is above T/2 = 2 µs, but only 11 % of the pairs are beyond T/2, and an inversion with thousands of unknowns can correct the model along the short paths first. The one-unknown model of Demo 43.6 would fail here (its limit for a 70 mm fat disc in this ring is about 220 kHz), so treat this success as specific to this phantom.</li>
+<li>Now choose the 1540 m/s start at 250 kHz only: the error grows from 98.5 to 159 m/s and the map fills with stripes and speeds above the color range, because 56 % of the pairs are now beyond T/2 (up to 3.9 µs, about one period). The same start with frequency continuation ends at 6.6 m/s, as from water: at 100 kHz half a period is 5 µs, more than the 3.9 µs error.</li></ol><span class="symnote">Symbols used here: rms error, root-mean-square speed error inside the ring against the true phantom on the inversion grid.</span></div>
   </div>
   <div class="takeaways"><span class="label">Key takeaways</span><ul><li>Start where \(f_{\min} &lt; 1/(2D\lvert\Delta s\rvert)\) (43.21); the longest-path bound is conservative but the wrong minima are real.</li><li>Frequency continuation, a travel-time starting model and robust misfits are the three remedies; low-frequency hardware is the fourth.</li><li>Estimate the source factor at every step, and regularize knowingly.</li></ul></div>
 
@@ -1491,3 +1517,14 @@ function drawAll() { const T = fn => { try { fn(); } catch (e) { console.error(e
 Lab.enableZoom('m43', ['m43-d2-c', 'm43-d4-c', 'm43-d7-c', 'm43-d1-c']); Lab.onShow('m43', drawAll);
 })();
 </script>
+<style>
+/* UX audit 2026-12-24 (demo usability): touch targets on phones and touch screens (same rule set as Modules 1-9);
+   the reset button and the controls-under-the-first-plot layout are shared, in shell.html */
+@media (pointer: coarse), (max-width: 600px) {
+  #m43 .demo .btn, #m43 .demo .ctrl select, #m43 .demo .zbar button, #m43 .demo .m38-cv-met button { min-height: 40px; }
+  #m43 .demo .zbar button { min-width: 40px; }
+  #m43 .demo .m37-chk, #m43 .demo label:has(> input[type=checkbox]) { min-height: 40px; display: flex; align-items: center; gap: 8px; }
+  #m43 .demo input[type=checkbox], #m43 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m43 .demo .ctrl input[type=range] { min-height: 30px; }
+}
+</style>

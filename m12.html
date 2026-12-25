@@ -59,7 +59,10 @@
         <div class="readout" id="m12-1read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> top panel shows \(\sqrt{N}(\hat A - A)/\sigma\) from 4000 trials (2000 for N &gt; 60), so an efficient estimator always matches the black curve. Gaussian: the mean sits on the bound and the median is wider by \(\sqrt{\pi/2} = 1.25\) in std. Switch to Laplace: the median approaches the bound \(\sigma^2/(2N)\) slowly (\(N\cdot\operatorname{var} \approx 0.68\) at N = 25, 0.6 at N = 129) while the mean stays at 1. Uniform: no bound exists, and the midrange curve collapses as N grows because its variance falls as \(1/N^2\).<span class="symnote">Symbols used here: A, the true constant; Â, its estimate; σ, noise standard deviation (1 here); N, samples per estimate; var, variance of Â over the trials; CRLB, Cramér–Rao lower bound on var.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Top panel shows \(\sqrt{N}(\hat A - A)/\sigma\) from 4000 trials (2000 for N &gt; 60), so an efficient estimator always matches the black curve.</li>
+<li>Gaussian: the mean sits on the bound and the median is wider by \(\sqrt{\pi/2} = 1.25\) in std.</li>
+<li>Switch to Laplace: the median approaches the bound \(\sigma^2/(2N)\) slowly (\(N\cdot\operatorname{var} \approx 0.68\) at N = 25, 0.6 at N = 129) while the mean stays at 1.</li>
+<li>Uniform: no bound exists, and the midrange curve collapses as N grows because its variance falls as \(1/N^2\).</li></ol><span class="symnote">Symbols used here: A, the true constant; Â, its estimate; σ, noise standard deviation (1 here); N, samples per estimate; var, variance of Â over the trials; CRLB, Cramér–Rao lower bound on var.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>Speckle intensity \(I\) is exponential with mean \(\mu\) (Module 07). The sample mean of intensities is the MLE of \(\mu\) and is efficient (\(\operatorname{var} = \mu^2/N\)). Averaging log-compressed values instead estimates \(\ln\mu\) with a bias of \(-\gamma\) (−2.51 dB in \(10\log_{10}\)) and a variance \(\pi^2/6 = 1.64\) times the CRLB: 61 % efficiency. Backscatter and attenuation estimators should average intensity (or power spectra), not decibels.</p></div>
@@ -188,7 +191,9 @@
         <div class="readout" id="m12-2read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> \(f_0\) = 5 MHz, c = 1540 m/s, true \(\omega\) uniform over \((-\pi, \pi]\). The MLE is the zero-padded periodogram peak, refined on a fine grid. At N = 32 the MLE leaves the bound between 0 and −4 dB per sample (13 → 11 dB integrated): the knee is the threshold. Raise N to 128: the threshold moves to lower per-sample SNR but stays near the same integrated \(N\cdot\mathrm{SNR}\) (it creeps up slowly with N because there are more bins that can win). The lag-one estimator approaches its high-SNR limit \(N(N+1)/(6(N-1))\) times the CRLB only above about 20 dB.<span class="symnote">Symbols used here: ω, the slow-time frequency in rad/sample; A, signal amplitude; σ², noise power, so SNR = A²/σ² per sample; N, ensemble length; MLE, maximum-likelihood estimate; CRLB, Cramér–Rao lower bound; σ<sub>f</sub> and σ<sub>v</sub>, the bound expressed as frequency (Hz) and velocity (mm/s).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>\(f_0\) = 5 MHz, c = 1540 m/s, true \(\omega\) uniform over \((-\pi, \pi]\). The MLE is the zero-padded periodogram peak, refined on a fine grid.</li>
+<li>At N = 32 the MLE leaves the bound between 0 and −4 dB per sample (13 → 11 dB integrated): the knee is the threshold.</li>
+<li>Raise N to 128: the threshold moves to lower per-sample SNR but stays near the same integrated \(N\cdot\mathrm{SNR}\) (it creeps up slowly with N because there are more bins that can win). The lag-one estimator approaches its high-SNR limit \(N(N+1)/(6(N-1))\) times the CRLB only above about 20 dB.</li></ol><span class="symnote">Symbols used here: ω, the slow-time frequency in rad/sample; A, signal amplitude; σ², noise power, so SNR = A²/σ² per sample; N, ensemble length; MLE, maximum-likelihood estimate; CRLB, Cramér–Rao lower bound; σ<sub>f</sub> and σ<sub>v</sub>, the bound expressed as frequency (Hz) and velocity (mm/s).</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -355,11 +360,17 @@
         <div class="ctrl"><label for="m12-3fw"><span>Lateral PSF width, FWHM</span><output id="m12-3fw-o">1.0 λ</output> <span class="hint">full width at half maximum of the bubble image</span></label><input type="range" id="m12-3fw" min="0.5" max="2" step="0.1" value="1"></div>
         <div class="ctrl"><label for="m12-3f0"><span>Center frequency f<sub>0</sub></span> <span class="hint">only converts λ to µm</span></label><select id="m12-3f0"><option value="3">3 MHz</option><option value="5" selected>5 MHz</option><option value="7.5">7.5 MHz</option><option value="15">15 MHz</option></select></div>
         <div class="ctrl"><label for="m12-3e"><span>Energy-to-noise ratio ENR shown</span><output id="m12-3e-o">20 dB</output> <span class="hint">which simulated ENR the image and readout show</span></label><input type="range" id="m12-3e" min="0" max="11" step="1" value="6"></div>
-        <div class="btn-row"><button class="btn solid" id="m12-3run" type="button">Run 150 trials</button><button class="btn" id="m12-3seed" type="button">New seed</button></div>
+        <div class="btn-row"><button class="btn" id="m12-3seed" type="button">New seed (re-run the 150 trials)</button></div><span class="hint">the 150 trials re-run by themselves after every change</span>
         <div class="readout" id="m12-3read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> axial FWHM fixed at 0.75λ; noise circular complex Gaussian, white over the rectangular band bounded by the −40 dB points of each 1D PSF energy spectrum; the bubble sits anywhere within ±½ pixel of the grid center with a random phase. At λ/4 the MLE sits on the bound (1.03–1.1×) from about 16 dB up and the intensity centroid joins it above 25 dB; the 3-point fits stay near 2× and the amplitude centroid at 1.6–2.4×. Switch to λ/2: the 3-point Gaussian improves to 1.2–1.4× (each sample now covers more of the PSF) while the parabola develops a bias floor (about 6× at 40 dB). Switch to λ/8: the bound does not move. Below about 16 dB a growing fraction of trials lock onto a noise peak (outlier fraction in the readout); one outlier in 150 trials already doubles the RMSE. Widen the PSF: everything scales with FWHM. Narrow it to 0.5λ with λ/2 pixels (pixel = FWHM): the PSF is undersampled and every localizer, the MLE included, falls off the bound.<span class="symnote">Symbols used here: λ, wavelength (λ = c/f<sub>0</sub>, c = 1540 m/s); FWHM, full width at half maximum of the point-spread function (PSF); ENR, energy-to-noise ratio of the bubble echo in dB; a, the complex bubble amplitude; w<sub>x</sub>, the lateral PSF width parameter in the bound; σ<sub>x</sub>, σ<sub>z</sub>, lateral and axial CRLB standard deviations; RMSE, root-mean-square localization error.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Axial FWHM fixed at 0.75λ; noise circular complex Gaussian, white over the rectangular band bounded by the −40 dB points of each 1D PSF energy spectrum; the bubble sits anywhere within ±½ pixel of the grid center with a random phase.</li>
+<li>At λ/4 the MLE sits on the bound (1.03–1.1×) from about 16 dB up and the intensity centroid joins it above 25 dB; the 3-point fits stay near 2× and the amplitude centroid at 1.6–2.4×.</li>
+<li>Switch to λ/2: the 3-point Gaussian improves to 1.2–1.4× (each sample now covers more of the PSF) while the parabola develops a bias floor (about 6× at 40 dB).</li>
+<li>Switch to λ/8: the bound does not move.</li>
+<li>Below about 16 dB a growing fraction of trials lock onto a noise peak (outlier fraction in the readout); one outlier in 150 trials already doubles the RMSE.</li>
+<li>Widen the PSF: everything scales with FWHM.</li>
+<li>Narrow it to 0.5λ with λ/2 pixels (pixel = FWHM): the PSF is undersampled and every localizer, the MLE included, falls off the bound.</li></ol><span class="symnote">Symbols used here: λ, wavelength (λ = c/f<sub>0</sub>, c = 1540 m/s); FWHM, full width at half maximum of the point-spread function (PSF); ENR, energy-to-noise ratio of the bubble echo in dB; a, the complex bubble amplitude; w<sub>x</sub>, the lateral PSF width parameter in the bound; σ<sub>x</sub>, σ<sub>z</sub>, lateral and axial CRLB standard deviations; RMSE, root-mean-square localization error.</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>Errico et al. (Nature, 2015) introduced ultrafast ULM and reported localization well below the diffraction limit; λ/10-type numbers in the literature are precision figures of this kind. The PALA benchmark (Heiles et al., Nature Biomedical Engineering, 2022) compared standard localizers, from weighted averages and interpolation to Gaussian fitting and radial symmetry, on simulated and in vivo data with shared metrics; read its RMSE results against the bound above, with ENR, pixel size and PSF width stated. Precision also sets how many localizations per pixel a map needs before its texture reflects vessels rather than jitter.</p></div>
@@ -411,7 +422,11 @@
         <div class="readout" id="m12-4read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> Gaussian PSF, FWHM = 1, sampled at FWHM/16, complex noise. The matrix is the Fisher matrix normalized to a correlation matrix (\(I_{ij}/\sqrt{I_{ii}I_{jj}}\)); row 1 is the wanted position. Turn the neighbor off with the bubble centered: every nuisance is free. Slide the bubble to the window edge: amplitude and width now correlate with position. Turn the neighbor on and drag d below 0.5 FWHM, then set ψ = 90°. Move the amplitude slider: the inflation does not change, because only the direction of the nuisance columns matters.<span class="symnote">Symbols used here: x, position along the profile in FWHM; s(x), the noise-free echo profile; x<sub>1</sub>, the wanted bubble position; ∂s/∂x<sub>1</sub>, its Jacobian column; a<sub>1</sub>, a<sub>2</sub>, complex amplitudes of the wanted and neighboring bubbles; d, their separation in FWHM; ψ, the neighbor's phase; I<sub>ij</sub>, Fisher matrix entries; R², the fraction of ∂s/∂x<sub>1</sub> explained by the nuisance columns.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>Gaussian PSF, FWHM = 1, sampled at FWHM/16, complex noise. The matrix is the Fisher matrix normalized to a correlation matrix (\(I_{ij}/\sqrt{I_{ii}I_{jj}}\)); row 1 is the wanted position.</li>
+<li>Turn the neighbor off with the bubble centered: every nuisance is free.</li>
+<li>Slide the bubble to the window edge: amplitude and width now correlate with position.</li>
+<li>Turn the neighbor on and drag d below 0.5 FWHM, then set ψ = 90°.</li>
+<li>Move the amplitude slider: the inflation does not change, because only the direction of the nuisance columns matters.</li></ol><span class="symnote">Symbols used here: x, position along the profile in FWHM; s(x), the noise-free echo profile; x<sub>1</sub>, the wanted bubble position; ∂s/∂x<sub>1</sub>, its Jacobian column; a<sub>1</sub>, a<sub>2</sub>, complex amplitudes of the wanted and neighboring bubbles; d, their separation in FWHM; ψ, the neighbor's phase; I<sub>ij</sub>, Fisher matrix entries; R², the fraction of ∂s/∂x<sub>1</sub> explained by the nuisance columns.</span></div>
   </div>
 
   <div class="demo">
@@ -433,7 +448,8 @@
         <div class="readout" id="m12-5read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> 0° plane-wave transmit, full receive aperture, independent Gaussian delay errors (in practice they are correlated, which is worse). The lower panel shows each Jacobian column across the aperture, scaled to unit peak: \(\partial\tau/\partial c\), \(\partial\tau/\partial z\) and \(\partial\tau/\partial t_0\) are all "constant plus a bowl", nearly collinear, which is why each added unknown costs so much. \(\partial\tau/\partial x_s\) is odd, so \(x_s\) costs nothing for a centered target. Tick \(t_0\): \(\sigma_c\) jumps by more than an order of magnitude and grows steeply with depth (F# rises, the bowl flattens).<span class="symnote">Symbols used here: c, sound speed in m/s (1540 assumed); σ<sub>c</sub>, its CRLB standard deviation; z, target depth in mm; t<sub>0</sub>, an unknown common time offset; x<sub>s</sub>, the target's lateral position; τ, the receive delay on one element; σ<sub>τ</sub>, delay jitter per element in ns; F#, f-number = depth / aperture width; R², fraction of ∂τ/∂c explained by the other unknowns.</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>0° plane-wave transmit, full receive aperture, independent Gaussian delay errors (in practice they are correlated, which is worse). The lower panel shows each Jacobian column across the aperture, scaled to unit peak: \(\partial\tau/\partial c\), \(\partial\tau/\partial z\) and \(\partial\tau/\partial t_0\) are all "constant plus a bowl", nearly collinear, which is why each added unknown costs so much. \(\partial\tau/\partial x_s\) is odd, so \(x_s\) costs nothing for a centered target.</li>
+<li>Tick \(t_0\): \(\sigma_c\) jumps by more than an order of magnitude and grows steeply with depth (F# rises, the bowl flattens).</li></ol><span class="symnote">Symbols used here: c, sound speed in m/s (1540 assumed); σ<sub>c</sub>, its CRLB standard deviation; z, target depth in mm; t<sub>0</sub>, an unknown common time offset; x<sub>s</sub>, the target's lateral position; τ, the receive delay on one element; σ<sub>τ</sub>, delay jitter per element in ns; F#, f-number = depth / aperture width; R², fraction of ∂τ/∂c explained by the other unknowns.</span></div>
   </div>
 
   <div class="takeaways"><span class="label">Key takeaways</span><ul>
@@ -477,7 +493,9 @@
         <div class="readout" id="m12-6read"></div>
       </div>
     </div>
-    <div class="demo-foot"><strong>Try:</strong> c = 1 is the unbiased estimator on the bound. Lower c: the MSE dips below the CRLB near θ = 0 and blows up for large |θ|. The readout gives the prior std τ for which this c is the posterior mean, and the Bayes MSE c·s² it earns when that prior is right. Raise p: the James–Stein curve falls further below 1 near the origin and never crosses it.<span class="symnote">Symbols used here: θ, the true mean (‖θ‖, the length of the vector of p means); ȳ, the sample mean; s, the CRLB standard deviation of ȳ; c, shrinkage factor (0–1); MSE, mean-square error; risk, total MSE over the p means; τ, prior standard deviation of θ; MLE, maximum-likelihood estimate (here ȳ itself).</span></div>
+    <div class="demo-foot"><strong>Try:</strong><ol class="try-steps"><li>c = 1 is the unbiased estimator on the bound.</li>
+<li>Lower c: the MSE dips below the CRLB near θ = 0 and blows up for large |θ|. The readout gives the prior std τ for which this c is the posterior mean, and the Bayes MSE c·s² it earns when that prior is right.</li>
+<li>Raise p: the James–Stein curve falls further below 1 near the origin and never crosses it.</li></ol><span class="symnote">Symbols used here: θ, the true mean (‖θ‖, the length of the vector of p means); ȳ, the sample mean; s, the CRLB standard deviation of ȳ; c, shrinkage factor (0–1); MSE, mean-square error; risk, total MSE over the p means; τ, prior standard deviation of θ; MLE, maximum-likelihood estimate (here ȳ itself).</span></div>
   </div>
 
   <div class="callout us"><span class="label">Ultrasound link</span><p>Regularized sound-speed maps, smoothed attenuation maps and learned localizers are biased estimators with a built-in prior. They can beat the CRLB in MSE when the tissue looks like the prior, and they pull the answer toward the prior when it does not (a lesion's sound speed shrunk toward the background, a bubble pulled toward the training-set PSF center). Report bias against the true value over the range of interest, not just RMSE at one operating point.</p></div>
@@ -731,6 +749,15 @@
 #m12 .svgfig .cap { font-size: 0.86rem; color: var(--muted); margin: 6px 0 0; }
 #m12 .litfig .cite { display: block; margin-top: 4px; }
 #m12 th.nt { text-transform: none; letter-spacing: 0.02em; }
+
+/* UX audit 2026-12-24: touch targets on phones and touch screens (same rule as m1–m9) */
+@media (pointer: coarse), (max-width: 600px) {
+  #m12 .demo .btn, #m12 .demo .ctrl select, #m12 .demo .zbar button { min-height: 40px; }
+  #m12 .demo .zbar button { min-width: 40px; }
+  #m12 .demo .check { min-height: 40px; }
+  #m12 .demo input[type=checkbox], #m12 .demo input[type=radio] { width: 20px; height: 20px; flex: none; }
+  #m12 .demo .ctrl input[type=range] { min-height: 30px; }
+}
 </style>
 <script>
 /* ===== m12 Demo 12.1: mean, median, midrange vs CRLB ===== */
@@ -1035,7 +1062,6 @@
   $('m12-3fw').addEventListener('input', () => { $('m12-3fw-o').textContent = (+$('m12-3fw').value).toFixed(1) + ' λ'; });
   $('m12-3f0').addEventListener('change', draw);
   $('m12-3e').addEventListener('input', draw); Lab.legendToggle('m12-3leg', draw);
-  $('m12-3run').addEventListener('click', schedule);
   $('m12-3seed').addEventListener('click', () => { seed++; schedule(); });
   Lab.onShow('m12', draw);
 })();

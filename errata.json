@@ -1,6 +1,28 @@
 {
  "entries": [
   {
+   "version": "1.6.0",
+   "date": "2026-12-24",
+   "title": "Ultrasound Essentials: five new modules and problem sets; easier demos",
+   "body": "Ultrasound Essentials grows to 25 modules. In the 45 modules, the demos were made easier to use; no explanatory text, number, formula, model or default value changed. All links shared before still work.",
+   "items": [
+    "New part in <a href=\"essentials/index.html\">Ultrasound Essentials</a>, five modules at both levels: fast imaging, following motion and strain, probes inside the body and needle guidance, testing a machine, and ultrasound among other scanners.",
+    "Beginner level: a question to guess before key demos, a section \"Questions people ask\" in every module with 125 questions from non-engineers and explained answers, a short introduction to decibels, and added explanations of presets, artifacts, the spectral Doppler graph, contrast phases and claims about AI.",
+    "All simulated ultrasound pictures in Essentials now use the same speckle model: random scatterers blurred by pulse length and beam width, then the envelope on a decibel scale. The grain is finer in depth than sideways, widens with depth where the demo shows depth, and follows the Rayleigh statistics. The test block and the artery picture are drawn to scale.",
+    "Beginner text revised in all modules and guides: causes and limits added where a statement was too short, and section titles that say what the section is about. Old links to these sections still work.",
+    "Intermediate level: every module now ends with a problem set with worked solutions, an open design problem and a Python exercise, and has more derivations.",
+    "Safety correction in Essentials (also wrong in 1.5.0): Demo 16.6 read the displayed thermal index as a real temperature rise and gave scanning times that were longer than the AIUM recommends. It is now two demos: one from power and frequency to the index, one with the AIUM tables (revised November 1, 2026), and it gives no time above the recommended range. The guide \"On the machine\" no longer says that only output power raises the exposure.",
+    "Demo 11.5 shows the slope and the attenuation separately, with the error of each measurement. The Doppler module separates color from angle-corrected speed, and baseline from scale.",
+    "All sliders in Essentials now have a name and a spoken value for screen readers. More primary sources. The home page has a first experiment and a choice of modules by reader.",
+    "Corrected in Essentials: which controls change the exposure (depth, focus and frequency do), the two causes of a shadow, the first medical use of ultrasound pictures, a shear-wave stiffness value (1.2 m/s is about 4.3 kPa), and the pitch of very small bubbles with surface tension.",
+    "All 150 demos of Essentials were audited again for physics, readouts and pictures, and 25 of them were corrected in a way that changes what you see or read. Examples: Demo 1.4 now adds the two echo waves, so they can also cancel; Demo 3.1 draws the arrows in proportion to the energy; Demo 10.5 shows how much repeated readings scatter; in Demo 12.6 the bubbles drift along the vessels; Demo 14.2 uses the logarithmic scale of a real display; Demo 16.3 no longer calls the end of its curve a fever; Demo 21.2 says that the widest tilt, not the number of flashes, sets the sharpness; Demo 25.1 shows the X-ray as a view from the front.",
+    "Demos in the 45 modules: every demo with controls has a \"Reset to defaults\" button; on phones the controls of 52 demos now sit right under the first plot; one compact plot bar (Plot view, Set axes, Reset view); provenance notes fold to two lines; play and step buttons sit under their picture; controls that do nothing in the current setting are dimmed; small canvas labels enlarged.",
+    "The \"Try\" text of 283 demos is now a numbered list of steps, with the same sentences and numbers.",
+    "Demo fixes in the 45 modules: Demo 31.2 now uses every input it shows; Demo 12.3 lost a button that did nothing; Demo 25.3 wraps its grid on phones; Demo 2.6 shows values only for the selected butterfly on phones.",
+    "Demos in Ultrasound Essentials: a Reset button in 149 demos, play controls under the picture, larger touch targets, chips that wrap on phones, and true minus signs."
+   ]
+  },
+  {
    "version": "1.5.0",
    "date": "2026-12-21",
    "title": "Ultrasound Essentials, a map of everything, and links you can share",
